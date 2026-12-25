@@ -126,6 +126,8 @@ added:
     path: oss/attacks/fragment-api-py/meta.yaml
   - id: itsa-utils
     path: oss/attacks/itsa-utils/meta.yaml
+  - id: polinrider
+    path: oss/campaigns/polinrider/meta.yaml
 updated:
   - id: nx-console
     path: oss/attacks/nx-console/meta.yaml
@@ -139,10 +141,18 @@ updated:
       Fireworks), a cause value, the second Cursor reference and network and host indicators.
   - id: creative-tim-polinrider
     path: oss/attacks/creative-tim-polinrider/meta.yaml
-    change: Set actor to PolinRider, which its title and cited SafeDep report already named.
+    change: Linked to the polinrider campaign; actor set to DPRK (state, North Korea).
   - id: visanduma-nova-two-factor
     path: oss/attacks/visanduma-nova-two-factor/meta.yaml
-    change: Set actor to PolinRider, which its title and cited Socket report already named.
+    change: Linked to the polinrider campaign; actor set to DPRK (state, North Korea).
+  - id: bindsnet
+    path: oss/attacks/bindsnet/meta.yaml
+    change: Linked to the polinrider campaign; actor changed from PolinRider to DPRK.
+  - id: joyfill
+    path: oss/attacks/joyfill/meta.yaml
+    change: >-
+      Linked to the polinrider campaign; actor changed from Unknown to DPRK. Its note records that
+      Socket matched malware families and did not attribute the compromise to a group.
 blog_audit:
   window: 2026-10-29 through 2026-12-25
   posts_enumerated:
@@ -213,12 +223,6 @@ excluded:
   - topic: sapho11 Rust crates and pull requests, litecore-lib-ltc, @leadstack/crm-connect
     reason: Attacker-registered packages or unmerged pull requests.
 follow_up:
-  - topic: PolinRider campaign record
-    reason: >-
-      Not written. assets/AGENTS.md puts actor groups in actor, not in broad campaign records, and
-      the TeamPCP campaign record was removed on that basis. Four records now carry actor
-      PolinRider (itsa-utils, bindsnet, creative-tim-polinrider, visanduma-nova-two-factor);
-      joyfill stays Unknown because only SafeDep ties its loader to PolinRider. Owner decision.
   - topic: fragment-api-py versions other than 14.4.2
     reason: >-
       Download statistics list 13.0.1, 14.0.1, 14.0.2, 14.6.1 and 14.7.1, all absent from PyPI and
@@ -390,19 +394,19 @@ limitations:
     archived copies or omit the source.
 validation:
   metadata_compiler: >-
-    All 35 new files (33 attacks, 2 campaigns) passed strict validation in isolated trees.
+    All 36 new files (33 attacks, 3 campaigns) passed strict validation in isolated trees.
   compiler_tests: go test ./... passed
-  site_build: 384 files rendered.
+  site_build: 385 files rendered.
   new_sample_digests_and_provenance: >-
     83 captures in thirteen records pass tools/verify-oss-samples.js. Its one remaining error is an
     unlisted payload in proprietary/cursor-claude-code, which predates this review.
   canonical_tree: Not rebuilt; new captures are in staging directories only.
   complete_dataset: >-
     Strict validation reports 170 legacy entries missing pull quotes, unchanged from before this
-    review; none are among the 35 new files.
+    review; none are among the 36 new files.
 editorial_review:
   reviewed_at: '2026-12-25'
-  records: 35
+  records: 36
   story_paragraphs: Four in every record except starapps-color-swatch-king, which has three.
   pull_quotes: One exact story excerpt per entry, with its paragraph position checked.
   limits: >-
@@ -413,4 +417,5 @@ editorial_review:
     code. antd-img-crop is source-only, following the hugo-paper precedent for the same maintainer
     account. Lowe's is a retailer's own first-party file, following the British Airways precedent.
     fragment-api-py and the itsa packages are small but were known and in use before the attack,
-    which the owner confirmed on 2026-12-25 is enough.
+    which the owner confirmed on 2026-12-25 is enough. The owner also ruled that PolinRider is a
+    campaign and its actor is DPRK; DEV#POPPER is a payload the campaign delivers.

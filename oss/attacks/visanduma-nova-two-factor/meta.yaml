@@ -1,5 +1,7 @@
 - id: visanduma-nova-two-factor
   title: Visanduma development branches distributed PolinRider loaders
+  campaigns:
+    - polinrider
   synopsis: >-
     A compromised Visanduma developer account introduced malware into nova-two-factor development
     branches distributed through Packagist. Socket identified four affected development versions and

@@ -1,5 +1,7 @@
 - id: creative-tim-polinrider
   title: Creative Tim dashboard repositories carried PolinRider loaders
+  campaigns:
+    - polinrider
   synopsis: >-
     Four Creative Tim dashboard repositories contained malicious JavaScript at their default branch
     tips. The loaders used Ethereum transactions to resolve infrastructure for credential-stealing

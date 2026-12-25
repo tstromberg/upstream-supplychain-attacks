@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PolinRider spread hidden loaders through infected developers&amp;#39; own accounts</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Courier+Prime&family=Metal+Mania&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="attack-detail">
+  <a href="/" class="back-link">&larr; Return to Chronicle</a>
+  <h1>PolinRider spread hidden loaders through infected developers&#39; own accounts</h1>
+
+  <div class="metadata-grid">
+    <div class="meta-item"><strong>Campaign:</strong> polinrider</div>
+    <div class="meta-item"><strong>Date:</strong> 2025-05-04 to 2026-12-03 (578 days)</div>
+    <div class="meta-item"><strong>Actor:</strong> DPRK (state)</div>
+    <div class="meta-item"><strong>Impact:</strong> credential_theft, remote_access, data_exfiltration</div>
+    
+  </div>
+
+  
+  <h2>Synopsis</h2>
+  <p class="synopsis">PolinRider, a campaign researchers attribute to North Korea, infects developers&#39; machines and uses their own credentials to push hidden JavaScript loaders into their repositories and packages. OpenSourceMalware had counted more than 12,000 infected repositories by December 2026.</p>
+  
+
+  
+  <h2>Story</h2>
+  <div class="story">
+    
+      <p>The developers whose accounts pushed PolinRider's code were, in most cases, its first victims. OpenSourceMalware, which named the campaign on March 8, 2026 and attributed it to North Korea, found hidden JavaScript in 675 public GitHub repositories belonging to 352 owners. Five weeks later it counted 1,951 repositories, by July 4,367, and by December more than 12,000. The repositories had not been broken into from outside. A developer's own computer, infected earlier through a fake job interview task, a lure repository or a typosquatted package, had quietly rewritten the projects that developer could reach.</p>
+    
+      <p>The implant is a loader, a small program whose job is to fetch the real malware. It is appended to a file developers rarely read, such as a PostCSS, Tailwind, ESLint or Vite configuration file, and pushed off screen by hundreds of spaces, so it runs whenever the build tool loads its settings. Later variants hid it in a file named like a font, fa-solid-400.woff2, and started it from a Visual Studio Code task that fires when a folder is opened. The loader looks up its instructions in transactions on public blockchains: first TRON, Aptos and BNB Smart Chain and, by SafeDep's September 30 account, Ethereum. A blockchain record cannot be taken down by a hosting company, and the operators can repoint the malware without touching a repository again. Socket's Karlo Zanki reported on July 1 that the payloads delivered this way included the DEV#POPPER remote access trojan and a Python credential stealer called OmniStealer. OpenSourceMalware calls the same trojan InvisibleFerret and describes it as part of the Lazarus Group's toolkit.</p>
+    
+      <p>What set PolinRider apart was how it moved on. OpenSourceMalware documented a script, temp_auto_push.bat, that runs on the infected machine, rewrites the most recent commit so that its timestamp is preserved, and force-pushes the result with the developer's stored Git credentials. To GitHub the push comes from the usual device and the usual key. The same foothold reaches package registries. A stolen npm token lets the malware publish a release, and for Go modules and Packagist no token is needed, because both serve code straight from a tagged GitHub commit. Socket counted 162 malicious release artifacts across 108 packages and extensions, including traces in 80 Go modules, 10 Packagist packages and one Chrome extension. In a July 31 analysis of 20 such packages, OpenSourceMalware argued that none had been singled out. Its July hunt found that 93.5 percent of confirmed victims were individual developer accounts, and it concluded that the automation published to whatever each infected developer could reach.</p>
+      <figure class="pull-quote">
+        <blockquote>To GitHub the push comes from the usual device and the usual key.</blockquote>
+        <figcaption>An intrusion that looked like routine work</figcaption>
+      </figure>
+    
+      <p>Five incidents in this catalog trace to the campaign. The earliest is a May 2025 burst of nine npm releases from one maintainer's account ([[itsa-utils]]), which OpenSourceMalware identified in October 2026 as an early form of the loader, eight months older than any victim then known. Socket tied development branches of a PHP package distributed through Packagist to a mid-June 2026 compromise ([[visanduma-nova-two-factor]]). Two Joyfill beta releases on July 28 carried the loader and the trojan ([[joyfill]]), a forged merge commit reached BindsNET's master branch at the end of August ([[bindsnet]]), and SafeDep found loaders in four Creative Tim dashboard repositories on September 30 ([[creative-tim-polinrider]]). The attribution is the researchers' own. OpenSourceMalware and Socket place PolinRider within North Korea's Contagious Interview activity, though in its Joyfill report Socket said its match was to malware families and was not an attribution to a group. The campaign had not stopped by December. Wiz reported three victims of a separate token-abuse campaign re-pushing PolinRider loaders in October, and on December 3 OpenSourceMalware described one repository whose history was rewritten six times, leaving five independent ways to start the same loader.</p>
+    
+  </div>
+  
+
+  
+  <h2>Member Attacks</h2>
+  <div class="record-list">
+    
+      <div class="record-list-item">
+        <div class="timeline-date">Unknown Date</div>
+        <h4><a href="/attack/creative-tim-polinrider/">Creative Tim dashboard repositories carried PolinRider loaders</a></h4>
+        <p class="attack-meta"><strong>Target:</strong> Creative Tim | <strong>Impact:</strong> credential_theft</p>
+      </div>
+    
+      <div class="record-list-item">
+        <div class="timeline-date">Unknown Date</div>
+        <h4><a href="/attack/visanduma-nova-two-factor/">Visanduma development branches distributed PolinRider loaders</a></h4>
+        <p class="attack-meta"><strong>Target:</strong> Visanduma | <strong>Impact:</strong> credential_theft</p>
+      </div>
+    
+      <div class="record-list-item">
+        <div class="timeline-date">2025-05-04</div>
+        <h4><a href="/attack/itsa-utils/">Hijacked itsa npm packages carried an early PolinRider loader</a></h4>
+        <p class="attack-meta"><strong>Target:</strong> itsasbreuk | <strong>Impact:</strong> credential_theft, remote_access, data_exfiltration</p>
+      </div>
+    
+      <div class="record-list-item">
+        <div class="timeline-date">2026-07-28</div>
+        <h4><a href="/attack/joyfill/">Joyfill npm beta releases carried a DEV#POPPER RAT</a></h4>
+        <p class="attack-meta"><strong>Target:</strong> Joyfill | <strong>Impact:</strong> remote_access, credential_theft, data_exfiltration, backdoor</p>
+      </div>
+    
+      <div class="record-list-item">
+        <div class="timeline-date">2026-08-29</div>
+        <h4><a href="/attack/bindsnet/">BindsNET repository carried a forged merge commit that ran malware on folder open</a></h4>
+        <p class="attack-meta"><strong>Target:</strong> BindsNET | <strong>Impact:</strong> credential_theft, remote_code_execution, cryptocurrency_theft</p>
+      </div>
+    
+  </div>
+  
+
+  
+  <h2>Notes</h2>
+  <ul>
+    
+      <li>start_date is the earliest known release carrying the loader (itsa-utils); the first documented repository victims date from January 2026. end_date is the latest report read; the campaign was still active.</li>
+    
+      <li>Researchers use PolinRider for the campaign and at times its operator. OpenSourceMalware ties it to Lazarus Group and Socket to Contagious Interview / Famous Chollima. The actor field records the state.</li>
+    
+      <li>Counts are OpenSourceMalware&#39;s: 675 repositories on March 8, 1,951 on April 11, 4,367 across 2,152 victims on July 15, and more than 12,000 by December 3, 2026. It called the April figure a significant undercount.</li>
+    
+      <li>Linked attacks are the established projects in this catalog. Most victims are personal repositories and are narrative only, as are the campaign&#39;s typosquats and fake-interview lures.</li>
+    
+  </ul>
+  
+
+  
+  <h2>References</h2>
+  <ul>
+    
+      <li><a href="https://opensourcemalware.com/blog/polinrider-dprk-compromised-hundreds-of-github-repos" target="_blank">Hundreds of GitHub Repos Compromised By DPRK&#39;s PolinRider Campaign - OpenSourceMalware</a></li>
+    
+      <li><a href="https://opensourcemalware.com/blog/polinrider-rides-again-north-korean-attack-expands-across-github" target="_blank">PolinRider DPRK Attack Expands Across GitHub - OpenSourceMalware</a></li>
+    
+      <li><a href="https://socket.dev/blog/polinrider-north-korea-linked-supply-chain-campaign-expands" target="_blank">PolinRider: North Korea-Linked Supply Chain Campaign Expands Across Open Source Ecosystems - Socket</a></li>
+    
+      <li><a href="https://opensourcemalware.com/blog/polinrider-blast-radius-grows" target="_blank">PolinRider Confirmed Footprint Grows 6.5x Since March - OpenSourceMalware</a></li>
+    
+      <li><a href="https://opensourcemalware.com/blog/polinrider-caused-dozens-of-npm-and-go-compromises" target="_blank">PolinRider Caused Dozens of npm, Go, PHP Compromises - OpenSourceMalware</a></li>
+    
+      <li><a href="https://safedep.io/polinrider-ethereum-c2-github-repositories/" target="_blank">PolinRider Switches to Ethereum C2 in 30+ Repositories - SafeDep</a></li>
+    
+      <li><a href="https://opensourcemalware.com/blog/polinrider-malware-found-in-2025-npm-packages" target="_blank">Earliest Known PolinRider Malware Found in 2025 npm Packages - OpenSourceMalware</a></li>
+    
+      <li><a href="https://www.wiz.io/blog/gheist-attempted-scaled-abuse-of-stolen-github-tokens-stumbles" target="_blank">Gheist: Attempted Scaled Abuse of Stolen GitHub Tokens Stumbles - Wiz</a></li>
+    
+      <li><a href="https://opensourcemalware.com/blog/polinrider-redundancy-eslint-gitlab" target="_blank">PolinRider Improves Redundancy with Fake ESLint Task and Fake API Key - OpenSourceMalware</a></li>
+    
+  </ul>
+  
+</div>
+
+  </div>
+</body>
+</html>

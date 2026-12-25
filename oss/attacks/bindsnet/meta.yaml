@@ -1,5 +1,7 @@
 - id: bindsnet
   title: BindsNET repository carried a forged merge commit that ran malware on folder open
+  campaigns:
+    - polinrider
   synopsis: >-
     An attacker with a BindsNET collaborator's credentials force-pushed a forged copy of an
     existing merge commit over 20 branches on 2026-08-29, adding a hidden Visual Studio Code task

@@ -1,5 +1,7 @@
 - id: itsa-utils
   title: Hijacked itsa npm packages carried an early PolinRider loader
+  campaigns:
+    - polinrider
   synopsis: >-
     Someone with a maintainer's npm publishing rights released nine itsa package versions in 90
     minutes on May 4, 2025. Each hid a loader for a remote access trojan and credential stealer

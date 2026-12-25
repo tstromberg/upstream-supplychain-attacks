@@ -1,5 +1,7 @@
 - id: joyfill
   title: Joyfill npm beta releases carried a DEV#POPPER RAT
+  campaigns:
+  - polinrider
   synopsis: >-
     Two Joyfill beta releases published on 2026-07-28 appended an obfuscated implant after the
     legitimate package code. It resolved its C2 through blockchain transactions, opened a

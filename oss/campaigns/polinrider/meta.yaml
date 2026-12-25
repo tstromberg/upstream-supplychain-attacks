@@ -1,0 +1,86 @@
+- id: polinrider
+  title: PolinRider spread hidden loaders through infected developers' own accounts
+  synopsis: >-
+    PolinRider, a campaign researchers attribute to North Korea, infects developers' machines and
+    uses their own credentials to push hidden JavaScript loaders into their repositories and
+    packages. OpenSourceMalware had counted more than 12,000 infected repositories by December 2026.
+  story: |
+    The developers whose accounts pushed PolinRider's code were, in most cases, its first victims. OpenSourceMalware, which named the campaign on March 8, 2026 and attributed it to North Korea, found hidden JavaScript in 675 public GitHub repositories belonging to 352 owners. Five weeks later it counted 1,951 repositories, by July 4,367, and by December more than 12,000. The repositories had not been broken into from outside. A developer's own computer, infected earlier through a fake job interview task, a lure repository or a typosquatted package, had quietly rewritten the projects that developer could reach.
+
+    The implant is a loader, a small program whose job is to fetch the real malware. It is appended to a file developers rarely read, such as a PostCSS, Tailwind, ESLint or Vite configuration file, and pushed off screen by hundreds of spaces, so it runs whenever the build tool loads its settings. Later variants hid it in a file named like a font, fa-solid-400.woff2, and started it from a Visual Studio Code task that fires when a folder is opened. The loader looks up its instructions in transactions on public blockchains: first TRON, Aptos and BNB Smart Chain and, by SafeDep's September 30 account, Ethereum. A blockchain record cannot be taken down by a hosting company, and the operators can repoint the malware without touching a repository again. Socket's Karlo Zanki reported on July 1 that the payloads delivered this way included the DEV#POPPER remote access trojan and a Python credential stealer called OmniStealer. OpenSourceMalware calls the same trojan InvisibleFerret and describes it as part of the Lazarus Group's toolkit.
+
+    What set PolinRider apart was how it moved on. OpenSourceMalware documented a script, temp_auto_push.bat, that runs on the infected machine, rewrites the most recent commit so that its timestamp is preserved, and force-pushes the result with the developer's stored Git credentials. To GitHub the push comes from the usual device and the usual key. The same foothold reaches package registries. A stolen npm token lets the malware publish a release, and for Go modules and Packagist no token is needed, because both serve code straight from a tagged GitHub commit. Socket counted 162 malicious release artifacts across 108 packages and extensions, including traces in 80 Go modules, 10 Packagist packages and one Chrome extension. In a July 31 analysis of 20 such packages, OpenSourceMalware argued that none had been singled out. Its July hunt found that 93.5 percent of confirmed victims were individual developer accounts, and it concluded that the automation published to whatever each infected developer could reach.
+
+    Five incidents in this catalog trace to the campaign. The earliest is a May 2025 burst of nine npm releases from one maintainer's account ([[itsa-utils]]), which OpenSourceMalware identified in October 2026 as an early form of the loader, eight months older than any victim then known. Socket tied development branches of a PHP package distributed through Packagist to a mid-June 2026 compromise ([[visanduma-nova-two-factor]]). Two Joyfill beta releases on July 28 carried the loader and the trojan ([[joyfill]]), a forged merge commit reached BindsNET's master branch at the end of August ([[bindsnet]]), and SafeDep found loaders in four Creative Tim dashboard repositories on September 30 ([[creative-tim-polinrider]]). The attribution is the researchers' own. OpenSourceMalware and Socket place PolinRider within North Korea's Contagious Interview activity, though in its Joyfill report Socket said its match was to malware families and was not an attribution to a group. The campaign had not stopped by December. Wiz reported three victims of a separate token-abuse campaign re-pushing PolinRider loaders in October, and on December 3 OpenSourceMalware described one repository whose history was rewritten six times, leaving five independent ways to start the same loader.
+  pull_quote:
+    text: >-
+      To GitHub the push comes from the usual device and the usual key.
+    caption: An intrusion that looked like routine work
+    after: 3
+  start_date: '2025-05-04'
+  end_date: '2026-12-03'
+  actor:
+    name: DPRK
+    kind: state
+    country: North Korea
+  impact:
+    types:
+      - credential_theft
+      - remote_access
+      - data_exfiltration
+  indicators:
+    - kind: observable
+      value: Loader markers rmcej%otb%, Cot%3t=shtP, _$_1e42 and global['_V']
+    - kind: file
+      value: temp_auto_push.bat
+    - kind: file
+      value: public/fonts/fa-solid-400.woff2
+    - kind: file_sha256
+      value: fa-solid-400.woff2 53abf37710d6f2e35694fbe7cfaf1108127cbc001ce3e6bf994d0486cae5a0e8
+    - kind: file_sha256
+      value: fa-solid-400.woff2 13e9a3c41e038bf9d8fcb0831305819819e4f7f4452bc20a04b9bf2756ee22e8
+    - kind: observable
+      value: XOR keys 2[gWfGj;<:-93Z^C and ThZG+0jfXE6VAGOJ
+    - kind: wallet
+      value: TMfKQEd7TJJa5xNZJZ2Lep838vrzrs7mAP
+    - kind: wallet
+      value: TXfxHUet9pJVU1BgVkBAbrES4YUc1nGzcG
+    - kind: wallet
+      value: TA48dct6rFW8BXsiLAtjFaVFoSuryMjD3v
+  references:
+    - url: https://opensourcemalware.com/blog/polinrider-dprk-compromised-hundreds-of-github-repos
+      title: Hundreds of GitHub Repos Compromised By DPRK's PolinRider Campaign - OpenSourceMalware
+    - url: https://opensourcemalware.com/blog/polinrider-rides-again-north-korean-attack-expands-across-github
+      title: PolinRider DPRK Attack Expands Across GitHub - OpenSourceMalware
+    - url: https://socket.dev/blog/polinrider-north-korea-linked-supply-chain-campaign-expands
+      title: >-
+        PolinRider: North Korea-Linked Supply Chain Campaign Expands Across Open Source Ecosystems -
+        Socket
+    - url: https://opensourcemalware.com/blog/polinrider-blast-radius-grows
+      title: PolinRider Confirmed Footprint Grows 6.5x Since March - OpenSourceMalware
+    - url: https://opensourcemalware.com/blog/polinrider-caused-dozens-of-npm-and-go-compromises
+      title: PolinRider Caused Dozens of npm, Go, PHP Compromises - OpenSourceMalware
+    - url: https://safedep.io/polinrider-ethereum-c2-github-repositories/
+      title: PolinRider Switches to Ethereum C2 in 30+ Repositories - SafeDep
+    - url: https://opensourcemalware.com/blog/polinrider-malware-found-in-2025-npm-packages
+      title: Earliest Known PolinRider Malware Found in 2025 npm Packages - OpenSourceMalware
+    - url: https://www.wiz.io/blog/gheist-attempted-scaled-abuse-of-stolen-github-tokens-stumbles
+      title: 'Gheist: Attempted Scaled Abuse of Stolen GitHub Tokens Stumbles - Wiz'
+    - url: https://opensourcemalware.com/blog/polinrider-redundancy-eslint-gitlab
+      title: PolinRider Improves Redundancy with Fake ESLint Task and Fake API Key - OpenSourceMalware
+  notes:
+    - >-
+      start_date is the earliest known release carrying the loader (itsa-utils); the first
+      documented repository victims date from January 2026. end_date is the latest report read; the
+      campaign was still active.
+    - >-
+      Researchers use PolinRider for the campaign and at times its operator. OpenSourceMalware ties
+      it to Lazarus Group and Socket to Contagious Interview / Famous Chollima. The actor field
+      records the state.
+    - >-
+      Counts are OpenSourceMalware's: 675 repositories on March 8, 1,951 on April 11, 4,367 across
+      2,152 victims on July 15, and more than 12,000 by December 3, 2026. It called the April
+      figure a significant undercount.
+    - >-
+      Linked attacks are the established projects in this catalog. Most victims are personal
+      repositories and are narrative only, as are the campaign's typosquats and fake-interview lures.
