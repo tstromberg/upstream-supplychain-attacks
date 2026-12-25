@@ -39,6 +39,8 @@ sources:
     url: https://www.bleepingcomputer.com/
   - name: The Hacker News
     url: https://thehackernews.com/
+  - name: InfoHawk
+    url: https://www.infohawk.com/news
   - name: Guardio Labs
     url: https://guard.io/labs
   - name: Report URI
@@ -98,6 +100,8 @@ added:
     path: proprietary/clarip/meta.yaml
   - id: arrowpos
     path: proprietary/arrowpos/meta.yaml
+  - id: lowes
+    path: proprietary/lowes/meta.yaml
   - id: quickfetch-2026
     path: proprietary/campaigns/quickfetch-2026/meta.yaml
   - id: convertr
@@ -116,7 +120,44 @@ added:
     path: proprietary/hola-browser/meta.yaml
   - id: quickfox
     path: proprietary/quickfox/meta.yaml
-updated: []
+  - id: debugbear
+    path: proprietary/debugbear/meta.yaml
+  - id: fragment-api-py
+    path: oss/attacks/fragment-api-py/meta.yaml
+  - id: itsa-utils
+    path: oss/attacks/itsa-utils/meta.yaml
+updated:
+  - id: nx-console
+    path: oss/attacks/nx-console/meta.yaml
+    change: >-
+      Added GitHub's December update: the stolen GitHub CLI token let the attacker copy about 4,300
+      internal repositories and run secret-dumping workflows in 11.
+  - id: cursor-claude-code
+    path: proprietary/cursor-claude-code/meta.yaml
+    change: >-
+      Added Cursor's November 13 root cause (an access key issued to Fireworks, exposed by
+      Fireworks), a cause value, the second Cursor reference and network and host indicators.
+  - id: creative-tim-polinrider
+    path: oss/attacks/creative-tim-polinrider/meta.yaml
+    change: Set actor to PolinRider, which its title and cited SafeDep report already named.
+  - id: visanduma-nova-two-factor
+    path: oss/attacks/visanduma-nova-two-factor/meta.yaml
+    change: Set actor to PolinRider, which its title and cited Socket report already named.
+blog_audit:
+  window: 2026-10-29 through 2026-12-25
+  posts_enumerated:
+    Socket: 42
+    StepSecurity: 48
+    SafeDep: 35
+    OpenSourceMalware: 30
+  result: >-
+    Every incident post maps to a catalogued record, a parked draft, or an exclusion below. Nine
+    new records and two committed records were checked against each post and its dated updates.
+  material_corrections:
+    - ethersphere-bee-js: capture credit corrected to StepSecurity and SafeDep.
+    - pymilvus: the 07:25:43 revert is attributed to the same sre-ci-robot account.
+    - cursor-claude-code: root cause added.
+  note: opensourcesecurity.io publishes no feed for the window; OpenSourceMalware was audited in its place.
 excluded:
   - topic: bex main-branch commits (December 15-16)
     reason: >-
@@ -143,6 +184,8 @@ excluded:
     reason: wfx payload reached registry versions of repositories that are not established projects.
   - topic: strutil-core gem, Searchjacked extensions, GlassWorm themes, Mops Stealer repositories, skills.sh fake skills, aurum-pay
     reason: Typosquats or attacker-created packages, extensions, and repositories.
+  - topic: clampony and safeclamp3 npm packages (Enterotoxin backdoor)
+    reason: Attacker-published packages impersonating the clamp utility.
   - topic: NemesIIS, React2STEAL, 80-Second Kraken, Brotli vulnerability posts, Databricks report
     reason: Vulnerability, intrusion, or malware research without a compromised upstream distribution.
   - topic: Scylla Cloud, W3C, JetBrains Cadence, eMudhra, Railway, Pipedream, Binance
@@ -157,7 +200,32 @@ excluded:
     reason: >-
       Only one customer's settings or script changed in each, which fits a hijacked customer
       account as well as vendor-side access. Kept as campaign context in quickfetch-2026.
+  - topic: 1Password November backend incident
+    reason: >-
+      Malicious code reached 1Password's own backend and customer account data was copied; the
+      company said its apps and browser extensions were not affected. Nothing was distributed.
+  - topic: HCP Terraform unauthorized access (December 9)
+    reason: Service access with no evidence that a release was altered.
+  - topic: Gheist token-abuse campaign (Wiz, from September 15)
+    reason: >-
+      Secret-dumping workflows planted on side branches with stolen tokens. Nothing was
+      distributed to users of the affected projects.
+  - topic: sapho11 Rust crates and pull requests, litecore-lib-ltc, @leadstack/crm-connect
+    reason: Attacker-registered packages or unmerged pull requests.
 follow_up:
+  - topic: PolinRider campaign record
+    reason: >-
+      Not written. assets/AGENTS.md puts actor groups in actor, not in broad campaign records, and
+      the TeamPCP campaign record was removed on that basis. Four records now carry actor
+      PolinRider (itsa-utils, bindsnet, creative-tim-polinrider, visanduma-nova-two-factor);
+      joyfill stays Unknown because only SafeDep ties its loader to PolinRider. Owner decision.
+  - topic: fragment-api-py versions other than 14.4.2
+    reason: >-
+      Download statistics list 13.0.1, 14.0.1, 14.0.2, 14.6.1 and 14.7.1, all absent from PyPI and
+      unanalyzed. A user reported 14.6.1 as a repeat on December 16.
+  - topic: Optimizely payload track.js
+    url: https://web.archive.org/web/20261116080815id_/https://1688360.cc/track.js
+    reason: Archived copy exists, but the record has no published digest to bind a capture to.
   - topic: Scope ruling on default-branch CI-secret theft
     reason: >-
       bex, nextcloud/docker and WebdriverIO are validated drafts outside the catalog. WebdriverIO is
@@ -168,6 +236,14 @@ follow_up:
       the checksum unchanged. Not established that a tampered binary was served. Owner decision.
   - topic: Trezor Safe 5 units sold through reseller CryptoBilis (August 20 to September 23)
     reason: Hardware implants through a then-authorized reseller; unclear fit for the scope. Owner decision.
+  - topic: VEVOR CloudFront script (December 13 to 18)
+    reason: >-
+      InfoHawk and Report URI describe a first-party file altered by a different skimming group
+      (CompatSkim / Payhijack). Same shape as the Lowe's record; not researched.
+  - topic: Spectrum checkout through Milestone's schema loader (December 14 to 15)
+    reason: >-
+      InfoHawk, Source Defense and Sansec tie it to QuickFetch. One customer's vendor-hosted file,
+      so it sits with the single-customer cases held as campaign context.
   - topic: fragment-api-py 14.4.2 on PyPI (November 8)
     reason: Wallet drainer in a small project; how the publisher account was reached is unknown.
   - topic: Kissmetrics, StorifyMe and Minute Media script injections (from November 13)
@@ -210,17 +286,17 @@ sample_review:
     unresolved:
       - artifact_id: pymilvus
         coordinate: pkg:pypi/pymilvus@3.0.6
-        status: not_attempted
+        status: unavailable
   - id: pyxcp
     captures: 11
     disputed: 0
     unresolved:
       - artifact_id: pyxcp
         coordinate: pkg:pypi/pyxcp@0.31.1
-        status: not_attempted
+        status: unavailable
       - artifact_id: pyxcp
         coordinate: pkg:pypi/pyxcp@0.31.2
-        status: not_attempted
+        status: unavailable
       - artifact_id: christoph2-release-executables
         status: not_attempted
   - id: zotero-mcp-server
@@ -229,28 +305,19 @@ sample_review:
     unresolved:
       - artifact_id: zotero-mcp-server
         coordinate: pkg:pypi/zotero-mcp-server@0.18.1
-        status: not_attempted
+        status: unavailable
       - artifact_id: zotero-mcp-container
         status: not_attempted
   - id: wppconnect
-    captures: 8
-    disputed: 0
-    unresolved:
-      - artifact_id: wppconnect
-        coordinate: pkg:npm/%40wppconnect-team/wppconnect@2.4.1
-        status: unavailable
-      - artifact_id: wppconnect-server
-        coordinate: pkg:npm/%40wppconnect/server@2.10.82
-        status: unavailable
-      - artifact_id: wppconnect-server-docker
-        status: not_attempted
-  - id: ethersphere-bee-js
     captures: 10
     disputed: 0
     unresolved:
-      - artifact_id: ethersphere-bee-js
-        coordinate: pkg:npm/%40ethersphere/bee-js@13.3.0
-        status: unavailable
+      - artifact_id: wppconnect-server-docker
+        status: not_attempted
+  - id: ethersphere-bee-js
+    captures: 11
+    disputed: 0
+    unresolved:
       - artifact_id: swarm-desktop
         status: not_attempted
   - id: anacron
@@ -260,28 +327,58 @@ sample_review:
       - artifact_id: anacron-ubuntu
         status: not_attempted
   - id: agent-framework
-    captures: 0
+    captures: 2
+    disputed: 0
+    unresolved: []
+  - id: lowes
+    captures: 1
     disputed: 0
     unresolved:
-      - artifact_id: agent-framework
-        coordinate: pkg:pypi/agent-framework@1.26.1
-        status: blocked_by_local_security_filter
-      - artifact_id: agent-framework
-        coordinate: pkg:pypi/agent-framework@1.26.2
-        status: blocked_by_local_security_filter
+      - artifact_id: react-js
+        status: unavailable
+      - artifact_id: load-chat-invite-js
+        status: unavailable
   - id: adalflow
-    captures: 0
+    captures: 18
+    disputed: 0
+    unresolved: []
+  - id: debugbear
+    captures: 1
     disputed: 0
     unresolved:
-      - artifact_id: adalflow
+      - artifact_id: rum-script
+        status: unavailable
+  - id: fragment-api-py
+    captures: 2
+    disputed: 0
+    unresolved: []
+  - id: itsa-utils
+    captures: 6
+    disputed: 0
+    unresolved:
+      - artifact_id: itsa-cli
+        coordinate: pkg:npm/itsa-cli@16.5.3
+        status: unavailable
+      - artifact_id: itsa-react-checkbox
+        coordinate: pkg:npm/itsa-react-checkbox@16.0.5
+        status: unavailable
+      - artifact_id: itsa-react-focuscontainer
+        coordinate: pkg:npm/itsa-react-focuscontainer@16.0.10
+        status: unavailable
+      - artifact_id: repository commits (four repositories)
         status: not_attempted
 limitations:
   - >-
     This is a review of the named sources and independently verified upstream cases, not a claim
     that every campaign victim is enumerated.
   - >-
-    Forager was not available, so only the commit and digest-bound URL collectors were used. No
-    samples were sought for the WordPress, hosted-script, or proprietary installer records.
+    Forager was not available, so only the commit and digest-bound URL collectors were used.
+    Removed npm tarballs for bee-js, WPPConnect and four itsa packages came from the Huawei Cloud
+    npm mirror, and all 18 AdalFlow files from the Tencent Cloud PyPI mirror, each matched to a
+    recorded digest. The Huawei, Aliyun, Tencent and Tsinghua PyPI mirrors no longer index the
+    removed pymilvus, pyxcp and zotero-mcp-server releases. For Lowe's and DebugBear only the
+    clean file is archived. No samples were sought for the other WordPress, hosted-script, or
+    proprietary installer records.
   - >-
     Commit captures hold the files as they were at each malicious commit, including unchanged
     housekeeping files such as changelogs, all labeled by the collector as the during phase.
@@ -289,29 +386,31 @@ limitations:
     Several records rest on researcher inference with no vendor statement: StarApps, Clarip,
     ArrowPOS, UserWay, Payway and SoftwareOK. Each says so in its notes and omits a cause.
   - >-
-    Some pages could not be read (a local security filter, HTTP 403, or removed vendor notices).
-    Affected records cite archived copies or omit the source.
+    Some pages could not be read (HTTP 403 or removed vendor notices). Affected records cite
+    archived copies or omit the source.
 validation:
   metadata_compiler: >-
-    All 31 new files (29 attacks, 2 campaigns) passed strict validation in isolated trees.
+    All 35 new files (33 attacks, 2 campaigns) passed strict validation in isolated trees.
   compiler_tests: go test ./... passed
-  site_build: 380 files rendered.
+  site_build: 384 files rendered.
   new_sample_digests_and_provenance: >-
-    50 captures in seven records pass tools/verify-oss-samples.js. Its one remaining error is an
+    83 captures in thirteen records pass tools/verify-oss-samples.js. Its one remaining error is an
     unlisted payload in proprietary/cursor-claude-code, which predates this review.
   canonical_tree: Not rebuilt; new captures are in staging directories only.
   complete_dataset: >-
     Strict validation reports 170 legacy entries missing pull quotes, unchanged from before this
-    review; none are among the 31 new files.
+    review; none are among the 35 new files.
 editorial_review:
   reviewed_at: '2026-12-25'
-  records: 31
+  records: 35
   story_paragraphs: Four in every record except starapps-color-swatch-king, which has three.
   pull_quotes: One exact story excerpt per entry, with its paragraph position checked.
   limits: >-
-    Titles are 56 to 77 characters, synopses 212 to 275 characters, and every record has at most
+    Titles are 55 to 77 characters, synopses 212 to 275 characters, and every record has at most
     four notes.
   scope: >-
     Each catalogued record is a case where the project or vendor's own channel delivered malicious
     code. antd-img-crop is source-only, following the hugo-paper precedent for the same maintainer
-    account.
+    account. Lowe's is a retailer's own first-party file, following the British Airways precedent.
+    fragment-api-py and the itsa packages are small but were known and in use before the attack,
+    which the owner confirmed on 2026-12-25 is enough.

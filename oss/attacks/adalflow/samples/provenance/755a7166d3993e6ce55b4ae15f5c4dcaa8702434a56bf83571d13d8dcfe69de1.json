@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "755a7166d3993e6ce55b4ae15f5c4dcaa8702434a56bf83571d13d8dcfe69de1",
+  "size_bytes": 385743,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "adalflow-1.1.11.tar.gz",
+        "sha256": "755a7166d3993e6ce55b4ae15f5c4dcaa8702434a56bf83571d13d8dcfe69de1",
+        "size_bytes": 385743
+      },
+      "fetch": {
+        "collector": "url-sample-recovery",
+        "category": "distribution",
+        "at": "2026-12-25T14:30:30.627Z",
+        "url": "https://mirrors.cloud.tencent.com/pypi/packages/95/66/6eb7b01de4d5d48212bd7fce2a9b7e65aa68509f813656eb30909c45433f/adalflow-1.1.11.tar.gz"
+      }
+    }
+  ]
+}

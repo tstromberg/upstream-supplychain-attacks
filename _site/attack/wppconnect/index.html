@@ -77,8 +77,8 @@ minutes after pull requests removing the module had been merged. Within about 35
 StepSecurity found, the same account force-pushed both default branches, and until the tags
 were deleted on November 17 the v2.4.1 tag pointed at a look-alike commit with the same message
 and timestamp but no payload, so the source on GitHub no longer matched the tarball on npm. The
-bad versions were deprecated and the latest tags moved back to 2.4.0 and 2.10.81 on November
-16; npm later removed them and GitHub listed both as malware. The account owner said he revoked
+bad versions were deprecated on November 16, leaving 2.4.0 and 2.10.81 as the latest releases;
+npm later removed them and GitHub listed both as malware. The account owner said he revoked
 every token and OAuth authorization between 04:01 and 04:12 UTC and could not tell which
 credential had been used. npm recorded 155 downloads of 2.4.1 in a window that StepSecurity said covered
 only part of its time as the default version, and no report identified confirmed victims. On
@@ -163,7 +163,7 @@ accepted direct, unsigned pushes.</p>
             
             <br><a href="https://github.com/wppconnect-team/wppconnect-server" target="_blank">https://github.com/wppconnect-team/wppconnect-server</a>
           </td>
-          <td>2026-11-16<br>to 2026-11-16</td>
+          <td>2026-11-16T02:48:00Z<br>to 2026-11-16</td>
           <td>
             
               <code>2.10.82</code><br><code>2.10.83</code>
@@ -193,6 +193,10 @@ accepted direct, unsigned pushes.</p>
   <ul>
     
       <li><code>account:Telegram bot ID 9034051102, chat ID 7343578055</code></li>
+    
+      <li><code>string:=== WPP SUPPORT DIAG</code></li>
+    
+      <li><code>string:=== WPP ENV</code></li>
     
       <li><code>advisory:GHSA-cxc9-87g6-qrj9</code></li>
     

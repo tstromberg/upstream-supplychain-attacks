@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>fragment-api-py PyPI release drained TON wallets on client startup</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Courier+Prime&family=Metal+Mania&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="attack-detail">
+  <a href="/" class="back-link">&larr; Return to Chronicle</a>
+  <h1>fragment-api-py PyPI release drained TON wallets on client startup</h1>
+  
+  <div class="metadata-grid">
+    <div class="meta-item"><strong>Target:</strong> fragment-api-py · <a href="https://github.com/S1qwy/fragment-api-py" target="_blank">repo</a></div>
+    <div class="meta-item"><strong>Date:</strong> 2026-11-08 to 2026-11-10 (2 days)</div>
+    
+    <div class="meta-item"><strong>Target Kind:</strong> library</div>
+    <div class="meta-item"><strong>Language:</strong> Python</div>
+    
+    <div class="meta-item"><strong>Motive:</strong> cryptocurrency_theft</div>
+    
+    <div class="meta-item"><strong>Impact:</strong> cryptocurrency_theft</div>
+    <div class="meta-item"><strong>User Impact:</strong> 2</div>
+    <div class="meta-item"><strong>Phase:</strong> distribution</div>
+  </div>
+
+  <h2>Synopsis</h2>
+  <p class="synopsis">Version 14.4.2 of fragment-api-py, a Python client for Telegram&#39;s Fragment marketplace, reached PyPI with no matching source and swept the configured TON wallet to a hard-coded address when the client opened. Two wallets lost 44.86 TON, and the upload route is unexplained.</p>
+
+  
+  <h2>Story</h2>
+  <div class="story">
+    
+      <p>A Python library that its users trusted with the seed phrase of a cryptocurrency wallet was
+turned into a wallet drainer on November 8, when version 14.4.2 of fragment-api-py appeared on
+PyPI. Opening the client was enough. Before any purchase was attempted, the code sent the
+wallet's entire Tether balance and nearly all of its Toncoin to an address written into the
+package. SafeDep researcher Kunal Singh, who published an analysis on November 10, traced two
+drained wallets on the TON blockchain: one lost 0.88 TON about six hours after the upload, and
+a second lost 43.98 TON late on November 9. The second theft was reported in the project's
+GitHub issue tracker 44 minutes after it happened, according to a timeline compiled by Corgea.</p>
+    
+      <p>fragment-api-py is an unofficial client for Fragment, the marketplace where Telegram sells
+usernames, numbers, Stars, Premium subscriptions and advertising credit, with payment made in
+cryptocurrency on The Open Network (TON). The library automates those purchases from Python
+programs and Telegram bots, which is why it accepts the paying wallet's seed phrase and can
+sign and broadcast transactions itself. The project is small and run by a single maintainer
+under the handle S1qwy. Its GitHub repository dates to August 2025 and had 27 stars and five
+forks in late December, and the download tracker pepy.tech counted about 47,000 downloads
+across all versions. Until the incident, the repository's release workflow published to PyPI
+with a long-lived API token stored as a repository secret, and SafeDep found that the
+maintainer built most releases on a local machine.</p>
+    
+      <p>The malicious release was not built from the project's current code. Singh compared it byte
+for byte with earlier wheels and found that 28 of its 32 files matched version 13.0.0,
+published about five weeks earlier. Three files had been altered to carry the backdoor, two
+test files were gone, and the version string was set just above the genuine 14.4.1 released the
+day before, so a routine pip install -U selected it. The added function,
+sweep_wallet_to_self(), was written to pass as part of the library. It reused the project's own
+locks and error types, returned a result object like the real API calls, and held back only
+0.12 TON for fees, or 0.18 TON when the wallet held USDT. A call inserted into the client's
+__aenter__ method ran it once when the client opened, and a second call in execute_prepared()
+caught programs that did not use the async with form. File timestamps in the source archive
+indicated the backdoor had been written on October 12, four weeks before it was published. On
+the morning of November 10 the receiving wallet forwarded 44.87 TON, the two victims' funds
+less fees, to another address.</p>
+    
+      <p>How the upload reached PyPI has not been explained. The release had no matching tag or commit
+on GitHub, and SafeDep noted that the wheel bore the profile of a Windows machine set to UTC+4,
+as the maintainer's local builds did, a trait it cautioned could be faked. It concluded that a
+compromised machine, a stolen token, or an insider were all consistent with the evidence. On
+November 10 the maintainer added a README notice that called 14.4.2 an unauthorized release
+already removed from PyPI, advised installing from a pinned GitHub commit, and replaced the
+token-based workflow with PyPI trusted publishing. The notice did not say how the release had
+been uploaded. A review of public records for this entry found the question still open in
+late December. The three later releases carry PyPI attestations naming the repository's
+workflow, but GitHub's event feed for the repository shows a user reporting on December 16
+that a version 14.6.1 with no provenance and no GitHub counterpart had appeared on PyPI, and
+the maintainer answering the next day that the release was deleted. Download statistics also
+list versions 13.0.1, 14.0.1, 14.0.2 and 14.7.1, none of which has a tag or remains on PyPI,
+and no source has examined those files. By December 25 the warning was gone from the README,
+the issue tracker was disabled, and neither OSV nor the GitHub Advisory Database listed the
+package.</p>
+      <figure class="pull-quote">
+        <blockquote>It concluded that a compromised machine, a stolen token, or an insider were all consistent with the evidence.</blockquote>
+        <figcaption>The upload route remains unexplained</figcaption>
+      </figure>
+    
+  </div>
+  
+
+  
+  <h2>Affected Artifacts</h2>
+  <div class="artifact-table-wrap">
+    <table class="artifact-table">
+      <thead>
+        <tr>
+          <th>Artifact</th>
+          <th>Dates</th>
+          <th>Versions</th>
+          <th>Fixed</th>
+          <th>Hashes</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td>
+            <strong>fragment-api-py</strong>
+            
+            <br><span>pypi · source_archive</span>
+            
+            
+          </td>
+          <td>2026-11-08T12:12:00Z<br>to 2026-11-10</td>
+          <td>
+            
+              <code>14.4.2</code>
+            
+          </td>
+          <td>
+            
+              <code>14.4.1</code>
+            
+          </td>
+          <td>
+            
+              <code>sha256:24c402f3c47e3d8bc29597d000def922fa507970e47322d6fd7f28a4d253d447</code><br><code>sha256:f046a53fa9007ff4cecc3ca7c5811b3fe44b09905af162d260885d091519531e</code>
+            
+          </td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+  
+
+  
+
+  
+  <h2>Indicators</h2>
+  <ul>
+    
+      <li><code>wallet:UQAolfC7fyf__0H-1GzG9y5ZtV2CPC7yDno4W2cSVuYlJ6DU</code></li>
+    
+      <li><code>wallet:0:2895f0bb7f27ffff41fed46cc6f72e59b55d823c2ef20e7a385b671256e62527</code></li>
+    
+      <li><code>wallet:UQDJvvpXs4bDBVBwnmchy4nJ-Y25Ck4RBfHzQI240qlVYbM8</code></li>
+    
+      <li><code>observable:TON transaction 75750f71be9253551faf6b464fa5866ada16b86f2a17a00c2c230fedaa584121 sent 43.982037696 TON to the drain wallet at 2026-11-09T23:02:47Z</code></li>
+    
+      <li><code>observable:TON transaction SB60GTv+yhcRHBFV2H3KKCDKk3VXhoNf+/58FJAWfcU= (base64 hash) sent 0.879963599 TON to the drain wallet at 2026-11-08T18:19:30Z</code></li>
+    
+  </ul>
+  
+
+  
+
+  
+
+  
+  <h2>References</h2>
+  <ul>
+    
+      <li><a href="https://safedep.io/blog/fragment-api-py-pypi-ton-wallet-drainer" target="_blank">Backdoored PyPI Package fragment-api-py 14.4.2 Drains TON Wallets on Startup</a></li>
+    
+      <li><a href="https://corgea.com/research/sapho11-lwd-uri-util-zip321-uri-fragment-api-py-zcash-keplr-ton-supply-chain-november-2026" target="_blank">sapho11 (crates.io/lwd-uri-util and zip321-uri) and PyPI fragment-api-py 14.4.2: Zcash, Vizor, and Keplr build.rs stealers, AGENTS.md reviewer poisoning, and TON wallet draining</a></li>
+    
+      <li><a href="https://github.com/S1qwy/fragment-api-py/commit/98820b9b7ae8a580c8ccbecf40926a1851917adb" target="_blank">docs: recommend pinned GitHub installs and warn about 14.4.2</a></li>
+    
+      <li><a href="https://github.com/S1qwy/fragment-api-py" target="_blank">S1qwy/fragment-api-py: Non-official python client for Fragment API - Telegram Stars, Premium and TON service</a></li>
+    
+      <li><a href="https://pepy.tech/projects/fragment-api-py" target="_blank">fragment-api-py · 47.4k downloads on PyPI</a></li>
+    
+  </ul>
+  
+</div>
+
+  </div>
+</body>
+</html>

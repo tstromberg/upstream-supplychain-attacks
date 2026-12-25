@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "0525f046c83daa429e0f676d36650d51d9e283ba5cacfa56097c80bad586128b",
+  "size_bytes": 60493,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "C7xcKKrjUnXK.js",
+        "sha256": "0525f046c83daa429e0f676d36650d51d9e283ba5cacfa56097c80bad586128b",
+        "size_bytes": 60493
+      },
+      "fetch": {
+        "collector": "url-sample-recovery",
+        "category": "web_archive",
+        "at": "2026-12-25T14:27:39.679Z",
+        "url": "https://web.archive.org/web/20261029120655id_/https://cdn.debugbear.com/C7xcKKrjUnXK.js"
+      }
+    }
+  ]
+}

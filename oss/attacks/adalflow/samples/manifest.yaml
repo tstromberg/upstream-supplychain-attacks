@@ -1,0 +1,435 @@
+schema_version: 1
+samples:
+  - artifact_id: adalflow
+    phase: during
+    classification: malicious
+    coordinate: pkg:pypi/adalflow@1.1.10
+    version: 1.1.10
+    filename: adalflow-1.1.10-py3-none-any.whl
+    path: adalflow/during/adalflow-1.1.10-py3-none-any.whl
+    sha256: 3dd57b68be0b9ebbe40fa33d6e5ef58e6f9f4b1b6bef1c393b67b1681ae8b86f
+    size: 468124
+    source:
+      url: >-
+        https://mirrors.cloud.tencent.com/pypi/packages/d9/8b/ad1896d098a920cea8a2d980e4afd01b3b1ce1469f86c8216c7d359b2075/adalflow-1.1.10-py3-none-any.whl
+      retrieved_at: '2026-12-25T14:30:14.623Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    notes:
+      - Removed from PyPI; retained by the Tencent Cloud PyPI mirror.
+  - artifact_id: adalflow
+    phase: during
+    classification: malicious
+    coordinate: pkg:pypi/adalflow@1.1.10
+    version: 1.1.10
+    filename: adalflow-1.1.10.tar.gz
+    path: adalflow/during/adalflow-1.1.10.tar.gz
+    sha256: 5779479c25df1d9df1cf087653b91d9534cf4c7d19c07716a36abb2aeb73aa31
+    size: 385738
+    source:
+      url: >-
+        https://mirrors.cloud.tencent.com/pypi/packages/3e/07/eb40eb672e25e9099d7fd74f8efe809a29db2b3ba8a7cd5a71cbb972ec2c/adalflow-1.1.10.tar.gz
+      retrieved_at: '2026-12-25T14:30:18.439Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    notes:
+      - Removed from PyPI; retained by the Tencent Cloud PyPI mirror.
+  - artifact_id: adalflow
+    phase: during
+    classification: malicious
+    coordinate: pkg:pypi/adalflow@1.1.11
+    version: 1.1.11
+    filename: adalflow-1.1.11-py3-none-any.whl
+    path: adalflow/during/adalflow-1.1.11-py3-none-any.whl
+    sha256: 9e98af6c07e84a29336b8ae688988b9cce2ee18aa78b7a06b28bb5b3c4b47bb1
+    size: 468127
+    source:
+      url: >-
+        https://mirrors.cloud.tencent.com/pypi/packages/1e/10/2d4ad963183c37d23529ff0c7e3e5eef15d4ee6b3278c263abab9d5a22f9/adalflow-1.1.11-py3-none-any.whl
+      retrieved_at: '2026-12-25T14:30:24.851Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    notes:
+      - Removed from PyPI; retained by the Tencent Cloud PyPI mirror.
+  - artifact_id: adalflow
+    phase: during
+    classification: malicious
+    coordinate: pkg:pypi/adalflow@1.1.11
+    version: 1.1.11
+    filename: adalflow-1.1.11.tar.gz
+    path: adalflow/during/adalflow-1.1.11.tar.gz
+    sha256: 755a7166d3993e6ce55b4ae15f5c4dcaa8702434a56bf83571d13d8dcfe69de1
+    size: 385743
+    source:
+      url: >-
+        https://mirrors.cloud.tencent.com/pypi/packages/95/66/6eb7b01de4d5d48212bd7fce2a9b7e65aa68509f813656eb30909c45433f/adalflow-1.1.11.tar.gz
+      retrieved_at: '2026-12-25T14:30:30.627Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    notes:
+      - Removed from PyPI; retained by the Tencent Cloud PyPI mirror.
+  - artifact_id: adalflow
+    phase: during
+    classification: malicious
+    coordinate: pkg:pypi/adalflow@1.1.12
+    version: 1.1.12
+    filename: adalflow-1.1.12-py3-none-any.whl
+    path: adalflow/during/adalflow-1.1.12-py3-none-any.whl
+    sha256: 3d76096b599e24f5dd962f569c90ebdebeabe6707a333f546990ce0767850343
+    size: 468125
+    source:
+      url: >-
+        https://mirrors.cloud.tencent.com/pypi/packages/66/c1/78f321bf24614a43d8225337f1235d4a6bcbfb12f616a657880ec44ea7e4/adalflow-1.1.12-py3-none-any.whl
+      retrieved_at: '2026-12-25T14:30:34.085Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    notes:
+      - Removed from PyPI; retained by the Tencent Cloud PyPI mirror.
+  - artifact_id: adalflow
+    phase: during
+    classification: malicious
+    coordinate: pkg:pypi/adalflow@1.1.12
+    version: 1.1.12
+    filename: adalflow-1.1.12.tar.gz
+    path: adalflow/during/adalflow-1.1.12.tar.gz
+    sha256: e2686a2c705be806770f1d4821750c131e8523634c1644b27d587c1529b6e220
+    size: 385742
+    source:
+      url: >-
+        https://mirrors.cloud.tencent.com/pypi/packages/14/2e/40d0d23569deb6b99a398788b48929b70579e79b9130a7803cd658b0c6a6/adalflow-1.1.12.tar.gz
+      retrieved_at: '2026-12-25T14:30:44.105Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    notes:
+      - Removed from PyPI; retained by the Tencent Cloud PyPI mirror.
+  - artifact_id: adalflow
+    phase: during
+    classification: malicious
+    coordinate: pkg:pypi/adalflow@1.1.13
+    version: 1.1.13
+    filename: adalflow-1.1.13-py3-none-any.whl
+    path: adalflow/during/adalflow-1.1.13-py3-none-any.whl
+    sha256: febb81a26efae24a6b66b7c389f6479a6a93e7fa995ac26ff296b220964e4ab5
+    size: 468136
+    source:
+      url: >-
+        https://mirrors.cloud.tencent.com/pypi/packages/b7/54/e1f56c508fba28fc3ef5bb7c3d36c6aa5765f2ea0a9ba894b89c2781b6c6/adalflow-1.1.13-py3-none-any.whl
+      retrieved_at: '2026-12-25T14:30:47.096Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    notes:
+      - Removed from PyPI; retained by the Tencent Cloud PyPI mirror.
+  - artifact_id: adalflow
+    phase: during
+    classification: malicious
+    coordinate: pkg:pypi/adalflow@1.1.13
+    version: 1.1.13
+    filename: adalflow-1.1.13.tar.gz
+    path: adalflow/during/adalflow-1.1.13.tar.gz
+    sha256: 0d64e2c0bc2b30d4533ea45d4accc16829e8260df9c8e004bbf10828a34f2321
+    size: 385768
+    source:
+      url: >-
+        https://mirrors.cloud.tencent.com/pypi/packages/1e/85/39b23e4aa1d2108f60e003675ca555b96ad6d8be925ee31c2b646a71c01d/adalflow-1.1.13.tar.gz
+      retrieved_at: '2026-12-25T14:30:50.429Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    notes:
+      - Removed from PyPI; retained by the Tencent Cloud PyPI mirror.
+  - artifact_id: adalflow
+    phase: during
+    classification: malicious
+    coordinate: pkg:pypi/adalflow@1.1.5
+    version: 1.1.5
+    filename: adalflow-1.1.5-py3-none-any.whl
+    path: adalflow/during/adalflow-1.1.5-py3-none-any.whl
+    sha256: d6f8f40b74b74a3a1f79d7e69b073b9a7b93ba6992654eb495be37b8ca623459
+    size: 468728
+    source:
+      url: >-
+        https://mirrors.cloud.tencent.com/pypi/packages/5d/ed/612c33af6edfff0b3657026bbb0f23c88bcb6893e81e912c6170526a5576/adalflow-1.1.5-py3-none-any.whl
+      retrieved_at: '2026-12-25T14:30:53.228Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    notes:
+      - Removed from PyPI; retained by the Tencent Cloud PyPI mirror.
+  - artifact_id: adalflow
+    phase: during
+    classification: malicious
+    coordinate: pkg:pypi/adalflow@1.1.5
+    version: 1.1.5
+    filename: adalflow-1.1.5.tar.gz
+    path: adalflow/during/adalflow-1.1.5.tar.gz
+    sha256: c8aa713d8ed6d62a348cfdee0800e17cc0ac6139023fba71f029984740cfd607
+    size: 386105
+    source:
+      url: >-
+        https://mirrors.cloud.tencent.com/pypi/packages/4e/e2/67d9611f3f3ac64402ecf7a8e5ce80f2cc7f66b00fe179f9c6bdbdd9bd22/adalflow-1.1.5.tar.gz
+      retrieved_at: '2026-12-25T14:30:57.225Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    notes:
+      - Removed from PyPI; retained by the Tencent Cloud PyPI mirror.
+  - artifact_id: adalflow
+    phase: during
+    classification: malicious
+    coordinate: pkg:pypi/adalflow@1.1.6
+    version: 1.1.6
+    filename: adalflow-1.1.6-py3-none-any.whl
+    path: adalflow/during/adalflow-1.1.6-py3-none-any.whl
+    sha256: a6e808705b8fda8c9761e93d6f39deba1a48efe9322a1f880a61d932f047cbc0
+    size: 468759
+    source:
+      url: >-
+        https://mirrors.cloud.tencent.com/pypi/packages/71/92/8f38d383a8076e90fa19c26c54c2e36cf513a698104c1ad4942acddc4ccf/adalflow-1.1.6-py3-none-any.whl
+      retrieved_at: '2026-12-25T14:31:01.551Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    notes:
+      - Removed from PyPI; retained by the Tencent Cloud PyPI mirror.
+  - artifact_id: adalflow
+    phase: during
+    classification: malicious
+    coordinate: pkg:pypi/adalflow@1.1.6
+    version: 1.1.6
+    filename: adalflow-1.1.6.tar.gz
+    path: adalflow/during/adalflow-1.1.6.tar.gz
+    sha256: 733f53396d443feeb6dd3e9894e1b69127490308448d1a94b3172222b38e3423
+    size: 386143
+    source:
+      url: >-
+        https://mirrors.cloud.tencent.com/pypi/packages/a7/04/2984ddaf18c219402e839a34f1dbf4e3ea40d51ecc1a2b9a7515f8f220b1/adalflow-1.1.6.tar.gz
+      retrieved_at: '2026-12-25T14:31:05.862Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    notes:
+      - Removed from PyPI; retained by the Tencent Cloud PyPI mirror.
+  - artifact_id: adalflow
+    phase: during
+    classification: malicious
+    coordinate: pkg:pypi/adalflow@1.1.7
+    version: 1.1.7
+    filename: adalflow-1.1.7-py3-none-any.whl
+    path: adalflow/during/adalflow-1.1.7-py3-none-any.whl
+    sha256: 037fb3535493f7af67ae90c93f925c37b1cf0675c5d8a83275c06041ddf3b373
+    size: 468758
+    source:
+      url: >-
+        https://mirrors.cloud.tencent.com/pypi/packages/28/c5/d374f8eaf9dd92351d6355d7418fbc576c20ff53503b71bab0d76c7c04b0/adalflow-1.1.7-py3-none-any.whl
+      retrieved_at: '2026-12-25T14:31:09.554Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    notes:
+      - Removed from PyPI; retained by the Tencent Cloud PyPI mirror.
+  - artifact_id: adalflow
+    phase: during
+    classification: malicious
+    coordinate: pkg:pypi/adalflow@1.1.7
+    version: 1.1.7
+    filename: adalflow-1.1.7.tar.gz
+    path: adalflow/during/adalflow-1.1.7.tar.gz
+    sha256: e741f5c0f7e39eeefda1868d11c3aee2d9cc526a60deac9a8f0f994f390c46d5
+    size: 386150
+    source:
+      url: >-
+        https://mirrors.cloud.tencent.com/pypi/packages/ec/c2/f6d66e19b22264470cb8e8a7977a42d9421ff153606e5256b807b09a2135/adalflow-1.1.7.tar.gz
+      retrieved_at: '2026-12-25T14:31:14.220Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    notes:
+      - Removed from PyPI; retained by the Tencent Cloud PyPI mirror.
+  - artifact_id: adalflow
+    phase: during
+    classification: malicious
+    coordinate: pkg:pypi/adalflow@1.1.8
+    version: 1.1.8
+    filename: adalflow-1.1.8-py3-none-any.whl
+    path: adalflow/during/adalflow-1.1.8-py3-none-any.whl
+    sha256: d4d8c96722fb21ad52493f00de72d34d1c7ddb7fb038b2db46b348f5fd706f66
+    size: 468765
+    source:
+      url: >-
+        https://mirrors.cloud.tencent.com/pypi/packages/bf/1f/3edd1cf67d3b27df0451f0f679f4d9301b409a27187ddac974f9fe4787b0/adalflow-1.1.8-py3-none-any.whl
+      retrieved_at: '2026-12-25T14:31:18.799Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    notes:
+      - Removed from PyPI; retained by the Tencent Cloud PyPI mirror.
+  - artifact_id: adalflow
+    phase: during
+    classification: malicious
+    coordinate: pkg:pypi/adalflow@1.1.8
+    version: 1.1.8
+    filename: adalflow-1.1.8.tar.gz
+    path: adalflow/during/adalflow-1.1.8.tar.gz
+    sha256: 5bb5fe6438f3e442238ba49c6f26469e84d9017f9532efbdfb5d9d51a0ff15e3
+    size: 386147
+    source:
+      url: >-
+        https://mirrors.cloud.tencent.com/pypi/packages/d2/73/6ca8e3c612e349953b415afb508713ae4805632218b551db180033806459/adalflow-1.1.8.tar.gz
+      retrieved_at: '2026-12-25T14:31:22.714Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    notes:
+      - Removed from PyPI; retained by the Tencent Cloud PyPI mirror.
+  - artifact_id: adalflow
+    phase: during
+    classification: malicious
+    coordinate: pkg:pypi/adalflow@1.1.9
+    version: 1.1.9
+    filename: adalflow-1.1.9-py3-none-any.whl
+    path: adalflow/during/adalflow-1.1.9-py3-none-any.whl
+    sha256: b3a4637f448b0077ae046151b4ca04f357172934af130d6d0270e41e4227d9e8
+    size: 468777
+    source:
+      url: >-
+        https://mirrors.cloud.tencent.com/pypi/packages/d3/6e/0fb0a8f12fe1ae0951592f2b3658d0d800ddb339024d4fc17937fdae042d/adalflow-1.1.9-py3-none-any.whl
+      retrieved_at: '2026-12-25T14:31:26.371Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    notes:
+      - Removed from PyPI; retained by the Tencent Cloud PyPI mirror.
+  - artifact_id: adalflow
+    phase: during
+    classification: malicious
+    coordinate: pkg:pypi/adalflow@1.1.9
+    version: 1.1.9
+    filename: adalflow-1.1.9.tar.gz
+    path: adalflow/during/adalflow-1.1.9.tar.gz
+    sha256: ef720a878bcbf9177cceebb03bf4cb62eb5f3fb81bdbaf6f6b9873f45a5c6a97
+    size: 386172
+    source:
+      url: >-
+        https://mirrors.cloud.tencent.com/pypi/packages/52/90/e1760e3a498820da9f6e798069e3de3753d9cf5a24df23f3d4f5328f8e5c/adalflow-1.1.9.tar.gz
+      retrieved_at: '2026-12-25T14:31:29.967Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    notes:
+      - Removed from PyPI; retained by the Tencent Cloud PyPI mirror.
+unresolved: []

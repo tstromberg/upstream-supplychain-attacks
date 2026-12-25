@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "f046a53fa9007ff4cecc3ca7c5811b3fe44b09905af162d260885d091519531e",
+  "size_bytes": 57595,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "fragment_api_py-14.4.2.tar.gz",
+        "sha256": "f046a53fa9007ff4cecc3ca7c5811b3fe44b09905af162d260885d091519531e",
+        "size_bytes": 57595
+      },
+      "fetch": {
+        "collector": "url-sample-recovery",
+        "category": "distribution",
+        "at": "2026-12-25T14:29:15.761Z",
+        "url": "https://files.pythonhosted.org/packages/df/05/4024f33039dd480ceb888368fc4d04d28eff601f0fbbfb8c3bc768d71882/fragment_api_py-14.4.2.tar.gz"
+      }
+    }
+  ]
+}

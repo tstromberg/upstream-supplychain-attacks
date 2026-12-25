@@ -1,0 +1,116 @@
+- id: lowes
+  title: Lowe's own CDN served a React file altered to load a card skimmer
+  campaigns:
+    - quickfetch-2026
+  synopsis: >-
+    Two JavaScript files on Lowe's own content delivery network, including its copy of React, were
+    altered on December 14 and 15, 2026 to load the QuickFetch group's WebRTC card skimmer at
+    lowes.com checkout. Report URI watched it take a test card's details.
+  story: |-
+    Shoppers who reached the cart or checkout on lowes.com on December 15, 2026 were served a copy of the React library, from Lowe's own content delivery network, that had been altered to load a payment card skimmer. Scott Helme of Report URI, who disclosed the tampering the next day, placed a test order on the live checkout and watched the skimmer send the test card's details to the attacker. The research firm InfoHawk reported that a second file on the same network had been altered a day earlier. Neither firm could say how many customers were affected.
+
+    Lowe's is a home-improvement chain that InfoHawk ranks as the eighth-largest retailer in the United States, and by the firm's figures its site drew about 38.7 million visitors in November. Like most large stores, it serves the JavaScript that builds its pages from a company-run content delivery network, `www.lowescdn.com`, and its cart and checkout pages load React, a widely used interface library, from there. Helme noted that, unlike many skimming attacks his firm had investigated, this code did not arrive through a third-party script. The code ran on the real site, at its real address, from a file the site already trusted.
+
+    Report URI found the React file 316 characters longer than the clean copy, with a modification time of 09:53:27 UTC on December 15. The addition was one function, `mhVendorsSearchInit`, which added a script from `www.topadi.com`, a domain registered on December 7. That server answered only requests arriving from a Lowe's page, returning about 42 KB of code that calls itself quickfetch and stays idle everywhere except `/checkout`. There it opened a WebRTC connection, the browser technology behind video calls, through relay servers supplied by `lowes.bigbullmarketing.com`, and received the skimmer over that connection, so the skimmer never appeared as an ordinary web request. The skimmer recorded the card number, expiry date and security code as they were typed, added the shopper's name, address, phone number and email, and when the shopper clicked Place Order it encrypted the data with an RSA public key and sent it back the same way. InfoHawk said the other altered file, `load-chat-invite.min.js`, which ran on the home page as well as the checkout, was uploaded at 07:43 UTC on December 14 and pointed at the same loader.
+
+    InfoHawk said it notified Lowe's at 10:15 UTC on December 15, and Report URI said it reported the React file to Lowe's and Akamai at 18:46. By InfoHawk's account the attacker rewrote React about four hours after Lowe's deployed a clean build of the first file. The React file was restored at 19:29 UTC, byte for byte the earlier copy, but it had been served with a one-year cache lifetime, and Report URI found some CDN servers still handing out the altered copy until about 01:48 UTC on December 16. A browser that cached it could keep loading it, and Helme advised changing a tampered file's address as well as its contents; InfoHawk later saw the cart page load React from a new URL. Sansec attributed the attack to the group it calls QuickFetch, tracked here as [[quickfetch-2026]], citing the RSA key, a shared server and domains registered together on December 7. How the attacker gained write access to the CDN is unknown, InfoHawk said it had only spot-checked the network's other files, and no public statement from Lowe's was found.
+  pull_quote:
+    text: >-
+      The code ran on the real site, at its real address, from a file the site already trusted.
+    caption: Nothing for a shopper to notice
+    after: 2
+  start_date: '2026-12-14T07:43:00Z'
+  end_date: '2026-12-16T01:48:00Z'
+  target:
+    name: Lowe's
+    kind: website
+    website: https://www.lowes.com
+  actor:
+    name: QuickFetch
+    kind: group
+  language: JavaScript
+  method:
+    phase: distribution
+    motive: financial_gain
+  artifacts:
+    - id: react-js
+      name: react@18.3.1.js
+      package: react@18.3.1.js
+      ecosystem: website javascript
+      kind: javascript
+      start_date: '2026-12-15T09:53:27Z'
+      end_date: '2026-12-16T01:48:00Z'
+      locations:
+        - uri: https://www.lowescdn.com/mfe/frw_comm_deps/latest/react@18.3.1.js
+          role: distribution
+      hashes:
+        - sha256:71f3f0c3e7648675194fefa1f02818e4568cbdca6d7542138a7c8174b1a0bbbf
+      indicators:
+        - kind: string
+          value: mhVendorsSearchInit
+        - kind: file_sha256
+          value: clean react@18.3.1.js e51ff17f8f924c283d2c95280f9213c76f738ed131d30649a7d1a073a0e38d48
+    - id: load-chat-invite-js
+      name: load-chat-invite.min.js
+      package: load-chat-invite.min.js
+      ecosystem: website javascript
+      kind: javascript
+      start_date: '2026-12-14T07:43:00Z'
+      end_date: '2026-12-15'
+      notes:
+        - >-
+          InfoHawk names the file and its host, www.lowescdn.com, but not its full path, and
+          published no digest.
+  indicators:
+    - kind: family
+      value: quickfetch (KghRtc) loader
+    - kind: url
+      value: https://www.topadi.com/global-header-footer/search/mh-vendors-1.a9062d7.js
+    - kind: file_sha256
+      value: topadi.com loader cf72cd591d8985588e4657aea80655a356fa4d9f09ffbe14db951fa1164bb354
+    - kind: file_sha256
+      value: >-
+        skimmer 64875_18756252.js
+        df3b83beb00c798b5015a2518327c7b2d56da3b06bb2c14808897b50a44e1aef
+    - kind: domain
+      value: topadi.com
+    - kind: domain
+      value: lowes.bigbullmarketing.com
+    - kind: domain
+      value: liveghotbfg.top
+    - kind: domain
+      value: libgyjka.top
+    - kind: string
+      value: window.__azCardMonitor
+  impact:
+    types:
+      - payment_card_theft
+      - skimming
+      - data_theft
+  references:
+    - url: https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/
+      title: 'Magecart Hits the Fortune 100: Lowe''s Infected With a Payment Card Skimmer'
+    - url: https://www.infohawk.com/news/2026-12-17-update-skimmers
+      title: 'Update: Card-skimming code also found on Lowe''s, Spectrum, and VEVOR'
+    - url: https://sansec.io/research/quickfetch-supply-chain-attacks
+      title: QuickFetch supply chain attacks hit DigiCert and Barnes & Noble
+    - url: https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/
+      title: Three checkout card skimmers still live on 402 stores
+    - url: https://intel.askharis.com/global/ah-gl-2026-003/
+      title: WebRTC Card-Skimmer Loader Hits Shops in the US, Italy and Mexico (AH-GL-2026-003)
+  notes:
+    - >-
+      Lowe's is a retailer whose own first-party files were altered, not a vendor serving other
+      sites. It is catalogued on the British Airways precedent and linked to the campaign by
+      Sansec's attribution.
+    - >-
+      start_date is InfoHawk's upload time for the altered load-chat-invite.min.js. The file was
+      last seen clean at 02:25 UTC on December 12, so an earlier start cannot be ruled out.
+    - >-
+      end_date is when Report URI's checks of CDN servers turned clean. The React file itself was
+      restored at 19:29 UTC on December 15, and browsers that cached the altered copy could keep
+      it longer.
+    - >-
+      No victim count is recorded: the 38.7 million figure is InfoHawk's November visitor estimate
+      and the observed theft used a test card. How the files were changed is unknown, so no cause
+      is recorded.

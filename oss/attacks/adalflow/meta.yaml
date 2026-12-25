@@ -39,6 +39,8 @@
     decoded the second stage. It collected secret-bearing environment variables, cloud, Git, SSH,
     and registry credentials, browser data, and cryptocurrency wallets, accepted remote commands,
     and wrote a .pth startup file and a cron entry so it kept running after AdalFlow was removed.
+    Where it ran as root on Linux, it also installed a systemd service named dbus-session-helper
+    and a PAM hook that ran whenever a session opened.
 
     StepSecurity reported that PyPI removed adalflow and both companion packages at about 00:00
     UTC on December 25. The adalflow project page that day carried a notice that PyPI
@@ -72,6 +74,7 @@
       ecosystem: pypi
       kind: source_archive
       start_date: '2026-12-24T21:48:54Z'
+      end_date: '2026-12-25'
       versions:
         - 1.1.5
         - 1.1.6
@@ -122,6 +125,10 @@
         - >-
           The _bootstrap.py digest is the file in adalflow 1.1.8, from the OSV entry. Versions
           1.1.5 to 1.1.9 carry _bootstrap.py; 1.1.10 to 1.1.13 carry _compat.py instead.
+        - >-
+          StepSecurity's upload times on December 24 (UTC): 1.1.5 21:48, 1.1.6 22:04, 1.1.7 22:09,
+          1.1.8 22:11, 1.1.9 22:21, 1.1.10 23:00, 1.1.11 23:09, 1.1.12 23:13, 1.1.13 23:36. It put
+          PyPI's removal at about 00:00 on December 25.
   indicators:
     - kind: domain
       value: holy-band-7e3d.absolutelynotmalwaresite.workers.dev
@@ -129,14 +136,34 @@
       value: muddy-hat-d7ca.absolutelynotmalwaresite.workers.dev
     - kind: domain
       value: actlynotmalwaresite.ddns.net
+    - kind: url
+      value: http://actlynotmalwaresite.ddns.net:27418
     - kind: package
       value: adalflow-runtime
     - kind: package
       value: adalflow-common
+    - kind: sha256
+      value: e422be9818c80b8f69e8688dbde64dad5196017e33a9e42991dad6baedccbb17
+    - kind: sha256
+      value: 3185737618e3dc22fedc6889500846f2da0138190895075a6145f99b5c1e6394
     - kind: file
       value: zzzz_adlrt.pth
     - kind: file
       value: _adlrt.py
+    - kind: file
+      value: ~/.cache/.adl/
+    - kind: file
+      value: /usr/lib/adl/agent
+    - kind: file
+      value: /usr/lib/adl/hook.sh
+    - kind: file
+      value: /etc/systemd/system/dbus-session-helper.service
+    - kind: file
+      value: /etc/cron.d/dbus-session-helper
+    - kind: process
+      value: systemd-timesyn
+    - kind: user_agent
+      value: pip/24.0
     - kind: string
       value: 84a29b45ebc406d280e89fb8332def3ee99efdec0094bdec
   references:
@@ -172,9 +199,9 @@
       loader to 1.1.11. StepSecurity's file comparison and the OSV entry list 1.1.10 as malicious
       with the rewritten loader.
     - >-
-      adalflow-runtime and adalflow-common held the second-stage payload in their PyPI project
-      descriptions. They are attacker-registered packages, recorded as indicators and not as
-      artifacts of the project.
+      adalflow-runtime and adalflow-common held the second stage in their PyPI descriptions. Both
+      are attacker-registered, so they are indicators, not artifacts. The sha256 indicators are
+      StepSecurity's adalflow-common wheel and sdist digests.
     - >-
       StepSecurity observed the second stage and its persistence by running 1.1.9 on monitored
       GitHub-hosted runners. No source reported a confirmed victim or a download count for the

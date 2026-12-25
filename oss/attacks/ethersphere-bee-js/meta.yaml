@@ -10,9 +10,9 @@
     @ethersphere/bee-js 13.3.0 to npm and a trojanized Swarm Desktop 0.56.2 to GitHub Releases,
     with a macOS build signed by the project's Developer ID and notarized by Apple. Each carried a
     few lines that fetched JavaScript from api.frameworkmetrics.xyz and ran it. The code that
-    StepSecurity, SafeDep, and Socket captured from that server copied a node's wallet key and the
-    password that unlocks it, then installed a Go remote shell on Linux and macOS or a hidden
-    ScreenConnect client on Windows.
+    StepSecurity and SafeDep captured from that server copied a node's wallet key and the password
+    that unlocks it, then installed a Go remote shell on Linux and macOS or a hidden ScreenConnect
+    client on Windows.
 
     Swarm is a decentralized storage network whose nodes each keep an Ethereum wallet. bee-js is
     the JavaScript client library for Bee, the node software; Socket counted about 470 npm
@@ -32,7 +32,9 @@
     A v13.3.0 GitHub release at 00:06 UTC started the npm publishing workflow, which skipped tests
     for release events and required no approval, and npm received the package at 00:09:50. No
     stolen npm token was needed, because the legitimate workflow built the attacker's commit.
-    Around 00:36 the same identity published Swarm Desktop v0.56.2 as an emergency patch and
+    Socket found in the public job log that the loader also ran three times inside that publishing
+    job and that the attacker's server answered each time; what the returned code did there is not
+    known. Around 00:36 the same identity published Swarm Desktop v0.56.2 as an emergency patch and
     manually started a build workflow that held the signing certificates. The desktop loader ran
     at every launch, and Socket found that the auto-updater could offer the release to Windows x64
     and Apple Silicon installs.
@@ -105,6 +107,36 @@
       value: invoke.ps1 37d14bff30762ca701e9c1f8bc6c57c065bb20ae3a2208cb7411a6530610f08e
     - kind: file_sha256
       value: app.msi 7527e86d70e7c9493db4356f1c3775380431b310000f2602c1e993cf435d01da
+    - kind: file_sha256
+      value: >-
+        stage 2 linux (/v1/analytics)
+        1f3a7afd2e43215f09f2a81063dc2796af556bae74aaf492fba2d66e5d65b14c
+    - kind: file_sha256
+      value: >-
+        stage 2 linux (/v1/electron)
+        2496d74e6a913eba39c8537be31baeff9cf6ccdd8ee84a69475302815cfd4105
+    - kind: file_sha256
+      value: stage 2 darwin 705b4aa2bc6fa35f8e6d448f3c6e193fac6027b9b5239e212e09732cc9fc0dba
+    - kind: file_sha256
+      value: stage 2 win32 735aba95e24f515a5cea4efea309f245952917d372b37b5fbea305986dbcd568
+    - kind: url
+      value: webhook.site/fdc222d5-2e6c-4122-801d-93099f3fe827
+    - kind: url
+      value: webhook.site/46358b99-9cff-4f14-97bc-4a436086e826
+    - kind: url
+      value: webhook.site/c05b53d9-c3b6-4a90-94dc-b86a0a4e905f
+    - kind: url
+      value: pastebin.com/raw/q1p9qH2w
+    - kind: file
+      value: ~/.solidity/
+    - kind: file
+      value: ~/.config/systemd/user/solidity-langsupport-runner.service
+    - kind: file
+      value: ~/Library/LaunchAgents/com.solidity.langsupport.runner.plist
+    - kind: string
+      value: ScreenConnect Client (5cbe79c9c25524df)
+    - kind: advisory
+      value: GHSA-hh7j-5m3j-23pf
   artifacts:
     - id: ethersphere-bee-js
       name: bee-js
@@ -119,6 +151,7 @@
       hashes:
         - sha256:d01fdf241aa9e0a1ba6ebc19f8f667af1bf652745021c5050126cb7036f7ce58
         - sha1:a205c8a5fed81e9a787645b2801f00be3db3348d
+        - sha512:96d92ba61a0dcbb4c12230880835bbcb7a9afa3f32963b77fa884f45233e89dd6b2b635a3a09b91f957f162a13434ac4279209f998f59a271b01d402aaa73c8b
       commits:
         - de2f74e784b2eafa0d66fbb6d88b42ea11ee34cf
       locations:
@@ -135,7 +168,8 @@
       notes:
         - >-
           The SHA-256 of bee-js-13.3.0.tgz comes from Socket and the SHA-1 from StepSecurity.
-          SafeDep repeated the SHA-256 as an unverified third-party value.
+          SafeDep repeated the SHA-256 as an unverified third-party value. The sha512 digest is
+          the npm integrity value Socket published, in hex.
         - >-
           Ethersphere and the researchers named 13.2.0 as the last clean release to pin. Socket
           found the 13.3.0 dist files identical to a legitimate pre-release build.
@@ -145,7 +179,7 @@
       ecosystem: github releases
       kind: binary_archive
       repo: https://github.com/ethersphere/swarm-desktop
-      start_date: '2026-11-09'
+      start_date: '2026-11-09T00:36:31Z'
       end_date: '2026-11-09'
       versions:
         - 0.56.2
@@ -163,6 +197,7 @@
         - sha256:6a37ce783e406f135ed8b60e0897e0e1146a9fa220c2e6c5ce4118fff967f395
       commits:
         - 2de727046706062d38edfbbf8340f32d1eb2bdfb
+        - dc7d7455c95b3092eb14bff2bd93315b84b066fa
       locations:
         - uri: https://github.com/ethersphere/swarm-desktop/releases/tag/v0.56.2
           role: distribution
@@ -174,6 +209,15 @@
           value: >-
             dist/desktop/src/index.js
             f81315968e679b48f6bdff1c9b928bb223230d07f44d7948412c2250c2a14deb
+        - kind: file_sha256
+          value: >-
+            app.asar (Linux) 92c6eb24f9910b3577d5939a8686f9bf6e52f1bdd5872bf96cab0132b4558025
+        - kind: file_sha256
+          value: >-
+            app.asar (macOS) e49afac84dbb6d5a5d101f87754575024b078d67a7ab9e767ff0f7b5b4368069
+        - kind: file_sha256
+          value: >-
+            app.asar (Windows) 40a45d68aa49e9e6233c4eb6bb2eb2e92525deea5d17863f6910fc24b06ff20e
       notes:
         - >-
           Hashes follow Socket's list in order: amd64 and arm64 deb, x86_64 and arm64 rpm, arm64
@@ -182,6 +226,10 @@
         - >-
           The release was published at about 00:36 UTC and its assets were uploaded by 00:44 UTC.
           The tag was deleted at 09:04 UTC and the release was no longer public by about 09:14 UTC.
+        - >-
+          Commit 2de7270 added the loader. dc7d745, pushed through the nugaon account according
+          to Socket, repaired the pre-release.yml build workflow so that a third run could sign,
+          notarize and upload the assets.
         - >-
           Socket unpacked every package except the arm64 dmg and found the same loader in each.
   references:
@@ -210,9 +258,9 @@
       StepSecurity described commit de2f74e as a direct commit to the upcoming branch. Socket,
       SafeDep, and Bitbison reported that no branch contained it.
     - >-
-      The actor label is Socket's assessment, based on an Ethereum contract, owner wallet, and
-      six stage 3 files shared with the EtherDuck extensions Pluto Security documented on
-      October 1, 2026.
+      The actor label follows Socket and SafeDep's November 11 update, which matched the
+      contract, owner wallet and six stage 3 files to EtherDuck. Pluto Security tied EtherDuck to
+      SleepyDuck. StepSecurity named no actor.
     - >-
       Ethersphere warned that the second stage was fetched at run time, so payloads other than
       the captured ones may have been served to some machines.

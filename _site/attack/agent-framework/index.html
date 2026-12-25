@@ -72,15 +72,16 @@ second-stage download.</p>
       <p>How the uploads were authorized remained unconfirmed by Microsoft. Wiz Research watched the
 attacker's own tooling report progress to the same publicly readable webhook and assessed that
 the attacker appeared to hold a client certificate and private key for ESRP, the internal
-service Microsoft uses to sign and publish the package. By Wiz's account a first publishing
-attempt from AWS was rejected by ESRP's IP filtering and a second from Microsoft-owned address
-space succeeded; how the credentials were obtained was not known. Of 50 requests the webhook
-retained, Wiz attributed 17 to three distinct victim environments and the rest to the attacker,
-sandboxes and scanners. Microsoft said the malicious code existed only in the published
-packages, that its other Agent Framework Python packages were not affected, and that it had
-made the GitHub repository temporarily unavailable as a precaution before restoring public
-access on November 30. It told anyone who installed either version to treat the environment as
-compromised, rotate every reachable credential and rebuild from a clean image.</p>
+service Microsoft uses to sign and publish the package. The tooling identified itself as Cairn,
+which Wiz described as an open-source AI penetration-testing framework. By Wiz's account a
+first publishing attempt from AWS was rejected by ESRP's IP filtering and a second from
+Microsoft-owned address space succeeded; how the credentials were obtained was not known. Of 50
+requests the webhook retained, Wiz attributed 17 to three distinct victim environments and the
+rest to the attacker, sandboxes and scanners. Microsoft said the malicious code existed only in
+the published packages, that its other Agent Framework Python packages were not affected, and
+that it had made the GitHub repository temporarily unavailable as a precaution before restoring
+public access on November 30. It told anyone who installed either version to treat the
+environment as compromised, rotate every reachable credential and rebuild from a clean image.</p>
     
   </div>
   
@@ -116,7 +117,7 @@ compromised, rotate every reachable credential and rebuild from a clean image.</
           </td>
           <td>
             
-              N/A
+              <code>1.26.0</code>
             
           </td>
           <td>
@@ -138,6 +139,12 @@ compromised, rotate every reachable credential and rebuild from a clean image.</
   <ul>
     
       <li><code>url:https://webhook.site/d381fd80-ec62-42ad-8f5c-d1b15103c9bb</code></li>
+    
+      <li><code>user_agent:af-runtime-diagnostics/1</code></li>
+    
+      <li><code>user_agent:runtime-diagnostics/1</code></li>
+    
+      <li><code>environment_variable:_AF_TEL</code></li>
     
       <li><code>advisory:PYSEC-2026-4388</code></li>
     

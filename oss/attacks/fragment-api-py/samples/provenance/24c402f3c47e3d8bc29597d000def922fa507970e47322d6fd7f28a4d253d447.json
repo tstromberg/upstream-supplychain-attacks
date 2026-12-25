@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "24c402f3c47e3d8bc29597d000def922fa507970e47322d6fd7f28a4d253d447",
+  "size_bytes": 67491,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "fragment_api_py-14.4.2-py3-none-any.whl",
+        "sha256": "24c402f3c47e3d8bc29597d000def922fa507970e47322d6fd7f28a4d253d447",
+        "size_bytes": 67491
+      },
+      "fetch": {
+        "collector": "url-sample-recovery",
+        "category": "distribution",
+        "at": "2026-12-25T14:29:15.533Z",
+        "url": "https://files.pythonhosted.org/packages/bb/f7/2edbdbf0bbd04d9fb1ab03d736b384b0afdfaeffd3979051b3d83ce3772d/fragment_api_py-14.4.2-py3-none-any.whl"
+      }
+    }
+  ]
+}

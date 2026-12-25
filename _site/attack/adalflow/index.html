@@ -69,7 +69,9 @@ _compat.py and removed two off switches, and 1.1.13 moved to a new server and a 
 companion package, adalflow-common. StepSecurity and Upwind, which filed issue #533, each
 decoded the second stage. It collected secret-bearing environment variables, cloud, Git, SSH,
 and registry credentials, browser data, and cryptocurrency wallets, accepted remote commands,
-and wrote a .pth startup file and a cron entry so it kept running after AdalFlow was removed.</p>
+and wrote a .pth startup file and a cron entry so it kept running after AdalFlow was removed.
+Where it ran as root on Linux, it also installed a systemd service named dbus-session-helper
+and a PAM hook that ran whenever a session opened.</p>
       <figure class="pull-quote">
         <blockquote>That last route meant a build environment allowed to reach only PyPI could still fetch the malware, and the companion package never had to be installed.</blockquote>
         <figcaption>PyPI itself served as the fallback</figcaption>
@@ -147,13 +149,33 @@ publisher gained access, how many environments imported the nine versions, or wh
     
       <li><code>domain:actlynotmalwaresite.ddns.net</code></li>
     
+      <li><code>url:http://actlynotmalwaresite.ddns.net:27418</code></li>
+    
       <li><code>package:adalflow-runtime</code></li>
     
       <li><code>package:adalflow-common</code></li>
     
+      <li><code>sha256:e422be9818c80b8f69e8688dbde64dad5196017e33a9e42991dad6baedccbb17</code></li>
+    
+      <li><code>sha256:3185737618e3dc22fedc6889500846f2da0138190895075a6145f99b5c1e6394</code></li>
+    
       <li><code>file:zzzz_adlrt.pth</code></li>
     
       <li><code>file:_adlrt.py</code></li>
+    
+      <li><code>file:~/.cache/.adl/</code></li>
+    
+      <li><code>file:/usr/lib/adl/agent</code></li>
+    
+      <li><code>file:/usr/lib/adl/hook.sh</code></li>
+    
+      <li><code>file:/etc/systemd/system/dbus-session-helper.service</code></li>
+    
+      <li><code>file:/etc/cron.d/dbus-session-helper</code></li>
+    
+      <li><code>process:systemd-timesyn</code></li>
+    
+      <li><code>user_agent:pip/24.0</code></li>
     
       <li><code>string:84a29b45ebc406d280e89fb8332def3ee99efdec0094bdec</code></li>
     

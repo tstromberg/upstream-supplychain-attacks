@@ -42,8 +42,8 @@
     StepSecurity found, the same account force-pushed both default branches, and until the tags
     were deleted on November 17 the v2.4.1 tag pointed at a look-alike commit with the same message
     and timestamp but no payload, so the source on GitHub no longer matched the tarball on npm. The
-    bad versions were deprecated and the latest tags moved back to 2.4.0 and 2.10.81 on November
-    16; npm later removed them and GitHub listed both as malware. The account owner said he revoked
+    bad versions were deprecated on November 16, leaving 2.4.0 and 2.10.81 as the latest releases;
+    npm later removed them and GitHub listed both as malware. The account owner said he revoked
     every token and OAuth authorization between 04:01 and 04:12 UTC and could not tell which
     credential had been used. npm recorded 155 downloads of 2.4.1 in a window that StepSecurity said covered
     only part of its time as the default version, and no report identified confirmed victims. On
@@ -106,11 +106,17 @@
             31bab39c9207dfb8e6327f69fa6ee3b291ae01ac5872bc5461fa3f919c507dec
         - kind: file
           value: .wpp-support-diag
+        - kind: file_sha1
+          value: wppconnect 2.4.3 tarball 950514e4fea481c0770bd618274cecb306bd8d56
       notes:
         - >-
           06caa8c and 27ed8e3 added and loaded the module, dee571e is the release commit npm built
           2.4.1 from, and d9fe240 later changed the module. The sha512 digest is npm's integrity
           value in hex.
+        - >-
+          StepSecurity read the 2.4.3 SHA-1 from the Actions log of a publish that npm never
+          listed. It also found the repository's nightly GitHub release asset built from the
+          payload commits from 22:35 UTC November 15 until 03:53 UTC November 16.
     - id: wppconnect-server
       name: '@wppconnect/server'
       package: '@wppconnect/server'
@@ -147,7 +153,7 @@
       ecosystem: docker
       kind: container_image
       repo: https://github.com/wppconnect-team/wppconnect-server
-      start_date: '2026-11-16'
+      start_date: '2026-11-16T02:48:00Z'
       versions:
         - 2.10.82
         - 2.10.83
@@ -165,6 +171,10 @@
   indicators:
     - kind: account
       value: Telegram bot ID 9034051102, chat ID 7343578055
+    - kind: string
+      value: === WPP SUPPORT DIAG
+    - kind: string
+      value: === WPP ENV
     - kind: advisory
       value: GHSA-cxc9-87g6-qrj9
     - kind: advisory
@@ -193,11 +203,13 @@
       2.10.83, which npm never listed. The account owner advised treating both as affected.
     - >-
       Deprecation timing differs: StepSecurity inferred about 04:03 to 04:06 UTC on November 16
-      from registry metadata, while SafeDep's timeline says about 08:00.
+      from registry metadata; SafeDep says about 08:00. StepSecurity says server 2.10.82 was never
+      latest; SafeDep says latest moved back to 2.10.81.
     - >-
       GitHub records which account pushed and force-pushed, not who operated it. The credential
       used was not identified, and an organization audit-log review was still pending on
       December 22.
     - >-
-      impact.users is npm's download count for 2.4.1, which covered only part of its time as
-      latest. It is not a victim count.
+      impact.users is npm's count for 2.4.1 in a window ending November 15, about 28 minutes of
+      its roughly 4.5 hours as latest, per StepSecurity. Neither post has a count for server
+      2.10.82 or Docker pulls. It is a floor, not a victim count.

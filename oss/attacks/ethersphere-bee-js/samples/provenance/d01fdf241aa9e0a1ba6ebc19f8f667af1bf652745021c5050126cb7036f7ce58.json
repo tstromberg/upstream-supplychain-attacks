@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "d01fdf241aa9e0a1ba6ebc19f8f667af1bf652745021c5050126cb7036f7ce58",
+  "size_bytes": 618252,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "bee-js-13.3.0.tgz",
+        "sha256": "d01fdf241aa9e0a1ba6ebc19f8f667af1bf652745021c5050126cb7036f7ce58",
+        "size_bytes": 618252
+      },
+      "fetch": {
+        "collector": "url-sample-recovery",
+        "category": "mirror",
+        "at": "2026-12-25T14:25:18.278Z",
+        "url": "https://repo.huaweicloud.com/repository/npm/@ethersphere/bee-js/-/bee-js-13.3.0.tgz"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+schema_version: 1
+samples:
+  - artifact_id: react-js
+    phase: before
+    classification: clean
+    version: 18.3.1
+    filename: react@18.3.1.js
+    path: react-js/before/react@18.3.1.js
+    sha256: e51ff17f8f924c283d2c95280f9213c76f738ed131d30649a7d1a073a0e38d48
+    size: 10514
+    source:
+      url: >-
+        https://web.archive.org/web/20261207073857id_/https://www.lowescdn.com/mfe/frw_comm_deps/latest/react@18.3.1.js
+      retrieved_at: '2026-12-25T14:13:18.315Z'
+      kind: web_archive
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    notes:
+      - >-
+        Clean copy archived December 7, 2026, gzip-decoded; digest matches the clean value Report
+        URI published.
+unresolved: []

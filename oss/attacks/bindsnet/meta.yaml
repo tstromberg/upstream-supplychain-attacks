@@ -97,8 +97,9 @@
     kind: library
     repo: https://github.com/BindsNET/bindsnet
   actor:
-    name: PolinRider
-    kind: group
+    name: DPRK
+    kind: state
+    country: North Korea
   language: JavaScript
   method:
     cause: compromised_account_credentials

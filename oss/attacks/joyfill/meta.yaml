@@ -48,8 +48,9 @@
     kind: library
     website: https://www.npmjs.com/org/joyfill
   actor:
-    name: Unknown
-    kind: group
+    name: DPRK
+    kind: state
+    country: North Korea
   language: JavaScript
   method:
     cause: compromised_account_credentials
@@ -87,9 +88,9 @@
     Execution occurs at module import, so npm install --ignore-scripts does not prevent it. The
     implant is appended after the legitimate package code rather than replacing it.
   - >-
-    Socket reported the RAT stage at 77 KB and the Python credential stealer at 82,457 bytes.
-    SafeDep tracks the blockchain dead-drop loader carried in the production bundles as
-    PolinRider.
+    Socket matched the loader to PolinRider and the RAT to DEV#POPPER as malware-family
+    assessments, not group attribution. SafeDep and OpenSourceMalware place Joyfill in the
+    PolinRider campaign, whose loaders deliver DEV#POPPER.
   - >-
     npm records four further prereleases that day that no source classifies: layouts
     0.1.2-2773.beta.1 and beta.2, components 4.0.0-rc24-2773-beta.5 and beta.6. Socket named
@@ -154,5 +155,7 @@
       Hacker News
   - url: https://safedep.io/joyfill-npm-blockchain-c2-supply-chain/
     title: Joyfill npm Packages Compromised with Blockchain C2 Loader - SafeDep
+  - url: https://opensourcemalware.com/blog/polinrider-caused-dozens-of-npm-and-go-compromises
+    title: PolinRider Caused Dozens of npm, Go, PHP Compromises - OpenSourceMalware
   - url: https://raw.githubusercontent.com/ossf/malicious-packages/78ab234a240f315d40d2b974e59ac75943a20838/osv/malicious/npm/@joyfill/components/MAL-2026-11160.json
     title: OSSF MAL-2026-11160 package-integrity record for @joyfill/components

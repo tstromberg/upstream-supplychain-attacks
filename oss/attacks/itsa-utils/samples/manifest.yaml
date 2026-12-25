@@ -1,0 +1,143 @@
+schema_version: 1
+samples:
+  - artifact_id: itsa-react-docviewer
+    phase: during
+    classification: malicious
+    coordinate: pkg:npm/itsa-react-docviewer@16.1.2
+    version: 16.1.2
+    filename: itsa-react-docviewer-16.1.2.tgz
+    path: itsa-react-docviewer/during/itsa-react-docviewer-16.1.2.tgz
+    sha256: cf658925d5ec72e696432b20b8d3e384fe3eca871f087833b58a12a751ab18d1
+    size: 359990
+    source:
+      url: https://registry.npmjs.org/itsa-react-docviewer/-/itsa-react-docviewer-16.1.2.tgz
+      retrieved_at: '2026-12-25T14:32:21.067Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    notes:
+      - Still served by the npm registry on 2026-12-25.
+  - artifact_id: itsa-react-button
+    phase: during
+    classification: malicious
+    coordinate: pkg:npm/itsa-react-button@16.0.11
+    version: 16.0.11
+    filename: itsa-react-button-16.0.11.tgz
+    path: itsa-react-button/during/itsa-react-button-16.0.11.tgz
+    sha256: e86a5bacd23e63f19f2cf74d6d5b13d8e8759d39e2310aa4e8e8868a63dfbd91
+    size: 271233
+    source:
+      url: https://registry.npmjs.org/itsa-react-button/-/itsa-react-button-16.0.11.tgz
+      retrieved_at: '2026-12-25T14:32:21.156Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    notes:
+      - Still served by the npm registry on 2026-12-25.
+  - artifact_id: itsa-utils
+    phase: during
+    classification: malicious
+    coordinate: pkg:npm/itsa-utils@1.4.2
+    version: 1.4.2
+    filename: itsa-utils-1.4.2.tgz
+    path: itsa-utils/during/itsa-utils-1.4.2.tgz
+    sha256: c9dab995cf61a066db149c8d5d4ce171fb9d20d246994a1fa4f27a5885088bbb
+    size: 10587
+    source:
+      url: https://mirrors.huaweicloud.com/repository/npm/itsa-utils/-/itsa-utils-1.4.2.tgz
+      retrieved_at: '2026-12-25T14:32:21.238Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    notes:
+      - Removed from npm; retained by the Huawei Cloud npm mirror.
+  - artifact_id: itsa-jsext
+    phase: during
+    classification: malicious
+    coordinate: pkg:npm/itsa-jsext@2.0.3
+    version: 2.0.3
+    filename: itsa-jsext-2.0.3.tgz
+    path: itsa-jsext/during/itsa-jsext-2.0.3.tgz
+    sha256: 9a55dc9cc568d1b0864c76fcd7acbacba63d05459c6044b5fc0a8c35955df078
+    size: 31544
+    source:
+      url: https://mirrors.huaweicloud.com/repository/npm/itsa-jsext/-/itsa-jsext-2.0.3.tgz
+      retrieved_at: '2026-12-25T14:32:21.324Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    notes:
+      - Removed from npm; retained by the Huawei Cloud npm mirror.
+  - artifact_id: itsa-react-maskedinput
+    phase: during
+    classification: malicious
+    coordinate: pkg:npm/itsa-react-maskedinput@16.1.2
+    version: 16.1.2
+    filename: itsa-react-maskedinput-16.1.2.tgz
+    path: itsa-react-maskedinput/during/itsa-react-maskedinput-16.1.2.tgz
+    sha256: 2db2ea9cceadec9ca3b0ae42e2bca5faffa9fe3c39af9982f3da42c2ca90e5d1
+    size: 303912
+    source:
+      url: >-
+        https://mirrors.huaweicloud.com/repository/npm/itsa-react-maskedinput/-/itsa-react-maskedinput-16.1.2.tgz
+      retrieved_at: '2026-12-25T14:32:21.406Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    notes:
+      - Removed from npm; retained by the Huawei Cloud npm mirror.
+  - artifact_id: itsa-react-input
+    phase: during
+    classification: malicious
+    coordinate: pkg:npm/itsa-react-input@16.1.2
+    version: 16.1.2
+    filename: itsa-react-input-16.1.2.tgz
+    path: itsa-react-input/during/itsa-react-input-16.1.2.tgz
+    sha256: 076487d5a862aa8512cfa5359795ff177ac0f180603fcd120cae10c9b5542e40
+    size: 289533
+    source:
+      url: >-
+        https://mirrors.huaweicloud.com/repository/npm/itsa-react-input/-/itsa-react-input-16.1.2.tgz
+      retrieved_at: '2026-12-25T14:32:21.508Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    notes:
+      - Removed from npm; retained by the Huawei Cloud npm mirror.
+unresolved: []

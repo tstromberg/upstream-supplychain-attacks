@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "e86a5bacd23e63f19f2cf74d6d5b13d8e8759d39e2310aa4e8e8868a63dfbd91",
+  "size_bytes": 271233,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "itsa-react-button-16.0.11.tgz",
+        "sha256": "e86a5bacd23e63f19f2cf74d6d5b13d8e8759d39e2310aa4e8e8868a63dfbd91",
+        "size_bytes": 271233
+      },
+      "fetch": {
+        "collector": "url-sample-recovery",
+        "category": "distribution",
+        "at": "2026-12-25T14:32:21.156Z",
+        "url": "https://registry.npmjs.org/itsa-react-button/-/itsa-react-button-16.0.11.tgz"
+      }
+    }
+  ]
+}

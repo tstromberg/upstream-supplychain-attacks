@@ -1,0 +1,47 @@
+schema_version: 1
+samples:
+  - artifact_id: fragment-api-py
+    phase: during
+    classification: malicious
+    coordinate: pkg:pypi/fragment-api-py@14.4.2
+    version: 14.4.2
+    filename: fragment_api_py-14.4.2-py3-none-any.whl
+    path: fragment-api-py/during/fragment_api_py-14.4.2-py3-none-any.whl
+    sha256: 24c402f3c47e3d8bc29597d000def922fa507970e47322d6fd7f28a4d253d447
+    size: 67491
+    source:
+      url: >-
+        https://files.pythonhosted.org/packages/bb/f7/2edbdbf0bbd04d9fb1ab03d736b384b0afdfaeffd3979051b3d83ce3772d/fragment_api_py-14.4.2-py3-none-any.whl
+      retrieved_at: '2026-12-25T14:29:15.533Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+  - artifact_id: fragment-api-py
+    phase: during
+    classification: malicious
+    coordinate: pkg:pypi/fragment-api-py@14.4.2
+    version: 14.4.2
+    filename: fragment_api_py-14.4.2.tar.gz
+    path: fragment-api-py/during/fragment_api_py-14.4.2.tar.gz
+    sha256: f046a53fa9007ff4cecc3ca7c5811b3fe44b09905af162d260885d091519531e
+    size: 57595
+    source:
+      url: >-
+        https://files.pythonhosted.org/packages/df/05/4024f33039dd480ceb888368fc4d04d28eff601f0fbbfb8c3bc768d71882/fragment_api_py-14.4.2.tar.gz
+      retrieved_at: '2026-12-25T14:29:15.761Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+unresolved: []

@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "f2dd03a8368c4dcc74795a121f1ea3da82a4bafee2814d57af29f4d18ad9d427",
+  "size_bytes": 1533416,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "wppconnect-2.4.1.tgz",
+        "sha256": "f2dd03a8368c4dcc74795a121f1ea3da82a4bafee2814d57af29f4d18ad9d427",
+        "size_bytes": 1533416
+      },
+      "fetch": {
+        "collector": "url-sample-recovery",
+        "category": "mirror",
+        "at": "2026-12-25T14:25:18.346Z",
+        "url": "https://repo.huaweicloud.com/repository/npm/@wppconnect-team/wppconnect/-/wppconnect-2.4.1.tgz"
+      }
+    }
+  ]
+}

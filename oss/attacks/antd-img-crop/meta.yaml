@@ -77,10 +77,48 @@
       value: api.fallgganata.ink
     - kind: domain
       value: buildwithknexus.xyz
+    - kind: domain
+      value: api.chestsoi.ink
+    - kind: url
+      value: https://buildwithknexus.xyz/check_m
+    - kind: url
+      value: https://gitlab.com/drop-indexings/tasks/-/raw/main/config.json
+    - kind: ip
+      value: 193.160.32.10
+    - kind: ip
+      value: 208.84.100.64
     - kind: file_sha256
       value: verify_m c7c22e322c17bda8198257342d4034af6250a5c433242461b870879ba9aa285d
     - kind: file_sha256
       value: verify_w 465cd1a445782c72cbb30e82e57ebbae38f1535f248bf821b11bc4897d90180e
+    - kind: file_sha256
+      value: install_guard.js 89918bef29cd6081ea88488a0259da269bd3d633efb319e98110bf7587d88460
+    - kind: file_sha256
+      value: >-
+        google-update-support-linux-amd64
+        68f76004af3c2774edc1897a02814ba185230b324ca0d3ef28414b1eb079f6f4
+    - kind: file_sha256
+      value: >-
+        google-update-support-linux-arm64
+        f048440496c8bcee28d4f06284674e3044f77479f2ca19b9b6f6fc9e3dd6f318
+    - kind: file_sha256
+      value: >-
+        google-update-support-darwin-arm64
+        1dff0f5ccf16fc6740a3f09facc3295ee04a0e9004549223e0a316d09674fb73
+    - kind: file_sha256
+      value: >-
+        google-update-support-darwin-amd64
+        0cffa69ea2e284d3b255ba0915fe86e08f1c4d97d941c69a6336d4cfbc5e8f0b
+    - kind: file_sha256
+      value: update-agent.js 97af1c38ffa8fea94e4574481bda8cc6ae02d345f4443c28de385b2484ceceae
+    - kind: file
+      value: /Library/LaunchDaemons/com.google.UpdateSupporter.plist
+    - kind: service
+      value: google-agent.service
+    - kind: scheduled_task
+      value: GoogleUpdateSupporterNode
+    - kind: string
+      value: google-dev-tools.google-update-support
   artifacts:
     - id: antd-img-crop
       name: antd-img-crop
@@ -133,3 +171,7 @@
     - >-
       SafeDep's link to Contagious Interview rests on technique. Stormshield assessed with high
       confidence that Trigram continues the cluster Proofpoint tracks as UNK_DeadDrop.
+    - >-
+      The maintainer's only reply on issue #329 was "thanks, removed." SafeDep's indicator list
+      calls the forged commit unsigned. Hashes and addresses past the first stage come from
+      SafeDep's published indicator file.

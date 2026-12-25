@@ -1,0 +1,529 @@
+- id: itsa-utils
+  title: Hijacked itsa npm packages carried an early PolinRider loader
+  synopsis: >-
+    Someone with a maintainer's npm publishing rights released nine itsa package versions in 90
+    minutes on May 4, 2025. Each hid a loader for a remote access trojan and credential stealer
+    that OpenSourceMalware later tied to PolinRider.
+  story: |
+    A burst of npm releases on a Sunday evening in May 2025 turned nine long-quiet JavaScript
+    packages into carriers for a remote access trojan and a credential stealer, and nobody reported
+    it for almost eighteen months. OpenSourceMalware disclosed the incident on October 30, 2026,
+    after recognizing the hidden code as an early form of PolinRider, a campaign it attributes to
+    North Korean operators and whose earliest documented victims had dated from January 2026. Its
+    researchers, credited by Corgea as Paul McCarty and Jenn Gile, concluded that someone holding
+    the maintainer's publishing rights had shipped the payload eight months before that.
+
+    The packages belong to the itsa family published under the npm account itsasbreuk, which holds
+    59 packages: small utility libraries such as itsa-utils and itsa-jsext, a set of React
+    interface components, and a command-line tool. The nine affected packages were first published
+    between November 2015 and August 2016, and eight of them had not seen a release since 2018 or
+    2019.
+    Their audience was modest; npm's download API counted about 1,100 downloads of itsa-utils in
+    April 2025. Registry timestamps show itsa-utils 1.4.2 appearing at 20:15 UTC on May 4, 2025,
+    followed by itsa-jsext 2.0.3 and itsa-react-docviewer 16.1.2 within eleven minutes and, after a
+    56-minute pause, six more versions between 21:22 and 21:45. Anyone who installed the newest
+    release of those packages received the new code through the ordinary registry path.
+
+    The releases carried no install hook, according to OpenSourceMalware's analysis of itsa-utils
+    1.4.2 and the registry metadata of the versions still published. In the two utility libraries
+    one long line of obfuscated JavaScript was appended to index.js, pushed off screen by hundreds
+    of whitespace characters, so it ran whenever an application imported the package. In the React
+    components the same line sat at the end of webpack.config.js. The researchers found no matching
+    commit in the maintainer's GitHub repositories, and the surviving releases were published with
+    npm 10.9.2 on Node 22.14.0 while the maintainer's releases over the following year used npm
+    5.5.1 on Node 8.9.1, which pointed to a publish from an unfamiliar environment instead of a
+    poisoned repository. The line set a marker, global['_V']='5-itsa', read a BNB Smart Chain
+    transaction through a public explorer, decrypted a downloader the researchers identified as
+    JADESNOW, and used it to pull further stages from Ethereum transactions. The first on-chain
+    stages had been written on February 7, 2025. One decryption key and the server at 154.91.0.103
+    matched what OpenSourceMalware had already documented for PolinRider. The final stages were a
+    Socket.IO remote shell and a Python stealer aimed at browser passwords and cookies, more than 80
+    browser extensions for cryptocurrency wallets, Git and GitHub CLI credentials, and password
+    manager data.
+
+    The maintainer published seven clean replacement versions the next morning, between 10:07 and
+    11:18 UTC, but the infected versions stayed installable for anyone who pinned them.
+    OpenSourceMalware recovered four tarballs, found the payload line byte-identical in each, and
+    counted the other five as infected because of their timing. A review for this record supports
+    that inference. Copies of itsa-react-maskedinput and itsa-react-input retained by a registry
+    mirror carry the same marker line in webpack.config.js, and file indexes kept by jsDelivr show
+    each of the other three gaining 5,993 bytes in a single file, the same growth as two
+    confirmed releases. GitHub issued malware advisories for
+    five versions in October and November 2026 as they vanished from the registry, while
+    itsa-react-docviewer 16.1.2 and itsa-react-button 16.0.11 were still being served on December
+    25, 2026. The trouble also returned in another form. In four windows between January and July
+    2026, force-pushes from the owner's own GitHub account added newer payload variants to
+    webpack.config.js in four of the maintainer's repositories, each reverted within 16 days and
+    none published to npm, which led OpenSourceMalware to suspect that the maintainer's machine had
+    stayed infected. No statement from the maintainer was found, how the npm access was obtained is
+    not known, and no source identifies a victim.
+  pull_quote:
+    text: >-
+      The maintainer published seven clean replacement versions the next morning, between 10:07 and
+      11:18 UTC, but the infected versions stayed installable for anyone who pinned them.
+    caption: Clean releases did not retire infected ones
+    after: 4
+  start_date: '2025-05-04'
+  end_date: '2025-05-05'
+  target:
+    name: itsasbreuk
+    kind: maintainer
+    website: https://www.npmjs.com/~itsasbreuk
+    repo: https://github.com/ItsAsbreuk
+  actor:
+    name: DPRK
+    kind: state
+    country: North Korea
+  language: JavaScript
+  method:
+    cause: compromised_account_credentials
+    phase: distribution
+    motive: credential_theft
+    transitive: false
+  impact:
+    types:
+      - credential_theft
+      - remote_access
+      - data_exfiltration
+  indicators:
+    - kind: marker
+      value: "global['_V']='5-itsa'"
+    - kind: marker
+      value: "global['r']=require"
+    - kind: marker
+      value: "global.i='5-55'"
+    - kind: marker
+      value: "global.o='5-1-55'"
+    - kind: malware_family
+      value: JADESNOW
+    - kind: malware_family
+      value: INVISIBLEFERRET
+    - kind: wallet
+      value: '0x9BC1355344B54DEDf3E44296916eD15653844509'
+    - kind: blockchain_address
+      value: '0x8eac3198dd72f3e07108c4c7cff43108ad48a71c'
+    - kind: blockchain_transaction
+      value: '0x5c77567fcf00c317b8156df8e00838105f16fdd4fbbc6cd83d624225397d8856'
+    - kind: blockchain_transaction
+      value: '0xc2da361c40279a4f2f84448791377652f2bf41f06d18f19941a96c720228cd0f'
+    - kind: blockchain_transaction
+      value: '0x86d1a21fd151e344ccc0778fd018c281db9d40b6ccd4bdd3588cb40fade1a33a'
+    - kind: blockchain_transaction
+      value: '0xf9d432745ea15dbc00ff319417af3763f72fcf8a4debedbfceeef4246847ce41'
+    - kind: key
+      value: '$v$5;kmc$ldm*5SA'
+    - kind: key
+      value: 'ThZG+0jfXE6VAGOJ'
+    - kind: key
+      value: 'hk7#cH%v806Q/GH!'
+    - kind: key
+      value: '9KyASt+7D0mjPHFY'
+    - kind: ip
+      value: 154.91.0.103
+    - kind: ip
+      value: 85.239.62.36
+    - kind: ip
+      value: 85.239.60.213
+    - kind: url
+      value: http://154.91.0.103:27017/verify-human/5-itsa
+    - kind: url
+      value: http://154.91.0.103:27017/d/python.zip
+    - kind: url
+      value: http://154.91.0.103:27017/d/python.7z
+    - kind: url
+      value: http://154.91.0.103:27017/d/7zr.exe
+    - kind: url
+      value: http://154.91.0.103:27017/d/pyenv.zip
+    - kind: url
+      value: http://85.239.62.36:27017/u/f
+    - kind: url
+      value: http://85.239.60.213:27017/u/f
+    - kind: observable
+      value: Socket.IO remote access channel at 85.239.62.36:3306
+    - kind: account
+      value: Telegram bot @file_1018_bot, bot ID 7870147428, chat ID -4697384025
+    - kind: path
+      value: /tmp/.npm
+    - kind: path
+      value: /tmp/tmp7A863DD6.tmp
+    - kind: file_sha256
+      value: variant-A-payload-line e929abd9511ed0603c8efc44f1a0670699dbca33760585de3f8fdbd14681b1b6
+    - kind: file_sha256
+      value: JADESNOW-stage 4b766d33afb2552178939fff99bc2a01773d2aa69a000e27df4e8fdb185470e6
+    - kind: file_sha256
+      value: bootstrapper-stage f30ddf3727e3be98962d6c9f24a93a43c42c32e28b930c80c703b38697a97248
+    - kind: file_sha256
+      value: nodejs-rat-stage 4d28e46ae8181a665cdc6814ced72348720281b35275c95fd44fabadf7993aa8
+    - kind: file_sha256
+      value: python-stealer-wrapped efbe59e9bf34b9dae8a7d809dafd77751db5b45431417436675485d1d01bcf19
+    - kind: file_sha256
+      value: python-stealer-unpacked c7c221ae9920b9b2e8f248b1aba4d801d91e5da934d5af77afa63f9bfc22fe54
+  artifacts:
+    - id: itsa-utils
+      name: itsa-utils
+      package: itsa-utils
+      ecosystem: npm
+      kind: source_archive
+      repo: https://github.com/ItsAsbreuk/itsa-utils
+      start_date: '2025-05-04'
+      end_date: '2026-10-28'
+      versions:
+        - 1.4.2
+      fixed_versions:
+        - 1.4.3
+      locations:
+        - uri: https://registry.npmjs.org/itsa-utils/-/itsa-utils-1.4.2.tgz
+          role: distribution
+      hashes:
+        - sha256:c9dab995cf61a066db149c8d5d4ce171fb9d20d246994a1fa4f27a5885088bbb
+        - sha1:df52fac796642828826eb977f5890aa881fe5cab
+        - sha512:e8c012e81394d3df0e7e7d9341bf50f7e0235997ec7591e00dcda7f34aa0ba28ff1009576e5541075a6f5a8533046aaf1a4f8a1a50964811a5a7daacb8266a5e
+      indicators:
+        - kind: file_sha256
+          value: index.js 8ef2c6fc0347853469bd19203c4aa37f17192cc6faec21c8c4be0b1cdbf00104
+        - kind: advisory
+          value: GHSA-x788-rmcm-4x49
+        - kind: advisory
+          value: MAL-2026-18363
+      notes:
+        - Published 2025-05-04 at 20:15:08 UTC. Payload read by OpenSourceMalware at index.js line 12.
+        - >-
+          SHA-256 is OpenSourceMalware's tarball digest; SHA-1 and SHA-512 are the registry checksums
+          kept in OSSF MAL-2026-18363. Version left the registry on 2026-10-28.
+    - id: itsa-jsext
+      name: itsa-jsext
+      package: itsa-jsext
+      ecosystem: npm
+      kind: source_archive
+      repo: https://github.com/ItsAsbreuk/itsa-jsext
+      start_date: '2025-05-04'
+      end_date: '2026-11-27'
+      versions:
+        - 2.0.3
+      fixed_versions:
+        - 2.0.4
+      locations:
+        - uri: https://registry.npmjs.org/itsa-jsext/-/itsa-jsext-2.0.3.tgz
+          role: distribution
+      hashes:
+        - sha256:9a55dc9cc568d1b0864c76fcd7acbacba63d05459c6044b5fc0a8c35955df078
+        - sha1:d58a540cf9b95861e04f4fc77c14f241b77da696
+        - sha512:8a6f7ea06ff7603c766cd0ef4d9dca51f4f954c25066d3e0df14ce599d64f86e96ca81e96b443261ed50dcd5dc17e77971e8bc805b524ee24bd34a5c05d76741
+      indicators:
+        - kind: file_sha256
+          value: index.js 8eede6e92a37119937351ca956bdba123b486aa07c090d21adc1361075167bf7
+        - kind: advisory
+          value: GHSA-ghxr-rx67-45jh
+        - kind: advisory
+          value: MAL-2026-20734
+      notes:
+        - Published 2025-05-04 at 20:19:36 UTC. Payload read by OpenSourceMalware at index.js line 11.
+        - >-
+          SHA-256 is OpenSourceMalware's tarball digest; SHA-1 and SHA-512 are the registry checksums
+          kept in OSSF MAL-2026-20734. Version left the registry on 2026-11-27.
+    - id: itsa-react-docviewer
+      name: itsa-react-docviewer
+      package: itsa-react-docviewer
+      ecosystem: npm
+      kind: source_archive
+      repo: https://github.com/ItsAsbreuk/itsa-react-docviewer
+      start_date: '2025-05-04'
+      versions:
+        - 16.1.2
+      fixed_versions:
+        - 16.1.3
+      locations:
+        - uri: https://registry.npmjs.org/itsa-react-docviewer/-/itsa-react-docviewer-16.1.2.tgz
+          role: distribution
+      hashes:
+        - sha256:cf658925d5ec72e696432b20b8d3e384fe3eca871f087833b58a12a751ab18d1
+        - sha1:285a4defa1630b9bd9801b978dff0cd9cb78fc6d
+        - sha512:252f42c3af22dd0418ccd7681de90b431ebacfa9a22a847731e087837149338a8ab06dc0a1db7b206e89a0180e011ed56f222a9e2eb3d1855ae35421265c6815
+      indicators:
+        - kind: file_sha256
+          value: webpack.config.js 8c934e6fd9f689d60233bbec4370896778f6b286e9d00df7e94afd6dc9f44cc4
+      notes:
+        - >-
+          Published 2025-05-04 at 20:26:09 UTC. Payload read by OpenSourceMalware at webpack.config.js
+          line 23. Still served by the registry on 2026-12-25, with no advisory found.
+        - SHA-256 is OpenSourceMalware's tarball digest; SHA-1 and SHA-512 are from registry metadata.
+    - id: itsa-cli
+      name: itsa-cli
+      package: itsa-cli
+      ecosystem: npm
+      kind: source_archive
+      repo: https://github.com/itsa-server/itsa-cli
+      start_date: '2025-05-04'
+      end_date: '2025-05-05'
+      versions:
+        - 16.5.3
+      locations:
+        - uri: https://registry.npmjs.org/itsa-cli/-/itsa-cli-16.5.3.tgz
+          role: distribution
+      indicators:
+        - kind: file_sha256
+          value: bin/itsa.js 427f21535e54cee76dd6470272071bdf8b78b14ef8935b6f55633eb01530f34b
+      notes:
+        - >-
+          Published 2025-05-04 at 21:22:01 UTC. Not read by OpenSourceMalware. No replacement was
+          published; the registry record last changed on 2025-05-05 and latest is 16.5.2.
+        - >-
+          jsDelivr's file index shows bin/itsa.js growing from 549 bytes in 16.5.2 to 6,542 in
+          16.5.3, the only code file that changed. The file content was not inspected.
+    - id: itsa-react-button
+      name: itsa-react-button
+      package: itsa-react-button
+      ecosystem: npm
+      kind: source_archive
+      repo: https://github.com/ItsAsbreuk/itsa-react-button
+      start_date: '2025-05-04'
+      versions:
+        - 16.0.11
+      fixed_versions:
+        - 16.0.12
+      locations:
+        - uri: https://registry.npmjs.org/itsa-react-button/-/itsa-react-button-16.0.11.tgz
+          role: distribution
+      hashes:
+        - sha256:e86a5bacd23e63f19f2cf74d6d5b13d8e8759d39e2310aa4e8e8868a63dfbd91
+        - sha1:fd22da59f3fbf7b522d60fd627bbd0b315ea18a1
+        - sha512:b0014867a8ea7beb59858a9ba733a74f2edf76d3f7ac420bfa153b68ae7acb39fc5d7b804921a3e0762c84c068f62c4d17e07b786c9b16a23f033336ed6a9d40
+      indicators:
+        - kind: file_sha256
+          value: webpack.config.js 489df9fa032455af30066af90404285cab7191823ef6770c691b9ef8bb84c16f
+      notes:
+        - >-
+          Published 2025-05-04 at 21:25:35 UTC. Payload read by OpenSourceMalware at webpack.config.js
+          line 26. Still served by the registry on 2026-12-25, with no advisory found.
+        - SHA-256 is OpenSourceMalware's tarball digest; SHA-1 and SHA-512 are from registry metadata.
+    - id: itsa-react-maskedinput
+      name: itsa-react-maskedinput
+      package: itsa-react-maskedinput
+      ecosystem: npm
+      kind: source_archive
+      repo: https://github.com/ItsAsbreuk/itsa-react-maskedinput
+      start_date: '2025-05-04'
+      end_date: '2026-10-16'
+      versions:
+        - 16.1.2
+      fixed_versions:
+        - 16.1.3
+      locations:
+        - uri: https://registry.npmjs.org/itsa-react-maskedinput/-/itsa-react-maskedinput-16.1.2.tgz
+          role: distribution
+      hashes:
+        - sha256:2db2ea9cceadec9ca3b0ae42e2bca5faffa9fe3c39af9982f3da42c2ca90e5d1
+        - sha1:76761063984155c3721998934dea018c29f2ba9d
+      indicators:
+        - kind: file_sha256
+          value: webpack.config.js 8729319704a3cd2c2603ba5e625f004e1c5147e0254ab0b03a56160efc79c389
+        - kind: advisory
+          value: GHSA-hhr5-rjw6-9hr5
+        - kind: advisory
+          value: MAL-2026-17911
+      notes:
+        - >-
+          Published 2025-05-04 at 21:28:00 UTC. Not read by OpenSourceMalware. Version left the
+          registry on 2026-10-16, when GitHub published its malware advisory.
+        - >-
+          jsDelivr's file index shows webpack.config.js growing from 896 to 6,889 bytes against
+          16.1.1, the only code file that changed. The file content was not inspected.
+    - id: itsa-react-checkbox
+      name: itsa-react-checkbox
+      package: itsa-react-checkbox
+      ecosystem: npm
+      kind: source_archive
+      repo: https://github.com/ItsAsbreuk/itsa-react-checkbox
+      start_date: '2025-05-04'
+      end_date: '2026-10-28'
+      versions:
+        - 16.0.5
+      fixed_versions:
+        - 16.0.6
+      locations:
+        - uri: https://registry.npmjs.org/itsa-react-checkbox/-/itsa-react-checkbox-16.0.5.tgz
+          role: distribution
+      indicators:
+        - kind: file_sha256
+          value: webpack.config.js 8c934e6fd9f689d60233bbec4370896778f6b286e9d00df7e94afd6dc9f44cc4
+        - kind: advisory
+          value: GHSA-46r9-rx5f-hqqf
+        - kind: advisory
+          value: MAL-2026-18360
+      notes:
+        - >-
+          Published 2025-05-04 at 21:30:56 UTC. Not read by OpenSourceMalware. Version left the
+          registry on 2026-10-28, when GitHub published its malware advisory.
+        - >-
+          jsDelivr's file index gives webpack.config.js the same SHA-256 as the infected
+          itsa-react-docviewer 16.1.2 file that OpenSourceMalware published.
+    - id: itsa-react-focuscontainer
+      name: itsa-react-focuscontainer
+      package: itsa-react-focuscontainer
+      ecosystem: npm
+      kind: source_archive
+      repo: https://github.com/ItsAsbreuk/itsa-react-focuscontainer
+      start_date: '2025-05-04'
+      end_date: '2026-10-16'
+      versions:
+        - 16.0.10
+      fixed_versions:
+        - 16.0.11
+      locations:
+        - uri: https://registry.npmjs.org/itsa-react-focuscontainer/-/itsa-react-focuscontainer-16.0.10.tgz
+          role: distribution
+      indicators:
+        - kind: file_sha256
+          value: webpack.config.js 8729319704a3cd2c2603ba5e625f004e1c5147e0254ab0b03a56160efc79c389
+        - kind: advisory
+          value: GHSA-8c34-p746-v5rq
+        - kind: advisory
+          value: MAL-2026-17910
+      notes:
+        - >-
+          Published 2025-05-04 at 21:44:15 UTC. Not read by OpenSourceMalware. Version left the
+          registry on 2026-10-16, when GitHub published its malware advisory.
+        - >-
+          jsDelivr's file index shows webpack.config.js growing from 896 to 6,889 bytes against
+          16.0.9, the only code file that changed. The file content was not inspected.
+    - id: itsa-react-input
+      name: itsa-react-input
+      package: itsa-react-input
+      ecosystem: npm
+      kind: source_archive
+      repo: https://github.com/ItsAsbreuk/itsa-react-input
+      start_date: '2025-05-04'
+      end_date: '2025-06-11'
+      versions:
+        - 16.1.2
+      locations:
+        - uri: https://registry.npmjs.org/itsa-react-input/-/itsa-react-input-16.1.2.tgz
+          role: distribution
+      hashes:
+        - sha256:076487d5a862aa8512cfa5359795ff177ac0f180603fcd120cae10c9b5542e40
+        - sha1:5f8603ca62bd601ade084816be148e5e4b3499d7
+      indicators:
+        - kind: file_sha256
+          value: webpack.config.js 8729319704a3cd2c2603ba5e625f004e1c5147e0254ab0b03a56160efc79c389
+      notes:
+        - >-
+          Published 2025-05-04 at 21:45:41 UTC. Not read by OpenSourceMalware. No replacement was
+          published; the registry record last changed on 2025-06-11 and latest is 16.1.1.
+        - >-
+          jsDelivr's file index shows webpack.config.js growing from 896 to 6,889 bytes against
+          16.1.1, the only code file that changed. The file content was not inspected.
+    - id: itsa-react-table-repo
+      name: itsa-react-table git repository
+      ecosystem: github
+      kind: revision_control_system
+      repo: https://github.com/ItsAsbreuk/itsa-react-table
+      start_date: '2026-01-22'
+      end_date: '2026-07-11'
+      commits:
+        - 77689157262a14633fb510648c757696200b67b3
+        - c0e09f7880c24ce68b86433eb509497692a2fa7b
+        - 3cb381ef60ee16f0fe21a252e78ef1086e03a0d9
+      locations:
+        - uri: https://github.com/ItsAsbreuk/itsa-react-table
+          role: distribution
+        - uri: https://codeload.github.com/ItsAsbreuk/itsa-react-table/tar.gz/77689157262a14633fb510648c757696200b67b3
+          role: distribution
+        - uri: https://codeload.github.com/ItsAsbreuk/itsa-react-table/tar.gz/c0e09f7880c24ce68b86433eb509497692a2fa7b
+          role: distribution
+        - uri: https://codeload.github.com/ItsAsbreuk/itsa-react-table/tar.gz/3cb381ef60ee16f0fe21a252e78ef1086e03a0d9
+          role: distribution
+      notes:
+        - >-
+          Force-pushed webpack.config.js infections on 2026-01-22 and 2026-03-23 (variant B) and
+          2026-07-09 (variant C), each later restored. No npm release carried them.
+    - id: itsa-react-select-repo
+      name: itsa-react-select git repository
+      ecosystem: github
+      kind: revision_control_system
+      repo: https://github.com/ItsAsbreuk/itsa-react-select
+      start_date: '2026-03-23'
+      end_date: '2026-07-11'
+      commits:
+        - 7af052f59725e56ba0adcb12cb46cb7160bffc68
+        - 2336c5eae6063bc94a5bb73fa9afa793ef409026
+        - 0e62fc4619fe7c4be9a9e4054eb91892732badf6
+      locations:
+        - uri: https://github.com/ItsAsbreuk/itsa-react-select
+          role: distribution
+        - uri: https://codeload.github.com/ItsAsbreuk/itsa-react-select/tar.gz/7af052f59725e56ba0adcb12cb46cb7160bffc68
+          role: distribution
+        - uri: https://codeload.github.com/ItsAsbreuk/itsa-react-select/tar.gz/2336c5eae6063bc94a5bb73fa9afa793ef409026
+          role: distribution
+        - uri: https://codeload.github.com/ItsAsbreuk/itsa-react-select/tar.gz/0e62fc4619fe7c4be9a9e4054eb91892732badf6
+          role: distribution
+      notes:
+        - >-
+          Force-pushed webpack.config.js infections on 2026-03-23 (variant B), 2026-05-29 (variant
+          B2) and 2026-07-09 (variant C), each later restored. No npm release carried them.
+    - id: itsa-react-docviewer-repo
+      name: itsa-react-docviewer git repository
+      ecosystem: github
+      kind: revision_control_system
+      repo: https://github.com/ItsAsbreuk/itsa-react-docviewer
+      start_date: '2026-05-29'
+      end_date: '2026-07-11'
+      commits:
+        - 3b2c847807836a032752f17841073f7a0ac7a122
+        - e7ce8bbbd9e63ac811800511c621e769d38656ef
+      locations:
+        - uri: https://github.com/ItsAsbreuk/itsa-react-docviewer
+          role: distribution
+        - uri: https://codeload.github.com/ItsAsbreuk/itsa-react-docviewer/tar.gz/3b2c847807836a032752f17841073f7a0ac7a122
+          role: distribution
+        - uri: https://codeload.github.com/ItsAsbreuk/itsa-react-docviewer/tar.gz/e7ce8bbbd9e63ac811800511c621e769d38656ef
+          role: distribution
+      notes:
+        - >-
+          Force-pushed webpack.config.js infections on 2026-05-29 (variant B2) and 2026-07-09
+          (variant C), each later restored. No npm release carried them.
+    - id: itsa-react-fileuploadarea-repo
+      name: itsa-react-fileuploadarea git repository
+      ecosystem: github
+      kind: revision_control_system
+      repo: https://github.com/ItsAsbreuk/itsa-react-fileuploadarea
+      start_date: '2026-05-29'
+      end_date: '2026-07-11'
+      commits:
+        - 061cefdf1d1bde1c71b84a34c4c7bdc6d6657dea
+        - a64d14ce5c65310a69de56f58826ccce50d4b194
+      locations:
+        - uri: https://github.com/ItsAsbreuk/itsa-react-fileuploadarea
+          role: distribution
+        - uri: https://codeload.github.com/ItsAsbreuk/itsa-react-fileuploadarea/tar.gz/061cefdf1d1bde1c71b84a34c4c7bdc6d6657dea
+          role: distribution
+        - uri: https://codeload.github.com/ItsAsbreuk/itsa-react-fileuploadarea/tar.gz/a64d14ce5c65310a69de56f58826ccce50d4b194
+          role: distribution
+      notes:
+        - >-
+          Force-pushed webpack.config.js infections on 2026-05-29 (variant B2) and 2026-07-09
+          (variant C), each later restored. No npm release carried them.
+  references:
+    - url: https://opensourcemalware.com/blog/polinrider-malware-found-in-2025-npm-packages
+      title: Earliest Known PolinRider Malware Found in 2025 npm Packages
+    - url: https://github.com/advisories/GHSA-x788-rmcm-4x49
+      title: Malware in itsa-utils · GHSA-x788-rmcm-4x49 · GitHub Advisory Database
+    - url: https://raw.githubusercontent.com/ossf/malicious-packages/main/osv/malicious/npm/itsa-utils/MAL-2026-18363.json
+      title: OSSF MAL-2026-18363 Malicious code in itsa-utils (npm)
+    - url: https://corgea.com/research/polinrider-npm-packagist-go-chrome-july-2026
+      title: PolinRider expands from npm into Go, Packagist, and Chrome extension supply-chain poisoning
+    - url: https://registry.npmjs.org/itsa-utils
+      title: itsa-utils npm registry metadata with publish times
+  notes:
+    - >-
+      Disclosed 2026-10-30. The top-level dates cover the May 2025 publish burst and next-day clean
+      releases; artifact end dates are when each version left the registry, by its last-modified time.
+    - >-
+      OpenSourceMalware read four tarballs. This record's review read two more from a mirror
+      (maskedinput, input); both hold the 5-itsa marker. cli, checkbox and focuscontainer rest on
+      publish timing and jsDelivr file hashes.
+    - >-
+      OpenSourceMalware calls the 2025 sample a PolinRider building block. It shares an XOR key,
+      server and paths with the campaign but lacks the force-push spread seen in the 2026 commits.
+    - >-
+      method.phase describes the 2025 npm publishes. The four GitHub artifacts are later source-only
+      infections from the owner's account, in windows of 19 hours to 16 days, with no npm release.

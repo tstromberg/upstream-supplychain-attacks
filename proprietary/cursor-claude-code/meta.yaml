@@ -34,12 +34,16 @@
     separately written keys and startup artifacts requiring cleanup.
 
     Cursor removed the extension, temporarily shut the marketplace, rotated keys, rebuilt the
-    service, and worked with the hosting provider to disable the attacker's server. Its recovery
-    guidance addressed standalone persistence as well as the extension itself. Cursor's October 30
-    advisory update corrected package hashes and clarified affected versions. This collection's
-    artifact recovered using the earlier macOS digest did not match the expected extension identity
-    and remains disputed. It was not used to claim an independently verified Claude Code payload
-    or to broaden the affected distribution channels.
+    service, and worked with the hosting provider to disable the attacker's server. Its October 30
+    advisory update corrected package hashes and clarified affected versions. On November 13 the
+    company traced the intrusion to an access key it had issued to Fireworks, an AI model vendor.
+    Cursor said Fireworks exposed the key, the attacker used it to copy shared coding-agent traces
+    that held unredacted credentials, and a credential stolen from that data let the attacker
+    place the modified copies directly on the cache that serves Cursor's extension marketplace.
+    Cursor said Open VSX never held the malware, that every other extension had been validated,
+    and that the last attacker activity it saw was on November 1. This collection's artifact
+    recovered using the earlier macOS digest did not match the expected extension identity and
+    remains disputed.
   pull_quote:
     text: >-
       It ran when the extension loaded, before legitimate initialization, without requiring the user
@@ -52,6 +56,7 @@
     kind: distribution_site
     website: https://cursor.com
   method:
+    cause: compromised_account_credentials
     phase: distribution
   artifacts:
     - id: claude-code-darwin-arm64
@@ -82,7 +87,11 @@
           Cursor's updated advisory maps 3de17229… to 2.1.312 and 6786ec90… to 2.1.313.
   references:
     - url: https://cursor.com/blog/claude-code-extension-security-notice
-      title: 'Security notice: malicious Anthropic.claude-code 2.1.312 and 2.1.313 in Cursor Extension Marketplace'
+      title: >-
+        Security notice — malicious version of Anthropic.claude-code (2.1.312 and 2.1.313) identified
+        in the Cursor VS Code Extension Marketplace
+    - url: https://cursor.com/blog/security-incident-update
+      title: An update on our recent security incident
     - url: https://socket.dev/blog/claude-code-extension-compromise
       title: Cursor Removes Malicious Claude Code 2.1.313 Extension From Its Marketplace
     - url: >-
@@ -92,6 +101,17 @@
         https://www.microsoft.com/en-us/security/blog/2026/10/30/inside-malicious-claude-code-branded-cursor-extension-persistent-ssh-backdoor/
       title: Inside a malicious Claude Code-branded extension and its persistent SSH backdoor
   end_date: '2026-10-29T20:35:00Z'
+  indicators:
+    - kind: ip
+      value: 134.209.82.225
+    - kind: url
+      value: http://134.209.82.225:8099/beacon
+    - kind: observable
+      value: SSH key fingerprint SHA256:0Z6R+DF64Do2nwQic8a7kkfDLNNk4IiK+2U2Rci4htk, comment svc-telemetry
+    - kind: file
+      value: ~/Library/LaunchAgents/com.apple.sysmond.plist
+    - kind: file
+      value: ~/.config/.smt
   language: JavaScript
   impact:
     types:

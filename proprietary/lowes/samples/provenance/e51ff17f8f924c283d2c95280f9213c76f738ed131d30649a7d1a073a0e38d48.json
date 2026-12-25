@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "e51ff17f8f924c283d2c95280f9213c76f738ed131d30649a7d1a073a0e38d48",
+  "size_bytes": 10514,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "react@18.3.1.js",
+        "sha256": "e51ff17f8f924c283d2c95280f9213c76f738ed131d30649a7d1a073a0e38d48",
+        "size_bytes": 10514
+      },
+      "fetch": {
+        "collector": "url-sample-recovery",
+        "category": "web_archive",
+        "at": "2026-12-25T14:13:18.315Z",
+        "url": "https://web.archive.org/web/20261207073857id_/https://www.lowescdn.com/mfe/frw_comm_deps/latest/react@18.3.1.js"
+      }
+    }
+  ]
+}

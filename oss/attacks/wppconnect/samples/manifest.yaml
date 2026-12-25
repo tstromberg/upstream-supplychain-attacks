@@ -216,4 +216,51 @@ samples:
       - >-
         The commit's own diff against its parent, as GitHub renders it for
         bdddf54ca86019c853ba68c2eeca45c2ac8128d6.
+  - artifact_id: wppconnect
+    phase: during
+    classification: malicious
+    coordinate: pkg:npm/%40wppconnect-team/wppconnect@2.4.1
+    version: 2.4.1
+    filename: wppconnect-2.4.1.tgz
+    path: wppconnect/during/wppconnect-2.4.1.tgz
+    sha256: f2dd03a8368c4dcc74795a121f1ea3da82a4bafee2814d57af29f4d18ad9d427
+    size: 1533416
+    source:
+      url: >-
+        https://repo.huaweicloud.com/repository/npm/@wppconnect-team/wppconnect/-/wppconnect-2.4.1.tgz
+      retrieved_at: '2026-12-25T14:25:18.346Z'
+      kind: mirror
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    notes:
+      - Removed from npm; retained by the Huawei Cloud npm mirror.
+  - artifact_id: wppconnect-server
+    phase: during
+    classification: malicious
+    coordinate: pkg:npm/%40wppconnect/server@2.10.82
+    version: 2.10.82
+    filename: server-2.10.82.tgz
+    path: wppconnect-server/during/server-2.10.82.tgz
+    sha256: cefc9ea30124812d8c417b216e26f4c880a1726dd5466584f2fe32500323986f
+    size: 795093
+    source:
+      url: https://repo.huaweicloud.com/repository/npm/@wppconnect/server/-/server-2.10.82.tgz
+      retrieved_at: '2026-12-25T14:25:18.413Z'
+      kind: mirror
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    notes:
+      - Removed from npm; retained by the Huawei Cloud npm mirror.
 unresolved: []

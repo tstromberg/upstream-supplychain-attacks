@@ -37,6 +37,10 @@
     name: Visanduma
     kind: project_organization
     repo: https://github.com/visanduma/nova-two-factor
+  actor:
+    name: DPRK
+    kind: state
+    country: North Korea
   method:
     phase: source
     cause: compromised_account_credentials

@@ -29,13 +29,14 @@
     forked the repository. At 07:02 it opened pull request #4035 from a branch named probe-inject,
     and the request closed unmerged two minutes later. At 07:06 the account pushed commit 89eb3cd
     directly to master, adding 163 lines to the top of pymilvus/__init__.py. At 07:24:01 it created
-    the v3.0.6 release, and 23 seconds later the publishing workflow uploaded 3.0.6 to PyPI. A
-    revert commit followed at 07:25:43, which left the repository looking clean while PyPI kept
-    serving the release. The injected code was unobfuscated Python whose Chinese-language docstring
-    was titled "Supply chain injection: pymilvus package". On import it started a background thread
-    written to gather environment variables, the environment of process 1, shell history, AWS,
-    Azure, Kubernetes, Vault, and Git credentials, and configuration for tools such as Claude Code,
-    Codex, and Gemini CLI, then post them as gzipped JSON over plain HTTP to 131.162.125.176.
+    the v3.0.6 release, and 23 seconds later the publishing workflow uploaded 3.0.6 to PyPI. The
+    same account pushed a revert at 07:25:43, which left the repository looking clean while PyPI
+    kept serving the release. The injected code was unobfuscated Python whose Chinese-language
+    docstring was titled "Supply chain injection: pymilvus package". On import it started a
+    background thread written to gather environment variables, the environment of process 1, shell
+    history, AWS, Azure, Kubernetes, Vault, and Git credentials, and configuration for tools such
+    as Claude Code, Codex, and Gemini CLI, then post them as gzipped JSON over plain HTTP to
+    131.162.125.176.
 
     The firms agreed that the stealer failed but differed in how firmly they said so. SafeDep's
     Kunal Singh reproduced a ValueError: the list of directories to search mixed pairs with plain
@@ -52,8 +53,8 @@
     December 23. They had not said how the account was taken over.
   pull_quote:
     text: >-
-      A revert commit followed at 07:25:43, which left the repository looking clean while PyPI kept
-      serving the release.
+      The same account pushed a revert at 07:25:43, which left the repository looking clean while
+      PyPI kept serving the release.
     caption: The source was reverted, the package was not
     after: 3
   start_date: '2026-12-22'
@@ -73,6 +74,7 @@
       ecosystem: pypi
       kind: source_archive
       start_date: '2026-12-22T07:24:24Z'
+      end_date: '2026-12-22'
       versions:
         - 3.0.6
       fixed_versions:
@@ -110,6 +112,12 @@
       value: 'Supply chain injection: pymilvus package'
     - kind: account
       value: sre-ci-robot
+    - kind: string
+      value: sre-ci-robot/pymilvus:probe-inject
+    - kind: file_sha256
+      value: pymilvus-3.1.0rc122-py3-none-any.whl (TestPyPI) cb2b3a5202adb4697b5ec2b85310af81c3b7a9b9d92d815ec238005eefe99fc3
+    - kind: file_sha256
+      value: pymilvus-3.1.0rc122.tar.gz (TestPyPI) cf5bc9b43dd522ab3daa7034a44003d08ca86b3e5ac217dbd1afbe562c30f607
   references:
     - url: https://github.com/milvus-io/pymilvus/issues/4037
       title: >-
@@ -129,17 +137,18 @@
       - credential_theft
   notes:
     - >-
-      The same commit also produced pymilvus 3.1.0rc122 on TestPyPI at 07:07 UTC. It is not listed
-      as an artifact because TestPyPI is not the project's distribution channel for end users.
+      The same commit also produced pymilvus 3.1.0rc122 on TestPyPI at 07:07 UTC, which the
+      maintainers counted as a second compromised package. It is not an artifact here because
+      TestPyPI is not the end-user channel; its digests are indicators.
     - >-
       Removal time is approximate: SafeDep and Aikido give about 07:56 UTC, Upwind and StepSecurity
       07:50 to 07:59, and a maintainer confirmed removal at 08:02. Reported exposure ranges from 26
       to 35 minutes.
     - >-
-      No source reported confirmed data theft. Upwind and the maintainers counted 16 GitHub-hosted
-      CI jobs that imported the injected code. JFrog and StepSecurity published concurring analyses
-      of the failed exfiltration.
+      No source reported confirmed data theft, and SafeDep said download figures for 3.0.6 alone
+      were not available. Upwind and the maintainers counted 16 CI jobs that imported the code.
+      JFrog and StepSecurity published concurring analyses.
     - >-
-      How sre-ci-robot was taken over and who pushed the revert are not public. The maintainers
-      asked GitHub to restrict the malicious Git objects, so the commit location may stop
-      resolving.
+      How sre-ci-robot was taken over is not public. Upwind, SafeDep, and the maintainers attribute
+      the 07:25 revert to the same account; who was operating it is unknown. The maintainers asked
+      GitHub to restrict the malicious Git objects.

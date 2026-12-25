@@ -1,0 +1,153 @@
+- id: debugbear
+  title: DebugBear DNS hijack served a Polymarket wallet drainer
+  synopsis: >-
+    Attackers took over DebugBear's domain registrar account and served a wallet drainer in place
+    of the monitoring script Polymarket embedded. Polymarket counted 726 affected wallets and said
+    it was returning $3.9 million to traders.
+  story: |
+    On October 29, 2026, traders logged in to Polymarket's international site had positions sold
+    and funds moved out of their wallets by a script the prediction market loaded from DebugBear, a
+    website performance-monitoring vendor. DebugBear later said an unauthorised third party had
+    gained access to its domain registrar account and used that control to serve malicious code in
+    place of its monitoring script for approximately two hours. Polymarket said 726 wallets were
+    affected and that it was returning $3.9 million: about $2.7 million taken directly, plus about
+    $1.2 million for traders whose positions were taken or who lost money during the trading halt
+    that followed. In their public statements neither company named the other. The link was
+    established by Hudson Rock, which retrieved the script from DebugBear's CDN and found a
+    Polymarket production build whose change message recorded the removal of the "debugbear rum
+    script".
+
+    DebugBear sells real user monitoring, or RUM: a site owner embeds a script that measures how
+    fast pages load in each visitor's browser and reports the timings back to the company. Ohey
+    researcher Matt Kirkland described the arrangement: each customer embeds a per-project file
+    from cdn.debugbear.com, and Polymarket's was C7xcKKrjUnXK.js. Internet Archive copies of that
+    address from June 2025 through the morning of October 29 all held DebugBear's monitoring code,
+    configured to send data to data.debugbear.com. A script included this way runs with the full
+    privileges of the page around it, and on Polymarket that page also holds the trading client
+    and wallet signer of a logged-in user. The browser decides which server answers for that
+    hostname through DNS, so whoever controls the domain's records controls what every embedding
+    site receives.
+
+    DebugBear said on October 30 that its DNS records had been compromised through its registrar
+    and that it was unable to receive email at its domain. It has not named the registrar or said
+    how the account was accessed. Kirkland's comparison of responses showed the swap from outside.
+    A clean copy of Polymarket's file archived at 12:06:55 UTC was 60,493 bytes served from Google
+    Cloud Storage. At 16:54:57 the Internet Archive recorded a Cloudflare 521 error for the same
+    address, meaning the origin was not answering. The file captured later was 15,187 bytes,
+    carried an nginx-format ETag, and contained no monitoring code, and data.debugbear.com answered
+    with an nginx error page. Hudson Rock and Ohey found that the replacement read three Polymarket
+    entries from the browser's local storage, walked the page's React component tree to find the
+    live order client and its signer, and then acted by login type. For email-login accounts it
+    placed sell orders at falling prices; for browser-wallet accounts it batched a transfer of
+    position tokens. Cash balances were swapped and sent through Polymarket's own relayer to a
+    Polygon address hard-coded as the default, and each step was reported to paths under
+    data.debugbear.com. Hudson Rock found no routine that sent passwords, seed phrases or private
+    keys; the script reused the authority of the open session. Ohey traced the first funds
+    reaching the recipient wallet at 17:10:23 UTC. Over the next 52 minutes it took in
+    28,636,284.45 POL and position tokens from 33 deposit wallets, all forwarded to four other
+    wallets by 18:38.
+
+    Polymarket's status page logged unauthorized wallet activity at 17:38 UTC. A production build
+    without the DebugBear script carried a timestamp of 17:59:20, and at 18:00:58 DebugBear told
+    RUM customers on X to remove its embed code. The drainer stayed reachable after that: Hudson
+    Rock downloaded identical copies from the CDN address at 18:12:06 and 18:13:04. Polymarket
+    paused trading and its relayer, cleared caches, reset all login sessions, referred the case to
+    law enforcement and announced at 19:00 that trading was back online. It said it would redeploy
+    third-party scripts with a stricter Content Security Policy, version pinning and sandboxing. By
+    20:37 Ohey found both DebugBear hostnames no longer resolving, and DebugBear's service stayed
+    down for five days. The company brought in outside incident responders, reset all user
+    sessions, API keys and access tokens as a precaution, moved to a different registrar and added
+    subresource integrity checks to its RUM script. It assessed the attack as targeted and
+    financially motivated against one customer and said it had seen no indication that its
+    internal systems were compromised. None of these sources identified who was responsible, and
+    none established whether other DebugBear customers were served anything malicious during the
+    window; Hudson Rock said its evidence did not demonstrate a wider compromise.
+  pull_quote:
+    text: >-
+      The browser decides which server answers for that hostname through DNS, so whoever controls
+      the domain's records controls what every embedding site receives.
+    caption: Control of DNS meant control of the script
+    after: 2
+  start_date: '2026-10-29T16:54:57Z'
+  end_date: '2026-10-29T18:13:04Z'
+  target:
+    name: DebugBear
+    kind: service
+    website: https://www.debugbear.com
+  language: JavaScript
+  method:
+    cause: compromised_infrastructure
+    phase: distribution
+    motive: cryptocurrency_theft
+  artifacts:
+    - id: rum-script
+      name: DebugBear RUM script
+      package: C7xcKKrjUnXK.js
+      ecosystem: hosted javascript
+      kind: javascript
+      start_date: '2026-10-29T16:54:57Z'
+      end_date: '2026-10-29T18:13:04Z'
+      locations:
+        - uri: https://cdn.debugbear.com/C7xcKKrjUnXK.js
+          role: distribution
+      hashes:
+        - sha256:0755e767504d8103f6c27b9e765a1026507a17c04513242adb503df7777879e5
+      indicators:
+        - kind: file_sha256
+          value: >-
+            clean C7xcKKrjUnXK.js archived 12:06:55 UTC
+            0525f046c83daa429e0f676d36650d51d9e283ba5cacfa56097c80bad586128b
+  indicators:
+    - kind: url
+      value: https://data.debugbear.com/metrics/init
+    - kind: url
+      value: https://data.debugbear.com/metrics/submit
+    - kind: url
+      value: https://data.debugbear.com/metrics/update
+    - kind: url
+      value: https://data.debugbear.com/metrics/handle
+    - kind: wallet
+      value: '0x3F99139F1C5854bb628c2e576Aaf638e99dFfc18'
+    - kind: wallet
+      value: '0x5a2764fbbe5d139ef0ed988ec5f95320ce730c0b'
+    - kind: wallet
+      value: '0xe4c4c39c1733e1c7c06b79f97ed442b68df41ec6'
+    - kind: wallet
+      value: '0x5392587814ce8c6af6789764f88e5e9ab0b9962c'
+    - kind: wallet
+      value: '0xc91ee0574a14446de200923729c349b9cae19b60'
+    - kind: string
+      value: 4c6b64a0-a7ef-4c0f-9c70-3a4e6f89065c
+  impact:
+    types:
+      - cryptocurrency_theft
+    users: 726
+  references:
+    - url: https://www.debugbear.com/docs/october-2026-security-incident
+      title: October 2026 Security Incident
+    - url: https://status.polymarket.com/cmvvek1i90eme14ruga1z6tuj
+      title: Security incident - 3rd party vendor compromised
+    - url: >-
+        https://www.infostealers.com/article/polymarket-breach-alert-wallet-draining-code-found-in-a-third-party-script/
+      title: 'Polymarket Breach Alert: Wallet-Draining Code Found in a Third-Party Script'
+    - url: https://ohey.ca/research/polymarket-debugbear-wallet-drainer/
+      title: Polymarket wallet drainer served from DebugBear's script CDN
+    - url: >-
+        https://www.securityweek.com/polymarket-returns-3-9-million-to-traders-as-debugbear-cites-dns-hijack/
+      title: Polymarket Returns $3.9 Million to Traders as DebugBear Cites DNS Hijack
+  notes:
+    - >-
+      start_date is the first archived Cloudflare 521 for the script URL; end_date is Hudson Rock's
+      last capture of the drainer. The first theft on chain was at 17:10:23 UTC. DebugBear puts
+      the serving window at about two hours.
+    - >-
+      DebugBear has not named the registrar or said how the account was accessed. The cause value
+      records a takeover of vendor infrastructure, not a known technique.
+    - >-
+      impact.users is Polymarket's count of 726 affected wallets, not people. Ohey traced position
+      tokens from 33 deposit wallets and cites a trace of 721 source wallets. Goodwill payments
+      went to about 5,500 wallets.
+    - >-
+      The drainer's Last-Modified header read October 27, 12:50:43 GMT; Hudson Rock does not treat
+      it as the start of delivery. Polymarket's status page lists the incident as 17:38 to 18:06
+      UTC, while its X posts put trading back at 19:00.

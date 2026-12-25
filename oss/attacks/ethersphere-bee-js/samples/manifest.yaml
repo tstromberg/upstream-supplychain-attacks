@@ -281,4 +281,27 @@ samples:
       - >-
         The commit's own diff against its parent, as GitHub renders it for
         2de727046706062d38edfbbf8340f32d1eb2bdfb.
+  - artifact_id: ethersphere-bee-js
+    phase: during
+    classification: malicious
+    coordinate: pkg:npm/%40ethersphere/bee-js@13.3.0
+    version: 13.3.0
+    filename: bee-js-13.3.0.tgz
+    path: ethersphere-bee-js/during/bee-js-13.3.0.tgz
+    sha256: d01fdf241aa9e0a1ba6ebc19f8f667af1bf652745021c5050126cb7036f7ce58
+    size: 618252
+    source:
+      url: https://repo.huaweicloud.com/repository/npm/@ethersphere/bee-js/-/bee-js-13.3.0.tgz
+      retrieved_at: '2026-12-25T14:25:18.278Z'
+      kind: mirror
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    notes:
+      - Removed from npm; retained by the Huawei Cloud npm mirror.
 unresolved: []

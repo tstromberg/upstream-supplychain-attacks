@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "2db2ea9cceadec9ca3b0ae42e2bca5faffa9fe3c39af9982f3da42c2ca90e5d1",
+  "size_bytes": 303912,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "itsa-react-maskedinput-16.1.2.tgz",
+        "sha256": "2db2ea9cceadec9ca3b0ae42e2bca5faffa9fe3c39af9982f3da42c2ca90e5d1",
+        "size_bytes": 303912
+      },
+      "fetch": {
+        "collector": "url-sample-recovery",
+        "category": "distribution",
+        "at": "2026-12-25T14:32:21.406Z",
+        "url": "https://mirrors.huaweicloud.com/repository/npm/itsa-react-maskedinput/-/itsa-react-maskedinput-16.1.2.tgz"
+      }
+    }
+  ]
+}

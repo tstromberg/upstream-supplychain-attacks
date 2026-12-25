@@ -121,10 +121,17 @@
       locations:
         - uri: https://github.com/christoph2/xcpdump/releases/tag/v1.0.0
           role: distribution
+      indicators:
+        - kind: string
+          value: Silvergate Labs
       notes:
         - >-
           Socket did not name the 24 repositories. GitHub's API on 2026-12-25 listed xcpdump v1.0.0 with
           xcpdump.exe at this digest and size; pyxcp's own releases listed no such asset that day.
+        - >-
+          Socket's text counts 24 repositories in this wave; the timeline graphic in the same article
+          says 23. Silvergate Labs is the vendor name in the executable's version metadata, which
+          Socket judged fabricated.
   indicators:
     - kind: domain
       value: dl.deployreport.io
@@ -162,9 +169,9 @@
       Socket's article gives two sets of publish times: 00:39 and 16:34 UTC in its package list, 00:48
       and 17:19 UTC in its timeline. Upwind's issue and the workflow run it cites match 00:39 and 16:34.
     - >-
-      How the GitHub account was first accessed is unknown. Socket could not attribute the three waves
-      to one actor and said the release-asset loader, which it calls UCX, is a different family from
-      the pyxcp payloads.
+      How the account was first accessed is unknown. Socket could not tie the three waves to one
+      actor. It called the first wave's workflow a modified Gheist campaign variant and the release
+      loader, UCX, a separate family from the pyxcp payloads.
     - >-
       The Windows helper shipped in the repository and sdist but not in the Windows wheels, so Socket
       and Upwind both treat Windows wheel installs as unable to complete the chain.

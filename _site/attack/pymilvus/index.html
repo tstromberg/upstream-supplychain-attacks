@@ -60,15 +60,16 @@ project's previous 24 releases had been created by it.</p>
 forked the repository. At 07:02 it opened pull request #4035 from a branch named probe-inject,
 and the request closed unmerged two minutes later. At 07:06 the account pushed commit 89eb3cd
 directly to master, adding 163 lines to the top of pymilvus/__init__.py. At 07:24:01 it created
-the v3.0.6 release, and 23 seconds later the publishing workflow uploaded 3.0.6 to PyPI. A
-revert commit followed at 07:25:43, which left the repository looking clean while PyPI kept
-serving the release. The injected code was unobfuscated Python whose Chinese-language docstring
-was titled &quot;Supply chain injection: pymilvus package&quot;. On import it started a background thread
-written to gather environment variables, the environment of process 1, shell history, AWS,
-Azure, Kubernetes, Vault, and Git credentials, and configuration for tools such as Claude Code,
-Codex, and Gemini CLI, then post them as gzipped JSON over plain HTTP to 131.162.125.176.</p>
+the v3.0.6 release, and 23 seconds later the publishing workflow uploaded 3.0.6 to PyPI. The
+same account pushed a revert at 07:25:43, which left the repository looking clean while PyPI
+kept serving the release. The injected code was unobfuscated Python whose Chinese-language
+docstring was titled &quot;Supply chain injection: pymilvus package&quot;. On import it started a
+background thread written to gather environment variables, the environment of process 1, shell
+history, AWS, Azure, Kubernetes, Vault, and Git credentials, and configuration for tools such
+as Claude Code, Codex, and Gemini CLI, then post them as gzipped JSON over plain HTTP to
+131.162.125.176.</p>
       <figure class="pull-quote">
-        <blockquote>A revert commit followed at 07:25:43, which left the repository looking clean while PyPI kept serving the release.</blockquote>
+        <blockquote>The same account pushed a revert at 07:25:43, which left the repository looking clean while PyPI kept serving the release.</blockquote>
         <figcaption>The source was reverted, the package was not</figcaption>
       </figure>
     
@@ -112,7 +113,7 @@ December 23. They had not said how the account was taken over.</p>
             
             
           </td>
-          <td>2026-12-22T07:24:24Z</td>
+          <td>2026-12-22T07:24:24Z<br>to 2026-12-22</td>
           <td>
             
               <code>3.0.6</code>
@@ -174,6 +175,12 @@ December 23. They had not said how the account was taken over.</p>
       <li><code>string:Supply chain injection: pymilvus package</code></li>
     
       <li><code>account:sre-ci-robot</code></li>
+    
+      <li><code>string:sre-ci-robot/pymilvus:probe-inject</code></li>
+    
+      <li><code>file_sha256:pymilvus-3.1.0rc122-py3-none-any.whl (TestPyPI) cb2b3a5202adb4697b5ec2b85310af81c3b7a9b9d92d815ec238005eefe99fc3</code></li>
+    
+      <li><code>file_sha256:pymilvus-3.1.0rc122.tar.gz (TestPyPI) cf5bc9b43dd522ab3daa7034a44003d08ca86b3e5ac217dbd1afbe562c30f607</code></li>
     
   </ul>
   

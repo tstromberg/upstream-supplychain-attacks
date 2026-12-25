@@ -41,9 +41,9 @@ on November 9. Within about half an hour, the project's GitHub workflows publish
 @ethersphere/bee-js 13.3.0 to npm and a trojanized Swarm Desktop 0.56.2 to GitHub Releases,
 with a macOS build signed by the project's Developer ID and notarized by Apple. Each carried a
 few lines that fetched JavaScript from api.frameworkmetrics.xyz and ran it. The code that
-StepSecurity, SafeDep, and Socket captured from that server copied a node's wallet key and the
-password that unlocks it, then installed a Go remote shell on Linux and macOS or a hidden
-ScreenConnect client on Windows.</p>
+StepSecurity and SafeDep captured from that server copied a node's wallet key and the password
+that unlocks it, then installed a Go remote shell on Linux and macOS or a hidden ScreenConnect
+client on Windows.</p>
     
       <p>Swarm is a decentralized storage network whose nodes each keep an Ethereum wallet. bee-js is
 the JavaScript client library for Bee, the node software; Socket counted about 470 npm
@@ -63,7 +63,9 @@ package's prepare hook to postinstall, and added the scripts directory to the pu
 A v13.3.0 GitHub release at 00:06 UTC started the npm publishing workflow, which skipped tests
 for release events and required no approval, and npm received the package at 00:09:50. No
 stolen npm token was needed, because the legitimate workflow built the attacker's commit.
-Around 00:36 the same identity published Swarm Desktop v0.56.2 as an emergency patch and
+Socket found in the public job log that the loader also ran three times inside that publishing
+job and that the attacker's server answered each time; what the returned code did there is not
+known. Around 00:36 the same identity published Swarm Desktop v0.56.2 as an emergency patch and
 manually started a build workflow that held the signing certificates. The desktop loader ran
 at every launch, and Socket found that the auto-updater could offer the release to Windows x64
 and Apple Silicon installs.</p>
@@ -124,7 +126,7 @@ infected machines or stolen funds, and none explained how either account was com
           </td>
           <td>
             
-              <code>sha256:d01fdf241aa9e0a1ba6ebc19f8f667af1bf652745021c5050126cb7036f7ce58</code><br><code>sha1:a205c8a5fed81e9a787645b2801f00be3db3348d</code>
+              <code>sha256:d01fdf241aa9e0a1ba6ebc19f8f667af1bf652745021c5050126cb7036f7ce58</code><br><code>sha1:a205c8a5fed81e9a787645b2801f00be3db3348d</code><br><code>sha512:96d92ba61a0dcbb4c12230880835bbcb7a9afa3f32963b77fa884f45233e89dd6b2b635a3a09b91f957f162a13434ac4279209f998f59a271b01d402aaa73c8b</code>
             
           </td>
         </tr>
@@ -137,7 +139,7 @@ infected machines or stolen funds, and none explained how either account was com
             
             <br><a href="https://github.com/ethersphere/swarm-desktop" target="_blank">https://github.com/ethersphere/swarm-desktop</a>
           </td>
-          <td>2026-11-09</td>
+          <td>2026-11-09T00:36:31Z<br>to 2026-11-09</td>
           <td>
             
               <code>0.56.2</code>
@@ -195,6 +197,32 @@ infected machines or stolen funds, and none explained how either account was com
       <li><code>file_sha256:invoke.ps1 37d14bff30762ca701e9c1f8bc6c57c065bb20ae3a2208cb7411a6530610f08e</code></li>
     
       <li><code>file_sha256:app.msi 7527e86d70e7c9493db4356f1c3775380431b310000f2602c1e993cf435d01da</code></li>
+    
+      <li><code>file_sha256:stage 2 linux (/v1/analytics) 1f3a7afd2e43215f09f2a81063dc2796af556bae74aaf492fba2d66e5d65b14c</code></li>
+    
+      <li><code>file_sha256:stage 2 linux (/v1/electron) 2496d74e6a913eba39c8537be31baeff9cf6ccdd8ee84a69475302815cfd4105</code></li>
+    
+      <li><code>file_sha256:stage 2 darwin 705b4aa2bc6fa35f8e6d448f3c6e193fac6027b9b5239e212e09732cc9fc0dba</code></li>
+    
+      <li><code>file_sha256:stage 2 win32 735aba95e24f515a5cea4efea309f245952917d372b37b5fbea305986dbcd568</code></li>
+    
+      <li><code>url:webhook.site/fdc222d5-2e6c-4122-801d-93099f3fe827</code></li>
+    
+      <li><code>url:webhook.site/46358b99-9cff-4f14-97bc-4a436086e826</code></li>
+    
+      <li><code>url:webhook.site/c05b53d9-c3b6-4a90-94dc-b86a0a4e905f</code></li>
+    
+      <li><code>url:pastebin.com/raw/q1p9qH2w</code></li>
+    
+      <li><code>file:~/.solidity/</code></li>
+    
+      <li><code>file:~/.config/systemd/user/solidity-langsupport-runner.service</code></li>
+    
+      <li><code>file:~/Library/LaunchAgents/com.solidity.langsupport.runner.plist</code></li>
+    
+      <li><code>string:ScreenConnect Client (5cbe79c9c25524df)</code></li>
+    
+      <li><code>advisory:GHSA-hh7j-5m3j-23pf</code></li>
     
   </ul>
   

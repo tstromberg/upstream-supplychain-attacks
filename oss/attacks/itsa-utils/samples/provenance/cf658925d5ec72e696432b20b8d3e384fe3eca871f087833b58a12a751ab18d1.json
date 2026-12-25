@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "cf658925d5ec72e696432b20b8d3e384fe3eca871f087833b58a12a751ab18d1",
+  "size_bytes": 359990,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "itsa-react-docviewer-16.1.2.tgz",
+        "sha256": "cf658925d5ec72e696432b20b8d3e384fe3eca871f087833b58a12a751ab18d1",
+        "size_bytes": 359990
+      },
+      "fetch": {
+        "collector": "url-sample-recovery",
+        "category": "distribution",
+        "at": "2026-12-25T14:32:21.067Z",
+        "url": "https://registry.npmjs.org/itsa-react-docviewer/-/itsa-react-docviewer-16.1.2.tgz"
+      }
+    }
+  ]
+}

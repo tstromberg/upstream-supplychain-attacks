@@ -43,6 +43,10 @@
     name: Creative Tim
     kind: project_organization
     repo: https://github.com/creativetimofficial
+  actor:
+    name: DPRK
+    kind: state
+    country: North Korea
   method:
     phase: source
   artifacts:

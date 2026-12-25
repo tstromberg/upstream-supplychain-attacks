@@ -19,8 +19,9 @@
     restaurant settings files hosted by Adora POS, and on November 15 in the shared ordering script
     of ArrowPOS, tracked here as [[arrowpos]]. In December the targets grew larger. Source Defense
     linked skimmers on KÜHL, Penn Station and Spectrum to changes made through accessiBe,
-    Opentender and Milestone. On December 17 the main script of the UserWay accessibility widget
-    was modified ([[userway]]), on December 21 two customer scripts on Clarip's CDN ([[clarip]]),
+    Opentender and Milestone. On December 14 and 15 two files on Lowe's own content delivery
+    network were altered ([[lowes]]). On December 17 the main script of the UserWay accessibility
+    widget was modified ([[userway]]), on December 21 two customer scripts on Clarip's CDN ([[clarip]]),
     and on December 22 Sansec captured a skimmer on DigiCert's shopping cart that arrived through
     custom JavaScript in the settings file TransPerfect's OneLink translation service hosts for
     DigiCert.
@@ -107,9 +108,9 @@
       Sansec's latest confirmed case (December 23), not a stop; Ohey saw a live loader on December
       24.
     - >-
-      Linked attacks are vendors whose shared or multi-customer files were altered. Single-customer
-      settings cases (OneLink, accessiBe, Queue-Fair, Opentender, Milestone) are narrative only;
-      vendor-side access is unproven.
+      Linked attacks are vendors whose shared files were altered, plus Lowe's, whose own CDN files
+      were. Single-customer cases (OneLink, accessiBe, Queue-Fair, Opentender, Milestone) are
+      narrative only; vendor-side access is unproven.
     - >-
       Other names for the same activity: Ohey tracks the kit as KghRtc; AskHaris used QuickFetch
       before Sansec. Payway and RenCommerce belong to the separate PartyLine (ChatSDK) operation

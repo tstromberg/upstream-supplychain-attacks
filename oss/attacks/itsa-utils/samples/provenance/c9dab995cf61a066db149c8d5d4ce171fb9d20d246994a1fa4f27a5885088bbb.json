@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "c9dab995cf61a066db149c8d5d4ce171fb9d20d246994a1fa4f27a5885088bbb",
+  "size_bytes": 10587,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "itsa-utils-1.4.2.tgz",
+        "sha256": "c9dab995cf61a066db149c8d5d4ce171fb9d20d246994a1fa4f27a5885088bbb",
+        "size_bytes": 10587
+      },
+      "fetch": {
+        "collector": "url-sample-recovery",
+        "category": "distribution",
+        "at": "2026-12-25T14:32:21.238Z",
+        "url": "https://mirrors.huaweicloud.com/repository/npm/itsa-utils/-/itsa-utils-1.4.2.tgz"
+      }
+    }
+  ]
+}

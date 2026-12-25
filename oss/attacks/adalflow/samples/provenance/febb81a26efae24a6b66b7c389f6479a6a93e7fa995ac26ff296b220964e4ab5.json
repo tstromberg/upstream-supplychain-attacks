@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "febb81a26efae24a6b66b7c389f6479a6a93e7fa995ac26ff296b220964e4ab5",
+  "size_bytes": 468136,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "adalflow-1.1.13-py3-none-any.whl",
+        "sha256": "febb81a26efae24a6b66b7c389f6479a6a93e7fa995ac26ff296b220964e4ab5",
+        "size_bytes": 468136
+      },
+      "fetch": {
+        "collector": "url-sample-recovery",
+        "category": "distribution",
+        "at": "2026-12-25T14:30:47.096Z",
+        "url": "https://mirrors.cloud.tencent.com/pypi/packages/b7/54/e1f56c508fba28fc3ef5bb7c3d36c6aa5765f2ea0a9ba894b89c2781b6c6/adalflow-1.1.13-py3-none-any.whl"
+      }
+    }
+  ]
+}

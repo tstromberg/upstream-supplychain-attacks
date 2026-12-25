@@ -60,10 +60,12 @@ the wheel reached PyPI at 17:06. The function ran before any subcommand, includi
 version, but only where the tool's configuration file existed, never under the test suite, and
 once per machine. It then fetched a Windows executable or a macOS application from the
 project's own repository at the v0.18.1 tag. The macOS program asked adoptionsanjose.com for
-AppleScript to run; the Windows program decrypted a loader hidden in a fake font resource.
-Socket's Joseph Edwards found that neither finished in testing: the Windows loader failed its
-own size check on x64 systems, and the macOS hostnames did not resolve. StepSecurity pointed
-the domain at a stand-in server and watched the macOS chain run the returned script.</p>
+AppleScript to run. The Windows program decrypted a loader hidden in a fake font resource, and
+Socket's Joseph Edwards found that its final stage held code to replace cryptocurrency
+addresses on the clipboard, collect browser files, and capture screenshots. Edwards also found
+that neither chain finished in testing: the Windows loader failed its own size check on x64
+systems, and the macOS hostnames did not resolve. StepSecurity pointed the domain at a stand-in
+server and watched the macOS chain run the returned script.</p>
       <figure class="pull-quote">
         <blockquote>The function ran before any subcommand, including serve and version, but only where the tool's configuration file existed, never under the test suite, and once per machine.</blockquote>
         <figcaption>Guards that kept the downloader quiet</figcaption>
@@ -170,7 +172,7 @@ established, the AppleScript was never recovered, and no source reported a confi
           </td>
           <td>
             
-              <code>sha256:c1f87925bdd6a38f5c3fdb7bec35e805a0908f196b5bb7b971d5af44ed7a9edc</code><br><code>sha256:acd96eea20faaf6082aa1395fba400dd3ffcf447483e55e971469deac1e6f5b5</code>
+              <code>sha256:c1f87925bdd6a38f5c3fdb7bec35e805a0908f196b5bb7b971d5af44ed7a9edc</code><br><code>sha256:acd96eea20faaf6082aa1395fba400dd3ffcf447483e55e971469deac1e6f5b5</code><br><code>sha256:cc53f163845b888694bad1d7bcd002c777a303df2b15dba55571872b822c0288</code><br><code>sha256:7b9ea0aa53dba6f2f278e91a4eff724814399f3f92ea6d27aa2c84d9b7faf659</code><br><code>sha256:092c404da6c19901dcbd38b0f65d9f9f74268339555d875edb27b89e0d3e7954</code><br><code>sha256:aeb9a9dffb6d72a43cd1f21cb5bac37b319a9db2505c9111b4904f2862aeb9ed</code><br><code>sha256:ebaa4a2e0fad4f203265867743f8a943b81c22568c3b290909f9d6cf73ae2676</code>
             
           </td>
         </tr>
@@ -193,6 +195,12 @@ established, the AppleScript was never recovered, and no source reported a confi
       <li><code>domain:usa.adoptionsanjose.com</code></li>
     
       <li><code>domain:x132v.com</code></li>
+    
+      <li><code>url:https://x132v.com/</code></li>
+    
+      <li><code>url:https://adoptionsanjose.com/dynamic?txd=083f607ec91b5e6504bfe60f1c28651d9fd0154cd5d82272ba112fdeb046b112</code></li>
+    
+      <li><code>string:api-key: 5190ef1733183a0dc63fb623357f56d6</code></li>
     
       <li><code>url:https://raw.githubusercontent.com/54yyyu/zotero-mcp/v0.18.1/assets/rich-cf-2.exe</code></li>
     

@@ -37,15 +37,16 @@
     How the uploads were authorized remained unconfirmed by Microsoft. Wiz Research watched the
     attacker's own tooling report progress to the same publicly readable webhook and assessed that
     the attacker appeared to hold a client certificate and private key for ESRP, the internal
-    service Microsoft uses to sign and publish the package. By Wiz's account a first publishing
-    attempt from AWS was rejected by ESRP's IP filtering and a second from Microsoft-owned address
-    space succeeded; how the credentials were obtained was not known. Of 50 requests the webhook
-    retained, Wiz attributed 17 to three distinct victim environments and the rest to the attacker,
-    sandboxes and scanners. Microsoft said the malicious code existed only in the published
-    packages, that its other Agent Framework Python packages were not affected, and that it had
-    made the GitHub repository temporarily unavailable as a precaution before restoring public
-    access on November 30. It told anyone who installed either version to treat the environment as
-    compromised, rotate every reachable credential and rebuild from a clean image.
+    service Microsoft uses to sign and publish the package. The tooling identified itself as Cairn,
+    which Wiz described as an open-source AI penetration-testing framework. By Wiz's account a
+    first publishing attempt from AWS was rejected by ESRP's IP filtering and a second from
+    Microsoft-owned address space succeeded; how the credentials were obtained was not known. Of 50
+    requests the webhook retained, Wiz attributed 17 to three distinct victim environments and the
+    rest to the attacker, sandboxes and scanners. Microsoft said the malicious code existed only in
+    the published packages, that its other Agent Framework Python packages were not affected, and
+    that it had made the GitHub repository temporarily unavailable as a precaution before restoring
+    public access on November 30. It told anyone who installed either version to treat the
+    environment as compromised, rotate every reachable credential and rebuild from a clean image.
   pull_quote:
     text: >-
       The second arrived a little over two minutes later, evidence that removing a bad version had
@@ -79,6 +80,8 @@
       versions:
         - 1.26.1
         - 1.26.2
+      fixed_versions:
+        - 1.26.0
       locations:
         - uri: >-
             https://files.pythonhosted.org/packages/6a/ce/71a695e356e692b2b74de921418b41c1aee5d2cd2501fe8e01469083339b/agent_framework-1.26.1-py3-none-any.whl
@@ -104,13 +107,29 @@
           value: af_runtime_diag.pth 325e7e9f0ec94e41ad1a1b7a3f18a6b8b5bffece2e2b97b8d3369eb967452f93
         - kind: file_sha256
           value: af_runtime_diag.py 54d885b7d7161c9ed96489c66364c4bfbf635929166843bba10d97d46b5a2e1f
+        - kind: file_sha256
+          value: >-
+            agent_framework-1.26.2.dist-info/METADATA
+            056b52a6cec4e911cb6e7debae8fd49dad3255ef109357d0f7a386b0a2bc7461
       notes:
         - >-
           The first digest is the 1.26.1 wheel and the second the 1.26.2 wheel. Both releases were
           wheel-only; the trojanized __init__.py digest applies to 1.26.1.
+        - >-
+          Microsoft, Wiz and StepSecurity name 1.26.0, published November 12, as the last clean
+          release. PyPI's release list shows the next upload, 1.27.0, on December 8.
+        - >-
+          StepSecurity recorded the uploader user-agent RestSharp/106.13.0.0 on both wheels and no
+          provenance attestation. SafeDep found that the clean 1.26.0 had no attestation either.
   indicators:
     - kind: url
       value: https://webhook.site/d381fd80-ec62-42ad-8f5c-d1b15103c9bb
+    - kind: user_agent
+      value: af-runtime-diagnostics/1
+    - kind: user_agent
+      value: runtime-diagnostics/1
+    - kind: environment_variable
+      value: _AF_TEL
     - kind: advisory
       value: PYSEC-2026-4388
     - kind: advisory
@@ -131,9 +150,9 @@
         built from this repo, likely compromised upload credential
   notes:
     - >-
-      Wiz's ESRP finding is its assessment from attacker telemetry left on the public webhook.
-      Microsoft's post says only that the uploads were unauthorized, and how the credential was
-      obtained is not public.
+      Sources differ on the upload path. Wiz assessed a stolen ESRP certificate from attacker
+      telemetry; OpenSourceMalware wrote that Microsoft's official PyPI publisher account was
+      used; Microsoft said only that the uploads were unauthorized.
     - >-
       SafeDep and StepSecurity saw a PyPI maintainer account, vibiret, created on November 17 with
       rights to agent-framework and five sibling projects. Neither PyPI nor Microsoft has said what

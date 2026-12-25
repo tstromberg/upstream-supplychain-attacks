@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hijacked itsa npm packages carried an early PolinRider loader</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Courier+Prime&family=Metal+Mania&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="attack-detail">
+  <a href="/" class="back-link">&larr; Return to Chronicle</a>
+  <h1>Hijacked itsa npm packages carried an early PolinRider loader</h1>
+  
+  <div class="metadata-grid">
+    <div class="meta-item"><strong>Target:</strong> itsasbreuk · <a href="https://www.npmjs.com/~itsasbreuk" target="_blank">website</a> · <a href="https://github.com/ItsAsbreuk" target="_blank">repo</a></div>
+    <div class="meta-item"><strong>Date:</strong> 2025-05-04 to 2025-05-05 (1 day)</div>
+    <div class="meta-item"><strong>Actor:</strong> PolinRider (group)</div>
+    <div class="meta-item"><strong>Target Kind:</strong> maintainer</div>
+    <div class="meta-item"><strong>Language:</strong> JavaScript</div>
+    <div class="meta-item"><strong>Cause:</strong> compromised_account_credentials</div>
+    <div class="meta-item"><strong>Motive:</strong> credential_theft</div>
+    <div class="meta-item"><strong>Transitive:</strong> false</div>
+    <div class="meta-item"><strong>Impact:</strong> credential_theft, remote_access, data_exfiltration</div>
+    
+    <div class="meta-item"><strong>Phase:</strong> distribution</div>
+  </div>
+
+  <h2>Synopsis</h2>
+  <p class="synopsis">Someone with a maintainer&#39;s npm publishing rights released nine itsa package versions in 90 minutes on May 4, 2025. Each hid a loader for a remote access trojan and credential stealer that OpenSourceMalware later tied to PolinRider.</p>
+
+  
+  <h2>Story</h2>
+  <div class="story">
+    
+      <p>A burst of npm releases on a Sunday evening in May 2025 turned nine long-quiet JavaScript
+packages into carriers for a remote access trojan and a credential stealer, and nobody reported
+it for almost eighteen months. OpenSourceMalware disclosed the incident on October 30, 2026,
+after recognizing the hidden code as an early form of PolinRider, a campaign it attributes to
+North Korean operators and whose earliest documented victims had dated from January 2026. Its
+researchers, credited by Corgea as Paul McCarty and Jenn Gile, concluded that someone holding
+the maintainer's publishing rights had shipped the payload eight months before that.</p>
+    
+      <p>The packages belong to the itsa family published under the npm account itsasbreuk, which holds
+59 packages: small utility libraries such as itsa-utils and itsa-jsext, a set of React
+interface components, and a command-line tool. The nine affected packages were first published
+between November 2015 and August 2016, and eight of them had not seen a release since 2018 or
+2019.
+Their audience was modest; npm's download API counted about 1,100 downloads of itsa-utils in
+April 2025. Registry timestamps show itsa-utils 1.4.2 appearing at 20:15 UTC on May 4, 2025,
+followed by itsa-jsext 2.0.3 and itsa-react-docviewer 16.1.2 within eleven minutes and, after a
+56-minute pause, six more versions between 21:22 and 21:45. Anyone who installed the newest
+release of those packages received the new code through the ordinary registry path.</p>
+    
+      <p>The releases carried no install hook, according to OpenSourceMalware's analysis of itsa-utils
+1.4.2 and the registry metadata of the versions still published. In the two utility libraries
+one long line of obfuscated JavaScript was appended to index.js, pushed off screen by hundreds
+of whitespace characters, so it ran whenever an application imported the package. In the React
+components the same line sat at the end of webpack.config.js. The researchers found no matching
+commit in the maintainer's GitHub repositories, and the surviving releases were published with
+npm 10.9.2 on Node 22.14.0 while the maintainer's releases over the following year used npm
+5.5.1 on Node 8.9.1, which pointed to a publish from an unfamiliar environment instead of a
+poisoned repository. The line set a marker, global['_V']='5-itsa', read a BNB Smart Chain
+transaction through a public explorer, decrypted a downloader the researchers identified as
+JADESNOW, and used it to pull further stages from Ethereum transactions. The first on-chain
+stages had been written on February 7, 2025. One decryption key and the server at 154.91.0.103
+matched what OpenSourceMalware had already documented for PolinRider. The final stages were a
+Socket.IO remote shell and a Python stealer aimed at browser passwords and cookies, more than 80
+browser extensions for cryptocurrency wallets, Git and GitHub CLI credentials, and password
+manager data.</p>
+    
+      <p>The maintainer published seven clean replacement versions the next morning, between 10:07 and
+11:18 UTC, but the infected versions stayed installable for anyone who pinned them.
+OpenSourceMalware recovered four tarballs, found the payload line byte-identical in each, and
+counted the other five as infected because of their timing. A review for this record supports
+that inference. Copies of itsa-react-maskedinput and itsa-react-input retained by a registry
+mirror carry the same marker line in webpack.config.js, and file indexes kept by jsDelivr show
+each of the other three gaining 5,993 bytes in a single file, the same growth as two
+confirmed releases. GitHub issued malware advisories for
+five versions in October and November 2026 as they vanished from the registry, while
+itsa-react-docviewer 16.1.2 and itsa-react-button 16.0.11 were still being served on December
+25, 2026. The trouble also returned in another form. In four windows between January and July
+2026, force-pushes from the owner's own GitHub account added newer payload variants to
+webpack.config.js in four of the maintainer's repositories, each reverted within 16 days and
+none published to npm, which led OpenSourceMalware to suspect that the maintainer's machine had
+stayed infected. No statement from the maintainer was found, how the npm access was obtained is
+not known, and no source identifies a victim.</p>
+      <figure class="pull-quote">
+        <blockquote>The maintainer published seven clean replacement versions the next morning, between 10:07 and 11:18 UTC, but the infected versions stayed installable for anyone who pinned them.</blockquote>
+        <figcaption>Clean releases did not retire infected ones</figcaption>
+      </figure>
+    
+  </div>
+  
+
+  
+  <h2>Affected Artifacts</h2>
+  <div class="artifact-table-wrap">
+    <table class="artifact-table">
+      <thead>
+        <tr>
+          <th>Artifact</th>
+          <th>Dates</th>
+          <th>Versions</th>
+          <th>Fixed</th>
+          <th>Hashes</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td>
+            <strong>itsa-utils</strong>
+            
+            <br><span>npm · source_archive</span>
+            
+            <br><a href="https://github.com/ItsAsbreuk/itsa-utils" target="_blank">https://github.com/ItsAsbreuk/itsa-utils</a>
+          </td>
+          <td>2025-05-04<br>to 2026-10-28</td>
+          <td>
+            
+              <code>1.4.2</code>
+            
+          </td>
+          <td>
+            
+              <code>1.4.3</code>
+            
+          </td>
+          <td>
+            
+              <code>sha256:c9dab995cf61a066db149c8d5d4ce171fb9d20d246994a1fa4f27a5885088bbb</code><br><code>sha1:df52fac796642828826eb977f5890aa881fe5cab</code><br><code>sha512:e8c012e81394d3df0e7e7d9341bf50f7e0235997ec7591e00dcda7f34aa0ba28ff1009576e5541075a6f5a8533046aaf1a4f8a1a50964811a5a7daacb8266a5e</code>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td>
+            <strong>itsa-jsext</strong>
+            
+            <br><span>npm · source_archive</span>
+            
+            <br><a href="https://github.com/ItsAsbreuk/itsa-jsext" target="_blank">https://github.com/ItsAsbreuk/itsa-jsext</a>
+          </td>
+          <td>2025-05-04<br>to 2026-11-27</td>
+          <td>
+            
+              <code>2.0.3</code>
+            
+          </td>
+          <td>
+            
+              <code>2.0.4</code>
+            
+          </td>
+          <td>
+            
+              <code>sha256:9a55dc9cc568d1b0864c76fcd7acbacba63d05459c6044b5fc0a8c35955df078</code><br><code>sha1:d58a540cf9b95861e04f4fc77c14f241b77da696</code><br><code>sha512:8a6f7ea06ff7603c766cd0ef4d9dca51f4f954c25066d3e0df14ce599d64f86e96ca81e96b443261ed50dcd5dc17e77971e8bc805b524ee24bd34a5c05d76741</code>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td>
+            <strong>itsa-react-docviewer</strong>
+            
+            <br><span>npm · source_archive</span>
+            
+            <br><a href="https://github.com/ItsAsbreuk/itsa-react-docviewer" target="_blank">https://github.com/ItsAsbreuk/itsa-react-docviewer</a>
+          </td>
+          <td>2025-05-04<br>to 2025-05-05</td>
+          <td>
+            
+              <code>16.1.2</code>
+            
+          </td>
+          <td>
+            
+              <code>16.1.3</code>
+            
+          </td>
+          <td>
+            
+              <code>sha256:cf658925d5ec72e696432b20b8d3e384fe3eca871f087833b58a12a751ab18d1</code><br><code>sha1:285a4defa1630b9bd9801b978dff0cd9cb78fc6d</code><br><code>sha512:252f42c3af22dd0418ccd7681de90b431ebacfa9a22a847731e087837149338a8ab06dc0a1db7b206e89a0180e011ed56f222a9e2eb3d1855ae35421265c6815</code>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td>
+            <strong>itsa-cli</strong>
+            
+            <br><span>npm · source_archive</span>
+            
+            <br><a href="https://github.com/itsa-server/itsa-cli" target="_blank">https://github.com/itsa-server/itsa-cli</a>
+          </td>
+          <td>2025-05-04<br>to 2025-05-05</td>
+          <td>
+            
+              <code>16.5.3</code>
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td>
+            <strong>itsa-react-button</strong>
+            
+            <br><span>npm · source_archive</span>
+            
+            <br><a href="https://github.com/ItsAsbreuk/itsa-react-button" target="_blank">https://github.com/ItsAsbreuk/itsa-react-button</a>
+          </td>
+          <td>2025-05-04<br>to 2025-05-05</td>
+          <td>
+            
+              <code>16.0.11</code>
+            
+          </td>
+          <td>
+            
+              <code>16.0.12</code>
+            
+          </td>
+          <td>
+            
+              <code>sha256:e86a5bacd23e63f19f2cf74d6d5b13d8e8759d39e2310aa4e8e8868a63dfbd91</code><br><code>sha1:fd22da59f3fbf7b522d60fd627bbd0b315ea18a1</code><br><code>sha512:b0014867a8ea7beb59858a9ba733a74f2edf76d3f7ac420bfa153b68ae7acb39fc5d7b804921a3e0762c84c068f62c4d17e07b786c9b16a23f033336ed6a9d40</code>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td>
+            <strong>itsa-react-maskedinput</strong>
+            
+            <br><span>npm · source_archive</span>
+            
+            <br><a href="https://github.com/ItsAsbreuk/itsa-react-maskedinput" target="_blank">https://github.com/ItsAsbreuk/itsa-react-maskedinput</a>
+          </td>
+          <td>2025-05-04<br>to 2026-10-16</td>
+          <td>
+            
+              <code>16.1.2</code>
+            
+          </td>
+          <td>
+            
+              <code>16.1.3</code>
+            
+          </td>
+          <td>
+            
+              <code>sha256:2db2ea9cceadec9ca3b0ae42e2bca5faffa9fe3c39af9982f3da42c2ca90e5d1</code><br><code>sha1:76761063984155c3721998934dea018c29f2ba9d</code>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td>
+            <strong>itsa-react-checkbox</strong>
+            
+            <br><span>npm · source_archive</span>
+            
+            <br><a href="https://github.com/ItsAsbreuk/itsa-react-checkbox" target="_blank">https://github.com/ItsAsbreuk/itsa-react-checkbox</a>
+          </td>
+          <td>2025-05-04<br>to 2026-10-28</td>
+          <td>
+            
+              <code>16.0.5</code>
+            
+          </td>
+          <td>
+            
+              <code>16.0.6</code>
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td>
+            <strong>itsa-react-focuscontainer</strong>
+            
+            <br><span>npm · source_archive</span>
+            
+            <br><a href="https://github.com/ItsAsbreuk/itsa-react-focuscontainer" target="_blank">https://github.com/ItsAsbreuk/itsa-react-focuscontainer</a>
+          </td>
+          <td>2025-05-04<br>to 2026-10-16</td>
+          <td>
+            
+              <code>16.0.10</code>
+            
+          </td>
+          <td>
+            
+              <code>16.0.11</code>
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td>
+            <strong>itsa-react-input</strong>
+            
+            <br><span>npm · source_archive</span>
+            
+            <br><a href="https://github.com/ItsAsbreuk/itsa-react-input" target="_blank">https://github.com/ItsAsbreuk/itsa-react-input</a>
+          </td>
+          <td>2025-05-04<br>to 2025-06-11</td>
+          <td>
+            
+              <code>16.1.2</code>
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              <code>sha256:076487d5a862aa8512cfa5359795ff177ac0f180603fcd120cae10c9b5542e40</code><br><code>sha1:5f8603ca62bd601ade084816be148e5e4b3499d7</code>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td>
+            <strong>itsa-react-table git repository</strong>
+            
+            <br><span>github · revision_control_system</span>
+            
+            <br><a href="https://github.com/ItsAsbreuk/itsa-react-table" target="_blank">https://github.com/ItsAsbreuk/itsa-react-table</a>
+          </td>
+          <td>2026-01-22<br>to 2026-07-11</td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td>
+            <strong>itsa-react-select git repository</strong>
+            
+            <br><span>github · revision_control_system</span>
+            
+            <br><a href="https://github.com/ItsAsbreuk/itsa-react-select" target="_blank">https://github.com/ItsAsbreuk/itsa-react-select</a>
+          </td>
+          <td>2026-03-23<br>to 2026-07-11</td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td>
+            <strong>itsa-react-docviewer git repository</strong>
+            
+            <br><span>github · revision_control_system</span>
+            
+            <br><a href="https://github.com/ItsAsbreuk/itsa-react-docviewer" target="_blank">https://github.com/ItsAsbreuk/itsa-react-docviewer</a>
+          </td>
+          <td>2026-05-29<br>to 2026-07-11</td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td>
+            <strong>itsa-react-fileuploadarea git repository</strong>
+            
+            <br><span>github · revision_control_system</span>
+            
+            <br><a href="https://github.com/ItsAsbreuk/itsa-react-fileuploadarea" target="_blank">https://github.com/ItsAsbreuk/itsa-react-fileuploadarea</a>
+          </td>
+          <td>2026-05-29<br>to 2026-07-11</td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+  
+
+  
+
+  
+  <h2>Indicators</h2>
+  <ul>
+    
+      <li><code>marker:global[&#39;_V&#39;]=&#39;5-itsa&#39;</code></li>
+    
+      <li><code>marker:global[&#39;r&#39;]=require</code></li>
+    
+      <li><code>marker:global.i=&#39;5-55&#39;</code></li>
+    
+      <li><code>marker:global.o=&#39;5-1-55&#39;</code></li>
+    
+      <li><code>malware_family:JADESNOW</code></li>
+    
+      <li><code>malware_family:INVISIBLEFERRET</code></li>
+    
+      <li><code>wallet:0x9BC1355344B54DEDf3E44296916eD15653844509</code></li>
+    
+      <li><code>blockchain_address:0x8eac3198dd72f3e07108c4c7cff43108ad48a71c</code></li>
+    
+      <li><code>blockchain_transaction:0x5c77567fcf00c317b8156df8e00838105f16fdd4fbbc6cd83d624225397d8856</code></li>
+    
+      <li><code>blockchain_transaction:0xc2da361c40279a4f2f84448791377652f2bf41f06d18f19941a96c720228cd0f</code></li>
+    
+      <li><code>blockchain_transaction:0x86d1a21fd151e344ccc0778fd018c281db9d40b6ccd4bdd3588cb40fade1a33a</code></li>
+    
+      <li><code>blockchain_transaction:0xf9d432745ea15dbc00ff319417af3763f72fcf8a4debedbfceeef4246847ce41</code></li>
+    
+      <li><code>key:$v$5;kmc$ldm*5SA</code></li>
+    
+      <li><code>key:ThZG+0jfXE6VAGOJ</code></li>
+    
+      <li><code>key:hk7#cH%v806Q/GH!</code></li>
+    
+      <li><code>key:9KyASt+7D0mjPHFY</code></li>
+    
+      <li><code>ip:154.91.0.103</code></li>
+    
+      <li><code>ip:85.239.62.36</code></li>
+    
+      <li><code>ip:85.239.60.213</code></li>
+    
+      <li><code>url:http://154.91.0.103:27017/verify-human/5-itsa</code></li>
+    
+      <li><code>url:http://154.91.0.103:27017/d/python.zip</code></li>
+    
+      <li><code>url:http://154.91.0.103:27017/d/python.7z</code></li>
+    
+      <li><code>url:http://154.91.0.103:27017/d/7zr.exe</code></li>
+    
+      <li><code>url:http://154.91.0.103:27017/d/pyenv.zip</code></li>
+    
+      <li><code>url:http://85.239.62.36:27017/u/f</code></li>
+    
+      <li><code>url:http://85.239.60.213:27017/u/f</code></li>
+    
+      <li><code>observable:Socket.IO remote access channel at 85.239.62.36:3306</code></li>
+    
+      <li><code>account:Telegram bot @file_1018_bot, bot ID 7870147428, chat ID -4697384025</code></li>
+    
+      <li><code>path:/tmp/.npm</code></li>
+    
+      <li><code>path:/tmp/tmp7A863DD6.tmp</code></li>
+    
+      <li><code>file_sha256:variant-A-payload-line e929abd9511ed0603c8efc44f1a0670699dbca33760585de3f8fdbd14681b1b6</code></li>
+    
+      <li><code>file_sha256:JADESNOW-stage 4b766d33afb2552178939fff99bc2a01773d2aa69a000e27df4e8fdb185470e6</code></li>
+    
+      <li><code>file_sha256:bootstrapper-stage f30ddf3727e3be98962d6c9f24a93a43c42c32e28b930c80c703b38697a97248</code></li>
+    
+      <li><code>file_sha256:nodejs-rat-stage 4d28e46ae8181a665cdc6814ced72348720281b35275c95fd44fabadf7993aa8</code></li>
+    
+      <li><code>file_sha256:python-stealer-wrapped efbe59e9bf34b9dae8a7d809dafd77751db5b45431417436675485d1d01bcf19</code></li>
+    
+      <li><code>file_sha256:python-stealer-unpacked c7c221ae9920b9b2e8f248b1aba4d801d91e5da934d5af77afa63f9bfc22fe54</code></li>
+    
+  </ul>
+  
+
+  
+
+  
+
+  
+  <h2>References</h2>
+  <ul>
+    
+      <li><a href="https://opensourcemalware.com/blog/polinrider-malware-found-in-2025-npm-packages" target="_blank">Earliest Known PolinRider Malware Found in 2025 npm Packages</a></li>
+    
+      <li><a href="https://github.com/advisories/GHSA-x788-rmcm-4x49" target="_blank">Malware in itsa-utils · GHSA-x788-rmcm-4x49 · GitHub Advisory Database</a></li>
+    
+      <li><a href="https://raw.githubusercontent.com/ossf/malicious-packages/main/osv/malicious/npm/itsa-utils/MAL-2026-18363.json" target="_blank">OSSF MAL-2026-18363 Malicious code in itsa-utils (npm)</a></li>
+    
+      <li><a href="https://corgea.com/research/polinrider-npm-packagist-go-chrome-july-2026" target="_blank">PolinRider expands from npm into Go, Packagist, and Chrome extension supply-chain poisoning</a></li>
+    
+      <li><a href="https://registry.npmjs.org/itsa-utils" target="_blank">itsa-utils npm registry metadata with publish times</a></li>
+    
+  </ul>
+  
+</div>
+
+  </div>
+</body>
+</html>

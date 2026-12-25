@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "9a55dc9cc568d1b0864c76fcd7acbacba63d05459c6044b5fc0a8c35955df078",
+  "size_bytes": 31544,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "itsa-jsext-2.0.3.tgz",
+        "sha256": "9a55dc9cc568d1b0864c76fcd7acbacba63d05459c6044b5fc0a8c35955df078",
+        "size_bytes": 31544
+      },
+      "fetch": {
+        "collector": "url-sample-recovery",
+        "category": "distribution",
+        "at": "2026-12-25T14:32:21.324Z",
+        "url": "https://mirrors.huaweicloud.com/repository/npm/itsa-jsext/-/itsa-jsext-2.0.3.tgz"
+      }
+    }
+  ]
+}

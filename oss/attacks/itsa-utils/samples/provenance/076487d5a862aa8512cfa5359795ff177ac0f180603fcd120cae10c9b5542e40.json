@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "076487d5a862aa8512cfa5359795ff177ac0f180603fcd120cae10c9b5542e40",
+  "size_bytes": 289533,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "itsa-react-input-16.1.2.tgz",
+        "sha256": "076487d5a862aa8512cfa5359795ff177ac0f180603fcd120cae10c9b5542e40",
+        "size_bytes": 289533
+      },
+      "fetch": {
+        "collector": "url-sample-recovery",
+        "category": "distribution",
+        "at": "2026-12-25T14:32:21.508Z",
+        "url": "https://mirrors.huaweicloud.com/repository/npm/itsa-react-input/-/itsa-react-input-16.1.2.tgz"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "cefc9ea30124812d8c417b216e26f4c880a1726dd5466584f2fe32500323986f",
+  "size_bytes": 795093,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "server-2.10.82.tgz",
+        "sha256": "cefc9ea30124812d8c417b216e26f4c880a1726dd5466584f2fe32500323986f",
+        "size_bytes": 795093
+      },
+      "fetch": {
+        "collector": "url-sample-recovery",
+        "category": "mirror",
+        "at": "2026-12-25T14:25:18.413Z",
+        "url": "https://repo.huaweicloud.com/repository/npm/@wppconnect/server/-/server-2.10.82.tgz"
+      }
+    }
+  ]
+}
