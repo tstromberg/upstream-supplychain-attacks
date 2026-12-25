@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "sha256": "4a15afd2e627763b22d9ccba980d8a48a32ed7169dad4df7148dab0f1e5b8bef",
+  "size_bytes": 10175,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "__init__.py",
+        "sha256": "4a15afd2e627763b22d9ccba980d8a48a32ed7169dad4df7148dab0f1e5b8bef",
+        "size_bytes": 10175
+      },
+      "package": {
+        "ecosystem": "github",
+        "name": "milvus-io/pymilvus"
+      },
+      "fetch": {
+        "collector": "github-commit-recovery",
+        "category": "immutable_source_revision",
+        "at": "2026-12-25T13:58:08.733Z",
+        "url": "https://github.com/milvus-io/pymilvus/raw/89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be/pymilvus/__init__.py",
+        "derivation": [
+          "pymilvus/__init__.py as commit 89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be left it, in milvus-io/pymilvus.",
+          "The bytes reproduce the git blob id 1752130e6c0dbaa9babfdae81d688fdd4d254c16 that the commit's own tree names."
+        ]
+      }
+    }
+  ]
+}

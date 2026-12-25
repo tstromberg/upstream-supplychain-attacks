@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swym Wishlist Plus configuration and store access abused for fake checkouts</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Courier+Prime&family=Metal+Mania&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="attack-detail">
+  <a href="/" class="back-link">&larr; Return to Chronicle</a>
+  <h1>Swym Wishlist Plus configuration and store access abused for fake checkouts</h1>
+  
+  <div class="metadata-grid">
+    <div class="meta-item"><strong>Target:</strong> Swym · <a href="https://www.getswym.com" target="_blank">website</a></div>
+    <div class="meta-item"><strong>Date:</strong> 2026-10-14 to 2026-10-18 (3 days)</div>
+    <div class="meta-item"><strong>Actor:</strong> Unknown (group)</div>
+    <div class="meta-item"><strong>Target Kind:</strong> service</div>
+    <div class="meta-item"><strong>Language:</strong> JavaScript</div>
+    <div class="meta-item"><strong>Cause:</strong> compromised_infrastructure</div>
+    <div class="meta-item"><strong>Motive:</strong> financial_gain</div>
+    
+    <div class="meta-item"><strong>Impact:</strong> payment_card_theft, data_theft</div>
+    
+    <div class="meta-item"><strong>Phase:</strong> distribution</div>
+  </div>
+
+  <h2>Synopsis</h2>
+  <p class="synopsis">An unauthorized party changed the Wishlist Plus configuration on Swym&#39;s side, loading a checkout-redirect script on some Shopify stores. Four days later the app&#39;s own store access was used to add more scripts, and Swym disabled the app for every merchant.</p>
+
+  
+  <h2>Story</h2>
+  <div class="story">
+    
+      <p>Swym, the maker of the Shopify wishlist app Wishlist Plus, was hit twice in five days in
+October 2026. On October 14 an unauthorized party changed the app's configuration so that a
+script loaded on some storefronts and sent shoppers who clicked Checkout to a page built to
+imitate a checkout and collect card details. On October 18 someone used the app's own access to
+merchants' stores to add further redirect scripts, and Swym responded by switching the app off
+for all of its merchants. Sansec attributed the Swym wave to the gang behind what it named the
+Checkiout campaign against Shopify apps.</p>
+      <figure class="pull-quote">
+        <blockquote>On October 18 someone used the app's own access to merchants' stores to add further redirect scripts, and Swym responded by switching the app off for all of its merchants.</blockquote>
+        <figcaption>The second incident in five days</figcaption>
+      </figure>
+    
+      <p>Wishlist Plus lets shoppers save products for later, and it runs as an app embed that loads its
+configuration from Swym on storefront pages. Merchants who installed it had also granted the
+app access to their stores through Shopify. Neither path involved a merchant's own login. In
+the first incident the payload travelled in the configuration itself: developer Dan
+Sutherland, who examined an affected store, reported that the attack string sat where the Add
+to Wishlist button label should have been, an account summarized by the Shopify tool maker
+Fudge that Swym did not confirm.</p>
+    
+      <p>In a statement dated October 16, compiled by developer Roman Zipp, Swym said the configuration
+was changed between about 10:06 and 11:56 UTC on October 14 through an access channel it had
+since secured, and that fixes rolled out from 15:02 and were complete by 16:32. It said it
+removed the injected code, checked the configuration of every installation, restricted the
+endpoints matching the attack pattern, rotated API secrets and internal credentials, and added
+sanitization on both client and server. It reported no evidence that merchant accounts or data
+held by Swym were accessed. According to Fudge, which read a Swym FAQ published on October 19,
+the second round of activity began at 21:17 UTC on October 18, pointed shoppers to
+checkout-guard.top, and led Swym to disable the app everywhere and revoke its Shopify
+credentials while saying it could not yet confirm or deny any effect on shoppers.</p>
+    
+      <p>Swym removed that FAQ the same day, Fudge reported, and has not published a root cause or the
+number of stores involved. Downstream notices fill in part of the picture. Free Standard, the
+operator of the Japanese store SHIPS CYCLE MARKET, told customers on October 22 that Swym had
+announced unauthorized third-party access to its systems, listed both incidents, and said the
+wishlist feature was suspended on all shops as a precaution. Swym advised merchants to consider
+notifying shoppers who had typed a card number into a checkout between 10:06 and 16:32 UTC on
+October 14.</p>
+    
+  </div>
+  
+
+  
+  <h2>Affected Artifacts</h2>
+  <div class="artifact-table-wrap">
+    <table class="artifact-table">
+      <thead>
+        <tr>
+          <th>Artifact</th>
+          <th>Dates</th>
+          <th>Versions</th>
+          <th>Fixed</th>
+          <th>Hashes</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td>
+            <strong>Swym Wishlist Plus</strong>
+            <br><code>swym-relay</code>
+            <br><span>hosted javascript · javascript</span>
+            <br><a href="https://apps.shopify.com/swym-relay" target="_blank">https://apps.shopify.com/swym-relay</a>
+            
+          </td>
+          <td>2026-10-14T10:06:00Z<br>to 2026-10-18</td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  <h2>References</h2>
+  <ul>
+    
+      <li><a href="https://romanzipp.com/blog/statements-from-companies-involved-in-shopify-checkout-hijack" target="_blank">Statements from Companies involved in Shopify Checkout Hijack</a></li>
+    
+      <li><a href="https://sansec.io/research/shopify-app-supply-chain-attack" target="_blank">Supply chain attack on Shopify apps sends shoppers to a fake checkout</a></li>
+    
+      <li><a href="https://www.fudge.ai/blog/shopify-checkout-phishing-attack/" target="_blank">Shopify Checkout Phishing Attack: What Happened and How to Check Your Store</a></li>
+    
+      <li><a href="https://ships-cycle-market.jp/blogs/news/swym-security-notice-20261022" target="_blank">【重要】外部アプリ「Swym Wishlist Plus」におけるセキュリティ事象についてのお知らせとお詫び</a></li>
+    
+      <li><a href="https://scan.netsecurity.ne.jp/article/2026/11/02/56643.html" target="_blank">「SHIPS CYCLE MARKET」で利用している外部アプリケーション「Swym Wishlist Plus」に不正アクセス、外部の疑似サイトに誘導</a></li>
+    
+  </ul>
+  
+</div>
+
+  </div>
+</body>
+</html>

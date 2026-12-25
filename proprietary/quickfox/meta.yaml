@@ -1,0 +1,151 @@
+- id: quickfox
+  title: QuickFox Windows installer carried FDMTP backdoor loader
+  synopsis: >-
+    QuickFox's Windows client shipped for more than ten months with two added lines of JavaScript
+    that fetched a loader from a lookalike domain. On machines running selected software the
+    loader installed the FDMTP backdoor; QuickFox removed the code in version 3.59.6.
+  story: |
+    For more than ten months, people who installed the Windows version of QuickFox received an application that loaded attacker-controlled code every time it started. Fortinet's FortiGuard Incident Response Team disclosed the compromise on August 4, 2026, reporting that the installer for the VPN and network accelerator had been trojanized since about August 2025. The implanted code screened each computer and, on those that matched the attackers' criteria, installed a backdoor known as FDMTP.
+
+    QuickFox routes traffic back to mainland China so that people overseas can reach Chinese games, video, and other services at usable speeds, and Fortinet described its users as primarily Chinese international students and expatriates. The Windows client is an Electron application, which means its interface is built from HTML and JavaScript files packed inside the installer. Fortinet found two lines of JavaScript added to one of those files, `candy\core\service\index.html` in the application's `app.asar` archive, which the program renders during startup. By comparing the installers it could obtain, Fortinet placed the change between July 25 and August 13, 2025, and named 3.0.51.0 as the earliest affected version. Every later Windows build it examined, through 3.59.5, carried the same lines. The modified file also appeared in some macOS builds, although the loader would not run outside Windows, and Fortinet saw no sign of it in the iOS and Android apps.
+
+    The added lines fetched two scripts from `cdns3.51quickfox.cn`, a domain registered on June 9, 2025, that imitated QuickFox's legitimate `cdns3.51quickfox.com` by changing only the top-level domain. One script was a genuine copy of Google's Firebase analytics code, which Fortinet called a decoy. The other, `firebase-app-compat.js`, was a heavily obfuscated loader. It confirmed that the computer ran Windows, asked its server whether the machine had already been infected, and listed running processes with `tasklist`. If Steam was running, the loader quit. Fortinet read that as an effort to keep the backdoor off personal computers and on corporate ones. The loader continued only if it found at least one of 26 other process names, which covered remote administration and database clients, developer tools, cryptocurrency wallets, Telegram, and a group of Chinese translation and cross-border commerce programs. On those machines it downloaded `update.zip`, unpacked it under the user's temporary directory, and started `csmonitor.exe`, a legitimate Microsoft Azure emulator binary that side-loaded a malicious `Microsoft.ServiceHosting.Tools.dll` containing FDMTP. The implant reported system details and running processes to its operators and could run plugins they sent.
+
+    Fortinet notified QuickFox, which it said responded quickly, removed the components in version 3.59.6, and began an internal investigation. Fortinet first saw that version on June 29, 2026. Its report did not explain how the two lines entered QuickFox's builds, and it listed no hashes for the affected installers. Fortinet said it had identified several victims of the first-stage infection but observed little beyond basic enumeration, and it declined to attribute the campaign with confidence. It did report significant overlap in tooling and infrastructure with an FDMTP campaign that Darktrace had linked, with moderate confidence, to Twill Typhoon, the China-nexus group also called Mustang Panda. ESET disputed that link in November 2026, attributing the QuickFox compromise to a separate China-aligned group it tracks as SlippyNunchucks. Fortinet could not say whether the operators were after Chinese citizens living abroad or professionals who deal with Chinese speakers.
+  pull_quote:
+    text: >-
+      If Steam was running, the loader quit. Fortinet read that as an effort to keep the backdoor
+      off personal computers and on corporate ones.
+    caption: A gaming client served as a filter
+    after: 3
+  start_date: '2025-08-13'
+  end_date: '2026-06-29'
+  target:
+    name: QuickFox
+    kind: application
+    website: https://www.51quickfox.com
+  actor:
+    name: SlippyNunchucks
+    kind: group
+    country: China
+  language: JavaScript
+  method:
+    phase: source
+    motive: espionage
+    transitive: false
+  impact:
+    types:
+      - backdoor
+      - remote_access
+  indicators:
+    - kind: family
+      value: FDMTP
+    - kind: domain
+      value: cdns3.51quickfox.cn
+    - kind: url
+      value: http://cdns3.51quickfox.cn/2025090411/update.zip
+    - kind: url
+      value: cdns3.51quickfox.cn/script/firebase-app-compat.js
+    - kind: url
+      value: cdns3.51quickfox.cn/script/firebase-analytics-compat.js
+    - kind: domain
+      value: www.icloud-cdn.net
+    - kind: domain
+      value: www.yahoo-cdn.it.com
+    - kind: domain
+      value: www.google-apis.net
+    - kind: domain
+      value: www.techcheck1.com
+    - kind: domain
+      value: www.wangmeng.xyz
+    - kind: domain
+      value: www.wangmengsb.com
+    - kind: domain
+      value: www.wangmeng66.top
+    - kind: path
+      value: resources\app.asar\candy\core\service\index.html
+    - kind: path
+      value: '%APPDATA%\Local\Temp\quickfox\updated\'
+    - kind: file
+      value: csmonitor.exe
+    - kind: file
+      value: Microsoft.ServiceHosting.Tools.dll
+    - kind: file
+      value: update.bin
+    - kind: file
+      value: data.dat
+    - kind: registry
+      value: HKCU\SOFTWARE\Microsoft\IME\{HWID}
+    - kind: file_sha256
+      value: update.zip d9db5cbc193ddaf4c0a265804fdef70c32451daaf2974fa9adf52ce1defac5f7
+    - kind: file_sha256
+      value: update.zip 7462ce2595119c928cf516ec33148dc2a39dd9f71636a5c849c7ed93b7c5ca06
+    - kind: file_sha256
+      value: update.zip 3bd3b300f3278520819a06d0cb1f0eadbf946dbbc11352538246ff075eb427f1
+    - kind: file_sha256
+      value: update.zip 6932a20ac61fd3f93d7cfee414f6f46834068ac7c9ca011b054a6a10dc56b3d1
+    - kind: file_sha256
+      value: Microsoft.ServiceHosting.Tools.dll 2b6cdafdfe427a3de1a94a8a2ca1f09fc4c8f90e4f59089fd9b35b73185ed01c
+    - kind: file_sha256
+      value: Microsoft.ServiceHosting.Tools.dll 795594ad5e6f2868cc4d8ed12dabf4f3999a1477c6b250527c5ede9a98528fb9
+    - kind: file_sha256
+      value: Microsoft.ServiceHosting.Tools.dll 6634339b813e6105b5138de6ab67b016b8dfbf49233c29de9bab3207e8b50d24
+    - kind: file_sha256
+      value: update.bin dc666e9c148bbca5e21d8c9a97143575c075f53360f135e0191aed9e8278d396
+    - kind: file_sha256
+      value: update.bin 5cbb64375636e83b5f17d6083633cecc02e2a5f4168cd7cca5cdee36ccca9b38
+    - kind: file_sha256
+      value: config.bin a53d756f28457b1c4a239c91cdec8ed7b7da67a93e332e6df9621cbef8417474
+    - kind: observable
+      value: The loader exits if steam.exe is running and proceeds only if one of 26 listed process names is present.
+  artifacts:
+    - id: quickfox-windows
+      name: QuickFox Windows installer
+      package: QuickFox
+      ecosystem: windows installer
+      kind: installer
+      website: https://www.51quickfox.com
+      start_date: '2025-08-13'
+      end_date: '2026-06-29'
+      versions:
+        - '3.0.51.0 - 3.59.5'
+      fixed_versions:
+        - '3.59.6'
+      locations:
+        - uri: https://www.51quickfox.com/windows-download
+          role: distribution
+      notes:
+        - >-
+          Fortinet's version table lists the trojanized Windows builds it obtained as 3.51.0,
+          3.52.0, 3.55.0, 3.55.5, 3.59.0, 3.59.3, and 3.59.5, and says the list is not exhaustive.
+        - >-
+          All published hashes are for second-stage files fetched after installation. Fortinet
+          listed no digest for any trojanized installer.
+  references:
+    - url: https://www.fortinet.com/blog/threat-research/quickfox-supply-chain-attack-used-to-deploy-fdmtp-implant
+      title: QuickFox Supply Chain Attack Used to Deploy FDMTP Implant
+    - url: https://www.fortiguard.com/outbreak-alert/quickfox-supply-chain-attack
+      title: QuickFox Supply Chain Attack | Outbreak Alert | FortiGuard Labs
+    - url: https://thehackernews.com/2026/08/quickfox-supply-chain-attack-delivers.html
+      title: QuickFox Supply Chain Attack Delivers FDMTP Backdoor via Trojanized Windows Installer
+    - url: https://www.eset.com/blog/en/research/slippynunchucks-hijacks-sogou-input-methods-brand-promotion-mechanism-to-distribute-malware/
+      title: SlippyNunchucks hijacks Sogou Input Method’s brand promotion mechanism to distribute malware
+    - url: https://www.darktrace.com/blog/chinese-apt-campaign-targets-entities-with-updated-fdmtp-backdoor
+      title: Chinese APT Campaign Targets Entities with Updated FDMTP Backdoor
+  notes:
+    - >-
+      Fortinet's text names 3.0.51.0 as the earliest affected build, its table writes that build as
+      3.51.0, and two passages give the upper bound as below 3.55.6. The range used here follows
+      Fortinet's Outbreak Alert.
+    - >-
+      start_date is Fortinet's first sighting of a trojanized build. Its table first saw clean
+      3.59.6 on 2026-06-29 and ESET implies a June 28 release, but Fortinet's Outbreak Alert dates
+      the 3.59.6 release to 2026-08-01.
+    - >-
+      Fortinet did not establish how the lines entered QuickFox's builds. Phase source is an
+      inference from the change persisting across releases and reaching some macOS builds; a
+      Fortinet alert says the hosted installer was modified.
+    - >-
+      Fortinet made no confident attribution and cited overlap with Darktrace's Twill Typhoon
+      (Mustang Panda) reporting. The actor field follows ESET, which attributes the compromise to
+      SlippyNunchucks and rejects the Mustang Panda link.

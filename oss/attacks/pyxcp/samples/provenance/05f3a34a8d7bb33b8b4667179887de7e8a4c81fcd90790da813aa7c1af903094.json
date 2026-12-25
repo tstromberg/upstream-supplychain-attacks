@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "sha256": "05f3a34a8d7bb33b8b4667179887de7e8a4c81fcd90790da813aa7c1af903094",
+  "size_bytes": 10259,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "Fetch.c",
+        "sha256": "05f3a34a8d7bb33b8b4667179887de7e8a4c81fcd90790da813aa7c1af903094",
+        "size_bytes": 10259
+      },
+      "package": {
+        "ecosystem": "github",
+        "name": "christoph2/pyxcp"
+      },
+      "fetch": {
+        "collector": "github-commit-recovery",
+        "category": "immutable_source_revision",
+        "at": "2026-12-25T13:58:15.453Z",
+        "url": "https://github.com/christoph2/pyxcp/raw/0ab277ba7f3fe44874da468776b7b3e0a2605fd6/pyxcp/native/Fetch.c",
+        "derivation": [
+          "pyxcp/native/Fetch.c as commit 0ab277ba7f3fe44874da468776b7b3e0a2605fd6 left it, in christoph2/pyxcp.",
+          "The bytes reproduce the git blob id aa26f6bff5c5fdddc0570e76358dfa15eb41ba0e that the commit's own tree names."
+        ]
+      }
+    }
+  ]
+}

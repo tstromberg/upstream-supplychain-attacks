@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "sha256": "e51e2055bbd4bf9a75f102fe73e99ceae71165c871b1a3e160ac1ca632a5a81d",
+  "size_bytes": 7615,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "de2f74e784b2eafa0d66fbb6d88b42ea11ee34cf.patch",
+        "sha256": "e51e2055bbd4bf9a75f102fe73e99ceae71165c871b1a3e160ac1ca632a5a81d",
+        "size_bytes": 7615
+      },
+      "package": {
+        "ecosystem": "github",
+        "name": "ethersphere/bee-js"
+      },
+      "fetch": {
+        "collector": "github-commit-recovery",
+        "category": "immutable_source_revision",
+        "at": "2026-12-25T13:58:50.749Z",
+        "url": "https://github.com/ethersphere/bee-js/commit/de2f74e784b2eafa0d66fbb6d88b42ea11ee34cf.patch",
+        "derivation": [
+          "The commit's own diff against its parent, as GitHub renders it for de2f74e784b2eafa0d66fbb6d88b42ea11ee34cf."
+        ]
+      }
+    }
+  ]
+}

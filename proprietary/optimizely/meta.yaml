@@ -1,0 +1,135 @@
+- id: optimizely
+  title: Optimizely customer snippets injected with crypto clipper and card skimmer
+  synopsis: >-
+    An attacker abused a flaw in an Optimizely Web Experimentation signup flow to impersonate
+    customer users and edit their projects. Optimizely's CDN then served a wallet clipper, card
+    skimmer, and iOS exploit loader to visitors of at least 178 organizations.
+  story: |
+    Visitors to websites run by the BBC, CNN, Zoom, GitLab, HSBC, IKEA, and scores of other
+    organizations received malicious JavaScript from Optimizely's content delivery network on
+    November 16. Scott Helme of Report URI fetched 1,611 Optimizely snippets that day and found
+    injected code in 188 of them, belonging to 178 organizations, and said the true number was
+    probably higher because he could only check the snippets he could find. Optimizely later
+    confirmed the intrusion and said fewer than 5% of its customers were affected. Researchers,
+    including Palo Alto Networks' Unit 42, refer to the incident as OPTIMJACK.
+
+    Optimizely Web Experimentation is an A/B testing and personalization service. A customer adds
+    one script tag to its pages, and the browser loads a per-project "snippet" from
+    cdn.optimizely.com that bundles Optimizely's own code, the customer's experiments, and an
+    optional field called Project JavaScript, which holds custom code that runs on every page where
+    the snippet is installed. The attacker wrote a loader into that field and left the rest of each
+    snippet alone. The file still came from Optimizely's host under Optimizely's certificate, so a
+    site owner did not have to change anything for the code to reach visitors. Helme stressed that
+    this was not cache poisoning: the CDN served what the platform gave it, including to customers
+    who proxy the snippet through their own domains.
+
+    Optimizely's account, published on November 25 by its president, Shafqat Islam, traced the
+    access to a legacy free-trial signup flow. The attacker created trial accounts on November 13,
+    then used the flaw and brute force guided by public information to find the addresses of real
+    users at customer companies and act as them through a legacy impersonation feature. Optimizely
+    said no passwords were stolen and no administrator account was compromised. Test code entered a
+    few projects from 01:20 UTC on November 16, one of them in production at 03:54, and the main
+    wave began at 07:51. Helme recorded three loader variants: a plain script tag for track.js on
+    the attacker's domain 1688360.cc, the same address hidden in base64, and a full inline copy run
+    through eval when that domain was blocked. He counted 26 rebuilds of the payload during the day.
+    It replaced cryptocurrency addresses that visitors viewed or copied, sent cookies and a
+    screenshot to the attacker after a swap, and from 13:43 UTC captured card numbers, expiry dates,
+    and security codes typed into forms on the page itself. On iPhones and iPads it loaded a second
+    stage that Helme identified as the Coruna and DarkSword exploit kits.
+
+    Optimizely learned of the attack from a customer report at 13:34 UTC, nearly six hours into the
+    main wave. It said it began blocking the attacker at 16:06, fixed the flaw at 16:10, ended every
+    attacker session at 16:52, and had removed the code from all affected projects by 22:24. Report
+    URI still found one infected snippet at 21:52 and saw every file clean by 23:11. The company
+    shut down the signup flow, removed the impersonation feature, and engaged Mandiant, whose final
+    report was still pending. Helme counted about $7,040 arriving in the attacker's wallets by 19:25
+    UTC, while StepSecurity cited a Galaxy Digital estimate that victims lost closer to $2,300.
+    Neither Optimizely nor the researchers could see how many cards or cookies were taken, and
+    Optimizely said it had no reports of a compromised iOS device.
+  pull_quote:
+    text: >-
+      The file still came from Optimizely's host under Optimizely's certificate, so a site owner
+      did not have to change anything for the code to reach visitors.
+    caption: Trusted host, attacker's code
+    after: 2
+  start_date: '2026-11-16T01:20:00Z'
+  end_date: '2026-11-16T22:24:00Z'
+  target:
+    name: Optimizely
+    kind: service
+    website: https://www.optimizely.com
+  method:
+    phase: distribution
+    cause: exploit
+    motive: financial_gain
+  language: JavaScript
+  artifacts:
+    - id: web-experimentation-snippet
+      name: Optimizely Web Experimentation snippet
+      package: Project JavaScript
+      ecosystem: hosted javascript
+      kind: javascript
+      locations:
+        - uri: https://cdn.optimizely.com/js/5113954737848320.js
+          role: distribution
+        - uri: https://cdn.optimizely.com/js/25010540072.js
+          role: distribution
+      indicators:
+        - kind: url
+          value: https://1688360.cc/track.js
+        - kind: file_sha256
+          value: track.js 1ec4245b3b303304ea24a89b3b2351b0f0c085087050f517d23dcba9694c165a
+        - kind: file_sha256
+          value: track.js 617df364120adc47fb4f55dcc0c69a9b6c9e108a92c60bc2b64a266254ab02f3
+        - kind: file_sha256
+          value: track.js 814a963c0da480e2449d9b6664480156e1cd6d731014117401bf635badec3a0f
+        - kind: file_sha256
+          value: track.js f7b84b9a94f749f8ced3f0112d0a66894e8bbc3b4aa5592021d1b8976a9bad40
+  indicators:
+    - kind: domain
+      value: 1688360.cc
+    - kind: domain
+      value: webshell.lol
+    - kind: domain
+      value: 5vobauua3ojpklx.icu
+    - kind: domain
+      value: eil786npto9u5bq.icu
+    - kind: ip
+      value: 136.113.106.136
+    - kind: string
+      value: aHR0cHM6Ly8xNjg4MzYwLmNjL3RyYWNrLmpz
+  impact:
+    types:
+      - cryptocurrency_theft
+      - payment_card_theft
+      - data_theft
+  references:
+    - url: https://www.optimizely.com/field-notes/articles/web-experimentation-security-incident-update
+      title: Web Experimentation security incident update
+    - url: https://blog.report-uri.com/worlds-largest-brands-infected-with-malware-via-optimizely/
+      title: World's Largest Brands Infected With Malware Via Optimizely
+    - url: >-
+        https://www.stepsecurity.io/blog/optimjack-optimizely-hosted-scripts-crypto-clipper-card-skimmer
+      title: >-
+        OPTIMJACK: Optimizely-Hosted Scripts Loaded a Crypto Clipper and Card Skimmer on 178
+        Organizations
+    - url: https://socket.dev/blog/optimizely-supply-chain-attack
+      title: Optimizely Supply Chain Attack Distributes Malware Across Global Brands
+    - url: https://unit42.paloaltonetworks.com/optimjack-supply-chain-attack/
+      title: 'Borrowed Code, Real Consequences: What OPTIMJACK Teaches Us'
+  notes:
+    - >-
+      Dates follow Optimizely's timeline: first test code in projects at 01:20 UTC, last cleanup by
+      22:24. Report URI first saw an injected snippet (BBC) at 04:21 and confirmed all files clean
+      at 23:11.
+    - >-
+      188 snippets and 178 organizations are Report URI's count from 1,611 snippets it could find,
+      not a victim total. Optimizely gave only a share: under 5% of customers.
+    - >-
+      Track.js hashes identify single builds of a payload rebuilt 26 times: a 08:08 UTC Wayback
+      capture (Socket), urlscan's first capture (StepSecurity), and the 17:13 and final builds
+      (Report URI). No snippet hashes were published.
+    - >-
+      Report URI and Hudson Rock tie the same infrastructure to earlier injections through
+      Kissmetrics, StorifyMe, and Minute Media scripts from November 13. That wave is outside this
+      record.

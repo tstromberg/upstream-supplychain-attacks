@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mailbird Next installer and updates replaced with signed malware</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Courier+Prime&family=Metal+Mania&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="attack-detail">
+  <a href="/" class="back-link">&larr; Return to Chronicle</a>
+  <h1>Mailbird Next installer and updates replaced with signed malware</h1>
+  
+  <div class="metadata-grid">
+    <div class="meta-item"><strong>Target:</strong> Mailbird · <a href="https://www.getmailbird.com" target="_blank">website</a></div>
+    <div class="meta-item"><strong>Date:</strong> 2026-12-07 to 2026-12-11 (4 days)</div>
+    
+    <div class="meta-item"><strong>Target Kind:</strong> application</div>
+    <div class="meta-item"><strong>Language:</strong> N/A</div>
+    <div class="meta-item"><strong>Cause:</strong> compromised_infrastructure</div>
+    
+    <div class="meta-item"><strong>Transitive:</strong> false</div>
+    <div class="meta-item"><strong>Impact:</strong> remote_access, backdoor</div>
+    <div class="meta-item"><strong>User Impact:</strong> 500</div>
+    <div class="meta-item"><strong>Phase:</strong> distribution</div>
+  </div>
+
+  <h2>Synopsis</h2>
+  <p class="synopsis">An attacker replaced the Windows x64 installer and update packages for Mailbird Next 4.38.2 in the vendor&#39;s download storage. The validly signed copies fetched a remote-access program, and more than 500 computers later reported the malware.</p>
+
+  
+  <h2>Story</h2>
+  <div class="story">
+    
+      <p>For four days in December 2026, people who downloaded or updated the Mailbird Next email client
+for Windows from the company's own servers could receive a copy that had been altered to pull
+down remote-access malware. Mailbird chief executive Michael Bodekaer disclosed the tampering in
+a security notice on December 12. In a fuller account on December 24 he said that more than 500
+Windows computers had reported the malware after installing a cleanup release.</p>
+    
+      <p>Mailbird is a commercial desktop email client that gathers several mail accounts into one inbox,
+and Mailbird Next is the company's rebuilt version of it. Windows users obtained it in two ways:
+by running an installer downloaded from getmailbird.com, or by accepting an update from inside
+the application. Both paths drew on the same vendor-run download storage, and both relied on the
+publisher's code signature to tell Windows that a file was genuine. The real 4.38.2 release went
+out on November 19 and, by Mailbird's account, contained no malware.</p>
+    
+      <p>According to Mailbird's timeline, an attacker replaced the 4.38.2 Windows x64 installer and
+update packages in that storage with modified copies on December 7. The copies kept the same
+version number and carried a valid Mailbird signature, so Windows and most antivirus products
+did not flag them at first, and a version check could not separate a clean installation from a
+tampered one. When the modified client started, it sometimes tried to download a second
+program from a server the attacker controlled, and that program gave the attacker a way to
+control the computer remotely. Mailbird identified <code>bleakmidnight.com</code> as the primary malware
+domain and published the SHA-256 digest of the tampered installer. It described the code as
+general remote-access malware that was not built to read Mailbird data, and said it could not
+see whether commands were ever sent to a given machine.</p>
+      <figure class="pull-quote">
+        <blockquote>The copies kept the same version number and carried a valid Mailbird signature, so Windows and most antivirus products did not flag them at first, and a version check could not separate a clean installation from a tampered one.</blockquote>
+        <figcaption>Same version, valid signature</figcaption>
+      </figure>
+    
+      <p>A customer's antivirus report led Mailbird to confirm the tampering on December 11. The company
+removed the files, published a genuine 4.39.0 in their place, took the affected server offline,
+and followed with 4.39.1, which detects and removes the malware. On December 15 its certificate
+authority revoked the signing certificate with the revocation dated back to November 19, which
+also invalidated the 4.39.0 and 4.39.1 installers, so Mailbird shipped 4.39.2 under a new
+certificate from a new signing service. Mailbird said the signing key was held in a hardware
+security module, but it has not explained how the attacker reached the download storage or
+obtained validly signed packages. The arm64 Windows build, Mailbird Classic, and the Mac, Linux,
+and mobile apps were not affected. Mailbird advised owners of infected computers to change
+passwords from another device and reinstall Windows.</p>
+    
+  </div>
+  
+
+  
+  <h2>Affected Artifacts</h2>
+  <div class="artifact-table-wrap">
+    <table class="artifact-table">
+      <thead>
+        <tr>
+          <th>Artifact</th>
+          <th>Dates</th>
+          <th>Versions</th>
+          <th>Fixed</th>
+          <th>Hashes</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td>
+            <strong>Mailbird Next for Windows x64 installer</strong>
+            <br><code>Mailbird Next</code>
+            <br><span>windows installer · installer</span>
+            <br><a href="https://www.getmailbird.com" target="_blank">https://www.getmailbird.com</a>
+            
+          </td>
+          <td>2026-12-07<br>to 2026-12-11</td>
+          <td>
+            
+              <code>4.38.2</code>
+            
+          </td>
+          <td>
+            
+              <code>4.39.0</code><br><code>4.39.1</code><br><code>4.39.2</code>
+            
+          </td>
+          <td>
+            
+              <code>sha256:67d9798210bc4cd697856a794d58589d9a2209254bf036e773c282ab328ce91a</code>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td>
+            <strong>Mailbird Next for Windows x64 in-app update packages</strong>
+            <br><code>Mailbird Next</code>
+            <br><span>windows updater · update</span>
+            <br><a href="https://www.getmailbird.com" target="_blank">https://www.getmailbird.com</a>
+            
+          </td>
+          <td>2026-12-07<br>to 2026-12-11</td>
+          <td>
+            
+              <code>4.38.2</code>
+            
+          </td>
+          <td>
+            
+              <code>4.39.0</code><br><code>4.39.1</code><br><code>4.39.2</code>
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+  
+
+  
+
+  
+  <h2>Indicators</h2>
+  <ul>
+    
+      <li><code>domain:bleakmidnight.com</code></li>
+    
+      <li><code>domain:addwfdf.jkiuy.shop</code></li>
+    
+  </ul>
+  
+
+  
+
+  
+
+  
+  <h2>References</h2>
+  <ul>
+    
+      <li><a href="https://www.getmailbird.com/security-incident-response-mailbird-next-windows-4-38-2/" target="_blank">Security Incident Response: Mailbird Next for Windows 4.38.2</a></li>
+    
+      <li><a href="https://nextsupport.getmailbird.com/hc/en-us/articles/45749954894359-Security-notice-Mailbird-Next-for-Windows-4-38-2" target="_blank">Security notice: Mailbird Next for Windows 4.38.2</a></li>
+    
+      <li><a href="https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/" target="_blank">Official Windows Mailbird installer compromised to push malware</a></li>
+    
+      <li><a href="https://www.helpnetsecurity.com/2026/12/15/mailbird-next-windows-4-38-2-malware/" target="_blank">Malware slipped into official Mailbird installers and updates for Windows</a></li>
+    
+      <li><a href="https://cyberinsider.com/mailbird-windows-installer-supply-chain-attack/" target="_blank">Mailbird warns of malware in official Windows downloads and updates</a></li>
+    
+  </ul>
+  
+</div>
+
+  </div>
+</body>
+</html>

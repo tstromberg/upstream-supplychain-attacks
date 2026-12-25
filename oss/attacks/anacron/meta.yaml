@@ -1,0 +1,180 @@
+- id: anacron
+  title: Debian anacron package carried a hash-triggered root backdoor
+  synopsis: >-
+    A contributed patch merged into Debian's anacron packaging in December 2025 hid code that runs
+    one preselected 4KB file from /tmp as root. Versions 2.3-46 through 2.3-53 reached Debian
+    testing, Kali, and Ubuntu 26.10 before Google found it a year later.
+  story: |
+    A backdoor sat in Debian's anacron package for a year before anyone reported it. On December
+    24, 2026, Charlie Schaezlein of Google Security told the oss-security mailing list that an audit
+    of Debian packages had found code in anacron versions 2.3-46 through 2.3-53 that would run one
+    preselected 4KB file as root. The affected builds never reached a Debian stable release.
+    They did flow through Debian unstable and testing into Kali Linux's rolling release and into
+    Ubuntu 26.10, whose desktop images install anacron 2.3-50ubuntu1 by default. Google said it did
+    not have the matching payload and could not say what it does.
+
+    Anacron runs recurring jobs on machines that are not powered on around the clock, such as
+    laptops and desktops, and in a typical system-wide setup it runs them as root. The original
+    project released version 2.3 in 2000, and Debian's changelog describes upstream as no longer
+    maintained, so the Debian packaging repository is in practice where anacron is developed and
+    where derivative distributions get their copy. On November 18, 2025, a reporter using the name
+    Henri P filed Debian bug 1120956, complaining of repeated log errors after a script was edited
+    and asking that anacron detect when a job's script had changed. Three days later the same
+    reporter told maintainer Lance Lin that a patch was nearly finished. The bug log holds no
+    patch. On December 16, Lin committed a change authored under the Henri P name. It added 1,680
+    lines, including new SHA-256 and Base64 code. On December 18 he uploaded it to Debian unstable
+    as 2.3-46, with a changelog entry crediting Henri P.
+
+    The change was presented as a way to check job scripts against stored hashes. Schaezlein's
+    analysis showed that it also planted a hidden job. A new table of error messages in readtab.c
+    carried what looked like a usage example, a Base64 string labelled as the hash for anacrontab.
+    Decoded, the string held a SHA-256 value. When anacron read its job table, the added code
+    looked for a file named /tmp/anacron-XXXXXXX that was exactly 4KB, decoded the string, and
+    stored an extra job in a record named sen_job_rec. Two loops in main.c were altered so that
+    the extra job never appeared in anacron's log messages. When jobs were launched, a function named
+    message_id_header compared the temporary file with the embedded hash, and on a match anacron
+    executed the file's contents as its mailer command, as root. Google confirmed the path worked
+    by swapping in the hash of a harmless command of its own. Because the hash admits a single
+    payload and someone must first place that file in /tmp, Christoph Anton Mitterer and Michal
+    Zalewski read it on the list as a route from local access to root for whoever holds the
+    payload, and not as a remote entry point.
+
+    Google reported the finding to Debian's security team on December 23. Sébastien Delafond of
+    that team reverted the commit early on December 24 and uploaded 2.3-53.1, which entered
+    unstable that morning and reached testing and Kali's rolling release the next day. MITRE
+    published CVE-2026-159651 with a CVSS score of 7.0. Dimitri Ledkov wrote that Ubuntu 26.04 LTS
+    and older releases were not affected, and Ubuntu issued USN-9926-1 on December 25 with
+    2.3-50ubuntu1.1 for 26.10. Shmulik Cohen of Apiiro warned that checking for past use is
+    unreliable. After a match, anacron appends mail headers to the trigger file, including a
+    Message-ID line that carries the hash, but the attacker owns the file and can delete it. As of
+    December 25 the payload had not been recovered, no exploitation had been reported, and nobody
+    had established who was behind the Henri P name. The public bug log does not show how the
+    patch reached the maintainer or how it was reviewed, a gap that Sebastian Pipping and Zalewski
+    both raised on the list.
+  pull_quote:
+    text: >-
+      As of December 25 the payload had not been recovered, no exploitation had been reported, and
+      nobody had established who was behind the Henri P name.
+    caption: What remained unknown
+    after: 4
+  start_date: '2025-12-16'
+  end_date: '2026-12-25'
+  target:
+    name: anacron
+    kind: application
+    website: https://tracker.debian.org/pkg/anacron
+    repo: https://salsa.debian.org/debian/anacron
+  method:
+    phase: source
+    cause: social_engineering
+    transitive: false
+  language: C
+  impact:
+    types:
+      - backdoor
+      - privilege_escalation
+  artifacts:
+    - id: anacron-debian
+      name: anacron
+      package: anacron
+      ecosystem: debian
+      kind: source_archive
+      website: https://tracker.debian.org/pkg/anacron
+      repo: https://salsa.debian.org/debian/anacron
+      start_date: '2025-12-18'
+      end_date: '2026-12-25'
+      versions:
+        - '2.3-46'
+        - '2.3-47'
+        - '2.3-48'
+        - '2.3-49'
+        - '2.3-50'
+        - '2.3-51'
+        - '2.3-52'
+        - '2.3-53'
+      commits:
+        - 2ae4c0027845700e4ac8a9031c1804a0b318c8eb
+      locations:
+        - uri: >-
+            https://salsa.debian.org/debian/anacron/-/commit/2ae4c0027845700e4ac8a9031c1804a0b318c8eb
+          role: distribution
+        - uri: https://deb.debian.org/debian/pool/main/a/anacron/anacron_2.3-53.debian.tar.xz
+          role: distribution
+        - uri: https://snapshot.debian.org/file/b3ffd675af02882b93f305466fe88eed8c86bf95
+          role: mirror
+        - uri: https://snapshot.debian.org/file/d6424ffe628b0671f22e969d9dc7835d50453fdc
+          role: mirror
+      hashes:
+        - sha256:3b47f90bbf186d38fea86ec11c490257d7c0e23c271e386e4f691567e6a8cd11
+        - sha256:a6a5fdf5c31e33ca1b942d03376fa9c91b17a6dc27700fd0393d6918c12e6cfc
+        - sha256:af0defb7caa78903ffe90de968e667e99200f417202577458288853fc53e5a42
+        - sha256:6b240e7c4bd8a58e19e0ba909841ce21b2fecf955a8ed464b80253e73392a9af
+        - sha256:186322cf88752942e3483292c3baf3ec8bc05f22f0f675aab8d3f15b9fbc4877
+        - sha256:d20db39e4aba6c2c7d6a1431f4a88806d5cdec02e20c0f9cb1178731818c4a7b
+        - sha256:f1d84fb71929bfa2bcb3185e66733e6f4cb2ac5ffc7947717c6146359daab983
+        - sha256:376c5b2852a8791eef9bfaa893c670925ea8e857e538046f1dc0fc58defe5c34
+      indicators:
+        - kind: file_sha256
+          value: >-
+            trigger payload d7f2db3b224f3a5fe4365534d3c64bbf893f5329beabd698d3c65fb93964d01d
+        - kind: string
+          value: AAAAAAABKCDX8ts7Ik86X-Q2VTTTxku_iT9TKb6r1pjTxl-5OWTQHS91c3Ivc2Jpbi9hbmFjcm9u
+        - kind: string
+          value: Message-ID:1_LbOyJPOl_kNlU008ZLv4k_Uym-q9aY08ZfuTlk0B0=
+        - kind: path
+          value: /tmp/anacron-XXXXXXX
+        - kind: function
+          value: message_id_header
+        - kind: commit_author
+          value: Henri P
+        - kind: cve
+          value: CVE-2026-159651
+      notes:
+        - >-
+          Hashes are the anacron_<version>.debian.tar.xz files for 2.3-46 through 2.3-53, in
+          version order, from Debian's signed upload announcements. 2.3-49 and 2.3-51 went to
+          experimental only.
+        - >-
+          Debian's fixed version is 2.3-53.1, a Security Team upload that reverts the commit.
+    - id: anacron-ubuntu
+      name: anacron
+      package: anacron
+      ecosystem: ubuntu
+      kind: source_archive
+      end_date: '2026-12-25'
+      versions:
+        - '2.3-50ubuntu1'
+      fixed_versions:
+        - '2.3-50ubuntu1.1'
+      locations:
+        - uri: >-
+            https://archive.ubuntu.com/ubuntu/pool/main/a/anacron/anacron_2.3-50ubuntu1.debian.tar.xz
+          role: distribution
+        - uri: https://archive.ubuntu.com/ubuntu/pool/main/a/anacron/anacron_2.3-50ubuntu1_amd64.deb
+          role: distribution
+  references:
+    - url: https://www.openwall.com/lists/oss-security/2026/12/24/12
+      title: backdoor in upstream anacron since Dec 2025
+    - url: https://security-tracker.debian.org/tracker/CVE-2026-159651
+      title: CVE-2026-159651
+    - url: >-
+        https://web.archive.org/web/20261225031105/https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1120956
+      title: '#1120956 - anacron: Add support for checking scripts - Debian Bug report logs'
+    - url: >-
+        https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor
+      title: 'CVE-2026-159651: Frequently asked questions about the anacron supply chain backdoor'
+    - url: https://ubuntu.com/security/notices/USN-9926-1
+      title: 'USN-9926-1: Anacron vulnerability'
+  notes:
+    - >-
+      The oss-security subject says upstream anacron, but the code entered through Debian's
+      packaging repository and shipped in debian/patches/debian-changes, per ForeThreat. The 2.3
+      upstream tarball from 2000 was not changed.
+    - >-
+      Cause reflects the public record: a feature request and patch from an outside contributor,
+      committed and uploaded by the package maintainer. As of 2026-12-25 no Debian statement on
+      how the patch was delivered or reviewed was found.
+    - >-
+      Kali's package tracker shows 2.3-46 imported into kali-rolling on 2025-12-24 and 2.3-53.1 on
+      2026-12-25. Tenable and Apiiro also reported affected versions in Raspbian testing and
+      SparkyLinux Rolling images.

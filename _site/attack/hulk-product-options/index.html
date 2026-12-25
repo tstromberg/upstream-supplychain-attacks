@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hulk Product Options settings API served a fake-checkout redirect</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Courier+Prime&family=Metal+Mania&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="attack-detail">
+  <a href="/" class="back-link">&larr; Return to Chronicle</a>
+  <h1>Hulk Product Options settings API served a fake-checkout redirect</h1>
+  
+  <div class="metadata-grid">
+    <div class="meta-item"><strong>Target:</strong> HulkApps · <a href="https://www.hulkapps.com" target="_blank">website</a></div>
+    <div class="meta-item"><strong>Date:</strong> 2026-10-10</div>
+    <div class="meta-item"><strong>Actor:</strong> Unknown (group)</div>
+    <div class="meta-item"><strong>Target Kind:</strong> service</div>
+    <div class="meta-item"><strong>Language:</strong> JavaScript</div>
+    <div class="meta-item"><strong>Cause:</strong> exploit</div>
+    <div class="meta-item"><strong>Motive:</strong> financial_gain</div>
+    
+    <div class="meta-item"><strong>Impact:</strong> payment_card_theft, data_theft</div>
+    
+    <div class="meta-item"><strong>Phase:</strong> distribution</div>
+  </div>
+
+  <h2>Synopsis</h2>
+  <p class="synopsis">HulkApps&#39; API returned attacker JavaScript in the settings of its Hulk Product Options Shopify app. The script intercepted Checkout clicks and sent shoppers to a cloned checkout that collected their card details.</p>
+
+  
+  <h2>Story</h2>
+  <div class="story">
+    
+      <p>A developer shopping from Germany for a keyboard on October 10, 2026 pressed Checkout on a
+Shopify store and landed on a page at biliing.top that imitated Shopify's checkout and asked
+for his card. Roman Zipp traced the redirect to Hulk Product Options, a product customizer app
+from HulkApps that the store had installed. His write-up became the first public account of a
+campaign that Sansec later named Checkiout and tied to several other Shopify apps.</p>
+    
+      <p>The app reaches shoppers through a theme extension delivered from Shopify's own CDN. Zipp found
+that its script, hulkcode.js, was not the problem. On each page load the script sent one
+request to productoption.hulkapps.com for the store's settings, and the response included a
+field for merchant-supplied code, advanced_users.custom_js, which the app ran in the page. For
+the store Zipp was visiting, that field held about 22.7 KB of unminified JavaScript: the attack
+code.</p>
+    
+      <p>The code registered a click listener, and a function named hijack cancelled the shopper's
+Checkout click and redirected to a lookalike checkout on biliing.top, checkout-confirm.top or
+order-confirm.top. It fired once per shopper and shop, recording the handoff in session storage
+under __ctf_shim_handoff_done_v1, so a merchant retesting the checkout would usually see
+nothing wrong. Zipp entered made-up details in a private window. The fake page posted them to
+/api/submissions on the attacker's host, received a record ID, and forwarded him to the store's
+genuine checkout. Sansec later matched those domains and their server to the kit it found
+behind the wider campaign.</p>
+      <figure class="pull-quote">
+        <blockquote>It fired once per shopper and shop, recording the handoff in session storage under __ctf_shim_handoff_done_v1, so a merchant retesting the checkout would usually see nothing wrong.</blockquote>
+        <figcaption>Built to evade a retest</figcaption>
+      </figure>
+    
+      <p>Zipp reported the case to the store, HulkApps and Shopify that day, and the redirect vanished
+from the store 16 minutes after Shopify escalated it. On October 15 HulkApps said an exploit had
+introduced unauthorized configurations into Hulk Product Options as part of a wider attack on
+Shopify apps, that its security team had removed the code, and that Shopify had temporarily
+disabled the theme extension. It said a sweep found no redirects from its other apps, and that
+it had strengthened application authentication and hired an outside firm to investigate.
+HulkApps has not described the vulnerability or said how many stores received the script. Zipp
+had listed a compromised merchant account among the possible causes. The vendor's reference to
+an exploit points to its own application, but no public technical detail settles the question.</p>
+    
+  </div>
+  
+
+  
+  <h2>Affected Artifacts</h2>
+  <div class="artifact-table-wrap">
+    <table class="artifact-table">
+      <thead>
+        <tr>
+          <th>Artifact</th>
+          <th>Dates</th>
+          <th>Versions</th>
+          <th>Fixed</th>
+          <th>Hashes</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td>
+            <strong>Hulk Product Options</strong>
+            <br><code>product-options-by-hulkapps-1</code>
+            <br><span>hosted javascript · javascript</span>
+            <br><a href="https://apps.shopify.com/product-options-by-hulkapps-1" target="_blank">https://apps.shopify.com/product-options-by-hulkapps-1</a>
+            
+          </td>
+          <td>2026-10-10</td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  <h2>References</h2>
+  <ul>
+    
+      <li><a href="https://romanzipp.com/blog/shopify-hit-with-phishing-attack" target="_blank">Shopify shops hit with ongoing Checkout Hijack attack</a></li>
+    
+      <li><a href="https://romanzipp.com/blog/statements-from-companies-involved-in-shopify-checkout-hijack" target="_blank">Statements from Companies involved in Shopify Checkout Hijack</a></li>
+    
+      <li><a href="https://sansec.io/research/shopify-app-supply-chain-attack" target="_blank">Supply chain attack on Shopify apps sends shoppers to a fake checkout</a></li>
+    
+      <li><a href="https://www.itnews.com.au/news/shopify-tells-australian-store-to-stay-shut-after-hijacked-extensions-divert-shoppers-629693" target="_blank">Shopify tells Australian store to stay shut after hijacked extensions divert shoppers</a></li>
+    
+      <li><a href="https://cside.com/blog/hulkapps-shopify-checkout-hijack" target="_blank">The HulkApps checkout hijack: how trusted Shopify apps became a phishing funnel</a></li>
+    
+  </ul>
+  
+</div>
+
+  </div>
+</body>
+</html>

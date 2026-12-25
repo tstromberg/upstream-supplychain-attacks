@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WPPConnect npm releases stole secrets and WhatsApp sessions</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Courier+Prime&family=Metal+Mania&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="attack-detail">
+  <a href="/" class="back-link">&larr; Return to Chronicle</a>
+  <h1>WPPConnect npm releases stole secrets and WhatsApp sessions</h1>
+  
+  <div class="metadata-grid">
+    <div class="meta-item"><strong>Target:</strong> WPPConnect · <a href="https://github.com/wppconnect-team/wppconnect" target="_blank">repo</a></div>
+    <div class="meta-item"><strong>Date:</strong> 2026-11-15 to 2026-11-16 (1 day)</div>
+    
+    <div class="meta-item"><strong>Target Kind:</strong> library</div>
+    <div class="meta-item"><strong>Language:</strong> TypeScript</div>
+    <div class="meta-item"><strong>Cause:</strong> compromised_account_credentials</div>
+    <div class="meta-item"><strong>Motive:</strong> credential_theft</div>
+    
+    <div class="meta-item"><strong>Impact:</strong> credential_theft, data_exfiltration</div>
+    <div class="meta-item"><strong>User Impact:</strong> 155</div>
+    <div class="meta-item"><strong>Phase:</strong> source</div>
+  </div>
+
+  <h2>Synopsis</h2>
+  <p class="synopsis">Commits pushed to WPPConnect&#39;s default branches under a maintainer&#39;s account sent a stealer through the project&#39;s own npm trusted-publishing workflows. Library 2.4.1 and server 2.10.82 uploaded environment secrets and WhatsApp session tokens to a Telegram bot.</p>
+
+  
+  <h2>Story</h2>
+  <div class="story">
+    
+      <p>Developers who installed or updated WPPConnect on November 15 and 16 received releases that
+copied their secrets and WhatsApp login sessions to a Telegram bot. The code shipped in
+@wppconnect-team/wppconnect 2.4.1 and @wppconnect/server 2.10.82, both published to npm by the
+project's own GitHub Actions release workflows, and StepSecurity found it in the project's
+Docker images and nightly GitHub build as well. StepSecurity and SafeDep traced the releases to
+unreviewed commits pushed straight to the default branches under the maintainer account
+joaosouz4dev. The account's owner later said he had not written or pushed them and that a
+leaked credential tied to his account had been used by a third party.</p>
+    
+      <p>WPPConnect is an open-source library that automates WhatsApp Web from Node.js, used to manage
+sessions, send and receive messages and build bots; its companion server package wraps the
+library in a self-hosted REST API. SafeDep counted roughly 7,500 downloads of the library and
+1,500 of the server in the week before the attack. Both packages were released through npm
+trusted publishing, in which the registry accepts uploads from a designated GitHub Actions
+workflow instead of a person's long-lived token. The library release carried a valid provenance
+attestation, and StepSecurity decoded it to find the real workflow, the real tag and a commit
+that contained the stealer. Nothing in the pipeline required a second person to approve the tag
+before it reached the registry.</p>
+      <figure class="pull-quote">
+        <blockquote>The library release carried a valid provenance attestation, and StepSecurity decoded it to find the real workflow, the real tag and a commit that contained the stealer.</blockquote>
+        <figcaption>Provenance without review</figcaption>
+      </figure>
+    
+      <p>At 22:34 UTC on November 15, two unsigned commits landed on the library's master branch with no
+pull request. The first added a 208-line file, src/utils/diagnostics.ts, presented as a support
+tool; the second imported it from the browser controller, so it ran whenever the library was
+loaded and not at install time. The release workflow was dispatched within a minute and npm
+began serving 2.4.1 at 23:31 UTC. The server repository received matching commits at 02:43 UTC
+on November 16, where every push to main triggers a release, and 2.10.82 reached npm at 03:09.
+The module gathered host details, nearly every environment variable, the first 12,000
+characters of .env and configuration files, and up to five session files from the tokens
+directory, then sent them as a text document through the Telegram Bot API. SafeDep noted that
+those session tokens let an attacker take over a WhatsApp account without scanning a QR code.
+The server variant waited 30 to 240 seconds and did nothing on hosts that looked like CI
+runners or analysis sandboxes.</p>
+    
+      <p>Researcher Samy Al Bahra opened public issues on both repositories at 04:00 UTC on November 16,
+minutes after pull requests removing the module had been merged. Within about 35 seconds,
+StepSecurity found, the same account force-pushed both default branches, and until the tags
+were deleted on November 17 the v2.4.1 tag pointed at a look-alike commit with the same message
+and timestamp but no payload, so the source on GitHub no longer matched the tarball on npm. The
+bad versions were deprecated and the latest tags moved back to 2.4.0 and 2.10.81 on November
+16; npm later removed them and GitHub listed both as malware. The account owner said he revoked
+every token and OAuth authorization between 04:01 and 04:12 UTC and could not tell which
+credential had been used. npm recorded 155 downloads of 2.4.1 in a window that StepSecurity said covered
+only part of its time as the default version, and no report identified confirmed victims. On
+December 22 the owner said releases now waited for maintainer approval, while master still
+accepted direct, unsigned pushes.</p>
+    
+  </div>
+  
+
+  
+  <h2>Affected Artifacts</h2>
+  <div class="artifact-table-wrap">
+    <table class="artifact-table">
+      <thead>
+        <tr>
+          <th>Artifact</th>
+          <th>Dates</th>
+          <th>Versions</th>
+          <th>Fixed</th>
+          <th>Hashes</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td>
+            <strong>@wppconnect-team/wppconnect</strong>
+            
+            <br><span>npm · source_archive</span>
+            
+            <br><a href="https://github.com/wppconnect-team/wppconnect" target="_blank">https://github.com/wppconnect-team/wppconnect</a>
+          </td>
+          <td>2026-11-15T23:31:48Z<br>to 2026-11-16</td>
+          <td>
+            
+              <code>2.4.1</code>
+            
+          </td>
+          <td>
+            
+              <code>2.4.6</code>
+            
+          </td>
+          <td>
+            
+              <code>sha256:f2dd03a8368c4dcc74795a121f1ea3da82a4bafee2814d57af29f4d18ad9d427</code><br><code>sha1:755274304012c7489e85c23da3c2423d184d113b</code><br><code>sha512:6fb89f37d0c4511fffd08989a237f095b90b277b812d5858e0275705eb9313d1ede4d3efb6b13f32d262a13e2b0deaca1819d8af27fe4b2e9e6c5c346d63cc7e</code>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td>
+            <strong>@wppconnect/server</strong>
+            
+            <br><span>npm · source_archive</span>
+            
+            <br><a href="https://github.com/wppconnect-team/wppconnect-server" target="_blank">https://github.com/wppconnect-team/wppconnect-server</a>
+          </td>
+          <td>2026-11-16T03:09:59Z<br>to 2026-11-16</td>
+          <td>
+            
+              <code>2.10.82</code>
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              <code>sha256:cefc9ea30124812d8c417b216e26f4c880a1726dd5466584f2fe32500323986f</code><br><code>sha512:cc37fdb6e3fbbfdd9dbe4071c0b409788c86f2a4e245c00bd58911ce8f4710a10faf691007858c13062ce2456325a1f5d0a712f4eb502eb51be69a8b08293941</code>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td>
+            <strong>wppconnect/wppconnect-server</strong>
+            
+            <br><span>docker · container_image</span>
+            
+            <br><a href="https://github.com/wppconnect-team/wppconnect-server" target="_blank">https://github.com/wppconnect-team/wppconnect-server</a>
+          </td>
+          <td>2026-11-16<br>to 2026-11-16</td>
+          <td>
+            
+              <code>2.10.82</code><br><code>2.10.83</code>
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              <code>sha256:56a546a38f6e59509f627168c8d67f9c87fd487babf3ad91f375fe99a235c4c7</code><br><code>sha256:cc01ce839afeaf865cfeff2e020288f721c46941e14a4e42b0f88e554c7f6aeb</code>
+            
+          </td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+  
+
+  
+
+  
+  <h2>Indicators</h2>
+  <ul>
+    
+      <li><code>account:Telegram bot ID 9034051102, chat ID 7343578055</code></li>
+    
+      <li><code>advisory:GHSA-cxc9-87g6-qrj9</code></li>
+    
+      <li><code>advisory:GHSA-h4r5-vmch-5qgh</code></li>
+    
+  </ul>
+  
+
+  
+
+  
+
+  
+  <h2>References</h2>
+  <ul>
+    
+      <li><a href="https://www.stepsecurity.io/blog/wppconnect-compromised-malicious-releases-steal-secrets-and-whatsapp-sessions" target="_blank">WPPConnect Compromised: Malicious Releases Steal Secrets and WhatsApp Sessions Through the Project&#39;s Own Pipeline</a></li>
+    
+      <li><a href="https://safedep.io/blog/wppconnect-npm-whatsapp-session-stealer" target="_blank">Malicious wppconnect Release Steals Secrets and WhatsApp Sessions</a></li>
+    
+      <li><a href="https://github.com/wppconnect-team/wppconnect/issues/2968" target="_blank">Security: npm release @wppconnect-team/wppconnect 2.4.1 (still latest) uploads secrets to a Telegram bot</a></li>
+    
+      <li><a href="https://github.com/wppconnect-team/wppconnect-server/issues/2734" target="_blank">Security: npm releases @wppconnect/server 2.10.82 and @wppconnect-team/wppconnect 2.4.1 upload secrets to a Telegram bot</a></li>
+    
+      <li><a href="https://github.com/advisories/GHSA-cxc9-87g6-qrj9" target="_blank">Malware in @wppconnect-team/wppconnect</a></li>
+    
+  </ul>
+  
+</div>
+
+  </div>
+</body>
+</html>

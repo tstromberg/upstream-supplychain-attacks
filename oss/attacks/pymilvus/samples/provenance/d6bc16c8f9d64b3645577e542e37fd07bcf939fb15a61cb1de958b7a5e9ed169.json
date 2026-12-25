@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "sha256": "d6bc16c8f9d64b3645577e542e37fd07bcf939fb15a61cb1de958b7a5e9ed169",
+  "size_bytes": 5949,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be.patch",
+        "sha256": "d6bc16c8f9d64b3645577e542e37fd07bcf939fb15a61cb1de958b7a5e9ed169",
+        "size_bytes": 5949
+      },
+      "package": {
+        "ecosystem": "github",
+        "name": "milvus-io/pymilvus"
+      },
+      "fetch": {
+        "collector": "github-commit-recovery",
+        "category": "immutable_source_revision",
+        "at": "2026-12-25T13:58:08.733Z",
+        "url": "https://github.com/milvus-io/pymilvus/commit/89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be.patch",
+        "derivation": [
+          "The commit's own diff against its parent, as GitHub renders it for 89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be."
+        ]
+      }
+    }
+  ]
+}

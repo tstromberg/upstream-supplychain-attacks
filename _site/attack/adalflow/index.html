@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AdalFlow PyPI releases fetched a persistent credential stealer</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Courier+Prime&family=Metal+Mania&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="attack-detail">
+  <a href="/" class="back-link">&larr; Return to Chronicle</a>
+  <h1>AdalFlow PyPI releases fetched a persistent credential stealer</h1>
+  
+  <div class="metadata-grid">
+    <div class="meta-item"><strong>Target:</strong> AdalFlow · <a href="https://github.com/SylphAI-Inc/AdalFlow" target="_blank">repo</a></div>
+    <div class="meta-item"><strong>Date:</strong> 2026-12-24 to 2026-12-25 (1 day)</div>
+    
+    <div class="meta-item"><strong>Target Kind:</strong> library</div>
+    <div class="meta-item"><strong>Language:</strong> Python</div>
+    
+    <div class="meta-item"><strong>Motive:</strong> credential_theft</div>
+    
+    <div class="meta-item"><strong>Impact:</strong> credential_theft, remote_code_execution, backdoor</div>
+    
+    <div class="meta-item"><strong>Phase:</strong> distribution</div>
+  </div>
+
+  <h2>Synopsis</h2>
+  <p class="synopsis">Nine AdalFlow releases, 1.1.5 through 1.1.13, were uploaded to PyPI in under two hours with no matching source. Importing them downloaded a credential stealer that persisted after uninstall; how the publisher got access is unknown.</p>
+
+  
+  <h2>Story</h2>
+  <div class="story">
+    
+      <p>Nine releases of AdalFlow published to PyPI late on December 24 turned an import of the library
+into a download of a credential stealer that installed persistence designed to outlive the
+package. Versions 1.1.5 through 1.1.13 appeared in under two hours and matched nothing in the
+project's GitHub repository. StepSecurity, whose automated analysis flagged 1.1.5 within
+minutes, said it opened issue #532 in the repository ten minutes after the first upload. Its
+co-founder Ashish Kurmi wrote there that any environment that imported an affected version
+should be treated as compromised. A day later, how the publisher had obtained access to the
+project's PyPI package was still not known.</p>
+    
+      <p>AdalFlow, developed by SylphAI, is a Python framework for building and tuning applications on
+top of large language models, so the workstations and CI jobs that install it tend to hold
+model-provider and cloud keys. A review of the public repository for this record found that
+its release workflow builds with Poetry pinned to 2.1.3 and publishes with a PyPI API token
+stored as a repository secret, and that the workflow's run history showed no run after
+November 1, the day 1.1.4 was published. StepSecurity found that the newest repository tag was
+still v1.1.4, that the loader files did not exist in the source tree, and that the malicious
+wheels had been built with poetry-core 2.5.0 where 1.1.4 used 2.1.3. Those observations
+indicate the nine releases were uploaded directly to PyPI and did not come from the project's
+pipeline. They do not show whether a token, an account, or something else was abused.</p>
+    
+      <p>The first upload followed an attacker-registered package named adalflow-runtime by two
+seconds. Version 1.1.5 added adalflow/utils/_bootstrap.py and a few lines in
+adalflow/__init__.py that started it in a background thread on import. The loader requested a
+second stage from a Cloudflare Workers hostname, then from a dynamic-DNS host, and finally from
+PyPI itself, where the encoded payload sat in the project description of adalflow-runtime.
+That last route meant a build environment allowed to reach only PyPI could still fetch the
+malware, and the companion package never had to be installed. StepSecurity's comparison of
+every release showed the publisher iterating: 1.1.8 made the import wait up to six seconds so
+the payload could finish in short-lived jobs, 1.1.10 hid the loader as an encoded string in
+_compat.py and removed two off switches, and 1.1.13 moved to a new server and a second
+companion package, adalflow-common. StepSecurity and Upwind, which filed issue #533, each
+decoded the second stage. It collected secret-bearing environment variables, cloud, Git, SSH,
+and registry credentials, browser data, and cryptocurrency wallets, accepted remote commands,
+and wrote a .pth startup file and a cron entry so it kept running after AdalFlow was removed.</p>
+      <figure class="pull-quote">
+        <blockquote>That last route meant a build environment allowed to reach only PyPI could still fetch the malware, and the companion package never had to be installed.</blockquote>
+        <figcaption>PyPI itself served as the fallback</figcaption>
+      </figure>
+    
+      <p>StepSecurity reported that PyPI removed adalflow and both companion packages at about 00:00
+UTC on December 25. The adalflow project page that day carried a notice that PyPI
+administrators had quarantined the project pending a security review, and its package index
+listed no files. The OpenSSF malicious-packages entry published through OSV as MAL-2026-22343
+independently listed all nine versions on reports from Amazon Inspector and researcher Kamil
+Mańkowski, who wrote that the companion packages had been published from the compromised
+account. Neither GitHub issue had drawn a public reply from the maintainers when checked on
+December 25, and the repository listed no published security advisory, leaving 1.1.4 as the
+last release the researchers verified as clean. The reports did not establish how the
+publisher gained access, how many environments imported the nine versions, or what was taken.</p>
+    
+  </div>
+  
+
+  
+  <h2>Affected Artifacts</h2>
+  <div class="artifact-table-wrap">
+    <table class="artifact-table">
+      <thead>
+        <tr>
+          <th>Artifact</th>
+          <th>Dates</th>
+          <th>Versions</th>
+          <th>Fixed</th>
+          <th>Hashes</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td>
+            <strong>adalflow</strong>
+            
+            <br><span>pypi · source_archive</span>
+            
+            
+          </td>
+          <td>2026-12-24T21:48:54Z<br>to 2026-12-25</td>
+          <td>
+            
+              <code>1.1.5</code><br><code>1.1.6</code><br><code>1.1.7</code><br><code>1.1.8</code><br><code>1.1.9</code><br><code>1.1.10</code><br><code>1.1.11</code><br><code>1.1.12</code><br><code>1.1.13</code>
+            
+          </td>
+          <td>
+            
+              <code>1.1.4</code>
+            
+          </td>
+          <td>
+            
+              <code>sha256:d6f8f40b74b74a3a1f79d7e69b073b9a7b93ba6992654eb495be37b8ca623459</code><br><code>sha256:c8aa713d8ed6d62a348cfdee0800e17cc0ac6139023fba71f029984740cfd607</code><br><code>sha256:a6e808705b8fda8c9761e93d6f39deba1a48efe9322a1f880a61d932f047cbc0</code><br><code>sha256:733f53396d443feeb6dd3e9894e1b69127490308448d1a94b3172222b38e3423</code><br><code>sha256:037fb3535493f7af67ae90c93f925c37b1cf0675c5d8a83275c06041ddf3b373</code><br><code>sha256:e741f5c0f7e39eeefda1868d11c3aee2d9cc526a60deac9a8f0f994f390c46d5</code><br><code>sha256:d4d8c96722fb21ad52493f00de72d34d1c7ddb7fb038b2db46b348f5fd706f66</code><br><code>sha256:5bb5fe6438f3e442238ba49c6f26469e84d9017f9532efbdfb5d9d51a0ff15e3</code><br><code>sha256:b3a4637f448b0077ae046151b4ca04f357172934af130d6d0270e41e4227d9e8</code><br><code>sha256:ef720a878bcbf9177cceebb03bf4cb62eb5f3fb81bdbaf6f6b9873f45a5c6a97</code><br><code>sha256:3dd57b68be0b9ebbe40fa33d6e5ef58e6f9f4b1b6bef1c393b67b1681ae8b86f</code><br><code>sha256:5779479c25df1d9df1cf087653b91d9534cf4c7d19c07716a36abb2aeb73aa31</code><br><code>sha256:9e98af6c07e84a29336b8ae688988b9cce2ee18aa78b7a06b28bb5b3c4b47bb1</code><br><code>sha256:755a7166d3993e6ce55b4ae15f5c4dcaa8702434a56bf83571d13d8dcfe69de1</code><br><code>sha256:3d76096b599e24f5dd962f569c90ebdebeabe6707a333f546990ce0767850343</code><br><code>sha256:e2686a2c705be806770f1d4821750c131e8523634c1644b27d587c1529b6e220</code><br><code>sha256:febb81a26efae24a6b66b7c389f6479a6a93e7fa995ac26ff296b220964e4ab5</code><br><code>sha256:0d64e2c0bc2b30d4533ea45d4accc16829e8260df9c8e004bbf10828a34f2321</code>
+            
+          </td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+  
+
+  
+
+  
+  <h2>Indicators</h2>
+  <ul>
+    
+      <li><code>domain:holy-band-7e3d.absolutelynotmalwaresite.workers.dev</code></li>
+    
+      <li><code>domain:muddy-hat-d7ca.absolutelynotmalwaresite.workers.dev</code></li>
+    
+      <li><code>domain:actlynotmalwaresite.ddns.net</code></li>
+    
+      <li><code>package:adalflow-runtime</code></li>
+    
+      <li><code>package:adalflow-common</code></li>
+    
+      <li><code>file:zzzz_adlrt.pth</code></li>
+    
+      <li><code>file:_adlrt.py</code></li>
+    
+      <li><code>string:84a29b45ebc406d280e89fb8332def3ee99efdec0094bdec</code></li>
+    
+  </ul>
+  
+
+  
+
+  
+
+  
+  <h2>References</h2>
+  <ul>
+    
+      <li><a href="https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack" target="_blank">AdalFlow Compromised on PyPI: Versions 1.1.5 to 1.1.13 Ship a Credential Stealer That Runs on Import</a></li>
+    
+      <li><a href="https://github.com/SylphAI-Inc/AdalFlow/issues/532" target="_blank">URGENT: AdalFlow 1.1.5–1.1.12 on PyPI compromised with credential-stealing malware, remote code execution, and persistent backdoors</a></li>
+    
+      <li><a href="https://github.com/SylphAI-Inc/AdalFlow/issues/533" target="_blank">Security: adalflow 1.1.5–1.1.12 contain a backdoor that steals credentials and installs persistent malware</a></li>
+    
+      <li><a href="https://osv.dev/vulnerability/MAL-2026-22343" target="_blank">OSV MAL-2026-22343: Malicious code in adalflow (PyPI)</a></li>
+    
+      <li><a href="https://pypi.org/project/adalflow/" target="_blank">adalflow · PyPI</a></li>
+    
+  </ul>
+  
+</div>
+
+  </div>
+</body>
+</html>

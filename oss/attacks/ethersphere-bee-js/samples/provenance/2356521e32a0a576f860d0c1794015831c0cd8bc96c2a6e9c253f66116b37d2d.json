@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "sha256": "2356521e32a0a576f860d0c1794015831c0cd8bc96c2a6e9c253f66116b37d2d",
+  "size_bytes": 3360,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "2de727046706062d38edfbbf8340f32d1eb2bdfb.patch",
+        "sha256": "2356521e32a0a576f860d0c1794015831c0cd8bc96c2a6e9c253f66116b37d2d",
+        "size_bytes": 3360
+      },
+      "package": {
+        "ecosystem": "github",
+        "name": "ethersphere/swarm-desktop"
+      },
+      "fetch": {
+        "collector": "github-commit-recovery",
+        "category": "immutable_source_revision",
+        "at": "2026-12-25T13:58:53.157Z",
+        "url": "https://github.com/ethersphere/swarm-desktop/commit/2de727046706062d38edfbbf8340f32d1eb2bdfb.patch",
+        "derivation": [
+          "The commit's own diff against its parent, as GitHub renders it for 2de727046706062d38edfbbf8340f32d1eb2bdfb."
+        ]
+      }
+    }
+  ]
+}

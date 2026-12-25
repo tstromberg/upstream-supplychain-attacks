@@ -1,0 +1,346 @@
+- id: extendthemes
+  title: ExtendThemes notification feeds poisoned to create rogue admins
+  synopsis: >-
+    An attacker replaced a record in the notification feed ExtendThemes serves to its WordPress
+    plugins. Kubio printed it unescaped in wp-admin, where the script created rogue
+    administrators and a hidden account cloaked by a must-use plugin.
+  story: |
+    A poisoned dashboard notice turned ExtendThemes' own plugins against the
+    WordPress sites running them in early December 2026. Wordfence, alerted on
+    December 6 by researcher Théophile Bellintani, found attacker-controlled
+    records in two notification feeds that the vendor operates for eight plugins
+    in the WordPress.org directory. On sites running the Kubio AI Page Builder,
+    the notice ran JavaScript in an administrator's browser that created rogue
+    administrator accounts and installed a fake plugin. No plugin file in the
+    directory had been changed.
+
+    ExtendThemes is a WordPress plugin and theme vendor. Kubio alone has more
+    than 80,000 active installations, and four older companion plugins add
+    roughly 145,000 more by Wordfence's count. Each plugin includes a component
+    that periodically asks a vendor-run WordPress REST endpoint for promotional
+    notices, caches the answer, and prints it on dashboard pages. Wordfence
+    researcher Alex Thomas described two separate implementations with the same
+    flaw: the `message` field from the feed was passed through `wpautop()` and
+    echoed without escaping. Kubio read its feed from kubiobuilder.com, and
+    SiteLeads and two iConvert plugins carried the same display code. Colibri
+    Page Builder, Mesmerize Companion, Materialis Companion, and One Page Express
+    Companion read an older feed on extendthemes.com over plain HTTP.
+
+    ExtendThemes said the attacker got into the server behind Kubio's
+    notifications at 20:25 UTC on December 5 and replaced one of the notices. The
+    record Wordfence retrieved, ID 88002, carried a broken image positioned
+    off-screen whose `onerror` handler loaded `loader.js` from
+    `kiingxross[.]com`. The loader checked in with the command server, then ran
+    two chains in parallel. One created a visible administrator with a random
+    name and reported its password and the site's login URL. The other uploaded
+    an inert plugin named WP Object Cache Extension and requested a file inside
+    it, `cache-rebuild.php`, which created a second administrator with a
+    service-like name such as `support` or `backup`, backdated its registration,
+    and wrote an encrypted must-use plugin that removed the account from user
+    lists and from Wordfence's stored administrator list. A matching record, ID
+    88003, sat on the legacy extendthemes.com feed, but the backend served it
+    with a 1970 end date and the four older plugins did not display it in
+    Wordfence's tests.
+
+    Wordfence notified the vendor and the WordPress.org Plugins Team on December
+    6. The team closed all eight listings and committed a Kubio patch, version
+    2.9.5.1, that filters notification messages. ExtendThemes switched the
+    notification system off and said the last cached copies of the malicious
+    notice expired at 14:18 UTC on December 7. The vendor put the attacker's
+    access at about 18 hours and said a site was exposed only if an
+    administrator opened the dashboard during that period. Wordfence confirmed
+    execution only through Kubio, with the first known compromise on the
+    reporter's site at 09:13 UTC on December 6, where four rogue accounts
+    appeared within about 30 seconds. ExtendThemes has not said how the attacker
+    reached its server, and neither it nor Wordfence has attributed the attack.
+  pull_quote:
+    text: >-
+      A matching record, ID 88003, sat on the legacy extendthemes.com feed, but
+      the backend served it with a 1970 end date and the four older plugins did
+      not display it in Wordfence's tests.
+    caption: the second feed misfired
+    after: 3
+  start_date: '2026-12-05T20:25:00Z'
+  end_date: '2026-12-07T14:18:00Z'
+  target:
+    name: ExtendThemes
+    kind: organization
+    website: https://extendthemes.com/
+  actor:
+    name: Unknown
+    kind: group
+  language: JavaScript
+  method:
+    cause: compromised_infrastructure
+    phase: distribution
+    motive: unauthorized_access_control
+    transitive: false
+  impact:
+    types:
+    - account_takeover
+    - backdoor
+  locations:
+  - uri: https://kubiobuilder.com/wp-json/wp/v2/notification
+    role: distribution
+  - uri: http://extendthemes.com/wp-json/extendthemes/v1/notifications
+    role: distribution
+  indicators:
+  - kind: domain
+    value: kiingxross.com
+  - kind: url
+    value: https://kiingxross.com/c-assets/loader.js
+  - kind: url
+    value: https://kiingxross.com/07ca0686dde1/wp-cron-health.php
+  - kind: plugin
+    value: WP Object Cache Extension 1.1.3 by CachePress Team
+  - kind: path
+    value: wp-content/plugins/wp-object-cache-ext/
+  - kind: file_md5
+    value: 'fake plugin ZIP served by the C2: 6835de73b11a807f08d06f4b014b0602'
+  - kind: file_md5
+    value: 'cache-rebuild.php: 8c3b89469d9d631db265e6a347c9ffa5'
+  - kind: file_md5
+    value: 'wp-object-cache-ext.php: 355ca72748e466bbd467081c37502e14'
+  - kind: path
+    value: wp-content/mu-plugins/<name>-<6 hex>.php, such as class-wp-query-filter or wp-session-handler
+  - kind: database_option
+    value: _wp_<6 hex>_hd
+  - kind: database_option
+    value: _transient_kubio_remote_notifications containing onerror or kiingxross
+  - kind: marker
+    value: notification IDs 88002 (kubiobuilder.com) and 88003 (extendthemes.com)
+  - kind: log
+    value: GET /wp-admin/x returning 404 from administrator sessions
+  - kind: account
+    value: hidden admin with a service-like name and email at wordpress.org, example.com, wp-mail.org or site-admin.net
+  - kind: account
+    value: visible admins with random 6-9 letter lowercase names and free-mail addresses
+  notes:
+  - >-
+    No plugin release was malicious and no WordPress.org source changed. The poisoned unit was
+    the vendor's remote notification feed. Version entries are the newest releases Wordfence
+    lists as vulnerable; earlier releases are also affected.
+  - >-
+    Dates are the vendor's: the malicious notice was served from 2026-12-05 20:25 UTC and the
+    last cached copies expired 2026-12-07 14:18 UTC. Wordfence saw the Kubio feed still serving
+    the payload at 2026-12-06 11:16 UTC.
+  - >-
+    Wordfence confirmed execution only through Kubio and one compromised site. Install counts
+    are exposure, not victims. The vendor says Kubio PRO shared the window; a customer report
+    about Colibri Page Builder PRO 1.0.432-pro is unverified.
+  - >-
+    No source attributes the attack. Wordfence later said it had no evidence tying it to the
+    Popup Maker feed poisoning [[popup-maker]], though its indicator lists for both show the C2
+    path /07ca0686dde1/wp-cron-health.php.
+  artifacts:
+  - id: kubio-notification-feed
+    name: Kubio remote notification feed
+    ecosystem: cdn
+    kind: configuration_feed
+    website: https://kubiobuilder.com/
+    start_date: '2026-12-05T20:25:00Z'
+    end_date: '2026-12-07T14:18:00Z'
+    locations:
+    - uri: https://kubiobuilder.com/wp-json/wp/v2/notification
+      role: distribution
+    notes:
+    - >-
+      The unit that was actually modified. Notification ID 88002 carried an off-screen image
+      whose onerror handler loaded the attacker's loader; Kubio echoed the message field without
+      escaping.
+    - >-
+      The vendor said the attacker had access for about 18 hours from 2026-12-05 20:25 UTC. The
+      end_date is when the vendor says the last copies cached on sites expired.
+  - id: extendthemes-legacy-notification-feed
+    name: ExtendThemes legacy notification feed
+    ecosystem: cdn
+    kind: configuration_feed
+    website: https://extendthemes.com/
+    start_date: '2026-12-06'
+    locations:
+    - uri: http://extendthemes.com/wp-json/extendthemes/v1/notifications
+      role: distribution
+    notes:
+    - >-
+      Wordfence found notification ID 88003 with the same payload here on 2026-12-06. The backend
+      served it with a 01-01-1970 end date, so the four legacy plugins cached it but did not
+      display it in Wordfence's tests.
+    - >-
+      The start_date is the day Wordfence observed the record. No source says when it was added
+      or removed; the vendor's timeline covers the Kubio notification system only.
+  - id: kubio
+    name: Kubio AI Page Builder
+    package: kubio
+    ecosystem: wordpress
+    kind: plugin
+    website: https://kubiobuilder.com/
+    start_date: '2026-12-05T20:25:00Z'
+    end_date: '2026-12-07T14:18:00Z'
+    versions:
+    - 2.9.5
+    fixed_versions:
+    - 2.9.5.1
+    during_sample_not_expected: >-
+      No release of this plugin was malicious. The attack was carried by the notification feed
+      the plugin fetches at runtime, held here as the kubio-notification-feed artifact, so there
+      is no affected build of the plugin itself to collect.
+    locations:
+    - uri: https://wordpress.org/plugins/kubio/
+      role: distribution
+    notes:
+    - >-
+      The only plugin through which Wordfence observed the payload execute. Wordfence lists 2.9.5
+      and earlier as vulnerable; the first confirmed compromise was a site on 2.9.5 at
+      2026-12-06 09:13 UTC.
+    - >-
+      The listing was closed on WordPress.org on 2026-12-06. Version 2.9.5.1 filters messages
+      from the remote notification service before display.
+  - id: colibri-page-builder
+    name: Colibri Page Builder
+    package: colibri-page-builder
+    ecosystem: wordpress
+    kind: plugin
+    versions:
+    - 1.0.392
+    during_sample_not_expected: >-
+      No release of this plugin was malicious. The payload sat on the legacy notification feed
+      the plugin fetches at runtime, held here as the extendthemes-legacy-notification-feed
+      artifact, so there is no affected build of the plugin itself to collect.
+    locations:
+    - uri: https://wordpress.org/plugins/colibri-page-builder/
+      role: distribution
+    notes:
+    - >-
+      Wordfence lists 1.0.392 and earlier as vulnerable. The payload was served on the legacy
+      feed but was not displayed in Wordfence's tests. Listing closed on 2026-12-06.
+  - id: mesmerize-companion
+    name: Mesmerize Companion
+    package: mesmerize-companion
+    ecosystem: wordpress
+    kind: plugin
+    versions:
+    - 1.6.179
+    during_sample_not_expected: >-
+      No release of this plugin was malicious. The payload sat on the legacy notification feed
+      the plugin fetches at runtime, held here as the extendthemes-legacy-notification-feed
+      artifact, so there is no affected build of the plugin itself to collect.
+    locations:
+    - uri: https://wordpress.org/plugins/mesmerize-companion/
+      role: distribution
+    notes:
+    - >-
+      Wordfence lists 1.6.179 and earlier as vulnerable. The payload was served on the legacy
+      feed but was not displayed in Wordfence's tests. Listing closed on 2026-12-06.
+  - id: one-page-express-companion
+    name: One Page Express Companion
+    package: one-page-express-companion
+    ecosystem: wordpress
+    kind: plugin
+    versions:
+    - 1.6.55
+    fixed_versions:
+    - 1.6.58
+    during_sample_not_expected: >-
+      No release of this plugin was malicious. The payload sat on the legacy notification feed
+      the plugin fetches at runtime, held here as the extendthemes-legacy-notification-feed
+      artifact, so there is no affected build of the plugin itself to collect.
+    locations:
+    - uri: https://wordpress.org/plugins/one-page-express-companion/
+      role: distribution
+    notes:
+    - >-
+      Wordfence lists 1.6.55 and earlier as vulnerable. The payload was served on the legacy feed
+      but was not displayed in Wordfence's tests. Wordfence found the remote notification code
+      removed in 1.6.58.
+  - id: materialis-companion
+    name: Materialis Companion
+    package: materialis-companion
+    ecosystem: wordpress
+    kind: plugin
+    versions:
+    - 1.3.61
+    during_sample_not_expected: >-
+      No release of this plugin was malicious. The payload sat on the legacy notification feed
+      the plugin fetches at runtime, held here as the extendthemes-legacy-notification-feed
+      artifact, so there is no affected build of the plugin itself to collect.
+    locations:
+    - uri: https://wordpress.org/plugins/materialis-companion/
+      role: distribution
+    notes:
+    - >-
+      Wordfence lists 1.3.61 and earlier as vulnerable. The payload was served on the legacy feed
+      but was not displayed in Wordfence's tests. Listing closed on 2026-12-06.
+  - id: siteleads
+    name: SiteLeads
+    package: siteleads
+    ecosystem: wordpress
+    kind: plugin
+    versions:
+    - 1.3.0
+    fixed_versions:
+    - 1.3.1
+    during_sample_not_expected: >-
+      No release of this plugin was malicious. Wordfence found the vulnerable notice display
+      code but did not observe the payload execute through this plugin, so there is no affected
+      build to collect.
+    locations:
+    - uri: https://wordpress.org/plugins/siteleads/
+      role: distribution
+    notes:
+    - >-
+      Wordfence lists 1.3.0 and earlier as vulnerable and did not observe payload execution
+      through it. The plugin's WordPress.org changelog says 1.3.1 removed the remote
+      notifications system.
+  - id: iconvert-email-marketer
+    name: iConvert Email Marketer
+    package: iconvert-email-marketer
+    ecosystem: wordpress
+    kind: plugin
+    versions:
+    - 1.2.1
+    fixed_versions:
+    - 1.2.2
+    during_sample_not_expected: >-
+      No release of this plugin was malicious. Wordfence found the vulnerable notice display
+      code but did not observe the payload execute through this plugin, so there is no affected
+      build to collect.
+    locations:
+    - uri: https://wordpress.org/plugins/iconvert-email-marketer/
+      role: distribution
+    notes:
+    - >-
+      Wordfence lists 1.2.1 and earlier as vulnerable and did not observe payload execution
+      through it. Wordfence advised updating to 1.2.2, citing a changelog entry that the
+      notification system was removed.
+  - id: iconvert-promoter
+    name: iConvert Promoter
+    package: iconvert-promoter
+    ecosystem: wordpress
+    kind: plugin
+    versions:
+    - 1.3.0
+    during_sample_not_expected: >-
+      No release of this plugin was malicious. Wordfence found the vulnerable notice display
+      code but did not observe the payload execute through this plugin, so there is no affected
+      build to collect.
+    locations:
+    - uri: https://wordpress.org/plugins/iconvert-promoter/
+      role: distribution
+    notes:
+    - >-
+      Wordfence lists 1.3.0 and earlier as vulnerable and did not observe payload execution
+      through it. Listing closed on 2026-12-06.
+  references:
+  - url: https://www.wordfence.com/blog/2026/12/extendthemes-supply-chain-compromise/
+    title: >-
+      PSA: Supply Chain Compromise in ExtendThemes Ecosystem via Poisoned Notification Feeds -
+      Wordfence
+  - url: https://kubiobuilder.com/security-incident-dec-5th/
+    title: Security Incident - Dec 5th | KubioBuilder
+  - url: >-
+      https://www.bleepingcomputer.com/news/security/extendthemes-supply-chain-attack-creates-rogue-wordpress-admins/
+    title: ExtendThemes supply chain attack creates rogue WordPress admins - BleepingComputer
+  - url: https://thehackernews.com/2026/12/hackers-poison-wordpress-plugin.html
+    title: >-
+      Hackers Poison WordPress Plugin Notification Feeds to Plant Hidden Admin Accounts - The
+      Hacker News

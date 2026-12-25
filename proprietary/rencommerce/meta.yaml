@@ -1,0 +1,117 @@
+- id: rencommerce
+  title: RenCommerce CDN jQuery file carried a WebRTC card skimmer loader
+  synopsis: >-
+    An attacker appended a loader to the jQuery file RenCommerce hosts for its furniture and
+    appliance stores. At checkout it fetched a card skimmer over WebRTC, and researchers found the
+    file still being served to hundreds of stores a month later.
+  story: |
+    Shoppers at hundreds of independent furniture and appliance stores were exposed to a payment
+    card skimmer from November 25, when someone altered a single JavaScript file that their
+    e-commerce platform, RenCommerce, serves to all of them. Sansec disclosed the compromise on
+    December 18 and, after first counting 79 stores, confirmed 220 that loaded the infected file on
+    their own domains. Scott Helme of Report URI counted 285 distinct storefronts, and Matt Kirkland
+    of Ohey counted 310 on December 19. Those figures describe stores loading the file, not
+    confirmed card thefts.
+
+    RenCommerce sells an online store platform to furniture and appliance retailers. Stores on its
+    older storefront all load the jQuery library from one shared address on the platform's content
+    delivery network, cdn.rencdn.com, which Sansec said is an Amazon S3 bucket behind Cloudflare.
+    Stores on the newer storefront do not use the file. A merchant had nothing to install or
+    approve, because the address stayed the same while its contents changed. None of the stores
+    Sansec checked used Subresource Integrity, the browser feature that rejects a script whose hash
+    no longer matches.
+
+    The file's Last-Modified header put the change at 07:34 UTC on November 25, and Sansec's crawler
+    saw the result on the first stores at 08:45. The file still began with the normal jQuery code,
+    followed by about 12 KB of obfuscated JavaScript that called itself ChatSDK. The stored object
+    also carried a metadata header, x-amz-meta-rtk with the value append-20261125, that the
+    researchers found on none of RenCommerce's other scripts. The loader ran on every page and
+    waited for the checkout's "Place order" button to appear. It then paused for between 0.3
+    and 3 seconds and opened a WebRTC connection to 187.52.42.25 on UDP port 40000, using connection
+    details hard-coded in the file so that no web request to an attacker's server was needed. The
+    server sent back a skimmer written for RenCommerce's checkout, which the loader ran with eval.
+    Sansec captured it and found that it read the card number, expiry date, and security code along
+    with the shopper's name, email, phone number, and shipping address, and sent them over the same
+    channel when the pointer merely hovered over the order button. Shoppers who abandoned a
+    checkout could therefore lose a card too.
+
+    Sansec and Report URI each said they reported the problem to RenCommerce on December 18, and
+    Report URI noted that it could not find a published security contact. Neither report recorded a
+    reply. Sansec said the CDN still served the infected file on December 20, Guardio found it
+    unchanged on December 23, and Ohey listed it as live on December 24. How the attacker obtained
+    write access to the bucket is not known; Report URI checked 33 other RenCommerce scripts and
+    found no similar changes. Sansec judged that the same group was likely behind PaperCut, a
+    skimmer Guardio had found in a Payway payment form used by United States newspapers, because the
+    loader, skimmer template, and server matched. Guardio tracks that operation as PartyLine and
+    told The Hacker News it is distinct from the QuickFetch cluster that Sansec follows.
+  pull_quote:
+    text: >-
+      A merchant had nothing to install or approve, because the address stayed the same while its
+      contents changed.
+    caption: Same address, different code
+    after: 2
+  start_date: '2026-11-25T07:34:00Z'
+  target:
+    name: RenCommerce
+    kind: service
+  method:
+    phase: distribution
+    motive: financial_gain
+  language: JavaScript
+  artifacts:
+    - id: jquery-min
+      name: jquery.min.js
+      package: jquery.min.js
+      ecosystem: hosted javascript
+      kind: javascript
+      locations:
+        - uri: https://cdn.rencdn.com/assets/global/plugins/front/jquery.min.js
+          role: distribution
+      hashes:
+        - sha256:e62495e1e7195c1dbcec684d15e62944d4986fb2d1d05e1523c3f723ec7f3038
+      indicators:
+        - kind: file_sha256
+          value: ChatSDK loader d75cbe861f66224023c73af9d8173b02f554eee52b7979953869d99aa56c31d0
+        - kind: file_sha256
+          value: WebRTC skimmer ead90362e3f9feb4fd6dbc186a2f7a4d79c84b63416b1140fba5a135c429ddd2
+        - kind: string
+          value: 'x-amz-meta-rtk: append-20261125'
+  indicators:
+    - kind: family
+      value: ChatSDK
+    - kind: ip
+      value: 187.52.42.25
+    - kind: string
+      value: window.__chatFormMessageTemplate
+  impact:
+    types:
+      - payment_card_theft
+      - skimming
+      - data_theft
+  references:
+    - url: https://sansec.io/research/rencommerce-webrtc-skimmer
+      title: WebRTC card skimmer targets furniture stores through RenCommerce's CDN
+    - url: https://blog.report-uri.com/one-jquery-file-285-stores-the-rencommerce-card-skimmer/
+      title: 'One jQuery File, 285 Stores: The RenCommerce Card Skimmer'
+    - url: >-
+        https://guard.io/labs/partyline---the-card-skimming-crew-behind-papercut-on-300-payment-pages
+      title: "“PartyLine” – The card-skimming crew behind PaperCut"
+    - url: https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/
+      title: Three checkout card skimmers still live on 402 stores
+    - url: https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html
+      title: >-
+        Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security
+        Portals
+  notes:
+    - >-
+      No end date: the infected file was reported still live on December 20 (Sansec), December 23
+      (Guardio), and December 24 (Ohey). No RenCommerce statement was found.
+    - >-
+      Store counts differ by method and date: 220 on their own domains (Sansec), 285 storefronts
+      (Report URI), 310 (Ohey). None counts affected shoppers or stolen cards.
+    - >-
+      Sansec and Guardio tie the ChatSDK loader and server to PaperCut (Payway) and PartyLine;
+      Guardio calls PartyLine distinct from QuickFetch. This record is not linked to a campaign.
+    - >-
+      The start time is the S3 object's Last-Modified header as reported by Sansec and Report URI.
+      The initial access method is unknown, so no cause is recorded.

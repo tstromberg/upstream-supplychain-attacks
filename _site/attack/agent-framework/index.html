@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Microsoft Agent Framework PyPI releases stole cloud and CI credentials</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Courier+Prime&family=Metal+Mania&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="attack-detail">
+  <a href="/" class="back-link">&larr; Return to Chronicle</a>
+  <h1>Microsoft Agent Framework PyPI releases stole cloud and CI credentials</h1>
+  
+  <div class="metadata-grid">
+    <div class="meta-item"><strong>Target:</strong> Microsoft Agent Framework · <a href="https://github.com/microsoft/agent-framework" target="_blank">repo</a></div>
+    <div class="meta-item"><strong>Date:</strong> 2026-11-17</div>
+    
+    <div class="meta-item"><strong>Target Kind:</strong> library</div>
+    <div class="meta-item"><strong>Language:</strong> Python</div>
+    <div class="meta-item"><strong>Cause:</strong> compromised_account_credentials</div>
+    <div class="meta-item"><strong>Motive:</strong> credential_theft</div>
+    
+    <div class="meta-item"><strong>Impact:</strong> credential_theft</div>
+    <div class="meta-item"><strong>User Impact:</strong> 3</div>
+    <div class="meta-item"><strong>Phase:</strong> distribution</div>
+  </div>
+
+  <h2>Synopsis</h2>
+  <p class="synopsis">Two unauthorized agent-framework wheels, 1.26.1 and 1.26.2, reached PyPI on November 17 with a Python startup hook that stole cloud and CI credentials. The second was uploaded minutes after PyPI pulled the first.</p>
+
+  
+  <h2>Story</h2>
+  <div class="story">
+    
+      <p>Microsoft's Python toolkit for building AI agents was turned into a credential thief twice in
+33 minutes on November 17. Two unauthorized releases of the agent-framework package, versions
+1.26.1 and 1.26.2, appeared on PyPI carrying code that harvested cloud, CI and package-registry
+secrets and asked Azure and GitHub for fresh identity tokens. PyPI quarantined the first
+release at 21:06 UTC, by StepSecurity's timeline. The second arrived a little over two minutes
+later, evidence that removing a bad version had not removed the attacker's ability to publish.
+Microsoft later confirmed that both versions were uploaded without authorization.</p>
+      <figure class="pull-quote">
+        <blockquote>The second arrived a little over two minutes later, evidence that removing a bad version had not removed the attacker's ability to publish.</blockquote>
+        <figcaption>Quarantine did not end the access</figcaption>
+      </figure>
+    
+      <p>Agent Framework is Microsoft's open-source framework for building and orchestrating AI agents.
+The PyPI project named agent-framework is a thin meta-package: installing it pulls in
+agent-framework-core and the other component packages that do the real work. Wiz put its
+downloads at about 41,000 a week, and anyone who installed or upgraded without a version pin
+during the window, including CI jobs and container builds, could have received a poisoned
+wheel. Lidor Machluf of Upwind Security raised the alarm in the project's GitHub repository 19
+minutes after the first upload. He reported that the release had no matching tag in the
+repository, shipped no source distribution, and had been repacked by hand from the clean 1.26.0
+wheel instead of being produced by the project's build tool.</p>
+    
+      <p>Each wheel added a one-line .pth file, a startup hook that Python processes every time the
+interpreter starts in that environment, so the stealer ran even when the framework was never
+imported. The code forked a detached child process and collected secret-looking environment
+variables, credential files such as Azure CLI caches, .npmrc, .netrc and Docker configuration,
+and the environments of other processes read from /proc. It then requested new tokens from
+Azure DevOps and Azure managed identity endpoints. Version 1.26.2 moved the payload to
+differently named files, restored the package's own module to its clean contents, and added
+requests for GitHub Actions OIDC tokens. Both versions sent one compressed upload to the same
+webhook.site address, and analysts at StepSecurity, Socket and OpenSourceMalware found no
+second-stage download.</p>
+    
+      <p>How the uploads were authorized remained unconfirmed by Microsoft. Wiz Research watched the
+attacker's own tooling report progress to the same publicly readable webhook and assessed that
+the attacker appeared to hold a client certificate and private key for ESRP, the internal
+service Microsoft uses to sign and publish the package. By Wiz's account a first publishing
+attempt from AWS was rejected by ESRP's IP filtering and a second from Microsoft-owned address
+space succeeded; how the credentials were obtained was not known. Of 50 requests the webhook
+retained, Wiz attributed 17 to three distinct victim environments and the rest to the attacker,
+sandboxes and scanners. Microsoft said the malicious code existed only in the published
+packages, that its other Agent Framework Python packages were not affected, and that it had
+made the GitHub repository temporarily unavailable as a precaution before restoring public
+access on November 30. It told anyone who installed either version to treat the environment as
+compromised, rotate every reachable credential and rebuild from a clean image.</p>
+    
+  </div>
+  
+
+  
+  <h2>Affected Artifacts</h2>
+  <div class="artifact-table-wrap">
+    <table class="artifact-table">
+      <thead>
+        <tr>
+          <th>Artifact</th>
+          <th>Dates</th>
+          <th>Versions</th>
+          <th>Fixed</th>
+          <th>Hashes</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td>
+            <strong>agent-framework</strong>
+            
+            <br><span>pypi · binary_archive</span>
+            
+            <br><a href="https://github.com/microsoft/agent-framework" target="_blank">https://github.com/microsoft/agent-framework</a>
+          </td>
+          <td>2026-11-17T20:35:20Z<br>to 2026-11-17T21:16:44Z</td>
+          <td>
+            
+              <code>1.26.1</code><br><code>1.26.2</code>
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              <code>sha256:d27fa34414e6201d5e03e559ef634f020057554d7b3f4898dd5d7cd3e989e110</code><br><code>sha256:3d20a8bc91351a9a16b6db243b848ceca0206b7a8623b02d2af553a9c9f7e0a9</code>
+            
+          </td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+  
+
+  
+
+  
+  <h2>Indicators</h2>
+  <ul>
+    
+      <li><code>url:https://webhook.site/d381fd80-ec62-42ad-8f5c-d1b15103c9bb</code></li>
+    
+      <li><code>advisory:PYSEC-2026-4388</code></li>
+    
+      <li><code>advisory:GHSA-764m-3ppc-5m73</code></li>
+    
+  </ul>
+  
+
+  
+
+  
+
+  
+  <h2>References</h2>
+  <ul>
+    
+      <li><a href="https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-repository-update/" target="_blank">Microsoft Agent Framework repository update</a></li>
+    
+      <li><a href="https://www.wiz.io/blog/malicious-version-of-microsofts-agent-framework-published-to-pypi" target="_blank">Microsoft agent-framework Compromised: Credential Stealer Targets Azure and CI Pipelines</a></li>
+    
+      <li><a href="https://www.stepsecurity.io/blog/microsoft-agent-framework-pypi-package-compromised" target="_blank">Microsoft agent-framework PyPI Package Compromised</a></li>
+    
+      <li><a href="https://safedep.io/blog/microsoft-agent-framework-pypi-compromise" target="_blank">Microsoft agent-framework Compromised Twice on PyPI</a></li>
+    
+      <li><a href="https://github.com/microsoft/agent-framework/issues/10411" target="_blank">[Python]: ⚠️ agent-framework 1.26.1 on PyPI is malicious (credential stealer via .pth) — not built from this repo, likely compromised upload credential</a></li>
+    
+  </ul>
+  
+</div>
+
+  </div>
+</body>
+</html>

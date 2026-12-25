@@ -1,0 +1,199 @@
+- id: popup-maker
+  title: Popup Maker notice feed poisoned to backdoor WordPress sites
+  synopsis: >-
+    Attackers poisoned the notice feed that Popup Maker Core 1.17.1 through 1.24.0 fetch from the
+    vendor's site. A script the plugin's filter let through ran in admin sessions and installed a
+    fake plugin that created hidden administrators.
+  story: |
+    Opening the WordPress dashboard was enough to hand a site to attackers in
+    mid-December 2026 if the site ran an older copy of Popup Maker. Wordfence
+    warned on December 14 that the notice feed operated by the plugin's vendor had
+    been poisoned to serve malicious JavaScript to logged-in administrators, and
+    that the script used the administrator's own session to install a backdoor
+    plugin. The compromise was reported to Wordfence by Arne De Meulenaere of Blue
+    Fox Marketing, a Belgian agency that found it while investigating a client's
+    site.
+
+    Popup Maker builds pop-up windows for newsletter sign-ups and promotions, and
+    has more than 600,000 active installations from the WordPress.org directory.
+    Older releases of the free Core plugin fetched a list of community notices
+    from the vendor's website, wppopupmaker.com, cached it for up to 12 hours, and
+    displayed the notices inside wp-admin. The plugin passed notice content
+    through WordPress's `wp_kses()` filter, but Wordfence found that its custom
+    allowlist permitted `<script>` elements, so whoever controlled the feed could
+    run code in an administrator's browser. Version 1.25.0, released on September
+    10, no longer made the request, which left Core 1.17.1 through 1.24.0 as the
+    affected range. Wordfence said 1.17.0 also fetched the feed, but its
+    different filtering stripped the script used in this campaign.
+
+    The attackers added a notice with ID 491648 and marked it global, so that it
+    appeared throughout wp-admin. Its inline script loaded `loader.js` from
+    `wpopupmakerr[.]com`, a lookalike of the vendor's domain. Wordfence's static
+    analysis of a recovered copy found code to obtain WordPress's plugin-upload
+    token, download a ZIP file chosen by the operators, upload it and try to
+    activate it, call its status endpoint, and send the credentials and
+    passwordless login URL it returned to the attackers. Blue Fox Marketing saw
+    six authenticated plugin uploads on a site running Core 1.20.5, each three to
+    eight seconds after an administrator opened a dashboard page. It found that
+    the resulting fake plugin, WP Uploads Manager, created hidden administrators
+    and provided passwordless login, file management, PHP execution, and
+    self-repair. The Core files on the affected sites it examined matched
+    WordPress.org checksums, which supported the conclusion that the feed, not
+    the plugin, had been tampered with.
+
+    The first reported malicious upload came on December 13 at 23:02 UTC, and
+    Wordfence found the feed still serving the notice from Cloudflare's cache at
+    03:58 UTC the next day. Popup Maker founder Daniel Iser said the company took
+    down the last known malicious notice at 18:27 UTC on December 14 and
+    estimated that copies cached on sites would have expired by about 06:29 UTC
+    on December 15. When the notice first went live has not been established, and
+    Iser said the company was still working with its host to determine how
+    access was obtained. BleepingComputer, citing WordPress.org version
+    statistics, estimated that about 300,000 sites ran a release older than 1.25.
+    The confirmed compromises are the sites Blue Fox Marketing investigated and
+    reports the vendor received from other site owners. Wordfence noted the
+    resemblance to the ExtendThemes feed poisoning a week earlier, but said it
+    had no evidence attributing both incidents to the same actor.
+  pull_quote:
+    text: >-
+      Blue Fox Marketing saw six authenticated plugin uploads on a site running
+      Core 1.20.5, each three to eight seconds after an administrator opened a
+      dashboard page.
+    caption: seconds after the dashboard loaded
+    after: 3
+  start_date: '2026-12-13'
+  end_date: '2026-12-14T18:27:00Z'
+  target:
+    name: Popup Maker
+    kind: organization
+    website: https://wppopupmaker.com/
+  actor:
+    name: Unknown
+    kind: group
+  language: JavaScript
+  method:
+    cause: compromised_infrastructure
+    phase: distribution
+    motive: unauthorized_access_control
+    transitive: false
+  impact:
+    types:
+    - account_takeover
+    - backdoor
+    - remote_code_execution
+  locations:
+  - uri: https://wppopupmaker.com/wp-content/uploads/plugin-notices.json
+    role: distribution
+  - uri: https://wppopupmaker.com/wp-json/wp/v2/plugin-notices
+    role: distribution
+  indicators:
+  - kind: domain
+    value: wpopupmakerr.com
+  - kind: url
+    value: https://wpopupmakerr.com/c-assets/loader.js
+  - kind: url
+    value: https://wpopupmakerr.com/07ca0686dde1/wp-cron-health.php
+  - kind: file_sha256
+    value: 'loader.js: b587b7d74b3d09e07f50fa413abdd6d16a73b3724bfac60cebc3cb80bc8f5589'
+  - kind: marker
+    value: malicious notice ID 491648
+  - kind: marker
+    value: FZ_N10
+  - kind: marker
+    value: pum-cache-repair-js
+  - kind: plugin
+    value: WP Uploads Manager
+  - kind: path
+    value: wp-content/plugins/wp-uploads-manager
+  - kind: file
+    value: xjox-*.php
+  - kind: scheduled_task
+    value: WordPress cron event xjox_hb
+  - kind: database_option
+    value: options matching xjox_[0-9a-f]{6}_cfg
+  - kind: path
+    value: wp-content/uploads/fz[0-9a-z]{6}.php
+  - kind: database_option
+    value: transient pum_plugin_notices containing notice 491648 or wpopupmakerr.com
+  - kind: ip
+    value: 161.97.157.182
+  - kind: ip
+    value: 120.24.47.192
+  notes:
+  - >-
+    No Popup Maker release was malicious. Blue Fox Marketing found Core files on affected 1.20.5
+    and 1.21.5 sites matched WordPress.org checksums; the attack arrived at runtime through the
+    vendor's notice feed.
+  - >-
+    The start of the feed compromise is unknown. start_date is the day of the first reported
+    malicious upload (2026-12-13 23:02 UTC); end_date is the vendor's removal time. The vendor
+    estimated site caches expired by 2026-12-15 06:29 UTC.
+  - >-
+    The 300,000 figure is BleepingComputer's estimate of sites below 1.25.0, not a victim count,
+    and it includes releases older than 1.17.1 that were not affected. How the attackers gained
+    write access to the feed is not public.
+  - >-
+    Wordfence said it had no evidence attributing this and the ExtendThemes incident
+    [[extendthemes]] to one actor. Its indicator lists for both show the same C2 path,
+    /07ca0686dde1/wp-cron-health.php, on different domains.
+  artifacts:
+  - id: popup-maker-notice-feed
+    name: Popup Maker plugin notices feed
+    ecosystem: cdn
+    kind: configuration_feed
+    website: https://wppopupmaker.com/
+    start_date: '2026-12-13'
+    end_date: '2026-12-14T18:27:00Z'
+    locations:
+    - uri: https://wppopupmaker.com/wp-content/uploads/plugin-notices.json
+      role: distribution
+    - uri: https://wppopupmaker.com/wp-json/wp/v2/plugin-notices
+      role: distribution
+    notes:
+    - >-
+      The unit that was actually modified. The attacker added notice 491648 to the vendor's feed;
+      the plugin's wp_kses() allowlist permitted script elements, so the notice ran as script for
+      administrators.
+    - >-
+      Feed URLs are from classes/Admin/Notices.php in the WordPress.org releases: 1.17.1, 1.18.0
+      and 1.20.5 request the REST endpoint; 1.21.5, 1.23.0 and 1.24.0 request the static JSON
+      file. Wordfence checked the static file.
+    - >-
+      Wordfence found the static file served from Cloudflare's cache with a max-age of 31 days at
+      2026-12-14 03:58 UTC. The vendor verified an empty response at 18:28 UTC the same day.
+  - id: popup-maker
+    name: Popup Maker
+    package: popup-maker
+    ecosystem: wordpress
+    kind: plugin
+    website: https://wppopupmaker.com/
+    start_date: '2026-12-13'
+    end_date: '2026-12-14T18:27:00Z'
+    versions:
+    - 1.17.1 - 1.24.0
+    fixed_versions:
+    - 1.25.0
+    during_sample_not_expected: >-
+      No release of this plugin was malicious. The attack was carried by the notice feed the
+      plugin fetches at runtime, held here as the popup-maker-notice-feed artifact, so there is
+      no affected build of the plugin itself to collect.
+    locations:
+    - uri: https://wordpress.org/plugins/popup-maker/
+      role: distribution
+    notes:
+    - >-
+      The versions are the Core releases Wordfence lists as rendering the malicious notice, not
+      tampered builds. 1.25.0, released 2026-09-10, had already removed the remote notice
+      request before the attack.
+    - >-
+      Wordfence said Core 1.17.0 fetches the feed but strips this campaign's script, and that the
+      Pro 1.2.2 package it reviewed did not contain the notice-feed code.
+  references:
+  - url: https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/
+    title: 'PSA: Supply Chain Compromise in Popup Maker via Poisoned Notification Feeds - Wordfence'
+  - url: >-
+      https://wppopupmaker.com/announcements/security-update-for-sites-running-older-versions-of-popup-maker/
+    title: Security update for sites running older versions of Popup Maker - Popup Maker
+  - url: >-
+      https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/
+    title: Hackers poison Popup Maker plugin feed to backdoor WordPress websites - BleepingComputer

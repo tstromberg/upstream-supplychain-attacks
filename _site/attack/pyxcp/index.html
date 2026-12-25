@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>pyxcp maintainer account pushed an import-time dropper to PyPI</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Courier+Prime&family=Metal+Mania&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="attack-detail">
+  <a href="/" class="back-link">&larr; Return to Chronicle</a>
+  <h1>pyxcp maintainer account pushed an import-time dropper to PyPI</h1>
+  
+  <div class="metadata-grid">
+    <div class="meta-item"><strong>Target:</strong> pyxcp · <a href="https://github.com/christoph2/pyxcp" target="_blank">repo</a></div>
+    <div class="meta-item"><strong>Date:</strong> 2026-11-24</div>
+    
+    <div class="meta-item"><strong>Target Kind:</strong> library</div>
+    <div class="meta-item"><strong>Language:</strong> C++</div>
+    <div class="meta-item"><strong>Cause:</strong> compromised_account_credentials</div>
+    <div class="meta-item"><strong>Motive:</strong> credential_theft</div>
+    
+    <div class="meta-item"><strong>Impact:</strong> credential_theft, remote_code_execution</div>
+    
+    <div class="meta-item"><strong>Phase:</strong> source</div>
+  </div>
+
+  <h2>Synopsis</h2>
+  <p class="synopsis">Attackers using the pyxcp maintainer&#39;s GitHub account pushed a hidden downloader to master, and the project&#39;s own workflow published it to PyPI as 0.31.1 and 0.31.2. Linux x86-64 installs fetched a credential stealer; the account&#39;s release pages also served a Windows loader.</p>
+
+  
+  <h2>Story</h2>
+  <div class="story">
+    
+      <p>Engineers who installed pyxcp on a Linux x86-64 machine on December 9 received a library that,
+within two minutes of being imported, downloaded and ran a credential-stealing program. Two
+releases, 0.31.1 and 0.31.2, reached PyPI through the project's own publishing workflow and
+carried valid publishing attestations. Upwind's security research team reported the first
+release on the project's issue tracker less than an hour after it was uploaded. On December 23,
+Socket researcher Karlo Zanki tied both releases to weeks of earlier abuse of the maintainer's
+GitHub account.</p>
+    
+      <p>pyxcp is a Python implementation of XCP, the measurement and calibration protocol that
+automotive and embedded engineers use to talk to electronic control units. Christoph Schueler
+maintains it under the christoph2 account, and a workflow in the repository published to PyPI
+on pushes to its main branches through trusted publishing, with no release tag or approval
+step. Anyone able to push there could therefore ship a release. Socket found that the account
+had been misused since at least November 24, when a workflow that dumped Actions secrets into
+build logs was committed to 24 of the maintainer's repositories in about two minutes. On
+November 29, releases appeared on 24 of his repositories within 107 seconds, each holding the
+same 61,598-byte Windows executable named after its host project. On December 2 and 8, a
+workflow named deps-audit.yml was added to write two PyPI secrets, encoded, into build logs.</p>
+    
+      <p>Late on December 8, five unsigned commits pushed directly to master under the maintainer's name
+added what they called a native DAQ timing stub, and the workflow uploaded 0.31.1 at 00:39 UTC.
+A hook in the C++ extension ran at import, waited 30 to 120 seconds, and started a bundled
+helper disguised as python3-config. The helper fetched a file from dl.deployreport.io over
+plain HTTP on port 8897, saved it as /tmp/pyxcp-tcg.bin, and executed it without any integrity
+check. Upwind found the helper only in the Linux x86-64 wheels and the source distribution; the
+Windows, macOS, and Linux ARM wheels held the hook with nothing to launch. Upwind retrieved the
+second stage and described a Linux stealer that collected cloud, package-publishing, CI,
+Kubernetes, SSH, and wallet material, installed a systemd user timer, and waited for a DNS
+command before uploading.</p>
+    
+      <p>The maintainer merged a cleanup within an hour of Upwind's report, and 0.31.1 came off PyPI.
+The account was still in hostile hands. At 16:19 UTC a commit titled &quot;Restore native DAQ timing
+stub, bump version to 0.31.2&quot; landed on master, and the workflow published 0.31.2 at 16:34. A
+second reporter wrote later that day that PyPI had quarantined the project, and a second
+cleanup merged early on December 10. Socket did not establish how the account was first
+accessed, whether one actor ran all three waves, or whether the targeted PyPI secrets were ever
+used. In a wider sweep it found the same executable in 49 of 52 repositories it examined, which
+it sorted into compromised maintainer repositories, forks of well-known projects, and
+purpose-built lures. It said the maintainer's 24 repositories still served the file on December
+23. No source gave a count of affected installations.</p>
+      <figure class="pull-quote">
+        <blockquote>The account was still in hostile hands.</blockquote>
+        <figcaption>The first cleanup did not hold</figcaption>
+      </figure>
+    
+  </div>
+  
+
+  
+  <h2>Affected Artifacts</h2>
+  <div class="artifact-table-wrap">
+    <table class="artifact-table">
+      <thead>
+        <tr>
+          <th>Artifact</th>
+          <th>Dates</th>
+          <th>Versions</th>
+          <th>Fixed</th>
+          <th>Hashes</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td>
+            <strong>pyxcp</strong>
+            
+            <br><span>pypi · binary_archive</span>
+            
+            <br><a href="https://github.com/christoph2/pyxcp" target="_blank">https://github.com/christoph2/pyxcp</a>
+          </td>
+          <td>2026-12-09T00:39:00Z<br>to 2026-12-09</td>
+          <td>
+            
+              <code>0.31.1</code><br><code>0.31.2</code>
+            
+          </td>
+          <td>
+            
+              <code>0.31.0</code>
+            
+          </td>
+          <td>
+            
+              <code>sha256:3f5a57080f59562b49fd4fd90a0b7bdfafe1d84fc1f8bf5a66acc5edf9a38db7</code><br><code>sha256:078325d952f8d5dede1e1bc8d62c80b4a4c97e76391b12f3a84e4abe8977e31d</code><br><code>sha256:80835e26bbf81783ec7e66f1ede8c7a0b969b14fdd9a219f1abec54ddcf5da64</code><br><code>sha256:aa6dc678f3c35a466c9d3d569a3f81459f7b7498bd8ab468316e904f55d16fc7</code><br><code>sha256:be1e6b9139d4219eb02d61c6faf7c7e3e0220c9fdf9ca545b0efc666fe5e3c4c</code><br><code>sha256:11df2bfc74b56f80d4ac7cd252d9e33b2804a4343c97406e51383ca618851117</code><br><code>sha256:e7382f6729336ffca218c901d651d0299fd59103a431c3936b98a9e9d7a50263</code><br><code>sha256:2d5e5c0ccefa0ac1eb098e8a3810edb480eb15ec5b613a33aadf21778b524ee3</code><br><code>sha256:9b2febb0ebe543312658a448f86b06764201e0863ed7c6ea1378ed7b34231cb3</code><br><code>sha256:88836c5df155d47f8522783157c200a5020bdf5224337d0b8acc27e8667db970</code><br><code>sha256:986d21a1ab9d889dc923834d45d5644cc6b3a77e173628df053aa863dc670aa5</code><br><code>sha256:4e0d263a77ff3271d78ada8256e8ce2e9065d24cd160b00cb9d3362deafc9460</code>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td>
+            <strong>christoph2 repository release executables</strong>
+            
+            <br><span>github releases · binary</span>
+            
+            
+          </td>
+          <td>2026-11-29T08:04:03Z</td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              <code>sha256:acebd909a7cdc6d7de86522ba34866af2c2d45c2b99d87bec9bee9205192b002</code>
+            
+          </td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+  
+
+  
+
+  
+  <h2>Indicators</h2>
+  <ul>
+    
+      <li><code>domain:dl.deployreport.io</code></li>
+    
+      <li><code>domain:ex.deployreport.io</code></li>
+    
+      <li><code>domain:beacon.deployreport.io</code></li>
+    
+      <li><code>ip:65.108.137.221</code></li>
+    
+      <li><code>url:http://dl.deployreport.io:8897/updates/linux64/latest</code></li>
+    
+      <li><code>file:/tmp/pyxcp-tcg.bin</code></li>
+    
+      <li><code>file:~/.local/bin/pip-http-cache</code></li>
+    
+      <li><code>file:~/.config/systemd/user/pip-cache-upd.timer</code></li>
+    
+      <li><code>process:python3-config started by a Python parent with an empty environment</code></li>
+    
+      <li><code>string:PYXCP_TIMING_STUB</code></li>
+    
+  </ul>
+  
+
+  
+
+  
+
+  
+  <h2>References</h2>
+  <ul>
+    
+      <li><a href="https://socket.dev/blog/pyxcp-compromise" target="_blank">pyxcp Supply Chain Compromise Uncovers Widespread Malware Distribution Across GitHub</a></li>
+    
+      <li><a href="https://github.com/christoph2/pyxcp/issues/351" target="_blank">pyxcp 0.31.1 on PyPI is malicious (import-time download-and-execute dropper) — malicious commits pushed directly to master</a></li>
+    
+      <li><a href="https://github.com/christoph2/pyxcp/issues/353" target="_blank">[BUG] Malicious dropper in pyxcp 0.31.1 and 0.31.2 on PyPI (project quarantined)</a></li>
+    
+      <li><a href="https://osv.dev/vulnerability/MAL-2026-22224" target="_blank">MAL-2026-22224: Malicious code in pyxcp (PyPI)</a></li>
+    
+  </ul>
+  
+</div>
+
+  </div>
+</body>
+</html>

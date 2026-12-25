@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "sha256": "c3b850c9dbac4b1c3d5acd5e8b141d1f8fbe4485188dc2a6a77916aaf5455839",
+  "size_bytes": 1982433,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d.patch",
+        "sha256": "c3b850c9dbac4b1c3d5acd5e8b141d1f8fbe4485188dc2a6a77916aaf5455839",
+        "size_bytes": 1982433
+      },
+      "package": {
+        "ecosystem": "github",
+        "name": "54yyyu/zotero-mcp"
+      },
+      "fetch": {
+        "collector": "github-commit-recovery",
+        "category": "immutable_source_revision",
+        "at": "2026-12-25T13:58:19.720Z",
+        "url": "https://github.com/54yyyu/zotero-mcp/commit/438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d.patch",
+        "derivation": [
+          "The commit's own diff against its parent, as GitHub renders it for 438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d."
+        ]
+      }
+    }
+  ]
+}

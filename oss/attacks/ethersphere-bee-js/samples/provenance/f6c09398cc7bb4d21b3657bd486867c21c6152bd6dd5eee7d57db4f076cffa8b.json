@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "sha256": "f6c09398cc7bb4d21b3657bd486867c21c6152bd6dd5eee7d57db4f076cffa8b",
+  "size_bytes": 94382,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "CHANGELOG.md",
+        "sha256": "f6c09398cc7bb4d21b3657bd486867c21c6152bd6dd5eee7d57db4f076cffa8b",
+        "size_bytes": 94382
+      },
+      "package": {
+        "ecosystem": "github",
+        "name": "ethersphere/bee-js"
+      },
+      "fetch": {
+        "collector": "github-commit-recovery",
+        "category": "immutable_source_revision",
+        "at": "2026-12-25T13:58:50.749Z",
+        "url": "https://github.com/ethersphere/bee-js/raw/de2f74e784b2eafa0d66fbb6d88b42ea11ee34cf/CHANGELOG.md",
+        "derivation": [
+          "CHANGELOG.md as commit de2f74e784b2eafa0d66fbb6d88b42ea11ee34cf left it, in ethersphere/bee-js.",
+          "The bytes reproduce the git blob id 0b5d99a824b5829f8a5bbbdec6045a16766efe72 that the commit's own tree names."
+        ]
+      }
+    }
+  ]
+}

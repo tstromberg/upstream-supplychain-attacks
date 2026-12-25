@@ -1,0 +1,130 @@
+- id: opsshield-cpguard
+  title: cPGuard update channel pushed root credential-stealing script
+  synopsis: >-
+    An attacker who broke into OPSSHIELD's billing and licensing server took the key used to
+    publish cPGuard updates and pushed a fake update for about 70 minutes. OPSSHIELD estimated that
+    2,950 Linux hosting servers ran the script as root.
+  story: |
+    For a little over an hour on November 2, 2026, the update channel for cPGuard, a commercial
+    security suite for Linux web-hosting servers, delivered a script that ran as root, copied each
+    server's password hashes and root SSH keys, and left a hidden root shell behind. OPSSHIELD, the
+    small company that makes cPGuard, began warning customers within a day and published a fuller
+    disclosure on November 3. It estimated that about 2,950 customer servers ran the fake update
+    and said the same intruder had copied billing records for about 7,900 customer accounts.
+
+    cPGuard combines a malware scanner and firewall for servers that host other people's websites,
+    and hosting companies install it alongside control panels such as cPanel. The agent runs with
+    root privileges, checks OPSSHIELD's update storage at intervals and installs what it finds.
+    That arrangement meant a file placed in the vendor's update storage would be executed with full
+    control of every server that checked in while it was there. OPSSHIELD's first advisory
+    identified the affected updates as versions 5.88.12 through 5.88.19 and told administrators to
+    search /opt/cpguard/logs/install_log for those numbers.
+
+    The disclosure traced the intrusion to the company's billing portal, manage.opsshield.com. On
+    November 1 the attacker began probing the portal at 15:38 UTC, registered a customer account
+    under a false identity, ordered a free cPGuard trial, and installed it on a server of their own
+    to study how the agent talked to the licensing system. At 22:50 UTC the attacker sent crafted
+    requests to the portal's callback pages, and eight minutes later could run commands on the
+    billing and licensing server. The company said its logs did not record the exact request that
+    granted that access. OPSSHIELD said the attacker then took the key it uses to publish updates
+    and uploaded the fake update to its update storage between 02:04 and 02:09 UTC on November 2;
+    agents installed it from 02:08 until 03:20. The script, cpguard-v58812-i91511.sh and three
+    variants, read /etc/shadow, /etc/passwd, the contents of /root/.ssh, the MySQL root password in
+    /root/.my.cnf, root's shell history and, on a few servers, cloud storage keys in /root/.s3cfg.
+    It also left a setuid-root shell at /var/tmp/.cpg91511_sh and a scheduled task at
+    /etc/cron.d/i93677.
+
+    OPSSHIELD said it detected the attack within 12 hours, revoked the stolen update-storage key
+    and every cloud API token on its account, and removed the attacker's SSH key and the copies the
+    attacker had made of three of its cloud servers. Version 5.88.26 removed the hidden root shell
+    and a follow-up update removed the scheduled task. The company began reissuing every cPGuard
+    license key pair and rebuilding its billing, licensing and management servers from clean
+    images. It told customers whose servers were online during the window to assume their
+    root-level secrets were known to the attacker and to replace passwords, SSH keys and database
+    credentials, because updating did not undo the theft. The attacker has not been identified. The
+    two notices also differ on where the stolen files went: the first said they were uploaded to
+    OPSSHIELD's own licensing server under a compromised account, and the later one said they went
+    to a server the attacker controlled. The server and account totals are OPSSHIELD's own
+    estimates, and published coverage relies on the indicators the company released.
+  pull_quote:
+    text: >-
+      That arrangement meant a file placed in the vendor's update storage would be executed with
+      full control of every server that checked in while it was there.
+    caption: Why the fake update ran as root
+    after: 2
+  start_date: '2026-11-02T02:04:00Z'
+  end_date: '2026-11-02T03:20:00Z'
+  target:
+    name: cPGuard
+    kind: application
+    website: https://opsshield.com
+  language: Shell
+  method:
+    cause: compromised_infrastructure
+    phase: distribution
+    motive: credential_theft
+  impact:
+    types:
+      - credential_theft
+      - backdoor
+      - data_theft
+    users: 2950
+  artifacts:
+    - id: cpguard-update
+      name: cPGuard agent update
+      package: cPGuard
+      ecosystem: cPGuard update service
+      kind: update
+      website: https://opsshield.com
+      versions:
+        - 5.88.12 - 5.88.19
+      fixed_versions:
+        - 5.88.26
+      indicators:
+        - kind: file_sha256
+          value: cpguard-v58812-i91511.sh 2c2acd988da531d133d0e17f245c49bf15781278f837543d18c95e8410eabd38
+        - kind: file_sha256
+          value: cpguard-v58812-i91511b.sh ffd7a47f65fa1244429baa936ae94be54676b53d2f88bc39564f24e22011de8a
+        - kind: file_sha256
+          value: cpguard-v58812-i91511c.sh d73919af84bf46de941db85e27fd1abc65701ef9ce6cf33bb27c5397f4a41c26
+        - kind: file_sha256
+          value: cpguard-v58812-i91511d.sh 6add0201e9a3d02de772d561d05e0da86eb1c538686753b7adcc3aedf7366f77
+        - kind: file
+          value: /var/tmp/.cpg91511_sh
+        - kind: file
+          value: /etc/cron.d/i93677
+        - kind: path
+          value: /var/tmp/.i93677/
+        - kind: file
+          value: /var/tmp/.cpg91511/loot.tgz
+        - kind: ip
+          value: 94.183.188.91
+  references:
+    - url: >-
+        https://web.archive.org/web/20261208083112/https://opsshield.com/notice/security-incident-disclosure-servermanage.html
+      title: 'Security Incident Disclosure: manage.opsshield.com'
+    - url: >-
+        https://web.archive.org/web/20261213200030/https://opsshield.com/notice/cpguard-update-channel-compromise.html
+      title: 'cPGuard security advisory: Update channel compromise'
+    - url: https://www.helpnetsecurity.com/2026/11/04/cpguard-update-supply-chain-compromised/
+      title: Poisoned cPGuard update hits thousands of web hosting servers
+    - url: https://thehackernews.com/2026/11/cpguard-update-channel-hijacked-to.html
+      title: cPGuard Update Channel Hijacked to Backdoor Linux Servers and Collect Password Hashes
+    - url: >-
+        https://www.networkworld.com/article/4244919/attackers-turned-opsshields-trusted-update-channel-into-a-supply-chain-attack.html
+      title: Attackers turned OpsShield's trusted update channel into a supply-chain attack
+  notes:
+    - >-
+      Both OPSSHIELD notices returned 404 on opsshield.com when checked on 2026-12-25. The
+      references point to Internet Archive captures of December 8 and December 13.
+    - >-
+      The first advisory gave 02:06 UTC and named 5.88.25 as the fix. Dates and fixed version here
+      follow the later disclosure: upload 02:04-02:09 UTC, installs 02:08-03:20 UTC, cleanup in
+      5.88.26.
+    - >-
+      The advisory's sample install_log lines show affected versions installed from 02:46 to 12:46
+      on November 2. It labels them examples and gives no time zone, so they are not used for the
+      exposure window.
+    - >-
+      The SHA-256 values are OPSSHIELD's for the four fake update scripts. No source maps the
+      eight version numbers to those scripts or publishes the update storage URL.

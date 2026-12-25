@@ -1,0 +1,181 @@
+- id: adalflow
+  title: AdalFlow PyPI releases fetched a persistent credential stealer
+  synopsis: >-
+    Nine AdalFlow releases, 1.1.5 through 1.1.13, were uploaded to PyPI in under two hours with no
+    matching source. Importing them downloaded a credential stealer that persisted after uninstall;
+    how the publisher got access is unknown.
+  story: |
+    Nine releases of AdalFlow published to PyPI late on December 24 turned an import of the library
+    into a download of a credential stealer that installed persistence designed to outlive the
+    package. Versions 1.1.5 through 1.1.13 appeared in under two hours and matched nothing in the
+    project's GitHub repository. StepSecurity, whose automated analysis flagged 1.1.5 within
+    minutes, said it opened issue #532 in the repository ten minutes after the first upload. Its
+    co-founder Ashish Kurmi wrote there that any environment that imported an affected version
+    should be treated as compromised. A day later, how the publisher had obtained access to the
+    project's PyPI package was still not known.
+
+    AdalFlow, developed by SylphAI, is a Python framework for building and tuning applications on
+    top of large language models, so the workstations and CI jobs that install it tend to hold
+    model-provider and cloud keys. A review of the public repository for this record found that
+    its release workflow builds with Poetry pinned to 2.1.3 and publishes with a PyPI API token
+    stored as a repository secret, and that the workflow's run history showed no run after
+    November 1, the day 1.1.4 was published. StepSecurity found that the newest repository tag was
+    still v1.1.4, that the loader files did not exist in the source tree, and that the malicious
+    wheels had been built with poetry-core 2.5.0 where 1.1.4 used 2.1.3. Those observations
+    indicate the nine releases were uploaded directly to PyPI and did not come from the project's
+    pipeline. They do not show whether a token, an account, or something else was abused.
+
+    The first upload followed an attacker-registered package named adalflow-runtime by two
+    seconds. Version 1.1.5 added adalflow/utils/_bootstrap.py and a few lines in
+    adalflow/__init__.py that started it in a background thread on import. The loader requested a
+    second stage from a Cloudflare Workers hostname, then from a dynamic-DNS host, and finally from
+    PyPI itself, where the encoded payload sat in the project description of adalflow-runtime.
+    That last route meant a build environment allowed to reach only PyPI could still fetch the
+    malware, and the companion package never had to be installed. StepSecurity's comparison of
+    every release showed the publisher iterating: 1.1.8 made the import wait up to six seconds so
+    the payload could finish in short-lived jobs, 1.1.10 hid the loader as an encoded string in
+    _compat.py and removed two off switches, and 1.1.13 moved to a new server and a second
+    companion package, adalflow-common. StepSecurity and Upwind, which filed issue #533, each
+    decoded the second stage. It collected secret-bearing environment variables, cloud, Git, SSH,
+    and registry credentials, browser data, and cryptocurrency wallets, accepted remote commands,
+    and wrote a .pth startup file and a cron entry so it kept running after AdalFlow was removed.
+
+    StepSecurity reported that PyPI removed adalflow and both companion packages at about 00:00
+    UTC on December 25. The adalflow project page that day carried a notice that PyPI
+    administrators had quarantined the project pending a security review, and its package index
+    listed no files. The OpenSSF malicious-packages entry published through OSV as MAL-2026-22343
+    independently listed all nine versions on reports from Amazon Inspector and researcher Kamil
+    Mańkowski, who wrote that the companion packages had been published from the compromised
+    account. Neither GitHub issue had drawn a public reply from the maintainers when checked on
+    December 25, and the repository listed no published security advisory, leaving 1.1.4 as the
+    last release the researchers verified as clean. The reports did not establish how the
+    publisher gained access, how many environments imported the nine versions, or what was taken.
+  pull_quote:
+    text: >-
+      That last route meant a build environment allowed to reach only PyPI could still fetch the
+      malware, and the companion package never had to be installed.
+    caption: PyPI itself served as the fallback
+    after: 3
+  start_date: '2026-12-24'
+  end_date: '2026-12-25'
+  target:
+    name: AdalFlow
+    kind: library
+    repo: https://github.com/SylphAI-Inc/AdalFlow
+  method:
+    phase: distribution
+    motive: credential_theft
+  artifacts:
+    - id: adalflow
+      name: adalflow
+      package: adalflow
+      ecosystem: pypi
+      kind: source_archive
+      start_date: '2026-12-24T21:48:54Z'
+      versions:
+        - 1.1.5
+        - 1.1.6
+        - 1.1.7
+        - 1.1.8
+        - 1.1.9
+        - 1.1.10
+        - 1.1.11
+        - 1.1.12
+        - 1.1.13
+      fixed_versions:
+        - 1.1.4
+      hashes:
+        - sha256:d6f8f40b74b74a3a1f79d7e69b073b9a7b93ba6992654eb495be37b8ca623459
+        - sha256:c8aa713d8ed6d62a348cfdee0800e17cc0ac6139023fba71f029984740cfd607
+        - sha256:a6e808705b8fda8c9761e93d6f39deba1a48efe9322a1f880a61d932f047cbc0
+        - sha256:733f53396d443feeb6dd3e9894e1b69127490308448d1a94b3172222b38e3423
+        - sha256:037fb3535493f7af67ae90c93f925c37b1cf0675c5d8a83275c06041ddf3b373
+        - sha256:e741f5c0f7e39eeefda1868d11c3aee2d9cc526a60deac9a8f0f994f390c46d5
+        - sha256:d4d8c96722fb21ad52493f00de72d34d1c7ddb7fb038b2db46b348f5fd706f66
+        - sha256:5bb5fe6438f3e442238ba49c6f26469e84d9017f9532efbdfb5d9d51a0ff15e3
+        - sha256:b3a4637f448b0077ae046151b4ca04f357172934af130d6d0270e41e4227d9e8
+        - sha256:ef720a878bcbf9177cceebb03bf4cb62eb5f3fb81bdbaf6f6b9873f45a5c6a97
+        - sha256:3dd57b68be0b9ebbe40fa33d6e5ef58e6f9f4b1b6bef1c393b67b1681ae8b86f
+        - sha256:5779479c25df1d9df1cf087653b91d9534cf4c7d19c07716a36abb2aeb73aa31
+        - sha256:9e98af6c07e84a29336b8ae688988b9cce2ee18aa78b7a06b28bb5b3c4b47bb1
+        - sha256:755a7166d3993e6ce55b4ae15f5c4dcaa8702434a56bf83571d13d8dcfe69de1
+        - sha256:3d76096b599e24f5dd962f569c90ebdebeabe6707a333f546990ce0767850343
+        - sha256:e2686a2c705be806770f1d4821750c131e8523634c1644b27d587c1529b6e220
+        - sha256:febb81a26efae24a6b66b7c389f6479a6a93e7fa995ac26ff296b220964e4ab5
+        - sha256:0d64e2c0bc2b30d4533ea45d4accc16829e8260df9c8e004bbf10828a34f2321
+      locations:
+        - uri: https://pypi.org/project/adalflow/
+          role: distribution
+      indicators:
+        - kind: file_sha256
+          value: >-
+            adalflow/utils/_bootstrap.py
+            7e724c9681b33a7bb687b494d9e607b9eedb68e50dbe225f3fbcc948100a6986
+        - kind: file
+          value: adalflow/utils/_bootstrap.py
+        - kind: file
+          value: adalflow/utils/_compat.py
+      notes:
+        - >-
+          Digests are from StepSecurity, listed in version order from 1.1.5 to 1.1.13 as wheel then
+          sdist for each version. OSV independently records the same two digests for 1.1.8.
+        - >-
+          The _bootstrap.py digest is the file in adalflow 1.1.8, from the OSV entry. Versions
+          1.1.5 to 1.1.9 carry _bootstrap.py; 1.1.10 to 1.1.13 carry _compat.py instead.
+  indicators:
+    - kind: domain
+      value: holy-band-7e3d.absolutelynotmalwaresite.workers.dev
+    - kind: domain
+      value: muddy-hat-d7ca.absolutelynotmalwaresite.workers.dev
+    - kind: domain
+      value: actlynotmalwaresite.ddns.net
+    - kind: package
+      value: adalflow-runtime
+    - kind: package
+      value: adalflow-common
+    - kind: file
+      value: zzzz_adlrt.pth
+    - kind: file
+      value: _adlrt.py
+    - kind: string
+      value: 84a29b45ebc406d280e89fb8332def3ee99efdec0094bdec
+  references:
+    - url: https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack
+      title: >-
+        AdalFlow Compromised on PyPI: Versions 1.1.5 to 1.1.13 Ship a Credential Stealer That Runs
+        on Import
+    - url: https://github.com/SylphAI-Inc/AdalFlow/issues/532
+      title: >-
+        URGENT: AdalFlow 1.1.5–1.1.12 on PyPI compromised with credential-stealing malware, remote
+        code execution, and persistent backdoors
+    - url: https://github.com/SylphAI-Inc/AdalFlow/issues/533
+      title: >-
+        Security: adalflow 1.1.5–1.1.12 contain a backdoor that steals credentials and installs
+        persistent malware
+    - url: https://osv.dev/vulnerability/MAL-2026-22343
+      title: 'OSV MAL-2026-22343: Malicious code in adalflow (PyPI)'
+    - url: https://pypi.org/project/adalflow/
+      title: adalflow · PyPI
+  language: Python
+  impact:
+    types:
+      - credential_theft
+      - remote_code_execution
+      - backdoor
+  notes:
+    - >-
+      The access route is unconfirmed, so no cause is recorded. kam193 describes a compromised
+      account and Upwind suspects stolen PyPI publishing credentials; StepSecurity says the route
+      is not known. Maintainers had not commented by December 25.
+    - >-
+      Upwind's issue #533 called 1.1.10 a maintainer cleanup release and dated the _compat.py
+      loader to 1.1.11. StepSecurity's file comparison and the OSV entry list 1.1.10 as malicious
+      with the rewritten loader.
+    - >-
+      adalflow-runtime and adalflow-common held the second-stage payload in their PyPI project
+      descriptions. They are attacker-registered packages, recorded as indicators and not as
+      artifacts of the project.
+    - >-
+      StepSecurity observed the second stage and its persistence by running 1.1.9 on monitored
+      GitHub-hosted runners. No source reported a confirmed victim or a download count for the
+      nine versions.

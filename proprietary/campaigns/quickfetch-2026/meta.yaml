@@ -1,0 +1,119 @@
+- id: quickfetch-2026
+  title: QuickFetch planted WebRTC card skimmers through vendor-hosted scripts
+  synopsis: >-
+    From October to December 2026 the QuickFetch skimming group added loaders to scripts and
+    settings that vendors host for retailers, reaching UserWay, Clarip, ArrowPOS and others. Its
+    skimmers arrived over WebRTC and shared one RSA key.
+  story: |
+    In the last quarter of 2026 a card-skimming crew that had been breaking into small web shops
+    one at a time began editing the files that software vendors host for their customers. Sansec,
+    which tracks the group as QuickFetch, a name taken from its loader, reported on December 22
+    that the same operators were behind skimmer attacks touching DigiCert, Barnes & Noble, Lowe's,
+    Spectrum, Gap and Fandango. The firm tied the cases together through a single RSA public key used to
+    encrypt stolen cards, shared control servers, and batches of look-alike domains registered
+    seconds apart.
+
+    Sansec first saw the group on June 5 on a small British shop and found its key on 72 small
+    stores, most running PrestaShop or OpenCart. In October it moved upstream. Sansec found the
+    group's code in a script the referral vendor NextBee hosts for UWorld on October 14, in
+    restaurant settings files hosted by Adora POS, and on November 15 in the shared ordering script
+    of ArrowPOS, tracked here as [[arrowpos]]. In December the targets grew larger. Source Defense
+    linked skimmers on KÜHL, Penn Station and Spectrum to changes made through accessiBe,
+    Opentender and Milestone. On December 17 the main script of the UserWay accessibility widget
+    was modified ([[userway]]), on December 21 two customer scripts on Clarip's CDN ([[clarip]]),
+    and on December 22 Sansec captured a skimmer on DigiCert's shopping cart that arrived through
+    custom JavaScript in the settings file TransPerfect's OneLink translation service hosts for
+    DigiCert.
+
+    The method barely varied. The attacker added one line or block to a legitimate JavaScript file
+    or setting and left the rest intact. That line loaded a script from a throwaway domain or
+    storage bucket named to resemble the victim, and the loader did nothing unless the visitor was
+    on a targeted checkout page. There it exchanged two encrypted requests with a control server,
+    opened a WebRTC data channel through relay servers, received a skimmer written for that
+    checkout, and sent the card details back over the same channel. Because the skimmer never
+    existed as a file and the theft was not an HTTP request, request-based monitoring and Content
+    Security Policy connect-src rules did not see it. How the group obtained write access was not
+    established in any case. Sansec noted that most altered files sat in Amazon, Microsoft or
+    Google cloud storage, which it said pointed to stolen storage keys or storage left writable.
+    Source Defense said a compromised customer account or a weakness on the provider's side were
+    both possible. Often only one customer's file was changed: Sansec found the settings of 77
+    other OneLink customers and 41 other Queue-Fair customers clean.
+
+    Cleanup was uneven. UserWay's file was restored within about 11 hours and Clarip's scripts the
+    same day, but Reflectiz saw the ArrowPOS injection return five days after a clean build. Ohey
+    reported that the registrar suspended two of the group's control domains on December 22 and
+    that the operation consolidated on a third registered the day before. Confirmed loss is
+    narrow: Fandango told customers that card details may have been exposed on its checkout
+    between October 8 and 11, and researchers captured working skimmers on several other sites,
+    but theft elsewhere was not verified. Guardio's Yuval Barkan told The Hacker News that
+    QuickFetch is distinct from PartyLine, a second WebRTC skimming operation active in the same
+    weeks. Sansec said the shared key means one group receives the cards from every attack,
+    whether it runs each one itself or sells the skimmer as a service.
+  pull_quote:
+    text: >-
+      Because the skimmer never existed as a file and the theft was not an HTTP request,
+      request-based monitoring and Content Security Policy connect-src rules did not see it.
+    caption: Why checkout defenses missed it
+    after: 3
+  start_date: '2026-10-14'
+  end_date: '2026-12-23'
+  actor:
+    name: QuickFetch
+    kind: group
+  impact:
+    types:
+      - payment_card_theft
+      - skimming
+  indicators:
+    - kind: observable
+      value: >-
+        RSA public key, SHA-256 of DER encoding
+        789dbf42834d7ec7a8a103be4e59830778ec925cebafdb5e911ee067634466b3
+    - kind: domain
+      value: selusogrowh.com
+    - kind: domain
+      value: bigbullmarketing.com
+    - kind: domain
+      value: northbridgeads.com
+    - kind: domain
+      value: anthorpic.workers.dev
+    - kind: domain
+      value: sentry-34c.workers.dev
+    - kind: path
+      value: /_cf/ice
+    - kind: path
+      value: /_cf/rel
+    - kind: string
+      value: window.quickfetch
+    - kind: string
+      value: window.KghRtc
+  references:
+    - url: https://sansec.io/research/quickfetch-supply-chain-attacks
+      title: QuickFetch supply chain attacks hit DigiCert and Barnes & Noble
+    - url: >-
+        https://sourcedefense.com/resources/sd-research/one-attacker-toolkit-four-third-party-providers-inside-a-webrtc-magecart-campaign/
+      title: 'One Attacker Toolkit, Four Third-Party Providers: Inside a WebRTC Magecart Campaign'
+    - url: https://jscrambler.com/blog/card-skimming-off-the-record/
+      title: Card Skimming Off the Record
+    - url: https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html
+      title: >-
+        Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security
+        Portals
+    - url: https://ohey.ca/research/christmas-2026-checkout-skimmers/
+      title: 'Christmas 2026 card skimming: five families, 2,197 sites'
+  notes:
+    - >-
+      Scope is the vendor-hosted phase Sansec dates from October 14, 2026. The end date is
+      Sansec's latest confirmed case (December 23), not a stop; Ohey saw a live loader on December
+      24.
+    - >-
+      Linked attacks are vendors whose shared or multi-customer files were altered. Single-customer
+      settings cases (OneLink, accessiBe, Queue-Fair, Opentender, Milestone) are narrative only;
+      vendor-side access is unproven.
+    - >-
+      Other names for the same activity: Ohey tracks the kit as KghRtc; AskHaris used QuickFetch
+      before Sansec. Payway and RenCommerce belong to the separate PartyLine (ChatSDK) operation
+      and are not linked here.
+    - >-
+      No victim count is recorded. Sansec lists more than 25 targeted organizations, but confirmed
+      card exposure is limited to Fandango's own customer notice.

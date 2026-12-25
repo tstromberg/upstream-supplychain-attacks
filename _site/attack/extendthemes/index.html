@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExtendThemes notification feeds poisoned to create rogue admins</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Courier+Prime&family=Metal+Mania&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="attack-detail">
+  <a href="/" class="back-link">&larr; Return to Chronicle</a>
+  <h1>ExtendThemes notification feeds poisoned to create rogue admins</h1>
+  
+  <div class="metadata-grid">
+    <div class="meta-item"><strong>Target:</strong> ExtendThemes · <a href="https://extendthemes.com/" target="_blank">website</a></div>
+    <div class="meta-item"><strong>Date:</strong> 2026-12-05 to 2026-12-07 (1 day)</div>
+    <div class="meta-item"><strong>Actor:</strong> Unknown (group)</div>
+    <div class="meta-item"><strong>Target Kind:</strong> organization</div>
+    <div class="meta-item"><strong>Language:</strong> JavaScript</div>
+    <div class="meta-item"><strong>Cause:</strong> compromised_infrastructure</div>
+    <div class="meta-item"><strong>Motive:</strong> unauthorized_access_control</div>
+    <div class="meta-item"><strong>Transitive:</strong> false</div>
+    <div class="meta-item"><strong>Impact:</strong> account_takeover, backdoor</div>
+    
+    <div class="meta-item"><strong>Phase:</strong> distribution</div>
+  </div>
+
+  <h2>Synopsis</h2>
+  <p class="synopsis">An attacker replaced a record in the notification feed ExtendThemes serves to its WordPress plugins. Kubio printed it unescaped in wp-admin, where the script created rogue administrators and a hidden account cloaked by a must-use plugin.</p>
+
+  
+  <h2>Story</h2>
+  <div class="story">
+    
+      <p>A poisoned dashboard notice turned ExtendThemes' own plugins against the
+WordPress sites running them in early December 2026. Wordfence, alerted on
+December 6 by researcher Théophile Bellintani, found attacker-controlled
+records in two notification feeds that the vendor operates for eight plugins
+in the WordPress.org directory. On sites running the Kubio AI Page Builder,
+the notice ran JavaScript in an administrator's browser that created rogue
+administrator accounts and installed a fake plugin. No plugin file in the
+directory had been changed.</p>
+    
+      <p>ExtendThemes is a WordPress plugin and theme vendor. Kubio alone has more
+than 80,000 active installations, and four older companion plugins add
+roughly 145,000 more by Wordfence's count. Each plugin includes a component
+that periodically asks a vendor-run WordPress REST endpoint for promotional
+notices, caches the answer, and prints it on dashboard pages. Wordfence
+researcher Alex Thomas described two separate implementations with the same
+flaw: the <code>message</code> field from the feed was passed through <code>wpautop()</code> and
+echoed without escaping. Kubio read its feed from kubiobuilder.com, and
+SiteLeads and two iConvert plugins carried the same display code. Colibri
+Page Builder, Mesmerize Companion, Materialis Companion, and One Page Express
+Companion read an older feed on extendthemes.com over plain HTTP.</p>
+    
+      <p>ExtendThemes said the attacker got into the server behind Kubio's
+notifications at 20:25 UTC on December 5 and replaced one of the notices. The
+record Wordfence retrieved, ID 88002, carried a broken image positioned
+off-screen whose <code>onerror</code> handler loaded <code>loader.js</code> from
+<code>kiingxross[.]com</code>. The loader checked in with the command server, then ran
+two chains in parallel. One created a visible administrator with a random
+name and reported its password and the site's login URL. The other uploaded
+an inert plugin named WP Object Cache Extension and requested a file inside
+it, <code>cache-rebuild.php</code>, which created a second administrator with a
+service-like name such as <code>support</code> or <code>backup</code>, backdated its registration,
+and wrote an encrypted must-use plugin that removed the account from user
+lists and from Wordfence's stored administrator list. A matching record, ID
+88003, sat on the legacy extendthemes.com feed, but the backend served it
+with a 1970 end date and the four older plugins did not display it in
+Wordfence's tests.</p>
+      <figure class="pull-quote">
+        <blockquote>A matching record, ID 88003, sat on the legacy extendthemes.com feed, but the backend served it with a 1970 end date and the four older plugins did not display it in Wordfence's tests.</blockquote>
+        <figcaption>the second feed misfired</figcaption>
+      </figure>
+    
+      <p>Wordfence notified the vendor and the WordPress.org Plugins Team on December
+6. The team closed all eight listings and committed a Kubio patch, version
+2.9.5.1, that filters notification messages. ExtendThemes switched the
+notification system off and said the last cached copies of the malicious
+notice expired at 14:18 UTC on December 7. The vendor put the attacker's
+access at about 18 hours and said a site was exposed only if an
+administrator opened the dashboard during that period. Wordfence confirmed
+execution only through Kubio, with the first known compromise on the
+reporter's site at 09:13 UTC on December 6, where four rogue accounts
+appeared within about 30 seconds. ExtendThemes has not said how the attacker
+reached its server, and neither it nor Wordfence has attributed the attack.</p>
+    
+  </div>
+  
+
+  
+  <h2>Affected Artifacts</h2>
+  <div class="artifact-table-wrap">
+    <table class="artifact-table">
+      <thead>
+        <tr>
+          <th>Artifact</th>
+          <th>Dates</th>
+          <th>Versions</th>
+          <th>Fixed</th>
+          <th>Hashes</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td>
+            <strong>Kubio remote notification feed</strong>
+            
+            <br><span>cdn · configuration_feed</span>
+            <br><a href="https://kubiobuilder.com/" target="_blank">https://kubiobuilder.com/</a>
+            
+          </td>
+          <td>2026-12-05T20:25:00Z<br>to 2026-12-07T14:18:00Z</td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td>
+            <strong>ExtendThemes legacy notification feed</strong>
+            
+            <br><span>cdn · configuration_feed</span>
+            <br><a href="https://extendthemes.com/" target="_blank">https://extendthemes.com/</a>
+            
+          </td>
+          <td>2026-12-06<br>to 2026-12-07T14:18:00Z</td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td>
+            <strong>Kubio AI Page Builder</strong>
+            <br><code>kubio</code>
+            <br><span>wordpress · plugin</span>
+            <br><a href="https://kubiobuilder.com/" target="_blank">https://kubiobuilder.com/</a>
+            
+          </td>
+          <td>2026-12-05T20:25:00Z<br>to 2026-12-07T14:18:00Z</td>
+          <td>
+            
+              <code>2.9.5</code>
+            
+          </td>
+          <td>
+            
+              <code>2.9.5.1</code>
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td>
+            <strong>Colibri Page Builder</strong>
+            <br><code>colibri-page-builder</code>
+            <br><span>wordpress · plugin</span>
+            
+            
+          </td>
+          <td>2026-12-05T20:25:00Z<br>to 2026-12-07T14:18:00Z</td>
+          <td>
+            
+              <code>1.0.392</code>
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td>
+            <strong>Mesmerize Companion</strong>
+            <br><code>mesmerize-companion</code>
+            <br><span>wordpress · plugin</span>
+            
+            
+          </td>
+          <td>2026-12-05T20:25:00Z<br>to 2026-12-07T14:18:00Z</td>
+          <td>
+            
+              <code>1.6.179</code>
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td>
+            <strong>One Page Express Companion</strong>
+            <br><code>one-page-express-companion</code>
+            <br><span>wordpress · plugin</span>
+            
+            
+          </td>
+          <td>2026-12-05T20:25:00Z<br>to 2026-12-07T14:18:00Z</td>
+          <td>
+            
+              <code>1.6.55</code>
+            
+          </td>
+          <td>
+            
+              <code>1.6.58</code>
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td>
+            <strong>Materialis Companion</strong>
+            <br><code>materialis-companion</code>
+            <br><span>wordpress · plugin</span>
+            
+            
+          </td>
+          <td>2026-12-05T20:25:00Z<br>to 2026-12-07T14:18:00Z</td>
+          <td>
+            
+              <code>1.3.61</code>
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td>
+            <strong>SiteLeads</strong>
+            <br><code>siteleads</code>
+            <br><span>wordpress · plugin</span>
+            
+            
+          </td>
+          <td>2026-12-05T20:25:00Z<br>to 2026-12-07T14:18:00Z</td>
+          <td>
+            
+              <code>1.3.0</code>
+            
+          </td>
+          <td>
+            
+              <code>1.3.1</code>
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td>
+            <strong>iConvert Email Marketer</strong>
+            <br><code>iconvert-email-marketer</code>
+            <br><span>wordpress · plugin</span>
+            
+            
+          </td>
+          <td>2026-12-05T20:25:00Z<br>to 2026-12-07T14:18:00Z</td>
+          <td>
+            
+              <code>1.2.1</code>
+            
+          </td>
+          <td>
+            
+              <code>1.2.2</code>
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td>
+            <strong>iConvert Promoter</strong>
+            <br><code>iconvert-promoter</code>
+            <br><span>wordpress · plugin</span>
+            
+            
+          </td>
+          <td>2026-12-05T20:25:00Z<br>to 2026-12-07T14:18:00Z</td>
+          <td>
+            
+              <code>1.3.0</code>
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+  
+
+  
+  <h2>Locations</h2>
+  <ul>
+    
+      <li><code>distribution</code>: <code>https://kubiobuilder.com/wp-json/wp/v2/notification</code></li>
+    
+      <li><code>distribution</code>: <code>http://extendthemes.com/wp-json/extendthemes/v1/notifications</code></li>
+    
+  </ul>
+  
+
+  
+  <h2>Indicators</h2>
+  <ul>
+    
+      <li><code>domain:kiingxross.com</code></li>
+    
+      <li><code>url:https://kiingxross.com/c-assets/loader.js</code></li>
+    
+      <li><code>url:https://kiingxross.com/07ca0686dde1/wp-cron-health.php</code></li>
+    
+      <li><code>plugin:WP Object Cache Extension 1.1.3 by CachePress Team</code></li>
+    
+      <li><code>path:wp-content/plugins/wp-object-cache-ext/</code></li>
+    
+      <li><code>file_md5:fake plugin ZIP served by the C2: 6835de73b11a807f08d06f4b014b0602</code></li>
+    
+      <li><code>file_md5:cache-rebuild.php: 8c3b89469d9d631db265e6a347c9ffa5</code></li>
+    
+      <li><code>file_md5:wp-object-cache-ext.php: 355ca72748e466bbd467081c37502e14</code></li>
+    
+      <li><code>path:wp-content/mu-plugins/&lt;name&gt;-&lt;6 hex&gt;.php, such as class-wp-query-filter or wp-session-handler</code></li>
+    
+      <li><code>database_option:_wp_&lt;6 hex&gt;_hd</code></li>
+    
+      <li><code>database_option:_transient_kubio_remote_notifications containing onerror or kiingxross</code></li>
+    
+      <li><code>marker:notification IDs 88002 (kubiobuilder.com) and 88003 (extendthemes.com)</code></li>
+    
+      <li><code>log:GET /wp-admin/x returning 404 from administrator sessions</code></li>
+    
+      <li><code>account:hidden admin with a service-like name and email at wordpress.org, example.com, wp-mail.org or site-admin.net</code></li>
+    
+      <li><code>account:visible admins with random 6-9 letter lowercase names and free-mail addresses</code></li>
+    
+  </ul>
+  
+
+  
+
+  
+
+  
+  <h2>References</h2>
+  <ul>
+    
+      <li><a href="https://www.wordfence.com/blog/2026/12/extendthemes-supply-chain-compromise/" target="_blank">PSA: Supply Chain Compromise in ExtendThemes Ecosystem via Poisoned Notification Feeds - Wordfence</a></li>
+    
+      <li><a href="https://kubiobuilder.com/security-incident-dec-5th/" target="_blank">Security Incident - Dec 5th | KubioBuilder</a></li>
+    
+      <li><a href="https://www.bleepingcomputer.com/news/security/extendthemes-supply-chain-attack-creates-rogue-wordpress-admins/" target="_blank">ExtendThemes supply chain attack creates rogue WordPress admins - BleepingComputer</a></li>
+    
+      <li><a href="https://thehackernews.com/2026/12/hackers-poison-wordpress-plugin.html" target="_blank">Hackers Poison WordPress Plugin Notification Feeds to Plant Hidden Admin Accounts - The Hacker News</a></li>
+    
+  </ul>
+  
+</div>
+
+  </div>
+</body>
+</html>

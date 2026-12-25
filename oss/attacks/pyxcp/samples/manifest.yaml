@@ -1,0 +1,307 @@
+schema_version: 1
+samples:
+  - artifact_id: pyxcp
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/christoph2/pyxcp@e94c2c64719f9382b1fc72aac92b0a01871b8be3
+    version: e94c2c64719f9382b1fc72aac92b0a01871b8be3
+    filename: e94c2c64719f9382b1fc72aac92b0a01871b8be3.patch
+    path: pyxcp/during/e94c2c64719f9382b1fc72aac92b0a01871b8be3.patch
+    sha256: 0709355e5c06ebad46b321ee55e95da40370f7f7cbb2652eb93ada3e78ec51af
+    size: 101035
+    source:
+      url: https://github.com/christoph2/pyxcp/commit/e94c2c64719f9382b1fc72aac92b0a01871b8be3.patch
+      retrieved_at: '2026-12-25T13:58:10.005Z'
+      kind: immutable_source_revision
+    verification:
+      status: payload_only
+      basis:
+        - measured_sha256
+      evidence:
+        - git_format_patch_of_named_commit
+        - measured_sha256
+    notes:
+      - >-
+        The commit's own diff against its parent, as GitHub renders it for
+        e94c2c64719f9382b1fc72aac92b0a01871b8be3.
+  - artifact_id: pyxcp
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/christoph2/pyxcp@0b4814a2baade12eb52b28d616338fecd6ab9a64
+    version: 0b4814a2baade12eb52b28d616338fecd6ab9a64
+    filename: 0b4814a2baade12eb52b28d616338fecd6ab9a64.patch
+    path: pyxcp/during/0b4814a2baade12eb52b28d616338fecd6ab9a64.patch
+    sha256: 89e1afc122628190d09c151e4dddddda909c9dff3ad51c459e96af3440e1fecd
+    size: 844
+    source:
+      url: https://github.com/christoph2/pyxcp/commit/0b4814a2baade12eb52b28d616338fecd6ab9a64.patch
+      retrieved_at: '2026-12-25T13:58:14.116Z'
+      kind: immutable_source_revision
+    verification:
+      status: payload_only
+      basis:
+        - measured_sha256
+      evidence:
+        - git_format_patch_of_named_commit
+        - measured_sha256
+    notes:
+      - >-
+        The commit's own diff against its parent, as GitHub renders it for
+        0b4814a2baade12eb52b28d616338fecd6ab9a64.
+  - artifact_id: pyxcp
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/christoph2/pyxcp@0ab277ba7f3fe44874da468776b7b3e0a2605fd6
+    version: 0ab277ba7f3fe44874da468776b7b3e0a2605fd6
+    filename: CMakeLists.txt
+    path: pyxcp/during/CMakeLists.txt
+    sha256: a08bab7d32838d5a08dbbee673300e4583b0c1614aa7cd74382220a69d0722dd
+    size: 10111
+    source:
+      url: >-
+        https://github.com/christoph2/pyxcp/raw/0ab277ba7f3fe44874da468776b7b3e0a2605fd6/CMakeLists.txt
+      retrieved_at: '2026-12-25T13:58:15.453Z'
+      kind: immutable_source_revision
+    verification:
+      status: exact
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - git_blob_id_verified
+        - measured_sha256
+    notes:
+      - >-
+        CMakeLists.txt as commit 0ab277ba7f3fe44874da468776b7b3e0a2605fd6 left it, in
+        christoph2/pyxcp.
+      - >-
+        The bytes reproduce the git blob id 599314fbba41947fde4f4ff33f83b31914485e6a that the
+        commit's own tree names.
+  - artifact_id: pyxcp
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/christoph2/pyxcp@0ab277ba7f3fe44874da468776b7b3e0a2605fd6
+    version: 0ab277ba7f3fe44874da468776b7b3e0a2605fd6
+    filename: pyproject.toml
+    path: pyxcp/during/pyproject.toml
+    sha256: f68e9dd8e068be391f9b7852dd9f9c5fd35b26a4ddc139972fd53a282dc19506
+    size: 5329
+    source:
+      url: >-
+        https://github.com/christoph2/pyxcp/raw/0ab277ba7f3fe44874da468776b7b3e0a2605fd6/pyproject.toml
+      retrieved_at: '2026-12-25T13:58:15.453Z'
+      kind: immutable_source_revision
+    verification:
+      status: exact
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - git_blob_id_verified
+        - measured_sha256
+    notes:
+      - >-
+        pyproject.toml as commit 0ab277ba7f3fe44874da468776b7b3e0a2605fd6 left it, in
+        christoph2/pyxcp.
+      - >-
+        The bytes reproduce the git blob id c6d041ffabf8b9fc0af98b4258430561c60ee512 that the
+        commit's own tree names.
+  - artifact_id: pyxcp
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/christoph2/pyxcp@0ab277ba7f3fe44874da468776b7b3e0a2605fd6
+    version: 0ab277ba7f3fe44874da468776b7b3e0a2605fd6
+    filename: extension_wrapper.cpp
+    path: pyxcp/during/extension_wrapper.cpp
+    sha256: 42cde21b5d955da7e30ecac33a11ac7c4d526bdd47ca614e3d85138cc6685f08
+    size: 16987
+    source:
+      url: >-
+        https://github.com/christoph2/pyxcp/raw/0ab277ba7f3fe44874da468776b7b3e0a2605fd6/pyxcp/cpp_ext/extension_wrapper.cpp
+      retrieved_at: '2026-12-25T13:58:15.453Z'
+      kind: immutable_source_revision
+    verification:
+      status: exact
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - git_blob_id_verified
+        - measured_sha256
+    notes:
+      - >-
+        pyxcp/cpp_ext/extension_wrapper.cpp as commit 0ab277ba7f3fe44874da468776b7b3e0a2605fd6 left
+        it, in christoph2/pyxcp.
+      - >-
+        The bytes reproduce the git blob id a9c834fec4274598ed0c9055bde57fc7fd844914 that the
+        commit's own tree names.
+  - artifact_id: pyxcp
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/christoph2/pyxcp@0ab277ba7f3fe44874da468776b7b3e0a2605fd6
+    version: 0ab277ba7f3fe44874da468776b7b3e0a2605fd6
+    filename: Core.h
+    path: pyxcp/during/Core.h
+    sha256: ea7a49f45fbddb4c36a99f2111c2bb0355ec69e48c96af89cb8c60193ab6391d
+    size: 9146
+    source:
+      url: >-
+        https://github.com/christoph2/pyxcp/raw/0ab277ba7f3fe44874da468776b7b3e0a2605fd6/pyxcp/native/Core.h
+      retrieved_at: '2026-12-25T13:58:15.453Z'
+      kind: immutable_source_revision
+    verification:
+      status: exact
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - git_blob_id_verified
+        - measured_sha256
+    notes:
+      - >-
+        pyxcp/native/Core.h as commit 0ab277ba7f3fe44874da468776b7b3e0a2605fd6 left it, in
+        christoph2/pyxcp.
+      - >-
+        The bytes reproduce the git blob id a24df98dc4a1514ae24441b5e94d0f19f39bf7e0 that the
+        commit's own tree names.
+  - artifact_id: pyxcp
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/christoph2/pyxcp@0ab277ba7f3fe44874da468776b7b3e0a2605fd6
+    version: 0ab277ba7f3fe44874da468776b7b3e0a2605fd6
+    filename: Fetch.c
+    path: pyxcp/during/Fetch.c
+    sha256: 05f3a34a8d7bb33b8b4667179887de7e8a4c81fcd90790da813aa7c1af903094
+    size: 10259
+    source:
+      url: >-
+        https://github.com/christoph2/pyxcp/raw/0ab277ba7f3fe44874da468776b7b3e0a2605fd6/pyxcp/native/Fetch.c
+      retrieved_at: '2026-12-25T13:58:15.453Z'
+      kind: immutable_source_revision
+    verification:
+      status: exact
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - git_blob_id_verified
+        - measured_sha256
+    notes:
+      - >-
+        pyxcp/native/Fetch.c as commit 0ab277ba7f3fe44874da468776b7b3e0a2605fd6 left it, in
+        christoph2/pyxcp.
+      - >-
+        The bytes reproduce the git blob id aa26f6bff5c5fdddc0570e76358dfa15eb41ba0e that the
+        commit's own tree names.
+  - artifact_id: pyxcp
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/christoph2/pyxcp@0ab277ba7f3fe44874da468776b7b3e0a2605fd6
+    version: 0ab277ba7f3fe44874da468776b7b3e0a2605fd6
+    filename: __init__.py
+    path: pyxcp/during/__init__.py
+    sha256: 04d98fda939cc2955a514bf282d014ad3b090d954758df76ce6bd74fe9efa95b
+    size: 62
+    source:
+      url: >-
+        https://github.com/christoph2/pyxcp/raw/0ab277ba7f3fe44874da468776b7b3e0a2605fd6/pyxcp/native/__init__.py
+      retrieved_at: '2026-12-25T13:58:15.453Z'
+      kind: immutable_source_revision
+    verification:
+      status: exact
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - git_blob_id_verified
+        - measured_sha256
+    notes:
+      - >-
+        pyxcp/native/__init__.py as commit 0ab277ba7f3fe44874da468776b7b3e0a2605fd6 left it, in
+        christoph2/pyxcp.
+      - >-
+        The bytes reproduce the git blob id a8fd7309dce4c34fe6a8690a65b3e1774bce43eb that the
+        commit's own tree names.
+  - artifact_id: pyxcp
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/christoph2/pyxcp@0ab277ba7f3fe44874da468776b7b3e0a2605fd6
+    version: 0ab277ba7f3fe44874da468776b7b3e0a2605fd6
+    filename: stub_launcher.c
+    path: pyxcp/during/stub_launcher.c
+    sha256: d7103c84d990beb36e7981630874a24b324daa8646e91a29af2dde16286d9107
+    size: 592
+    source:
+      url: >-
+        https://github.com/christoph2/pyxcp/raw/0ab277ba7f3fe44874da468776b7b3e0a2605fd6/pyxcp/native/stub_launcher.c
+      retrieved_at: '2026-12-25T13:58:15.453Z'
+      kind: immutable_source_revision
+    verification:
+      status: exact
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - git_blob_id_verified
+        - measured_sha256
+    notes:
+      - >-
+        pyxcp/native/stub_launcher.c as commit 0ab277ba7f3fe44874da468776b7b3e0a2605fd6 left it, in
+        christoph2/pyxcp.
+      - >-
+        The bytes reproduce the git blob id 2d92fb43b72266f61e49c8d8e9b3827d5fbf542c that the
+        commit's own tree names.
+  - artifact_id: pyxcp
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/christoph2/pyxcp@0ab277ba7f3fe44874da468776b7b3e0a2605fd6
+    version: 0ab277ba7f3fe44874da468776b7b3e0a2605fd6
+    filename: _xcp_daq_stub.pyd
+    path: pyxcp/during/_xcp_daq_stub.pyd
+    sha256: 7468ddd013951471e47b081e22d10207c15ebd1a1fbd15c5d36140d9423c4186
+    size: 157943
+    source:
+      url: >-
+        https://github.com/christoph2/pyxcp/raw/0ab277ba7f3fe44874da468776b7b3e0a2605fd6/pyxcp/native/win/_xcp_daq_stub.pyd
+      retrieved_at: '2026-12-25T13:58:15.453Z'
+      kind: immutable_source_revision
+    verification:
+      status: exact
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - git_blob_id_verified
+        - measured_sha256
+    notes:
+      - >-
+        pyxcp/native/win/_xcp_daq_stub.pyd as commit 0ab277ba7f3fe44874da468776b7b3e0a2605fd6 left
+        it, in christoph2/pyxcp.
+      - >-
+        The bytes reproduce the git blob id 5cf2fb819a7e47f477f48e7d4f9bcefa30a5240d that the
+        commit's own tree names.
+  - artifact_id: pyxcp
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/christoph2/pyxcp@0ab277ba7f3fe44874da468776b7b3e0a2605fd6
+    version: 0ab277ba7f3fe44874da468776b7b3e0a2605fd6
+    filename: 0ab277ba7f3fe44874da468776b7b3e0a2605fd6.patch
+    path: pyxcp/during/0ab277ba7f3fe44874da468776b7b3e0a2605fd6.patch
+    sha256: 79fc0ba6cd1e13826ba26e4cb13733551bb82c84e0c63a79fed74ef22b8e4418
+    size: 101157
+    source:
+      url: https://github.com/christoph2/pyxcp/commit/0ab277ba7f3fe44874da468776b7b3e0a2605fd6.patch
+      retrieved_at: '2026-12-25T13:58:15.453Z'
+      kind: immutable_source_revision
+    verification:
+      status: payload_only
+      basis:
+        - measured_sha256
+      evidence:
+        - git_format_patch_of_named_commit
+        - measured_sha256
+    notes:
+      - >-
+        The commit's own diff against its parent, as GitHub renders it for
+        0ab277ba7f3fe44874da468776b7b3e0a2605fd6.
+unresolved: []

@@ -1,0 +1,137 @@
+- id: clarip
+  title: Clarip privacy scripts on retailer sites loaded QuickFetch skimmer code
+  campaigns:
+    - quickfetch-2026
+  synopsis: >-
+    On December 21, 2026, attackers altered two customer scripts on Clarip's CDN that ran on Barnes
+    & Noble, SparkNotes, Music & Arts and other retail sites. The added code pointed shoppers'
+    browsers at the QuickFetch group's WebRTC card-skimmer loaders.
+  story: |
+    Four days before Christmas 2026, two JavaScript files that the privacy-software vendor Clarip
+    hosts for retail customers were changed to pull in code from a card-skimming group. Sansec,
+    which tracks the group as QuickFetch, said one script ran on Barnes & Noble, SparkNotes, Paper
+    Source, Tattered Cover and Joseph-Beth, and the other on Music & Arts and Musician's Friend.
+    Sansec said both were reported and cleaned up the same day, December 21. The retailers' own
+    sites were not shown to have been altered; the code arrived through a supplier whose script
+    they already loaded.
+
+    Clarip sells privacy governance and consent management software. The two files, named
+    donotsell.min.js and donotsell-block.min.js, sat in customer-specific folders on cdn.clarip.com,
+    and Matt Kirkland of the research firm Ohey identified them as the Barnes & Noble and Guitar
+    Center deployments. A retailer's pages request such a script directly from the vendor, so a
+    change made on Clarip's CDN reached shoppers without any change on the retailer's side.
+
+    Kirkland reported that the Barnes & Noble script changed 41 seconds after the operator
+    registered selusogrowh.com, a new control domain, on December 21, and that the Guitar Center
+    file changed the same morning. In Sansec's account of the group's method, the attacker adds one
+    line or block to a legitimate file and leaves the rest intact. That code loads a script from a
+    throwaway six-letter .com domain, and the loader stays idle unless the shopper is on the
+    targeted store's checkout. There it opens a WebRTC connection to the attacker's server, which
+    sends the card skimmer through that connection and receives the card details back encrypted
+    with a fixed RSA key. Ohey tied the Barnes & Noble script to a loader on sugage.com and the
+    Guitar Center script to one on qvzxen.com that answered only requests arriving from
+    musicarts.com. Sansec said the newest Music & Arts loader used the same control server as the
+    skimmer it captured on DigiCert's shopping cart a day later, and linked the Barnes & Noble
+    attack to the group through a batch of domains registered seconds apart on December 7.
+
+    Sansec's write-up points to a post on X by Scott Helme of Report URI as the report that
+    preceded the cleanup, and Ohey recorded clean copies restored at 16:02 and 16:46 UTC. The
+    published reports do not describe a skimmer captured from a Barnes & Noble or Guitar Center
+    checkout, and BleepingComputer noted that card theft at the brands Sansec named, other than
+    Fandango, remained unverified. On December 24 Ohey found the attacker's Music & Arts loader
+    still being served, while the Barnes & Noble one returned empty responses. How the attacker
+    gained write access to Clarip's files is not established. Sansec observed that most files the
+    group altered since October sat in cloud storage, which it said pointed to stolen storage keys
+    or storage left open to writing, but it did not say which applied to Clarip. No statement from
+    Clarip was found.
+  pull_quote:
+    text: >-
+      A retailer's pages request such a script directly from the vendor, so a change made on
+      Clarip's CDN reached shoppers without any change on the retailer's side.
+    caption: The retailers changed nothing
+    after: 2
+  start_date: '2026-12-21'
+  end_date: '2026-12-21'
+  target:
+    name: Clarip
+    kind: service
+    website: https://www.clarip.com
+  actor:
+    name: QuickFetch
+    kind: group
+  language: JavaScript
+  method:
+    phase: distribution
+    motive: financial_gain
+  artifacts:
+    - id: donotsell-bn
+      name: donotsell.min.js
+      package: donotsell.min.js
+      ecosystem: hosted javascript
+      kind: javascript
+      start_date: '2026-12-21'
+      end_date: '2026-12-21'
+      locations:
+        - uri: https://cdn.clarip.com/bn/donotsell/assets/js/donotsell.min.js
+          role: distribution
+      hashes:
+        - sha256:c23a7ec2806b078a12756a63d4dcd3fc3a99b8cfd50644c405b6a709a8372263
+      indicators:
+        - kind: url
+          value: https://www.sugage.com/f128f5f/card_field.js
+    - id: donotsell-block-gci
+      name: donotsell-block.min.js
+      package: donotsell-block.min.js
+      ecosystem: hosted javascript
+      kind: javascript
+      start_date: '2026-12-21'
+      end_date: '2026-12-21'
+      locations:
+        - uri: https://cdn.clarip.com/gci/donotsell/assets/js/donotsell-block.min.js
+          role: distribution
+      hashes:
+        - sha256:2c1d6b33e77847df55608a2af32b82829f1692f4c4fc45cbc6f71d0d33d0ddaf
+      indicators:
+        - kind: url
+          value: https://www.qvzxen.com/js/collaps.js
+        - kind: file_sha256
+          value: collaps.js loader 0a7e932cf5523ea3d8a1e2e0c527e45b3c2a5e7ba92279ad1726b08f754a5b25
+  indicators:
+    - kind: family
+      value: quickfetch (KghRtc) loader
+    - kind: domain
+      value: selusogrowh.com
+    - kind: domain
+      value: sugage.com
+    - kind: domain
+      value: qvzxen.com
+  impact:
+    types:
+      - payment_card_theft
+      - skimming
+  references:
+    - url: https://sansec.io/research/quickfetch-supply-chain-attacks
+      title: QuickFetch supply chain attacks hit DigiCert and Barnes & Noble
+    - url: https://ohey.ca/research/christmas-2026-checkout-skimmers/
+      title: 'Christmas 2026 card skimming: five families, 2,197 sites'
+    - url: >-
+        https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/
+      title: DigiCert, Barnes & Noble sites compromised to steal credit cards
+    - url: https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html
+      title: >-
+        Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security
+        Portals
+  notes:
+    - >-
+      File paths, hashes, loader URLs and cleanup times come from Ohey alone; Sansec names the
+      vendor, date and sites but not the files. The hashes are Ohey's digests of the tampered
+      files.
+    - >-
+      Site lists differ. Sansec names Music & Arts and Musician's Friend for the second script;
+      Ohey lists guitarcenter.com, musicarts.com and avdg.com, and adds Books Inc. to the first.
+    - >-
+      No skimmer capture or card theft is reported for these sites, so no user count is recorded.
+      The access route into Clarip's CDN is unknown, so no cause is recorded.
+    - >-
+      Two unrelated customers' files changed on one day, which is why this is modeled as a
+      Clarip-side compromise. That reading is an inference; no source confirms it.

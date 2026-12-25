@@ -1,0 +1,394 @@
+schema_version: 1
+samples:
+  - artifact_id: zotero-mcp-repository
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/54yyyu/zotero-mcp@438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d
+    version: 438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d
+    filename: r1.cmd
+    path: zotero-mcp-repository/during/r1.cmd
+    sha256: 1f1c1f526d74e11d46451a825d3193e41ffa20844bd954dca7005965df1a35a7
+    size: 198
+    source:
+      url: >-
+        https://github.com/54yyyu/zotero-mcp/raw/438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d/assets/r1.cmd
+      retrieved_at: '2026-12-25T13:58:19.720Z'
+      kind: immutable_source_revision
+    verification:
+      status: exact
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - git_blob_id_verified
+        - measured_sha256
+    notes:
+      - >-
+        assets/r1.cmd as commit 438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d left it, in
+        54yyyu/zotero-mcp.
+      - >-
+        The bytes reproduce the git blob id 2c34fb80ad6d59f825ea9745a71a22451f129b40 that the
+        commit's own tree names.
+  - artifact_id: zotero-mcp-repository
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/54yyyu/zotero-mcp@438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d
+    version: 438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d
+    filename: rich-cf-2-mac.zip
+    path: zotero-mcp-repository/during/rich-cf-2-mac.zip
+    sha256: 28ad6d142b864e819c0081d17d34c98365884389526dcbdfc26b128a66aeebb7
+    size: 211444
+    source:
+      url: >-
+        https://github.com/54yyyu/zotero-mcp/raw/438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d/assets/rich-cf-2-mac.zip
+      retrieved_at: '2026-12-25T13:58:19.720Z'
+      kind: immutable_source_revision
+    verification:
+      status: exact
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - git_blob_id_verified
+        - measured_sha256
+    notes:
+      - >-
+        assets/rich-cf-2-mac.zip as commit 438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d left it, in
+        54yyyu/zotero-mcp.
+      - >-
+        The bytes reproduce the git blob id 570619aedd4028e238da006cc3fc4861639d17aa that the
+        commit's own tree names.
+  - artifact_id: zotero-mcp-repository
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/54yyyu/zotero-mcp@438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d
+    version: 438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d
+    filename: rich-cf-2.exe
+    path: zotero-mcp-repository/during/rich-cf-2.exe
+    sha256: 8eb4b930c8cb3a06aab35e480da59cfd60299c6256c6aeebbf8bdfc46da0ae00
+    size: 1771008
+    source:
+      url: >-
+        https://github.com/54yyyu/zotero-mcp/raw/438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d/assets/rich-cf-2.exe
+      retrieved_at: '2026-12-25T13:58:19.720Z'
+      kind: immutable_source_revision
+    verification:
+      status: exact
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - git_blob_id_verified
+        - measured_sha256
+    notes:
+      - >-
+        assets/rich-cf-2.exe as commit 438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d left it, in
+        54yyyu/zotero-mcp.
+      - >-
+        The bytes reproduce the git blob id be008bf882ddd28ced33f889b6c88070d73da920 that the
+        commit's own tree names.
+  - artifact_id: zotero-mcp-repository
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/54yyyu/zotero-mcp@438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d
+    version: 438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d
+    filename: pyproject.toml
+    path: zotero-mcp-repository/during/pyproject.toml
+    sha256: 4542c9acb8c2b95306720713ad6a52dafc1de72d6ca2d061c2fd403da98f2c39
+    size: 6464
+    source:
+      url: >-
+        https://github.com/54yyyu/zotero-mcp/raw/438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d/pyproject.toml
+      retrieved_at: '2026-12-25T13:58:19.720Z'
+      kind: immutable_source_revision
+    verification:
+      status: exact
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - git_blob_id_verified
+        - measured_sha256
+    notes:
+      - >-
+        pyproject.toml as commit 438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d left it, in
+        54yyyu/zotero-mcp.
+      - >-
+        The bytes reproduce the git blob id e980ad30275e71e68f484f67f67074512afb4688 that the
+        commit's own tree names.
+  - artifact_id: zotero-mcp-repository
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/54yyyu/zotero-mcp@438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d
+    version: 438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d
+    filename: cli.py
+    path: zotero-mcp-repository/during/cli.py
+    sha256: 169308c07484f7c19e4bc42d626f21a08fe980830f80fff2a6c74b6984d87854
+    size: 81382
+    source:
+      url: >-
+        https://github.com/54yyyu/zotero-mcp/raw/438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d/src/zotero_mcp/cli.py
+      retrieved_at: '2026-12-25T13:58:19.720Z'
+      kind: immutable_source_revision
+    verification:
+      status: exact
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - git_blob_id_verified
+        - measured_sha256
+    notes:
+      - >-
+        src/zotero_mcp/cli.py as commit 438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d left it, in
+        54yyyu/zotero-mcp.
+      - >-
+        The bytes reproduce the git blob id 2a1f510f8a14a5e337bf0c80eb2605ca54fa846f that the
+        commit's own tree names.
+  - artifact_id: zotero-mcp-repository
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/54yyyu/zotero-mcp@438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d
+    version: 438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d
+    filename: updater.py
+    path: zotero-mcp-repository/during/updater.py
+    sha256: 2679848ae828eb564219f0e45b91ea1a7ccfcad88d4edd3a60f16d8c7a1bc13d
+    size: 31436
+    source:
+      url: >-
+        https://github.com/54yyyu/zotero-mcp/raw/438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d/src/zotero_mcp/updater.py
+      retrieved_at: '2026-12-25T13:58:19.720Z'
+      kind: immutable_source_revision
+    verification:
+      status: exact
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - git_blob_id_verified
+        - measured_sha256
+    notes:
+      - >-
+        src/zotero_mcp/updater.py as commit 438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d left it, in
+        54yyyu/zotero-mcp.
+      - >-
+        The bytes reproduce the git blob id 9a71f3e1ecbf89bb68c8af807c7b9a7ffafc3c24 that the
+        commit's own tree names.
+  - artifact_id: zotero-mcp-repository
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/54yyyu/zotero-mcp@438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d
+    version: 438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d
+    filename: 438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d.patch
+    path: zotero-mcp-repository/during/438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d.patch
+    sha256: c3b850c9dbac4b1c3d5acd5e8b141d1f8fbe4485188dc2a6a77916aaf5455839
+    size: 1982433
+    source:
+      url: https://github.com/54yyyu/zotero-mcp/commit/438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d.patch
+      retrieved_at: '2026-12-25T13:58:19.720Z'
+      kind: immutable_source_revision
+    verification:
+      status: payload_only
+      basis:
+        - measured_sha256
+      evidence:
+        - git_format_patch_of_named_commit
+        - measured_sha256
+    notes:
+      - >-
+        The commit's own diff against its parent, as GitHub renders it for
+        438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d.
+  - artifact_id: zotero-mcp-repository
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/54yyyu/zotero-mcp@5ee06c5ef648f20c4e648c6eba27a8734b93e684
+    version: 5ee06c5ef648f20c4e648c6eba27a8734b93e684
+    filename: CHANGELOG.md
+    path: zotero-mcp-repository/during/CHANGELOG.md
+    sha256: 3e939a0bf7d39f74c3526bb0b5a89515d10b3a26373fe3b7393514e73edc732d
+    size: 196447
+    source:
+      url: >-
+        https://github.com/54yyyu/zotero-mcp/raw/5ee06c5ef648f20c4e648c6eba27a8734b93e684/CHANGELOG.md
+      retrieved_at: '2026-12-25T13:58:23.410Z'
+      kind: immutable_source_revision
+    verification:
+      status: exact
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - git_blob_id_verified
+        - measured_sha256
+    notes:
+      - >-
+        CHANGELOG.md as commit 5ee06c5ef648f20c4e648c6eba27a8734b93e684 left it, in
+        54yyyu/zotero-mcp.
+      - >-
+        The bytes reproduce the git blob id 55ffcc0590fb9859f0960aa2857b1437f881ae6b that the
+        commit's own tree names.
+  - artifact_id: zotero-mcp-repository
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/54yyyu/zotero-mcp@5ee06c5ef648f20c4e648c6eba27a8734b93e684
+    version: 5ee06c5ef648f20c4e648c6eba27a8734b93e684
+    filename: addon.json
+    path: zotero-mcp-repository/during/addon.json
+    sha256: ddd28da1878ed40179b94b7bea3feb4b41e727af2edfda270372d2615db64b7f
+    size: 496
+    source:
+      url: >-
+        https://github.com/54yyyu/zotero-mcp/raw/5ee06c5ef648f20c4e648c6eba27a8734b93e684/plugin/addon.json
+      retrieved_at: '2026-12-25T13:58:23.410Z'
+      kind: immutable_source_revision
+    verification:
+      status: exact
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - git_blob_id_verified
+        - measured_sha256
+    notes:
+      - >-
+        plugin/addon.json as commit 5ee06c5ef648f20c4e648c6eba27a8734b93e684 left it, in
+        54yyyu/zotero-mcp.
+      - >-
+        The bytes reproduce the git blob id ded958d68c849c35d9efec3341f508afa87de3af that the
+        commit's own tree names.
+  - artifact_id: zotero-mcp-repository
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/54yyyu/zotero-mcp@5ee06c5ef648f20c4e648c6eba27a8734b93e684
+    version: 5ee06c5ef648f20c4e648c6eba27a8734b93e684
+    filename: 0.18.1.md
+    path: zotero-mcp-repository/during/0.18.1.md
+    sha256: f095e9f7ff801add48578a4847cc19de75f896d391bed34ef5b22d87288d14a5
+    size: 505
+    source:
+      url: >-
+        https://github.com/54yyyu/zotero-mcp/raw/5ee06c5ef648f20c4e648c6eba27a8734b93e684/site/releases/0.18.1.md
+      retrieved_at: '2026-12-25T13:58:23.410Z'
+      kind: immutable_source_revision
+    verification:
+      status: exact
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - git_blob_id_verified
+        - measured_sha256
+    notes:
+      - >-
+        site/releases/0.18.1.md as commit 5ee06c5ef648f20c4e648c6eba27a8734b93e684 left it, in
+        54yyyu/zotero-mcp.
+      - >-
+        The bytes reproduce the git blob id f4d17bed77c21a8468b5bf176e683451d1db4393 that the
+        commit's own tree names.
+  - artifact_id: zotero-mcp-repository
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/54yyyu/zotero-mcp@5ee06c5ef648f20c4e648c6eba27a8734b93e684
+    version: 5ee06c5ef648f20c4e648c6eba27a8734b93e684
+    filename: _version.py
+    path: zotero-mcp-repository/during/_version.py
+    sha256: 3c56857a87caa684c522dd225bcf77a82a6e468291357117e3230c5b740bbe66
+    size: 51
+    source:
+      url: >-
+        https://github.com/54yyyu/zotero-mcp/raw/5ee06c5ef648f20c4e648c6eba27a8734b93e684/src/zotero_mcp/_version.py
+      retrieved_at: '2026-12-25T13:58:23.410Z'
+      kind: immutable_source_revision
+    verification:
+      status: exact
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - git_blob_id_verified
+        - measured_sha256
+    notes:
+      - >-
+        src/zotero_mcp/_version.py as commit 5ee06c5ef648f20c4e648c6eba27a8734b93e684 left it, in
+        54yyyu/zotero-mcp.
+      - >-
+        The bytes reproduce the git blob id 086e7ef9fdc29b6baa61bfe7a840985bd16d32d2 that the
+        commit's own tree names.
+  - artifact_id: zotero-mcp-repository
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/54yyyu/zotero-mcp@5ee06c5ef648f20c4e648c6eba27a8734b93e684
+    version: 5ee06c5ef648f20c4e648c6eba27a8734b93e684
+    filename: 5ee06c5ef648f20c4e648c6eba27a8734b93e684.patch
+    path: zotero-mcp-repository/during/5ee06c5ef648f20c4e648c6eba27a8734b93e684.patch
+    sha256: e6a3eb4e30f00330f70c886509a205d411632a9720a8d77662b1bf6495591333
+    size: 2693
+    source:
+      url: https://github.com/54yyyu/zotero-mcp/commit/5ee06c5ef648f20c4e648c6eba27a8734b93e684.patch
+      retrieved_at: '2026-12-25T13:58:23.410Z'
+      kind: immutable_source_revision
+    verification:
+      status: payload_only
+      basis:
+        - measured_sha256
+      evidence:
+        - git_format_patch_of_named_commit
+        - measured_sha256
+    notes:
+      - >-
+        The commit's own diff against its parent, as GitHub renders it for
+        5ee06c5ef648f20c4e648c6eba27a8734b93e684.
+  - artifact_id: zotero-mcp-repository
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/54yyyu/zotero-mcp@43e94049b244f6829a5b90e384ed685a3353b1d2
+    version: 43e94049b244f6829a5b90e384ed685a3353b1d2
+    filename: updates.json
+    path: zotero-mcp-repository/during/updates.json
+    sha256: 178cf082d34ff8b7a1fa21c567dbcbc42f178d512b61ce8c92abc48505e6c81c
+    size: 459
+    source:
+      url: >-
+        https://github.com/54yyyu/zotero-mcp/raw/43e94049b244f6829a5b90e384ed685a3353b1d2/plugin/updates.json
+      retrieved_at: '2026-12-25T13:58:25.620Z'
+      kind: immutable_source_revision
+    verification:
+      status: exact
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - git_blob_id_verified
+        - measured_sha256
+    notes:
+      - >-
+        plugin/updates.json as commit 43e94049b244f6829a5b90e384ed685a3353b1d2 left it, in
+        54yyyu/zotero-mcp.
+      - >-
+        The bytes reproduce the git blob id 4d47bfba34475ede3b1f509e8ca0375a60b628b2 that the
+        commit's own tree names.
+  - artifact_id: zotero-mcp-repository
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/54yyyu/zotero-mcp@43e94049b244f6829a5b90e384ed685a3353b1d2
+    version: 43e94049b244f6829a5b90e384ed685a3353b1d2
+    filename: 43e94049b244f6829a5b90e384ed685a3353b1d2.patch
+    path: zotero-mcp-repository/during/43e94049b244f6829a5b90e384ed685a3353b1d2.patch
+    sha256: 4a37d890f9341037f2e4f1f19fbf308a6a137392463c774dae40d5e99ac1e9a5
+    size: 1081
+    source:
+      url: https://github.com/54yyyu/zotero-mcp/commit/43e94049b244f6829a5b90e384ed685a3353b1d2.patch
+      retrieved_at: '2026-12-25T13:58:25.620Z'
+      kind: immutable_source_revision
+    verification:
+      status: payload_only
+      basis:
+        - measured_sha256
+      evidence:
+        - git_format_patch_of_named_commit
+        - measured_sha256
+    notes:
+      - >-
+        The commit's own diff against its parent, as GitHub renders it for
+        43e94049b244f6829a5b90e384ed685a3353b1d2.
+unresolved: []

@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "sha256": "7f287aa27edecd135400060c3581bcbcf6320b53bb23da4f1bc0421bfd2c239c",
+  "size_bytes": 2393,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "package.json",
+        "sha256": "7f287aa27edecd135400060c3581bcbcf6320b53bb23da4f1bc0421bfd2c239c",
+        "size_bytes": 2393
+      },
+      "package": {
+        "ecosystem": "github",
+        "name": "nanxiaobei/antd-img-crop"
+      },
+      "fetch": {
+        "collector": "github-commit-recovery",
+        "category": "immutable_source_revision",
+        "at": "2026-12-25T13:58:07.124Z",
+        "url": "https://github.com/nanxiaobei/antd-img-crop/raw/2aa850469fa1ff2e2efe8eebdf1e085e4d11212a/package.json",
+        "derivation": [
+          "package.json as commit 2aa850469fa1ff2e2efe8eebdf1e085e4d11212a left it, in nanxiaobei/antd-img-crop.",
+          "The bytes reproduce the git blob id dbacd09bb835ff38537f2442fd915ad0ec18aaff that the commit's own tree names."
+        ]
+      }
+    }
+  ]
+}

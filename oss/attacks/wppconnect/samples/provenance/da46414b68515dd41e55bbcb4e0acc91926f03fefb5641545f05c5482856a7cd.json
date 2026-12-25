@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "sha256": "da46414b68515dd41e55bbcb4e0acc91926f03fefb5641545f05c5482856a7cd",
+  "size_bytes": 718,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "server.ts",
+        "sha256": "da46414b68515dd41e55bbcb4e0acc91926f03fefb5641545f05c5482856a7cd",
+        "size_bytes": 718
+      },
+      "package": {
+        "ecosystem": "github",
+        "name": "wppconnect-team/wppconnect-server"
+      },
+      "fetch": {
+        "collector": "github-commit-recovery",
+        "category": "immutable_source_revision",
+        "at": "2026-12-25T13:58:49.325Z",
+        "url": "https://github.com/wppconnect-team/wppconnect-server/raw/bdddf54ca86019c853ba68c2eeca45c2ac8128d6/src/server.ts",
+        "derivation": [
+          "src/server.ts as commit bdddf54ca86019c853ba68c2eeca45c2ac8128d6 left it, in wppconnect-team/wppconnect-server.",
+          "The bytes reproduce the git blob id 345e3cd75e48ecedb9720b2f634c1a4fc04cf03c that the commit's own tree names."
+        ]
+      }
+    }
+  ]
+}

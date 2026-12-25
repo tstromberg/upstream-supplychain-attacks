@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickFox Windows installer carried FDMTP backdoor loader</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Courier+Prime&family=Metal+Mania&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="attack-detail">
+  <a href="/" class="back-link">&larr; Return to Chronicle</a>
+  <h1>QuickFox Windows installer carried FDMTP backdoor loader</h1>
+  
+  <div class="metadata-grid">
+    <div class="meta-item"><strong>Target:</strong> QuickFox · <a href="https://www.51quickfox.com" target="_blank">website</a></div>
+    <div class="meta-item"><strong>Date:</strong> 2025-08-13 to 2026-06-29 (320 days)</div>
+    <div class="meta-item"><strong>Actor:</strong> SlippyNunchucks (group)</div>
+    <div class="meta-item"><strong>Target Kind:</strong> application</div>
+    <div class="meta-item"><strong>Language:</strong> JavaScript</div>
+    
+    <div class="meta-item"><strong>Motive:</strong> espionage</div>
+    <div class="meta-item"><strong>Transitive:</strong> false</div>
+    <div class="meta-item"><strong>Impact:</strong> backdoor, remote_access</div>
+    
+    <div class="meta-item"><strong>Phase:</strong> source</div>
+  </div>
+
+  <h2>Synopsis</h2>
+  <p class="synopsis">QuickFox&#39;s Windows client shipped for more than ten months with two added lines of JavaScript that fetched a loader from a lookalike domain. On machines running selected software the loader installed the FDMTP backdoor; QuickFox removed the code in version 3.59.6.</p>
+
+  
+  <h2>Story</h2>
+  <div class="story">
+    
+      <p>For more than ten months, people who installed the Windows version of QuickFox received an application that loaded attacker-controlled code every time it started. Fortinet's FortiGuard Incident Response Team disclosed the compromise on August 4, 2026, reporting that the installer for the VPN and network accelerator had been trojanized since about August 2025. The implanted code screened each computer and, on those that matched the attackers' criteria, installed a backdoor known as FDMTP.</p>
+    
+      <p>QuickFox routes traffic back to mainland China so that people overseas can reach Chinese games, video, and other services at usable speeds, and Fortinet described its users as primarily Chinese international students and expatriates. The Windows client is an Electron application, which means its interface is built from HTML and JavaScript files packed inside the installer. Fortinet found two lines of JavaScript added to one of those files, <code>candy\core\service\index.html</code> in the application's <code>app.asar</code> archive, which the program renders during startup. By comparing the installers it could obtain, Fortinet placed the change between July 25 and August 13, 2025, and named 3.0.51.0 as the earliest affected version. Every later Windows build it examined, through 3.59.5, carried the same lines. The modified file also appeared in some macOS builds, although the loader would not run outside Windows, and Fortinet saw no sign of it in the iOS and Android apps.</p>
+    
+      <p>The added lines fetched two scripts from <code>cdns3.51quickfox.cn</code>, a domain registered on June 9, 2025, that imitated QuickFox's legitimate <code>cdns3.51quickfox.com</code> by changing only the top-level domain. One script was a genuine copy of Google's Firebase analytics code, which Fortinet called a decoy. The other, <code>firebase-app-compat.js</code>, was a heavily obfuscated loader. It confirmed that the computer ran Windows, asked its server whether the machine had already been infected, and listed running processes with <code>tasklist</code>. If Steam was running, the loader quit. Fortinet read that as an effort to keep the backdoor off personal computers and on corporate ones. The loader continued only if it found at least one of 26 other process names, which covered remote administration and database clients, developer tools, cryptocurrency wallets, Telegram, and a group of Chinese translation and cross-border commerce programs. On those machines it downloaded <code>update.zip</code>, unpacked it under the user's temporary directory, and started <code>csmonitor.exe</code>, a legitimate Microsoft Azure emulator binary that side-loaded a malicious <code>Microsoft.ServiceHosting.Tools.dll</code> containing FDMTP. The implant reported system details and running processes to its operators and could run plugins they sent.</p>
+      <figure class="pull-quote">
+        <blockquote>If Steam was running, the loader quit. Fortinet read that as an effort to keep the backdoor off personal computers and on corporate ones.</blockquote>
+        <figcaption>A gaming client served as a filter</figcaption>
+      </figure>
+    
+      <p>Fortinet notified QuickFox, which it said responded quickly, removed the components in version 3.59.6, and began an internal investigation. Fortinet first saw that version on June 29, 2026. Its report did not explain how the two lines entered QuickFox's builds, and it listed no hashes for the affected installers. Fortinet said it had identified several victims of the first-stage infection but observed little beyond basic enumeration, and it declined to attribute the campaign with confidence. It did report significant overlap in tooling and infrastructure with an FDMTP campaign that Darktrace had linked, with moderate confidence, to Twill Typhoon, the China-nexus group also called Mustang Panda. ESET disputed that link in November 2026, attributing the QuickFox compromise to a separate China-aligned group it tracks as SlippyNunchucks. Fortinet could not say whether the operators were after Chinese citizens living abroad or professionals who deal with Chinese speakers.</p>
+    
+  </div>
+  
+
+  
+  <h2>Affected Artifacts</h2>
+  <div class="artifact-table-wrap">
+    <table class="artifact-table">
+      <thead>
+        <tr>
+          <th>Artifact</th>
+          <th>Dates</th>
+          <th>Versions</th>
+          <th>Fixed</th>
+          <th>Hashes</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td>
+            <strong>QuickFox Windows installer</strong>
+            <br><code>QuickFox</code>
+            <br><span>windows installer · installer</span>
+            <br><a href="https://www.51quickfox.com" target="_blank">https://www.51quickfox.com</a>
+            
+          </td>
+          <td>2025-08-13<br>to 2026-06-29</td>
+          <td>
+            
+              <code>3.0.51.0 - 3.59.5</code>
+            
+          </td>
+          <td>
+            
+              <code>3.59.6</code>
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+  
+
+  
+
+  
+  <h2>Indicators</h2>
+  <ul>
+    
+      <li><code>family:FDMTP</code></li>
+    
+      <li><code>domain:cdns3.51quickfox.cn</code></li>
+    
+      <li><code>url:http://cdns3.51quickfox.cn/2025090411/update.zip</code></li>
+    
+      <li><code>url:cdns3.51quickfox.cn/script/firebase-app-compat.js</code></li>
+    
+      <li><code>url:cdns3.51quickfox.cn/script/firebase-analytics-compat.js</code></li>
+    
+      <li><code>domain:www.icloud-cdn.net</code></li>
+    
+      <li><code>domain:www.yahoo-cdn.it.com</code></li>
+    
+      <li><code>domain:www.google-apis.net</code></li>
+    
+      <li><code>domain:www.techcheck1.com</code></li>
+    
+      <li><code>domain:www.wangmeng.xyz</code></li>
+    
+      <li><code>domain:www.wangmengsb.com</code></li>
+    
+      <li><code>domain:www.wangmeng66.top</code></li>
+    
+      <li><code>path:resources&#92;app.asar&#92;candy&#92;core&#92;service&#92;index.html</code></li>
+    
+      <li><code>path:%APPDATA%&#92;Local&#92;Temp&#92;quickfox&#92;updated&#92;</code></li>
+    
+      <li><code>file:csmonitor.exe</code></li>
+    
+      <li><code>file:Microsoft.ServiceHosting.Tools.dll</code></li>
+    
+      <li><code>file:update.bin</code></li>
+    
+      <li><code>file:data.dat</code></li>
+    
+      <li><code>registry:HKCU&#92;SOFTWARE&#92;Microsoft&#92;IME&#92;{HWID}</code></li>
+    
+      <li><code>file_sha256:update.zip d9db5cbc193ddaf4c0a265804fdef70c32451daaf2974fa9adf52ce1defac5f7</code></li>
+    
+      <li><code>file_sha256:update.zip 7462ce2595119c928cf516ec33148dc2a39dd9f71636a5c849c7ed93b7c5ca06</code></li>
+    
+      <li><code>file_sha256:update.zip 3bd3b300f3278520819a06d0cb1f0eadbf946dbbc11352538246ff075eb427f1</code></li>
+    
+      <li><code>file_sha256:update.zip 6932a20ac61fd3f93d7cfee414f6f46834068ac7c9ca011b054a6a10dc56b3d1</code></li>
+    
+      <li><code>file_sha256:Microsoft.ServiceHosting.Tools.dll 2b6cdafdfe427a3de1a94a8a2ca1f09fc4c8f90e4f59089fd9b35b73185ed01c</code></li>
+    
+      <li><code>file_sha256:Microsoft.ServiceHosting.Tools.dll 795594ad5e6f2868cc4d8ed12dabf4f3999a1477c6b250527c5ede9a98528fb9</code></li>
+    
+      <li><code>file_sha256:Microsoft.ServiceHosting.Tools.dll 6634339b813e6105b5138de6ab67b016b8dfbf49233c29de9bab3207e8b50d24</code></li>
+    
+      <li><code>file_sha256:update.bin dc666e9c148bbca5e21d8c9a97143575c075f53360f135e0191aed9e8278d396</code></li>
+    
+      <li><code>file_sha256:update.bin 5cbb64375636e83b5f17d6083633cecc02e2a5f4168cd7cca5cdee36ccca9b38</code></li>
+    
+      <li><code>file_sha256:config.bin a53d756f28457b1c4a239c91cdec8ed7b7da67a93e332e6df9621cbef8417474</code></li>
+    
+      <li><code>observable:The loader exits if steam.exe is running and proceeds only if one of 26 listed process names is present.</code></li>
+    
+  </ul>
+  
+
+  
+
+  
+
+  
+  <h2>References</h2>
+  <ul>
+    
+      <li><a href="https://www.fortinet.com/blog/threat-research/quickfox-supply-chain-attack-used-to-deploy-fdmtp-implant" target="_blank">QuickFox Supply Chain Attack Used to Deploy FDMTP Implant</a></li>
+    
+      <li><a href="https://www.fortiguard.com/outbreak-alert/quickfox-supply-chain-attack" target="_blank">QuickFox Supply Chain Attack | Outbreak Alert | FortiGuard Labs</a></li>
+    
+      <li><a href="https://thehackernews.com/2026/08/quickfox-supply-chain-attack-delivers.html" target="_blank">QuickFox Supply Chain Attack Delivers FDMTP Backdoor via Trojanized Windows Installer</a></li>
+    
+      <li><a href="https://www.eset.com/blog/en/research/slippynunchucks-hijacks-sogou-input-methods-brand-promotion-mechanism-to-distribute-malware/" target="_blank">SlippyNunchucks hijacks Sogou Input Method’s brand promotion mechanism to distribute malware</a></li>
+    
+      <li><a href="https://www.darktrace.com/blog/chinese-apt-campaign-targets-entities-with-updated-fdmtp-backdoor" target="_blank">Chinese APT Campaign Targets Entities with Updated FDMTP Backdoor</a></li>
+    
+  </ul>
+  
+</div>
+
+  </div>
+</body>
+</html>

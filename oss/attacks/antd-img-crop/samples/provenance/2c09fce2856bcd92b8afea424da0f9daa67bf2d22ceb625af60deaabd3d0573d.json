@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "sha256": "2c09fce2856bcd92b8afea424da0f9daa67bf2d22ceb625af60deaabd3d0573d",
+  "size_bytes": 1170,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "prebuild.js",
+        "sha256": "2c09fce2856bcd92b8afea424da0f9daa67bf2d22ceb625af60deaabd3d0573d",
+        "size_bytes": 1170
+      },
+      "package": {
+        "ecosystem": "github",
+        "name": "nanxiaobei/antd-img-crop"
+      },
+      "fetch": {
+        "collector": "github-commit-recovery",
+        "category": "immutable_source_revision",
+        "at": "2026-12-25T13:58:07.124Z",
+        "url": "https://github.com/nanxiaobei/antd-img-crop/raw/2aa850469fa1ff2e2efe8eebdf1e085e4d11212a/scripts/prebuild.js",
+        "derivation": [
+          "scripts/prebuild.js as commit 2aa850469fa1ff2e2efe8eebdf1e085e4d11212a left it, in nanxiaobei/antd-img-crop.",
+          "The bytes reproduce the git blob id 3c94b0df3bb1f6a66eb74b400698e0e4a68d3460 that the commit's own tree names."
+        ]
+      }
+    }
+  ]
+}

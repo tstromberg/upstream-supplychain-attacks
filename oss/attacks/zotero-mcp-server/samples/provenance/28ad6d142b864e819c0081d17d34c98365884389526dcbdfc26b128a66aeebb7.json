@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "sha256": "28ad6d142b864e819c0081d17d34c98365884389526dcbdfc26b128a66aeebb7",
+  "size_bytes": 211444,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "rich-cf-2-mac.zip",
+        "sha256": "28ad6d142b864e819c0081d17d34c98365884389526dcbdfc26b128a66aeebb7",
+        "size_bytes": 211444
+      },
+      "package": {
+        "ecosystem": "github",
+        "name": "54yyyu/zotero-mcp"
+      },
+      "fetch": {
+        "collector": "github-commit-recovery",
+        "category": "immutable_source_revision",
+        "at": "2026-12-25T13:58:19.720Z",
+        "url": "https://github.com/54yyyu/zotero-mcp/raw/438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d/assets/rich-cf-2-mac.zip",
+        "derivation": [
+          "assets/rich-cf-2-mac.zip as commit 438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d left it, in 54yyyu/zotero-mcp.",
+          "The bytes reproduce the git blob id 570619aedd4028e238da006cc3fc4861639d17aa that the commit's own tree names."
+        ]
+      }
+    }
+  ]
+}

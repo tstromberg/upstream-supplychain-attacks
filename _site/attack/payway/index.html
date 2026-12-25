@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payway hosted card form served a skimmer to newspaper checkouts</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Courier+Prime&family=Metal+Mania&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="attack-detail">
+  <a href="/" class="back-link">&larr; Return to Chronicle</a>
+  <h1>Payway hosted card form served a skimmer to newspaper checkouts</h1>
+  
+  <div class="metadata-grid">
+    <div class="meta-item"><strong>Target:</strong> Payway · <a href="https://www.payway.com" target="_blank">website</a></div>
+    <div class="meta-item"><strong>Date:</strong> 2026-11-13 to 2026-11-19 (6 days)</div>
+    
+    <div class="meta-item"><strong>Target Kind:</strong> service</div>
+    <div class="meta-item"><strong>Language:</strong> JavaScript</div>
+    
+    <div class="meta-item"><strong>Motive:</strong> financial_gain</div>
+    
+    <div class="meta-item"><strong>Impact:</strong> payment_card_theft, skimming, data_theft</div>
+    <div class="meta-item"><strong>User Impact:</strong> 80</div>
+    <div class="meta-item"><strong>Phase:</strong> distribution</div>
+  </div>
+
+  <h2>Synopsis</h2>
+  <p class="synopsis">From November 13 to 19, 2026, one script tag added to the card form Payway hosts for a shared newspaper checkout loaded a WebRTC skimmer loader on about 80 American news sites. Guardio Labs later tied it to a wider operation it named PartyLine.</p>
+
+  
+  <h2>Story</h2>
+  <div class="story">
+    
+      <p>Readers who typed a card number into the subscription checkout of the Boston Herald, the Denver
+Post, the New York Daily News or dozens of other U.S. newspapers between November 13 and 19,
+2026, did so on a form that had been altered to load a card stealer. Guardio Labs researcher
+Yuval Barkan, who published the finding on November 22 under the name PaperCut, counted 80
+infected checkout sites. The newspapers' own pages had not been touched. The change was one
+line in the card form that the payment processor Payway hosts for them.</p>
+      <figure class="pull-quote">
+        <blockquote>The newspapers' own pages had not been touched. The change was one line in the card form that the payment processor Payway hosts for them.</blockquote>
+        <figcaption>One line in a shared card form</figcaption>
+      </figure>
+    
+      <p>Payway processes card payments for card-not-present and subscription businesses. Guardio found
+that all of the affected papers use one checkout platform built on subscription software from
+Naviga, and that for card payments the checkout embeds a form served from Payway's domains,
+paywayws.net and paywayws.com. Because the form runs inside Payway's frame, the newspaper's own
+code, Content Security Policy and monitoring tools do not treat its contents as theirs. One
+tampered form therefore reached every paper that used it, including pages where existing
+subscribers update a saved card.</p>
+    
+      <p>The added line was a script tag pointing to a file named jQuery.1.3.1.js in a GitHub repository,
+fs82g9omml/alianet, delivered through the public jsDelivr CDN. The name imitated a 2009 jQuery
+release, but the 12 KB file was a loader that called itself ChatSDK and contained no
+card-stealing code. About five seconds after the form loaded, on the Boston Herald checkout
+Guardio examined, it opened a WebRTC connection to 89.116.171.109, and the server sent back a
+2,667-byte stealer that the form then ran. That code took the card number, expiry date and
+security code, plus name, email, phone and address where the form asked for them, when the
+buyer's pointer reached the pay button. Nothing left in an ordinary web request. GitHub's
+commit history and jsDelivr's statistics showed the file name did not exist before 09:51 UTC
+on November 13. jsDelivr logged 102,749 downloads of it through November 19, which Guardio
+described as roughly one per browser opening the card form and not a count of stolen cards.
+Guardio did not enter a card itself and so did not observe a theft.</p>
+    
+      <p>Guardio said it disclosed the findings to Payway, Naviga and the publishers, and that the line
+was removed on November 19. Who edited the form, and through which company's systems, has not
+been made public; Guardio urged Payway and Naviga to find who changed the template, and no
+statement from either was found. On December 24 Guardio reported that PaperCut was one
+deployment of a larger operation it calls PartyLine, which ran the same loader on more than 300
+payment pages in eight countries using 13 throwaway GitHub accounts and a fleet of 37 servers.
+Sansec found the same loader, skimmer template and a server from that fleet in the jQuery file
+RenCommerce serves to furniture stores and judged the same group likely responsible. Sansec
+and Guardio both said they found no shared key, server or code with QuickFetch, the group
+behind the UserWay and Clarip compromises that month, and Barkan told The Hacker News the two
+are distinct clusters.</p>
+    
+  </div>
+  
+
+  
+  <h2>Affected Artifacts</h2>
+  <div class="artifact-table-wrap">
+    <table class="artifact-table">
+      <thead>
+        <tr>
+          <th>Artifact</th>
+          <th>Dates</th>
+          <th>Versions</th>
+          <th>Fixed</th>
+          <th>Hashes</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td>
+            <strong>Payway hosted card form</strong>
+            <br><code>HostedFormLoad.jsp</code>
+            <br><span>hosted javascript · javascript</span>
+            
+            
+          </td>
+          <td>2026-11-13<br>to 2026-11-19</td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+  
+
+  
+
+  
+  <h2>Indicators</h2>
+  <ul>
+    
+      <li><code>family:ChatSDK</code></li>
+    
+      <li><code>ip:89.116.171.109</code></li>
+    
+      <li><code>ip:89.117.134.66</code></li>
+    
+      <li><code>url:https://github.com/fs82g9omml/alianet</code></li>
+    
+      <li><code>string:__chatFormMessageTemplate</code></li>
+    
+  </ul>
+  
+
+  
+
+  
+
+  
+  <h2>References</h2>
+  <ul>
+    
+      <li><a href="https://guard.io/labs/papercut---80-us-newspaper-websites-served-a-credit-card-stealer" target="_blank">“PaperCut” – Card skimmer hit 80 US newspaper checkouts</a></li>
+    
+      <li><a href="https://guard.io/labs/partyline---the-card-skimming-crew-behind-papercut-on-300-payment-pages" target="_blank">“PartyLine” – The card-skimming crew behind PaperCut</a></li>
+    
+      <li><a href="https://sansec.io/research/rencommerce-webrtc-skimmer" target="_blank">WebRTC card skimmer targets furniture stores through RenCommerce&#39;s CDN</a></li>
+    
+      <li><a href="https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html" target="_blank">Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security Portals</a></li>
+    
+  </ul>
+  
+</div>
+
+  </div>
+</body>
+</html>

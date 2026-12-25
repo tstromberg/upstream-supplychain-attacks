@@ -87,14 +87,6 @@ CVE-2015-7756 was a separate VPN decryption vulnerability. Juniper described it 
 
 The deeper lesson was that ScreenOS already carried dangerous cryptographic structure. Dual_EC output was meant to be hidden behind an ANSI X9.31 generator, but in the default configuration that filter never ran at all: ScreenOS reseeded on every call, which left the filter loop's own counter exhausted, so raw Dual_EC output was what callers received. Checkoway and colleagues traced that plumbing to a cluster of changes Juniper itself made in the 2008 ScreenOS 6.2 release — crucially, not the ""unauthorized code"" introduced by the third party. The unauthorized parameter change then turned weak plumbing into a practical passive decryption path for VPN traffic.
 ",2012,2012-09-01,2015-12-17,Unknown,unknown,c,source_code_compromise,espionage,false,source,"backdoor, remote_access, vpn_traffic_decryption",,"2015-12 Out of Cycle Security Bulletin: ScreenOS: Multiple Security issues with ScreenOS <https://supportportal.juniper.net/s/article/2015-12-Out-of-Cycle-Security-Bulletin-ScreenOS-Multiple-Security-issues-with-ScreenOS-CVE-2015-7755-CVE-2015-7756>, CVE-2015-7755: Juniper ScreenOS Authentication Backdoor <https://www.rapid7.com/blog/post/2015/12/20/cve-2015-7755-juniper-screenos-authentication-backdoor/>, TROJAN: Juniper ScreenOS Telnet Backdoor Password Attempt <https://www.juniper.net/us/en/threatlabs/ips-signatures/detail.TROJAN:BACKDOOR:SCREENOS-PWD.html>, Researchers Solve the Juniper Mystery and They Say It's Partially the NSA's Fault <https://www.wired.com/2015/12/researchers-solve-the-juniper-mystery-and-they-say-its-partially-the-nsas-fault/>, A Systematic Analysis of the Juniper Dual EC Incident <https://eprint.iacr.org/2016/376>, Juniper ScreenOS contains multiple vulnerabilities <https://www.kb.cert.org/vuls/id/640184>, On the Juniper backdoor <https://blog.cryptographyengineering.com/2015/12/22/on-juniper-backdoor/>",,2
-mesa-imaging-acquired-by-heptagon-then-ams-osram,MESA Imaging software delivered Havex,"MESA Imaging (Acquired by Heptagon, then ams OSRAM)",application,https://mesa-imaging.ch,,"MESA Imaging, a Swiss developer of 3D Time-of-Flight (ToF) cameras and related software used in industrial applications, was another vendor whose website was compromised during the Dragonfly/Havex campaign.","Havex was not dropped only by phishing mail or drive-by compromise. Dragonfly also turned official industrial software distribution into a delivery system. By compromising ICS and SCADA vendors, the operators made trusted downloads carry the first stage of an intrusion.
-
-MESA Imaging was one of the vendor scopes publicly associated with that supply-chain phase. Netresec identified the affected product as Swiss Ranger 1.0.14.706, the libMesaSR driver installer for MESA's industrial range cameras. The poisoned download looked like product support; the payload made it reconnaissance.
-
-The malware installed a backdoor, reached command-and-control infrastructure, gathered credentials and system details, and could use an OPC scanning module to enumerate industrial control devices. According to the DOJ indictment, the wider Dragonfly/Havex operation infected more than 17,000 unique devices in the United States and abroad, including systems used around power and energy operations.
-
-The MESA Imaging entry stays separate from eWON and MB Connect Line because the affected artifacts and vendor distribution paths differ. The campaign attribution is shared, but the package scope is not. The dates here track the public trojanized-download window reported for this artifact group, while the indictment describes earlier supplier-level access in the same broader operation.
-",2013,2013-06-01,2013-07-31,FSB Center 16 (Dragonfly/Energetic Bear),state,C++,website_compromise,espionage_data_theft,false,distribution,"backdoor, data_theft, remote_access",,"Full Disclosure of Havex Trojans <https://www.netresec.com/?page=Blog&month=2014-10&post=Full-Disclosure-of-Havex-Trojans>, Wikipedia: Havex <https://en.wikipedia.org/wiki/Havex>, ICS Alert ICS-ALERT-14-176-02A: Ongoing Sophisticated Malware Campaign Compromising ICS <https://www.cisa.gov/news-events/ics-alerts/ics-alert-14-176-02a>, ICS Advisory ICSA-14-178-01: ICS Focused Malware <https://www.cisa.gov/news-events/ics-advisories/icsa-14-178-01>, Dragonfly: Cyberespionage Attacks Against Energy Suppliers <https://web.archive.org/web/20160727171520/http://www.symantec.com/content/en/us/enterprise/media/security_response/whitepapers/dragonfly-threat-against-energy-sector-systems.pdf>, US reveals Russian supply-chain attack on energy sector <https://www.theregister.com/security/2022/03/25/us-reveals-russian-supply-chain-attack-on-energy-sector/1444847>, Indictment: United States v. Pavel Aleksandrovich Akulov, Mikhail Mikhailovich Gavrilov, and Marat Valeryevich Tyukov <https://www.justice.gov/archives/opa/press-release/file/1486836/dl?inline=>, Dragonfly/Havex - Understanding, References <https://scadahacker.com/resources/havex.html>",dragonfly-havex-ics-2014,1
 simdisk,SimDisk auto-update delivered DDoS malware,simdisk,application,https://simdisk.co.kr,,Attackers abused SimDisk's auto-update path during the June 2013 South Korea attacks. The update installed malware used for DDoS and remote control.,"SimDisk was a South Korean cloud-storage and file-sharing client with an auto-update feature. During the 2013 South Korea attack wave, researchers linked malware delivery to an update installer retrieved from the SimDisk website.
 
 The distribution method made the attack efficient. Users did not need to visit a phishing site or install a new product; the trusted client update channel supplied the malicious component. That placed SimDisk alongside other Korean software-update abuse in the DarkSeoul period.
@@ -103,6 +95,14 @@ Public reporting tied the malware to DDoS activity against South Korean governme
 
 The record is kept narrow. It tracks the SimDisk update channel and the DDoS/backdoor payload path, not every DarkSeoul operation or every wiper used in 2013.
 ",2013,2013-06-01,2013-06-25,DarkSeoul cluster,state,c++,update_infrastructure_compromise,disruption,false,distribution,"ddos, backdoor",,"SimDisk malware attack <https://blog.avast.com/2013/07/12/simdisk-malware-attack/>, Four years of DarkSeoul cyberattacks against South Korea continue on anniversary of Korean War <https://www.symantec.com/connect/blogs/four-years-darkseoul-cyberattacks-against-south-korea-continue-anniversary-korean-war>, South Korean cyberattacks mark anniversary of DarkSeoul <https://www.zdnet.com/article/south-korean-cyberattacks-anniversary-of-darkseoul/>, Last-minute paper: Reveal the facts behind the DDoS attack <https://www.virusbulletin.com/conference/vb2013/abstracts/reveal-facts-behind-ddos-attack>",,1
+mesa-imaging-acquired-by-heptagon-then-ams-osram,MESA Imaging software delivered Havex,"MESA Imaging (Acquired by Heptagon, then ams OSRAM)",application,https://mesa-imaging.ch,,"MESA Imaging, a Swiss developer of 3D Time-of-Flight (ToF) cameras and related software used in industrial applications, was another vendor whose website was compromised during the Dragonfly/Havex campaign.","Havex was not dropped only by phishing mail or drive-by compromise. Dragonfly also turned official industrial software distribution into a delivery system. By compromising ICS and SCADA vendors, the operators made trusted downloads carry the first stage of an intrusion.
+
+MESA Imaging was one of the vendor scopes publicly associated with that supply-chain phase. Netresec identified the affected product as Swiss Ranger 1.0.14.706, the libMesaSR driver installer for MESA's industrial range cameras. The poisoned download looked like product support; the payload made it reconnaissance.
+
+The malware installed a backdoor, reached command-and-control infrastructure, gathered credentials and system details, and could use an OPC scanning module to enumerate industrial control devices. According to the DOJ indictment, the wider Dragonfly/Havex operation infected more than 17,000 unique devices in the United States and abroad, including systems used around power and energy operations.
+
+The MESA Imaging entry stays separate from eWON and MB Connect Line because the affected artifacts and vendor distribution paths differ. The campaign attribution is shared, but the package scope is not. The dates here track the public trojanized-download window reported for this artifact group, while the indictment describes earlier supplier-level access in the same broader operation.
+",2013,2013-06-01,2013-07-31,FSB Center 16 (Dragonfly/Energetic Bear),state,C++,website_compromise,espionage_data_theft,false,distribution,"backdoor, data_theft, remote_access",,"Full Disclosure of Havex Trojans <https://www.netresec.com/?page=Blog&month=2014-10&post=Full-Disclosure-of-Havex-Trojans>, Wikipedia: Havex <https://en.wikipedia.org/wiki/Havex>, ICS Alert ICS-ALERT-14-176-02A: Ongoing Sophisticated Malware Campaign Compromising ICS <https://www.cisa.gov/news-events/ics-alerts/ics-alert-14-176-02a>, ICS Advisory ICSA-14-178-01: ICS Focused Malware <https://www.cisa.gov/news-events/ics-advisories/icsa-14-178-01>, Dragonfly: Cyberespionage Attacks Against Energy Suppliers <https://web.archive.org/web/20160727171520/http://www.symantec.com/content/en/us/enterprise/media/security_response/whitepapers/dragonfly-threat-against-energy-sector-systems.pdf>, US reveals Russian supply-chain attack on energy sector <https://www.theregister.com/security/2022/03/25/us-reveals-russian-supply-chain-attack-on-energy-sector/1444847>, Indictment: United States v. Pavel Aleksandrovich Akulov, Mikhail Mikhailovich Gavrilov, and Marat Valeryevich Tyukov <https://www.justice.gov/archives/opa/press-release/file/1486836/dl?inline=>, Dragonfly/Havex - Understanding, References <https://scadahacker.com/resources/havex.html>",dragonfly-havex-ics-2014,1
 kmplayer,KMPlayer updater pushed fake malware release,KMPlayer,application,https://kmplayer.com,,KMPlayer's update flow offered a fake 3.7.0.87 release that installed malware. KMP Media confirmed external attack activity and warned July-August 2013 users.,"KMPlayer users saw an update prompt for version 3.7.0.87 even though the vendor's current clean release was 3.6.0.87. Taiwanese reporting says the prompt led to a different site, which served `KMP_3.7.0.87.exe` rather than a normal upgrade.
 
 Taiwanese security reporting said the fake updater installed malware into a hidden folder. It also described relay or command domains under `abacocafe.com`, including `pen.abacocafe.com`, `pens.abacocafe.com`, `cdn.abacocafe.com`, and `vpen.abacocafe.com`.
@@ -292,20 +292,6 @@ ShadowPad stayed quiet until activated. The first layer sent host, domain, and u
 
 Once active, the backdoor could upload files, create processes, download and execute attacker code, and keep an encrypted virtual file system in the registry. NetSarang removed the affected packages after notification and issued clean builds. The lesson was direct: a signed admin tool can become a patient access broker.
 ",2017,2017-07-18,2017-08-04,Unknown Chinese-speaking actor,group,,build_system_compromise,espionage,false,ci_cd,"backdoor, remote_code_execution, data_theft",10000,"ShadowPad in corporate networks <https://securelist.com/shadowpad-in-corporate-networks/79953/>, ShadowPad in corporate networks <https://securelist.com/shadowpad-in-corporate-networks/81432/>, Creepy backdoor found in NetSarang server management software <https://www.theregister.com/2017/08/15/netsarang_software_backdoor/>, Recovering from nssock2.dll by Support <https://netsarang.atlassian.net/wiki/spaces/ENFA/pages/1320681748/Recovering+from+nssock2.dll+by+Support>, NetSarang Xmanager Enterprise 5.0 Build 1232, Xmanager 5.0 Build 1045, Xshell 5.0 Build 1322, Xftp 5.0 Build 1218, and Xlpd 5.0 Build 1220 contain malicious nssock2.dll <https://github.com/advisories/ghsa-r7vf-6c3r-53c3>, ShadowPad attack sabotaged NetSarang software with backdoor <https://www.scworld.com/news/shadowpad-attack-sabotaged-netsarang-software-with-backdoor>, ShadowPad: How Attackers Hide Backdoor in Software Used by Hundreds of Large Companies Around the World <https://www.kaspersky.com/about/press-releases/2017_shadowpad-how-attackers-hide-backdoor-in-software-used-by-hundreds-of-large-companies-around-the-world>, Software Compromised with Backdoor Trojan <https://www.cyber.gc.ca/en/alerts/software-compromised-backdoor-trojan-0>, NetSarang v5.0 Malicious Backdoor Supply Chain Compromise <https://www.vulncheck.com/advisories/netsarang-malicious-backdoor-supply-chain-compromise>",,5
-infinity-new-tab-chrome-extension,Infinity New Tab Chrome extension shipped malware,Infinity New Tab,extension,,,Infinity New Tab 3.12.3 was pushed through the Chrome Web Store after developer-account phishing in the 2017 extension hijacking spree.,"Infinity New Tab was one of the legitimate Chrome extensions affected by the 2017 developer-account phishing spree. Attackers used stolen Chrome Web Store credentials to publish a malicious update through the official extension channel.
-
-The affected release was Infinity New Tab 3.12.3. Because the extension controlled the browser's new-tab experience, a compromised update had a natural place to influence searches, redirects, and advertising without needing to break out of the browser.
-
-Proofpoint grouped the extension with the broader Chrome Web Store hijacking spree. The common mechanics were maintainer phishing, a legitimate extension listing, and remote JavaScript tied to shared ad-fraud and redirection infrastructure.
-
-This leaf record preserves the Infinity New Tab version and store boundary. The campaign record carries the shared phishing domains, redirect infrastructure, and cross-extension behavior.",2017,2017-07-28,2017-08-15,Cybercriminal,group,javascript,phishing,financial_gain,false,distribution,"adware, ad_fraud",1500000,"Chrome extension developers under a barrage of phishing attacks <https://www.bleepingcomputer.com/news/security/chrome-extension-developers-under-a-barrage-of-phishing-attacks/>, Chrome extension developers under attack <https://ui.vision/blog/chrome-extension-adware/>, Threat actor goes on a Chrome extension hijacking spree <https://www.proofpoint.com/us/threat-insight/post/threat-actor-goes-chrome-extension-hijacking-spree>, Keeping our users safe <https://blog.cloudflare.com/keeping-our-users-safe/>, Eight Chrome Extensions Hijacked to Deliver Malicious Code to 4.8 Million Users <https://www.bleepingcomputer.com/news/security/eight-chrome-extensions-hijacked-to-deliver-malicious-code-to-4-8-million-users/>",chrome-extension-hijacking-2017,1
-copyfish-chrome-extension,Copyfish Chrome extension shipped malware,Copyfish,extension,,,Copyfish 2.8.5 was pushed through the Chrome Web Store after developer-account phishing in the 2017 extension hijacking spree.,"Copyfish was one of the legitimate Chrome extensions affected by the 2017 developer-account phishing spree. Attackers used stolen Chrome Web Store credentials to publish a malicious update through the official extension channel.
-
-The affected release was Copyfish 2.8.5. The compromise was especially visible because the extension was already trusted by users for optical character recognition workflows, so the malicious update arrived as routine browser maintenance rather than as a new install decision.
-
-The malicious extension activity sat inside the same Proofpoint-tracked campaign as Chrometana, Web Developer, Infinity New Tab, Web Paint, and Social Fixer. The common pattern was stolen publisher access followed by ad injection, traffic redirection, and credential-theft-capable JavaScript.
-
-This leaf record preserves the Copyfish version and Chrome Web Store distribution boundary. The campaign record carries the shared phishing domains, redirect infrastructure, and cross-extension behavior.",2017,2017-07-28,2017-08-15,Cybercriminal,group,javascript,phishing,financial_gain,false,distribution,"adware, ad_fraud",1500000,"Chrome extension developers under a barrage of phishing attacks <https://www.bleepingcomputer.com/news/security/chrome-extension-developers-under-a-barrage-of-phishing-attacks/>, Chrome extension developers under attack <https://ui.vision/blog/chrome-extension-adware/>, Threat actor goes on a Chrome extension hijacking spree <https://www.proofpoint.com/us/threat-insight/post/threat-actor-goes-chrome-extension-hijacking-spree>, Keeping our users safe <https://blog.cloudflare.com/keeping-our-users-safe/>, Eight Chrome Extensions Hijacked to Deliver Malicious Code to 4.8 Million Users <https://www.bleepingcomputer.com/news/security/eight-chrome-extensions-hijacked-to-deliver-malicious-code-to-4-8-million-users/>",chrome-extension-hijacking-2017,1
 social-fixer-chrome-extension,Social Fixer Chrome extension shipped malware,Social Fixer,extension,,,Social Fixer 20.1.1 was pushed through the Chrome Web Store after developer-account phishing in the 2017 extension hijacking spree.,"Social Fixer was one of the legitimate Chrome extensions affected by the 2017 developer-account phishing spree. Attackers used stolen Chrome Web Store credentials to publish a malicious update through the official extension channel.
 
 The affected release was Social Fixer 20.1.1. The extension already ran in the browser against social-network pages, so a malicious update could exploit permissions and user trust that had been granted long before the account takeover.
@@ -313,13 +299,6 @@ The affected release was Social Fixer 20.1.1. The extension already ran in the b
 Proofpoint tied Social Fixer to the same extension-hijacking campaign as Copyfish, Web Developer, Chrometana, Infinity New Tab, and Web Paint. The shared pattern was stolen Chrome Web Store publisher access followed by ad injection, redirects, and credential-theft-capable script loading.
 
 This leaf record preserves the Social Fixer version and store distribution boundary. The campaign record carries the shared phishing domains, redirect infrastructure, and cross-extension behavior.",2017,2017-07-28,2017-08-15,Cybercriminal,group,javascript,phishing,financial_gain,false,distribution,"adware, ad_fraud",1500000,"Chrome extension developers under a barrage of phishing attacks <https://www.bleepingcomputer.com/news/security/chrome-extension-developers-under-a-barrage-of-phishing-attacks/>, Chrome extension developers under attack <https://ui.vision/blog/chrome-extension-adware/>, Threat actor goes on a Chrome extension hijacking spree <https://www.proofpoint.com/us/threat-insight/post/threat-actor-goes-chrome-extension-hijacking-spree>, Keeping our users safe <https://blog.cloudflare.com/keeping-our-users-safe/>, Eight Chrome Extensions Hijacked to Deliver Malicious Code to 4.8 Million Users <https://www.bleepingcomputer.com/news/security/eight-chrome-extensions-hijacked-to-deliver-malicious-code-to-4-8-million-users/>",chrome-extension-hijacking-2017,1
-web-developer-chrome-extension,Web Developer Chrome extension shipped malware,Web Developer,extension,,,Web Developer 0.4.9 was pushed through the Chrome Web Store after developer-account phishing in the 2017 extension hijacking spree.,"Web Developer was one of the legitimate Chrome extensions affected by the 2017 developer-account phishing spree. Attackers used stolen Chrome Web Store credentials to publish a malicious update through the official extension channel.
-
-The affected release was Web Developer 0.4.9. This was not a typosquat or a cloned listing; the attack used the real Chrome Web Store extension account, so existing users received the hostile build through the normal update mechanism.
-
-The malicious update loaded attacker-controlled JavaScript associated with the broader campaign. Reporting linked the activity to ad substitution, redirect chains, and credential-theft-capable behavior across several hijacked extensions.
-
-This leaf record preserves the Web Developer version and store distribution boundary. The campaign record carries the shared phishing domains, redirect infrastructure, and cross-extension behavior.",2017,2017-07-28,2017-08-15,Cybercriminal,group,javascript,phishing,financial_gain,false,distribution,"adware, ad_fraud",1500000,"Chrome extension developers under a barrage of phishing attacks <https://www.bleepingcomputer.com/news/security/chrome-extension-developers-under-a-barrage-of-phishing-attacks/>, Chrome extension developers under attack <https://ui.vision/blog/chrome-extension-adware/>, Threat actor goes on a Chrome extension hijacking spree <https://www.proofpoint.com/us/threat-insight/post/threat-actor-goes-chrome-extension-hijacking-spree>, Keeping our users safe <https://blog.cloudflare.com/keeping-our-users-safe/>, Eight Chrome Extensions Hijacked to Deliver Malicious Code to 4.8 Million Users <https://www.bleepingcomputer.com/news/security/eight-chrome-extensions-hijacked-to-deliver-malicious-code-to-4-8-million-users/>",chrome-extension-hijacking-2017,1
 chrometana-chrome-extension,Chrometana Chrome extension shipped malware,Chrometana,extension,,,Chrometana 1.1.3 was pushed through the Chrome Web Store after developer-account phishing in the 2017 extension hijacking spree.,"Chrometana was one of the legitimate Chrome extensions affected by the 2017 developer-account phishing spree. Attackers used stolen Chrome Web Store credentials to publish a malicious update through the official extension channel.
 
 The affected release was Chrometana 1.1.3. Users did not install a fake extension; Chrome's automatic update path delivered a new build from the real listing after the developer account had been taken over.
@@ -327,6 +306,20 @@ The affected release was Chrometana 1.1.3. Users did not install a fake extensio
 Proofpoint grouped Chrometana with the broader campaign that loaded attacker JavaScript from shared infrastructure, injected ads, redirected traffic, and in some paths collected credentials. The extension name was different, but the delivery shape matched the other hijacked listings.
 
 This leaf record preserves the extension-specific version and Chrome Web Store boundary. The campaign record carries the shared phishing domains, redirect infrastructure, and cross-extension behavior.",2017,2017-07-28,2017-08-15,Cybercriminal,group,javascript,phishing,financial_gain,false,distribution,"adware, ad_fraud",1500000,"Chrome extension developers under a barrage of phishing attacks <https://www.bleepingcomputer.com/news/security/chrome-extension-developers-under-a-barrage-of-phishing-attacks/>, Chrome extension developers under attack <https://ui.vision/blog/chrome-extension-adware/>, Threat actor goes on a Chrome extension hijacking spree <https://www.proofpoint.com/us/threat-insight/post/threat-actor-goes-chrome-extension-hijacking-spree>, Keeping our users safe <https://blog.cloudflare.com/keeping-our-users-safe/>, Eight Chrome Extensions Hijacked to Deliver Malicious Code to 4.8 Million Users <https://www.bleepingcomputer.com/news/security/eight-chrome-extensions-hijacked-to-deliver-malicious-code-to-4-8-million-users/>",chrome-extension-hijacking-2017,1
+copyfish-chrome-extension,Copyfish Chrome extension shipped malware,Copyfish,extension,,,Copyfish 2.8.5 was pushed through the Chrome Web Store after developer-account phishing in the 2017 extension hijacking spree.,"Copyfish was one of the legitimate Chrome extensions affected by the 2017 developer-account phishing spree. Attackers used stolen Chrome Web Store credentials to publish a malicious update through the official extension channel.
+
+The affected release was Copyfish 2.8.5. The compromise was especially visible because the extension was already trusted by users for optical character recognition workflows, so the malicious update arrived as routine browser maintenance rather than as a new install decision.
+
+The malicious extension activity sat inside the same Proofpoint-tracked campaign as Chrometana, Web Developer, Infinity New Tab, Web Paint, and Social Fixer. The common pattern was stolen publisher access followed by ad injection, traffic redirection, and credential-theft-capable JavaScript.
+
+This leaf record preserves the Copyfish version and Chrome Web Store distribution boundary. The campaign record carries the shared phishing domains, redirect infrastructure, and cross-extension behavior.",2017,2017-07-28,2017-08-15,Cybercriminal,group,javascript,phishing,financial_gain,false,distribution,"adware, ad_fraud",1500000,"Chrome extension developers under a barrage of phishing attacks <https://www.bleepingcomputer.com/news/security/chrome-extension-developers-under-a-barrage-of-phishing-attacks/>, Chrome extension developers under attack <https://ui.vision/blog/chrome-extension-adware/>, Threat actor goes on a Chrome extension hijacking spree <https://www.proofpoint.com/us/threat-insight/post/threat-actor-goes-chrome-extension-hijacking-spree>, Keeping our users safe <https://blog.cloudflare.com/keeping-our-users-safe/>, Eight Chrome Extensions Hijacked to Deliver Malicious Code to 4.8 Million Users <https://www.bleepingcomputer.com/news/security/eight-chrome-extensions-hijacked-to-deliver-malicious-code-to-4-8-million-users/>",chrome-extension-hijacking-2017,1
+infinity-new-tab-chrome-extension,Infinity New Tab Chrome extension shipped malware,Infinity New Tab,extension,,,Infinity New Tab 3.12.3 was pushed through the Chrome Web Store after developer-account phishing in the 2017 extension hijacking spree.,"Infinity New Tab was one of the legitimate Chrome extensions affected by the 2017 developer-account phishing spree. Attackers used stolen Chrome Web Store credentials to publish a malicious update through the official extension channel.
+
+The affected release was Infinity New Tab 3.12.3. Because the extension controlled the browser's new-tab experience, a compromised update had a natural place to influence searches, redirects, and advertising without needing to break out of the browser.
+
+Proofpoint grouped the extension with the broader Chrome Web Store hijacking spree. The common mechanics were maintainer phishing, a legitimate extension listing, and remote JavaScript tied to shared ad-fraud and redirection infrastructure.
+
+This leaf record preserves the Infinity New Tab version and store boundary. The campaign record carries the shared phishing domains, redirect infrastructure, and cross-extension behavior.",2017,2017-07-28,2017-08-15,Cybercriminal,group,javascript,phishing,financial_gain,false,distribution,"adware, ad_fraud",1500000,"Chrome extension developers under a barrage of phishing attacks <https://www.bleepingcomputer.com/news/security/chrome-extension-developers-under-a-barrage-of-phishing-attacks/>, Chrome extension developers under attack <https://ui.vision/blog/chrome-extension-adware/>, Threat actor goes on a Chrome extension hijacking spree <https://www.proofpoint.com/us/threat-insight/post/threat-actor-goes-chrome-extension-hijacking-spree>, Keeping our users safe <https://blog.cloudflare.com/keeping-our-users-safe/>, Eight Chrome Extensions Hijacked to Deliver Malicious Code to 4.8 Million Users <https://www.bleepingcomputer.com/news/security/eight-chrome-extensions-hijacked-to-deliver-malicious-code-to-4-8-million-users/>",chrome-extension-hijacking-2017,1
 web-paint-chrome-extension,Web Paint Chrome extension shipped malware,Web Paint,extension,,,Web Paint 1.2.1 was pushed through the Chrome Web Store after developer-account phishing in the 2017 extension hijacking spree.,"Web Paint was one of the legitimate Chrome extensions affected by the 2017 developer-account phishing spree. Attackers used stolen Chrome Web Store credentials to publish a malicious update through the official extension channel.
 
 The affected release was Web Paint 1.2.1. Users received the malicious code from the official Chrome Web Store listing, which made the compromise a publisher-account problem rather than a user search or installation mistake.
@@ -334,6 +327,13 @@ The affected release was Web Paint 1.2.1. Users received the malicious code from
 Proofpoint tied Web Paint to the same campaign infrastructure used against several other extensions. The common behavior was remote JavaScript loading for ad injection, redirect monetization, and credential-theft-capable browser activity.
 
 This leaf record preserves the Web Paint version and store distribution boundary. The campaign record carries the shared phishing domains, redirect infrastructure, and cross-extension behavior.",2017,2017-07-28,2017-08-15,Cybercriminal,group,javascript,phishing,financial_gain,false,distribution,"adware, ad_fraud",1500000,"Chrome extension developers under a barrage of phishing attacks <https://www.bleepingcomputer.com/news/security/chrome-extension-developers-under-a-barrage-of-phishing-attacks/>, Chrome extension developers under attack <https://ui.vision/blog/chrome-extension-adware/>, Threat actor goes on a Chrome extension hijacking spree <https://www.proofpoint.com/us/threat-insight/post/threat-actor-goes-chrome-extension-hijacking-spree>, Keeping our users safe <https://blog.cloudflare.com/keeping-our-users-safe/>, Eight Chrome Extensions Hijacked to Deliver Malicious Code to 4.8 Million Users <https://www.bleepingcomputer.com/news/security/eight-chrome-extensions-hijacked-to-deliver-malicious-code-to-4-8-million-users/>",chrome-extension-hijacking-2017,1
+web-developer-chrome-extension,Web Developer Chrome extension shipped malware,Web Developer,extension,,,Web Developer 0.4.9 was pushed through the Chrome Web Store after developer-account phishing in the 2017 extension hijacking spree.,"Web Developer was one of the legitimate Chrome extensions affected by the 2017 developer-account phishing spree. Attackers used stolen Chrome Web Store credentials to publish a malicious update through the official extension channel.
+
+The affected release was Web Developer 0.4.9. This was not a typosquat or a cloned listing; the attack used the real Chrome Web Store extension account, so existing users received the hostile build through the normal update mechanism.
+
+The malicious update loaded attacker-controlled JavaScript associated with the broader campaign. Reporting linked the activity to ad substitution, redirect chains, and credential-theft-capable behavior across several hijacked extensions.
+
+This leaf record preserves the Web Developer version and store distribution boundary. The campaign record carries the shared phishing domains, redirect infrastructure, and cross-extension behavior.",2017,2017-07-28,2017-08-15,Cybercriminal,group,javascript,phishing,financial_gain,false,distribution,"adware, ad_fraud",1500000,"Chrome extension developers under a barrage of phishing attacks <https://www.bleepingcomputer.com/news/security/chrome-extension-developers-under-a-barrage-of-phishing-attacks/>, Chrome extension developers under attack <https://ui.vision/blog/chrome-extension-adware/>, Threat actor goes on a Chrome extension hijacking spree <https://www.proofpoint.com/us/threat-insight/post/threat-actor-goes-chrome-extension-hijacking-spree>, Keeping our users safe <https://blog.cloudflare.com/keeping-our-users-safe/>, Eight Chrome Extensions Hijacked to Deliver Malicious Code to 4.8 Million Users <https://www.bleepingcomputer.com/news/security/eight-chrome-extensions-hijacked-to-deliver-malicious-code-to-4-8-million-users/>",chrome-extension-hijacking-2017,1
 eltima-elmedia-player-folx,Eltima downloads served Proton RAT,Eltima Software,application,https://mac.eltima.com,,Eltima's official macOS downloads for Elmedia Player and Folx were replaced with Proton RAT wrappers. The malware stole secrets and left a backdoor.,"Eltima's public download path failed for one day in October 2017. Users who fetched Elmedia Player or Folx from the official site received macOS disk images wrapped around legitimate applications and OSX/Proton. The built-in automatic update path was not reported affected.
 
 ESET confirmed the poisoned downloads on October 19, notified Eltima at 10:35 EDT, and saw the site serving clean packages again by 15:15 EDT. The malicious wrappers were signed with an Apple Developer ID issued to Clifton Grimm, not Eltima. Apple revoked that certificate.
@@ -712,14 +712,6 @@ The backdoor sent host details to `45.120.177.178`, maintained a persistent conn
 
 JAVS pulled Viewer 8.3.7, reset passwords, audited systems, and said source code, certificates, systems, and other releases were not compromised. Rapid7 and JAVS both recommended reimaging affected machines, resetting credentials, and installing a clean 8.3.8 or later release.
 ",2024,2024-02-21,2024-05-13,Unknown,unknown,C++,compromised_installer,espionage_remote_access,false,distribution,"backdoor, remote_access, data_theft",,"CVE-2024-4978: Backdoored Justice AV Solutions Viewer Software Used in Apparent Supply Chain Attack <https://www.rapid7.com/blog/post/2024/05/23/cve-2024-4978-backdoored-justice-av-solutions-viewer-software-used-in-apparent-supply-chain-attack/>, CVE-2024-4978 Detail <https://nvd.nist.gov/vuln/detail/CVE-2024-4978>, CISA Adds One Known Exploited Vulnerability to Catalog <https://www.cisa.gov/news-events/alerts/2024/05/29/cisa-adds-one-known-exploited-vulnerability-kev-catalog>",,1
-ipany-vpn,IPany VPN installer carried SlowStepper,IPany VPN,application,https://ipany.co.kr,,PlushDaemon replaced IPany's official Windows VPN installer with a trojanized NSIS build. The installer deployed the real VPN and the modular SlowStepper backdoor.,"IPany was compromised through its normal download path. ESET found malicious code in an NSIS installer downloaded from the legitimate South Korean VPN provider's website in May 2024. The package installed IPany and a backdoor, so the visible product still worked.
-
-ESET attributed the operation to PlushDaemon, a China-aligned group active since at least 2019. The IPany case was one of its supply-chain paths; the group also hijacked updates for Chinese applications by redirecting traffic toward attacker-controlled servers.
-
-The implant was SlowStepper, a PlushDaemon backdoor with a modular toolkit of more than 30 components. Public ESET summaries describe DNS-based multi-stage C2 and broad data collection from compromised machines.
-
-ESET notified the VPN developer, and the malicious installer was removed from the site. The affected public window remains approximate because the installer was discovered in May 2024 and public reporting did not give exact first-hosted and removal times.
-",2024,2024-05-01,2024-05-31,PlushDaemon,state,Python,website_compromise,espionage,false,distribution,"backdoor, data_theft, remote_access",,"ESET discovers new China-aligned APT group PlushDaemon and its supply-chain attack on South Korean VPN service <https://www.eset.com/us/about/newsroom/press-releases/eset-discovers-new-china-aligned-apt-group-plushdaemon-and-its-supply-chain-attack-on-south-korean-vpn-service/>, Hackers backdoor South Korean VPN installer with feature-rich malware <https://www.bleepingcomputer.com/news/security/hackers-backdoor-south-korean-vpn-installer-with-feature-rich-malware/>, PlushDaemon, a China-aligned group, backdoors South Korean VPN <https://www.welivesecurity.com/en/eset-research/plushdaemon-china-aligned-group-backdoors-south-korean-vpn/>",,1
 ksystem-erp,A Korean ERP updater stole data,Unnamed South Korean ERP vendor,application,,,A South Korean ERP updater was modified to launch Xctdoor through Regsvr32. ASEC linked the method to Andariel-style ERP update abuse against Korean companies.,"ASEC described a May 2024 attack against Korean companies in defense and manufacturing. The attacker appears to have abused a Korean ERP update server, then used the ERP update program as the trusted local execution path.
 
 The changed program was `ClientUpdater.exe`. In the older 2017 pattern, Andariel inserted downloader logic into the ERP updater to fetch HotCroissant. In the 2024 case, ASEC saw a simpler routine that executed a DLL from a specific path with `Regsvr32.exe`.
@@ -728,6 +720,14 @@ The payload was Xctdoor, a Go DLL backdoor named from strings such as `XctMain`.
 
 This record stays scoped to the ERP update path. Public reporting did not prove a broad customer compromise or publish victim counts, but it did identify the affected mechanism, payload family, and Korean industrial target set.
 ",2024,2024-05-01,2024-05-31,Unknown attacker,unknown,C,server_compromise,espionage_data_theft,false,distribution,"data_theft, remote_access, backdoor",,"KSystem's own 2018 notice about its separate December 2017 breach, cited by ASEC as a past case <https://blog.ksystem.co.kr/%EB%B3%B4%EC%95%88%EC%B9%A8%ED%95%B4%EB%B0%A9%EC%A7%80%EB%A5%BC-%EC%9C%84%ED%95%9C-%EC%B7%A8%EC%95%BD%EC%84%B1-%EC%A0%90%EA%B2%80-%EC%A1%B0%EC%B9%98-%EC%95%88%EB%82%B4/?ckattempt=1>, Xctdoor Malware Used in Attacks Against Korean Companies (Andariel) <https://asec.ahnlab.com/en/74835/>, Xctdoor Malware Used in Attacks Against Korean Companies (Andariel) - Korean <https://asec.ahnlab.com/ko/74098/>, South Korean ERP Vendor's Server Hacked to Distribute Xctdoor Malware <https://thehackernews.com/2024/07/south-korean-erp-vendors-server-hacked.html>",,1
+ipany-vpn,IPany VPN installer carried SlowStepper,IPany VPN,application,https://ipany.co.kr,,PlushDaemon replaced IPany's official Windows VPN installer with a trojanized NSIS build. The installer deployed the real VPN and the modular SlowStepper backdoor.,"IPany was compromised through its normal download path. ESET found malicious code in an NSIS installer downloaded from the legitimate South Korean VPN provider's website in May 2024. The package installed IPany and a backdoor, so the visible product still worked.
+
+ESET attributed the operation to PlushDaemon, a China-aligned group active since at least 2019. The IPany case was one of its supply-chain paths; the group also hijacked updates for Chinese applications by redirecting traffic toward attacker-controlled servers.
+
+The implant was SlowStepper, a PlushDaemon backdoor with a modular toolkit of more than 30 components. Public ESET summaries describe DNS-based multi-stage C2 and broad data collection from compromised machines.
+
+ESET notified the VPN developer, and the malicious installer was removed from the site. The affected public window remains approximate because the installer was discovered in May 2024 and public reporting did not give exact first-hosted and removal times.
+",2024,2024-05-01,2024-05-31,PlushDaemon,state,Python,website_compromise,espionage,false,distribution,"backdoor, data_theft, remote_access",,"ESET discovers new China-aligned APT group PlushDaemon and its supply-chain attack on South Korean VPN service <https://www.eset.com/us/about/newsroom/press-releases/eset-discovers-new-china-aligned-apt-group-plushdaemon-and-its-supply-chain-attack-on-south-korean-vpn-service/>, Hackers backdoor South Korean VPN installer with feature-rich malware <https://www.bleepingcomputer.com/news/security/hackers-backdoor-south-korean-vpn-installer-with-feature-rich-malware/>, PlushDaemon, a China-aligned group, backdoors South Korean VPN <https://www.welivesecurity.com/en/eset-research/plushdaemon-china-aligned-group-backdoors-south-korean-vpn/>",,1
 shibai-phones,Knockoff phones shipped Shibai clippers,Knockoff Android smartphone firmware,firmware,,,Low-cost Chinese Android phones shipped with trojanized WhatsApp and Telegram apps that used Shibai to replace cryptocurrency wallet addresses.,"Doctor Web found low-cost Android smartphones arriving with malicious messenger apps already installed. The phones imitated premium models such as S23 Ultra, S24 Ultra, Note 13 Pro, and P70 Ultra; several affected models were tied to the SHOWJI brand.
 
 The malicious apps looked like WhatsApp, Telegram, QR scanners, and crypto utilities. Attackers used LSPatch to inject Shibai into otherwise legitimate-looking apps, then altered update flows so the apps could fetch attacker-controlled APKs instead of official updates.
@@ -752,14 +752,6 @@ The payload set was broad. Kaspersky documented modules for Telegram, Instagram,
 
 This is modeled as a separate attack from the earlier Android Triada firmware cases because the distribution evidence is different. The 2025 reporting points to counterfeit devices from online marketplaces, over 4,500 Kaspersky detections from March 13 to April 15, and attacker wallets holding more than $264,000 traced to the campaign since June 13, 2024.
 ",2024,2024-06-13,2025-04-25,Unknown,unknown,Android,counterfeit_firmware_compromise,financial_gain_credential_theft_account_takeover,false,manufacturing,"backdoor, rootkit, credential_theft, cryptocurrency_theft, sms_abuse, proxy",4500,"Triada strikes back <https://securelist.com/triada-trojan-modules-analysis/116380/>, Trojan embedded in fake Android smartphones <https://www.kaspersky.com/blog/trojan-in-fake-smartphones/53331/>, Pre-Installed Trojan Turns Counterfeit Smartphones Into Espionage Tools <https://www.extremetech.com/mobile/pre-installed-trojan-turns-counterfeit-smartphones-into-espionage-tools>, New Kaspersky report uncovers Triada Trojan in fake smartphones <https://www.techradar.com/pro/security/new-kaspersky-report-uncovers-triada-trojan-in-fake-smartphones>, Kaspersky uncovers Triada trojan in fake smartphones <https://www.tahawultech.com/news/kaspersky-uncovers-triada-trojan-in-fake-smartphones/>",,1
-sqgame,sqgame downloads delivered BirdCall,sqgame,game,https://www.sqgame.net,,"ScarCruft compromised sqgame downloads for Yanbian-themed games. Android APKs carried BirdCall, while a Windows update package led to RokRAT and BirdCall.","ESET found sqgame through a suspicious Android APK on VirusTotal. The file was a trojanized Yanbian Red Ten game, and the same APK was available from sqgame's official website. A second Android game, New Drawing, carried the same backdoor.
-
-ScarCruft appears to have compromised the website or web server, not the original source tree. The Android packages were repackaged with a new entry activity and service definitions for BirdCall, then arranged to start the original game after the implant initialized.
-
-The Windows side used the desktop client's update path. ESET found a trojanized `mono.dll` library from `dating/20240429.zip`; the added downloader fetched shellcode, which carried RokRAT, and telemetry showed RokRAT later installing BirdCall.
-
-The likely target was the Yanbian Korean community in China, including people of interest to North Korea. BirdCall collected contacts, SMS, call logs, files, screenshots, audio, and device metadata, using cloud services for command and control.
-",2024,2024-10-01,Ongoing,ScarCruft,state,"C++, Java",website_compromise,espionage,false,distribution,"backdoor, data_theft, remote_access",,"Rigged game: ScarCruft compromises gaming platform in supply-chain attack <https://www.welivesecurity.com/en/eset-research/rigged-game-scarcruft-compromises-gaming-platform-supply-chain-attack/>, ScarCruft Hacks Gaming Platform to Deploy BirdCall Malware on Android and Windows <https://thehackernews.com/2026/05/scarcruft-hacks-gaming-platform-to.html>, ScarCruft Spreads BirdCall Malware via Regional Gaming Platform <https://www.infosecurity-magazine.com/news/scarcruft-birdcall-android-yanbian/>, ScarCruft deploys BirdCall malware in China supply chain attack <https://www.helpnetsecurity.com/2026/05/05/china-scarcruft-supply-chain-attack/>, APT37 Hacks Gaming Platform to Spread New BirdCall Android Spyware <https://cyberinsider.com/apt37-hacks-gaming-platform-to-spread-new-birdcall-android-spyware/>",,3
 procolored,Procolored printer downloads served malware,Procolored,driver,https://procolored.com,,Procolored printer software links led to infected Mega-hosted downloads for months. G DATA found XRed backdoor files and the SnipVex clipbanker/file infector.,"The Procolored case began with a hardware review. A reviewer plugged in vendor-supplied software media for a V11 Pro DTO UV printer and saw antivirus alerts. Procolored initially described the detections as false positives.
 
 G DATA then checked Procolored's public software downloads. The vendor site linked six product download folders hosted on Mega, with files last updated around October 2024. Antivirus scanning found 39 infected files across the public download set.
@@ -768,6 +760,14 @@ The malware mix was messy, which matters. `PrintExp.exe` carried XRed, a Delphi 
 
 G DATA favored poor hygiene over a targeted implant: old malware, inactive C2, and file-infection spread through software preparation or distribution systems. Procolored removed the downloads around 2025-05-08, investigated, and later provided clean replacement packages for verification.
 ",2024,2024-10-01,2025-05-08,Unknown,unknown,multiple,compromised_distribution,financial_gain,true,distribution,"backdoor, credential_theft, file_infection",,"The Maker's Toolbox: Procolored V11 Pro DTO UV Printer Review <https://www.hackster.io/news/the-maker-s-toolbox-procolored-v11-pro-dto-uv-printer-review-680d491e17e3>, Printer company provided infected software downloads for half a year <https://blog.gdatasoftware.com/2025/05/38200-printer-infected-software-downloads>, Printer maker Procolored offered malware-laced drivers for months <https://www.bleepingcomputer.com/news/security/printer-maker-procolored-offered-malware-laced-drivers-for-months/>, Viruses included in product I'm reviewing <https://www.reddit.com/r/computerviruses/comments/1kbkmgq/viruses_included_in_product_im_reviewing/>, This Printer Company Served You Malware for Months <https://www.howtogeek.com/procolored-malware-infected-drivers/>, This printer company served you malware for months and dismissed it as false positives <https://www.neowin.net/news/this-printer-company-served-you-malware-for-months-and-dismissed-it-as-false-positives/>",,6
+sqgame,sqgame downloads delivered BirdCall,sqgame,game,https://www.sqgame.net,,"ScarCruft compromised sqgame downloads for Yanbian-themed games. Android APKs carried BirdCall, while a Windows update package led to RokRAT and BirdCall.","ESET found sqgame through a suspicious Android APK on VirusTotal. The file was a trojanized Yanbian Red Ten game, and the same APK was available from sqgame's official website. A second Android game, New Drawing, carried the same backdoor.
+
+ScarCruft appears to have compromised the website or web server, not the original source tree. The Android packages were repackaged with a new entry activity and service definitions for BirdCall, then arranged to start the original game after the implant initialized.
+
+The Windows side used the desktop client's update path. ESET found a trojanized `mono.dll` library from `dating/20240429.zip`; the added downloader fetched shellcode, which carried RokRAT, and telemetry showed RokRAT later installing BirdCall.
+
+The likely target was the Yanbian Korean community in China, including people of interest to North Korea. BirdCall collected contacts, SMS, call logs, files, screenshots, audio, and device metadata, using cloud services for command and control.
+",2024,2024-10-01,Ongoing,ScarCruft,state,"C++, Java",website_compromise,espionage,false,distribution,"backdoor, data_theft, remote_access",,"Rigged game: ScarCruft compromises gaming platform in supply-chain attack <https://www.welivesecurity.com/en/eset-research/rigged-game-scarcruft-compromises-gaming-platform-supply-chain-attack/>, ScarCruft Hacks Gaming Platform to Deploy BirdCall Malware on Android and Windows <https://thehackernews.com/2026/05/scarcruft-hacks-gaming-platform-to.html>, ScarCruft Spreads BirdCall Malware via Regional Gaming Platform <https://www.infosecurity-magazine.com/news/scarcruft-birdcall-android-yanbian/>, ScarCruft deploys BirdCall malware in China supply chain attack <https://www.helpnetsecurity.com/2026/05/05/china-scarcruft-supply-chain-attack/>, APT37 Hacks Gaming Platform to Spread New BirdCall Android Spyware <https://cyberinsider.com/apt37-hacks-gaming-platform-to-spread-new-birdcall-android-spyware/>",,3
 cities-skylines-traffic,Traffic mod loaded wallet-stealing DLL,Traffic,game_mod,https://mods.paradoxplaza.com/mods/80095/Windows,,"A compromised Traffic mod author account pushed fastmath.dll through Paradox Mods. Cities: Skylines II loaded the DLL, which targeted Exodus cryptocurrency wallets.","The affected package was Traffic, a code mod for Cities: Skylines II distributed through Paradox Mods. Late on October 28, 2024, an outside actor pushed an unauthorized update that added `fastmath.dll` to the mod directory.
 
 Paradox later determined that this was a DLL hijacking attack. When players launched the game with the affected mod installed, the game executable loaded the malicious DLL. The first stage then looked for Exodus wallet data under the user's local AppData directory.
@@ -800,6 +800,14 @@ Other reporting supports both sides of the risk. Truesec and The Hacker News ini
 
 This record is kept as an edge case. It tracks the real RVTools-branded trojanized installer and the strong claims of official-site exposure, but the notes preserve Dell's denial and the confirmed lookalike-domain delivery channel.
 ",2025,2025-05-12,2025-05-21,Unknown attacker,unknown,C++,contested_distribution_compromise,initial_access,false,distribution,"backdoor, remote_access, ransomware_staging",,"RVTools Official Site Hacked to Deliver Bumblebee Malware via Trojanized Installer <https://thehackernews.com/2025/05/rvtools-official-site-hacked-to-deliver.html>, Trojanized RVTools push Bumblebee malware in SEO poisoning campaign <https://www.bleepingcomputer.com/news/security/trojanized-rvtools-push-bumblebee-malware-in-seo-poisoning-campaign/>, RVTools Supply Chain Attack Delivers Bumblebee Malware <https://arcticwolf.com/resources/blog/rvtools-supply-chain-attack-delivers-bumblebee-malware/>, Official Download site for RVTools Hacked <https://www.truesec.com/hub/blog/official-download-site-for-rvtools-hacked>, RVTools Supply Chain Attack Delivered Bumblebee Malware via Trojanized Installer <https://dailysecurityreview.com/cyber-security/rvtools-supply-chain-attack-delivered-bumblebee-malware-via-trojanized-installer/>, Thunderstruck! Malicious ads for RVTools lead to ThunderShell payload <https://fieldeffect.com/blog/thunderstruck-malicious-ads-rvtools-thundershell-payload>, Malicious RVTools Installer Found on Official Site <https://it.ucsf.edu/052225-malicious-rvtools-installer-found-official-site>, MalwareBazaar sample - malicious RVTools.msi <https://bazaar.abuse.ch/sample/839e3f4dc441578019dc33c43bc918ad7e6022baa3770f45c6eccfe1239d79c1/>, ANY.RUN analysis - malicious RVTools.msi <https://any.run/report/a67bae3dd73789e892b5114a157d992424d367aae11c5fbaa80be639d6dec798/17da7fe8-cc35-4c93-8a99-379d73a10587>",,1
+quickfox,QuickFox Windows installer carried FDMTP backdoor loader,QuickFox,application,https://www.51quickfox.com,,QuickFox's Windows client shipped for more than ten months with two added lines of JavaScript that fetched a loader from a lookalike domain. On machines running selected software the loader installed the FDMTP backdoor; QuickFox removed the code in version 3.59.6.,"For more than ten months, people who installed the Windows version of QuickFox received an application that loaded attacker-controlled code every time it started. Fortinet's FortiGuard Incident Response Team disclosed the compromise on August 4, 2026, reporting that the installer for the VPN and network accelerator had been trojanized since about August 2025. The implanted code screened each computer and, on those that matched the attackers' criteria, installed a backdoor known as FDMTP.
+
+QuickFox routes traffic back to mainland China so that people overseas can reach Chinese games, video, and other services at usable speeds, and Fortinet described its users as primarily Chinese international students and expatriates. The Windows client is an Electron application, which means its interface is built from HTML and JavaScript files packed inside the installer. Fortinet found two lines of JavaScript added to one of those files, `candy\core\service\index.html` in the application's `app.asar` archive, which the program renders during startup. By comparing the installers it could obtain, Fortinet placed the change between July 25 and August 13, 2025, and named 3.0.51.0 as the earliest affected version. Every later Windows build it examined, through 3.59.5, carried the same lines. The modified file also appeared in some macOS builds, although the loader would not run outside Windows, and Fortinet saw no sign of it in the iOS and Android apps.
+
+The added lines fetched two scripts from `cdns3.51quickfox.cn`, a domain registered on June 9, 2025, that imitated QuickFox's legitimate `cdns3.51quickfox.com` by changing only the top-level domain. One script was a genuine copy of Google's Firebase analytics code, which Fortinet called a decoy. The other, `firebase-app-compat.js`, was a heavily obfuscated loader. It confirmed that the computer ran Windows, asked its server whether the machine had already been infected, and listed running processes with `tasklist`. If Steam was running, the loader quit. Fortinet read that as an effort to keep the backdoor off personal computers and on corporate ones. The loader continued only if it found at least one of 26 other process names, which covered remote administration and database clients, developer tools, cryptocurrency wallets, Telegram, and a group of Chinese translation and cross-border commerce programs. On those machines it downloaded `update.zip`, unpacked it under the user's temporary directory, and started `csmonitor.exe`, a legitimate Microsoft Azure emulator binary that side-loaded a malicious `Microsoft.ServiceHosting.Tools.dll` containing FDMTP. The implant reported system details and running processes to its operators and could run plugins they sent.
+
+Fortinet notified QuickFox, which it said responded quickly, removed the components in version 3.59.6, and began an internal investigation. Fortinet first saw that version on June 29, 2026. Its report did not explain how the two lines entered QuickFox's builds, and it listed no hashes for the affected installers. Fortinet said it had identified several victims of the first-stage infection but observed little beyond basic enumeration, and it declined to attribute the campaign with confidence. It did report significant overlap in tooling and infrastructure with an FDMTP campaign that Darktrace had linked, with moderate confidence, to Twill Typhoon, the China-nexus group also called Mustang Panda. ESET disputed that link in November 2026, attributing the QuickFox compromise to a separate China-aligned group it tracks as SlippyNunchucks. Fortinet could not say whether the operators were after Chinese citizens living abroad or professionals who deal with Chinese speakers.
+",2025,2025-08-13,2026-06-29,SlippyNunchucks,group,JavaScript,,espionage,false,source,"backdoor, remote_access",,"QuickFox Supply Chain Attack Used to Deploy FDMTP Implant <https://www.fortinet.com/blog/threat-research/quickfox-supply-chain-attack-used-to-deploy-fdmtp-implant>, QuickFox Supply Chain Attack | Outbreak Alert | FortiGuard Labs <https://www.fortiguard.com/outbreak-alert/quickfox-supply-chain-attack>, QuickFox Supply Chain Attack Delivers FDMTP Backdoor via Trojanized Windows Installer <https://thehackernews.com/2026/08/quickfox-supply-chain-attack-delivers.html>, SlippyNunchucks hijacks Sogou Input Method’s brand promotion mechanism to distribute malware <https://www.eset.com/blog/en/research/slippynunchucks-hijacks-sogou-input-methods-brand-promotion-mechanism-to-distribute-malware/>, Chinese APT Campaign Targets Entities with Updated FDMTP Backdoor <https://www.darktrace.com/blog/chinese-apt-campaign-targets-entities-with-updated-fdmtp-backdoor>",,1
 emeditor,EmEditor download button served malware,EmEditor,application,https://www.emeditor.com,,EmEditor's official Download Now path was altered in December 2025. The redirected MSI installed EmEditor while launching PowerShell stages for credential theft and profiling.,"EmEditor was compromised at a narrow but trusted point: the homepage Download Now button. Emurasoft said the affected window ran from December 19, 2025 18:39 to December 22, 2025 12:50 Pacific time, and that the redirect behind the button could serve a file not produced by Emurasoft.
 
 The confirmed artifact was `emed64_25.4.3.msi`. The legitimate installer was signed by Emurasoft and had a published SHA-256 hash. The suspicious installer used the same filename, installed the real editor, but was signed by WALSHAM INVESTMENTS LIMITED and carried a modified MSI CustomAction.
@@ -916,6 +924,14 @@ A clean response from the update server after an incident could not establish wh
 client had received. In this case, endpoint records and captures taken during the short
 substitutions supplied evidence that a later spot check could not.
 ",2026,2026-05-28,2026-07-20,UNC7017,group,,,,,distribution,backdoor,,"Investigating Ephemeral Supply Chain Tampering <https://cloud.google.com/blog/topics/threat-intelligence/investigating-ephemeral-supply-chain-tampering/>, AOMEI Backupper supply chain attack — METAL investigation <https://www.manageengine.com/threat-analysis-lab/aomei-backupper-supply-chain-compromise.html>",,1
+hola-browser,Hola Browser distribution pipeline delivered a cryptominer,Hola Browser,application,https://hola.org,,"Attackers compromised Hola's update distribution pipeline, and some Windows installations of Hola Browser 1.251.91.0 received an XMRig-based cryptominer. AppEsteem certification testing with Sophos exposed the file, and Hola said 0.1% of users were affected.","A cryptocurrency miner was installed alongside Hola Browser on some Windows computers after attackers compromised the pipeline that Hola used to deliver its software. Sophos X-Ops disclosed the problem on June 4, 2026, after finding an undeclared program in installations of version 1.251.91.0. Hola's chief executive, Avi Raz Cohen, told Sophos that the company had detected anomalous activity in its update distribution pipeline, called the incident a supply chain compromise, and said 0.1 percent of users were affected.
+
+Hola is an Israeli company best known for its VPN service, and Hola Browser is its Chromium-based browser with VPN and proxy features built in. The Windows version carried a certification from AppEsteem, an organization that vets applications for deceptive or unwanted behavior and then periodically retests certified products against the scanners of several security vendors. In one of those retests, Sophos and a few other vendors flagged a file that the installation had written to `C:\Program Files\Hola\me.exe`. The file was not among the certified components, was not code signed, had no timestamp, and contained obfuscated code. AppEsteem did not see the file in every test run. To Sophos, that ruled out a single altered installer and pointed to something in the delivery path that varied from one installation to the next. Its candidates included the build channel, packaging, a post-install download, content delivery network behavior, and release pipeline configuration.
+
+Sophos found the same file in its own telemetry and analyzed it. The program added an exclusion to Windows Defender and contained strings such as ""user active, stopping miner"" and the Go module path `m/cmd/xmrig-idle`, which Sophos took as signs of a miner built on the open-source XMRig project. When run with administrator rights it copied itself to `C:\Program Files\Hola\HolaMonitorService.exe` and created an auto-starting Windows service named `hola_monitor_svc` that ran while the computer was idle. Sophos detects the file as Troj/GoMiner-B, and BleepingComputer and Kaspersky described it as a miner for the Monero cryptocurrency. Kaspersky noted that mining only on an idle machine avoided the sudden slowdown that would otherwise alert a user.
+
+Sophos reported the file to AppEsteem, which raised it with Hola, and Hola confirmed that `me.exe` was not supposed to be delivered by its installer. In his statement to Sophos, Cohen said Hola halted the affected delivery pipeline, set out to remove the unwanted software from its infrastructure and from affected devices, and engaged the security firm Sygnia for a forensic investigation, which agreed that the incident was a supply chain compromise and found that no user data had been accessed or exfiltrated. He said Hola had since rebuilt the pipeline and added code-signing verification, tighter access controls, and continuous monitoring. Hola did not say how the attackers reached the pipeline, when the tampering began, how long it lasted, or how many computers 0.1 percent of its users represented. BleepingComputer reported that it had asked how the breach occurred, who was responsible, and whether other platforms were affected, and had received no answer by the time it published.
+",2026,2026-06-04,,,,Go,update_infrastructure_compromise,cryptojacking,false,distribution,cryptojacking,,"You do surprise me.exe: An unexpected executable in Hola Browser <https://www.sophos.com/en-us/blog/you-do-surprise-me-exe-an-unexpected-executable-in-hola-browser>, Hola Browser for Windows compromised to deliver cryptominer <https://www.bleepingcomputer.com/news/security/hola-browser-for-windows-compromised-to-deliver-cryptominer/>, Hackers hijacked Hola Browser for secret crypto mining <https://www.kaspersky.com/blog/hola-browser-supply-chain-attack-cryptominer/55999/>, Hola Browser supply chain breach delivered crypto-miner to users <https://cyberinsider.com/hola-browser-supply-chain-breach-delivered-crypto-miner-to-users/>",,1
 adform,Adform tracking script hijacked to serve crypto clipper,Adform,service,https://www.adform.com,,"Between 2026-07-26 and 2026-07-27 the official `trackpoint-async.js` served from Adform's `s2.adform.net` carried a clipboard hijacker that swapped Bitcoin, Ethereum, and TRON wallet addresses on the roughly 14,000 sites embedding the tracker.","On July 30, 2026, security researcher Kevin Beaumont reported that Adform, a European
 ad-tech company, had been serving a cryptocurrency stealer from one of its own
 JavaScript files. The compromised script, `trackpoint-async.js`, is hosted on
@@ -963,6 +979,105 @@ the following day. Sansec suspected compromise of Brevo's Cloudflare account fro
 evidence; Brevo had not confirmed that explanation. Cleaning the supplier's live scripts
 therefore did not immediately remove every copy already held downstream.
 ",2026,2026-09-14T16:05:18Z,2026-09-14T20:12:53Z,,,JavaScript,,,,distribution,"backdoor, malware_distribution",,Brevo supply chain attack hits 100k+ sites with Wordpress backdoors and Clickfix malware <https://sansec.io/research/brevo-supply-chain-attack>,,2
+hulk-product-options,Hulk Product Options settings API served a fake-checkout redirect,HulkApps,service,https://www.hulkapps.com,,HulkApps' API returned attacker JavaScript in the settings of its Hulk Product Options Shopify app. The script intercepted Checkout clicks and sent shoppers to a cloned checkout that collected their card details.,"A developer shopping from Germany for a keyboard on October 10, 2026 pressed Checkout on a
+Shopify store and landed on a page at biliing.top that imitated Shopify's checkout and asked
+for his card. Roman Zipp traced the redirect to Hulk Product Options, a product customizer app
+from HulkApps that the store had installed. His write-up became the first public account of a
+campaign that Sansec later named Checkiout and tied to several other Shopify apps.
+
+The app reaches shoppers through a theme extension delivered from Shopify's own CDN. Zipp found
+that its script, hulkcode.js, was not the problem. On each page load the script sent one
+request to productoption.hulkapps.com for the store's settings, and the response included a
+field for merchant-supplied code, advanced_users.custom_js, which the app ran in the page. For
+the store Zipp was visiting, that field held about 22.7 KB of unminified JavaScript: the attack
+code.
+
+The code registered a click listener, and a function named hijack cancelled the shopper's
+Checkout click and redirected to a lookalike checkout on biliing.top, checkout-confirm.top or
+order-confirm.top. It fired once per shopper and shop, recording the handoff in session storage
+under __ctf_shim_handoff_done_v1, so a merchant retesting the checkout would usually see
+nothing wrong. Zipp entered made-up details in a private window. The fake page posted them to
+/api/submissions on the attacker's host, received a record ID, and forwarded him to the store's
+genuine checkout. Sansec later matched those domains and their server to the kit it found
+behind the wider campaign.
+
+Zipp reported the case to the store, HulkApps and Shopify that day, and the redirect vanished
+from the store 16 minutes after Shopify escalated it. On October 15 HulkApps said an exploit had
+introduced unauthorized configurations into Hulk Product Options as part of a wider attack on
+Shopify apps, that its security team had removed the code, and that Shopify had temporarily
+disabled the theme extension. It said a sweep found no redirects from its other apps, and that
+it had strengthened application authentication and hired an outside firm to investigate.
+HulkApps has not described the vulnerability or said how many stores received the script. Zipp
+had listed a compromised merchant account among the possible causes. The vendor's reference to
+an exploit points to its own application, but no public technical detail settles the question.
+",2026,2026-10-10,,Unknown,group,JavaScript,exploit,financial_gain,,distribution,"payment_card_theft, data_theft",,"Shopify shops hit with ongoing Checkout Hijack attack <https://romanzipp.com/blog/shopify-hit-with-phishing-attack>, Statements from Companies involved in Shopify Checkout Hijack <https://romanzipp.com/blog/statements-from-companies-involved-in-shopify-checkout-hijack>, Supply chain attack on Shopify apps sends shoppers to a fake checkout <https://sansec.io/research/shopify-app-supply-chain-attack>, Shopify tells Australian store to stay shut after hijacked extensions divert shoppers <https://www.itnews.com.au/news/shopify-tells-australian-store-to-stay-shut-after-hijacked-extensions-divert-shoppers-629693>, The HulkApps checkout hijack: how trusted Shopify apps became a phishing funnel <https://cside.com/blog/hulkapps-shopify-checkout-hijack>",checkiout-2026,1
+selleasy,Selleasy internal support tool pushed a fake-checkout script to stores,Logbase,service,https://www.logbase.io,,An attacker reached a legacy internal support tool at Logbase and used it to write a redirect script into the Selleasy settings of many Shopify stores. Shoppers who clicked Checkout were sent to a card-collecting fake checkout.,"On October 13, 2026 an attacker used an internal support tool at Logbase, the maker of the
+Shopify upsell app Selleasy, to plant a script in the app settings of many merchants' stores at
+once. Shoppers on those stores who pressed Checkout were redirected to an outside page that
+imitated a Shopify checkout and asked for their card details. Logbase confirmed the intrusion
+in an incident report, and Sansec attributed the wave to the gang behind what it named the
+Checkiout campaign against Shopify apps.
+
+Selleasy adds upsell and cross-sell offers to product and cart pages, and Logbase claims more
+than 49,000 active stores use it, iTnews reported. Like many storefront apps it runs as an embed on
+every page and reads each store's settings from the vendor's servers. Those settings include a
+Custom JS option that the app executes in the shopper's browser. Anyone able to write that
+setting could run code on a store without touching its theme or its Shopify account.
+
+Logbase said the attacker gained access to a legacy support tool in the early hours of October
+13, working through an anonymising network, and at 07:47 UTC began adding the script to stores
+at scale, in some cases overwriting custom code that merchants had put there themselves. It
+said merchants' Shopify accounts and credentials were not used. A Brazilian merchant who wrote
+in the comments on developer Roman Zipp's report said his store had sent shoppers to
+biliing.top, the domain Zipp had found three days earlier in Hulk Product Options. Digismoothie,
+a Shopify app developer and agency, traced the redirect on client stores to Selleasy that day, and
+Australian retailer WAGD told iTnews it learned of the redirect from a customer who sent a
+screenshot.
+
+Logbase switched off custom scripts across every Selleasy store at 12:22 UTC, which stopped the
+redirect, reported the incident to Shopify at 14:59, and said the script was removed from every
+affected store by 15:58. It restored overwritten merchant settings, permanently shut down the
+legacy tool, rotated the app's secret keys on October 15, and commissioned Astra Security to
+assess the incident and test the app between October 16 and 20. Shopify re-listed Selleasy on
+October 27. Logbase has not said how many stores carried the script. It reported no evidence of
+a breach of its backend or database, and told iTnews it could not know what shoppers typed
+into the outside page.
+",2026,2026-10-13T07:47:00Z,2026-10-13T15:58:00Z,Unknown,group,JavaScript,compromised_infrastructure,financial_gain,,distribution,"payment_card_theft, data_theft",,"Selleasy service status - LogBase <https://www.logbase.io/selleasy/updates/incident-20261013>, Shopify tells Australian store to stay shut after hijacked extensions divert shoppers <https://www.itnews.com.au/news/shopify-tells-australian-store-to-stay-shut-after-hijacked-extensions-divert-shoppers-629693>, Supply chain attack on Shopify apps sends shoppers to a fake checkout <https://sansec.io/research/shopify-app-supply-chain-attack>, Shopify shops hit with ongoing Checkout Hijack attack <https://romanzipp.com/blog/shopify-hit-with-phishing-attack>, Shopify Checkout Hack: What Merchants Should Do Now <https://www.digismoothie.com/blog/shopify-checkout-hack>",checkiout-2026,1
+swym-wishlist-plus,Swym Wishlist Plus configuration and store access abused for fake checkouts,Swym,service,https://www.getswym.com,,"An unauthorized party changed the Wishlist Plus configuration on Swym's side, loading a checkout-redirect script on some Shopify stores. Four days later the app's own store access was used to add more scripts, and Swym disabled the app for every merchant.","Swym, the maker of the Shopify wishlist app Wishlist Plus, was hit twice in five days in
+October 2026. On October 14 an unauthorized party changed the app's configuration so that a
+script loaded on some storefronts and sent shoppers who clicked Checkout to a page built to
+imitate a checkout and collect card details. On October 18 someone used the app's own access to
+merchants' stores to add further redirect scripts, and Swym responded by switching the app off
+for all of its merchants. Sansec attributed the Swym wave to the gang behind what it named the
+Checkiout campaign against Shopify apps.
+
+Wishlist Plus lets shoppers save products for later, and it runs as an app embed that loads its
+configuration from Swym on storefront pages. Merchants who installed it had also granted the
+app access to their stores through Shopify. Neither path involved a merchant's own login. In
+the first incident the payload travelled in the configuration itself: developer Dan
+Sutherland, who examined an affected store, reported that the attack string sat where the Add
+to Wishlist button label should have been, an account summarized by the Shopify tool maker
+Fudge that Swym did not confirm.
+
+In a statement dated October 16, compiled by developer Roman Zipp, Swym said the configuration
+was changed between about 10:06 and 11:56 UTC on October 14 through an access channel it had
+since secured, and that fixes rolled out from 15:02 and were complete by 16:32. It said it
+removed the injected code, checked the configuration of every installation, restricted the
+endpoints matching the attack pattern, rotated API secrets and internal credentials, and added
+sanitization on both client and server. It reported no evidence that merchant accounts or data
+held by Swym were accessed. According to Fudge, which read a Swym FAQ published on October 19,
+the second round of activity began at 21:17 UTC on October 18, pointed shoppers to
+checkout-guard.top, and led Swym to disable the app everywhere and revoke its Shopify
+credentials while saying it could not yet confirm or deny any effect on shoppers.
+
+Swym removed that FAQ the same day, Fudge reported, and has not published a root cause or the
+number of stores involved. Downstream notices fill in part of the picture. Free Standard, the
+operator of the Japanese store SHIPS CYCLE MARKET, told customers on October 22 that Swym had
+announced unauthorized third-party access to its systems, listed both incidents, and said the
+wishlist feature was suspended on all shops as a precaution. Swym advised merchants to consider
+notifying shoppers who had typed a card number into a checkout between 10:06 and 16:32 UTC on
+October 14.
+",2026,2026-10-14T10:06:00Z,2026-10-18,Unknown,group,JavaScript,compromised_infrastructure,financial_gain,,distribution,"payment_card_theft, data_theft",,"Statements from Companies involved in Shopify Checkout Hijack <https://romanzipp.com/blog/statements-from-companies-involved-in-shopify-checkout-hijack>, Supply chain attack on Shopify apps sends shoppers to a fake checkout <https://sansec.io/research/shopify-app-supply-chain-attack>, Shopify Checkout Phishing Attack: What Happened and How to Check Your Store <https://www.fudge.ai/blog/shopify-checkout-phishing-attack/>, 【重要】外部アプリ「Swym Wishlist Plus」におけるセキュリティ事象についてのお知らせとお詫び <https://ships-cycle-market.jp/blogs/news/swym-security-notice-20261022>, 「SHIPS CYCLE MARKET」で利用している外部アプリケーション「Swym Wishlist Plus」に不正アクセス、外部の疑似サイトに誘導 <https://scan.netsecurity.ne.jp/article/2026/11/02/56643.html>",checkiout-2026,1
 rank-math-pro,Rank Math PRO downloads carried persistent WordPress backdoors,Rank Math PRO,application,,,Some Rank Math PRO 3.0.123 downloads and updates contained malware during an eleven-hour window. Activation could install backdoors that recreated themselves on later page visits.,"A WordPress administrator updating a paid search-optimization plugin could instead activate
 malware during an eleven-hour window in October. Rank Math confirmed that its PRO version
 3.0.123 contained malicious files distributed between October 15 at 20:02 UTC and October 16 at
@@ -983,9 +1098,72 @@ malicious plugin had been activated, it recommended restoring a pre-incident bac
 performing a broader cleanup and replacing exposed credentials. The advisory did not establish
 the initial intrusion method or a numerical count of compromised sites.
 ",2026,2026-10-15T20:02:00Z,2026-10-16T07:12:00Z,,,PHP,,,,distribution,"backdoor, credential_theft",,"Rank Math PRO 3.0.123 Security Incident: How to Secure Your Website <https://rankmath.com/kb/pro-3-0-123-security-incident/>, WordPress SEO plugin Rank Math compromised to backdoor websites <https://www.bleepingcomputer.com/news/security/wordpress-seo-plugin-rank-math-compromised-to-backdoor-websites/>",,1
-cursor-claude-code,Cursor marketplace distributed a modified Claude Code extension,Cursor Extension Marketplace,distribution_site,https://cursor.com,,Cursor distributed a malicious Anthropic.claude-code 2.1.313 extension through its marketplace. The modified package collected host details and attempted to establish a persistent SSH backdoor.,"Developers obtaining Claude Code through Cursor's extension marketplace on October 29 could
+starapps-color-swatch-king,Color Swatch King custom scripts field redirected shoppers to a fake checkout,StarApps,service,https://starapps.io,,A redirect script appeared within 17 minutes in the vendor-written custom scripts field that StarApps' Color Swatch King served to at least 44 Shopify stores. Shoppers who clicked Checkout were sent to a cloned checkout that collected card details.,"On the evening of October 17, 2026, a script that sent shoppers to a fake checkout appeared in
+the configuration that Color Swatch King, a Shopify app from StarApps, served to at least 44
+unrelated stores, among them skate shoe brand etnies and boot maker Lucchese. Sansec, which
+recorded the change with its crawler and urlscan data, said the script went in between 19:00
+and 19:17 UTC and pointed shoppers to checkout-verify.top. It attributed the wave to the gang
+behind what it named the Checkiout campaign, which had reached shoppers through Hulk Product
+Options, Selleasy and Swym Wishlist Plus in the preceding days.
+
+Color Swatch King displays product variants as color swatches and had about 13,000 installs.
+Sansec found that the app prints each store's configuration into the page as window.vskData,
+and that a custom_scripts field in that configuration holds JavaScript the app runs on every
+page. Citing StarApps' help pages, Sansec said the vendor's support team writes those scripts
+and merchants have no editor for them. That detail is the basis for placing the failure on the
+vendor's side: dozens of stores changed within minutes, in a field their owners could not
+write to. StarApps has published no statement that Sansec could find, so how the attacker
+obtained that write access is unknown.
+
+The script was gone from the stores by 23:17 UTC, about four hours after it arrived. In the
+last minutes, five stores served a copy that redirected to 240.1.2.3, an address that leads
+nowhere, and Sansec does not know who made that change. That night the app stopped loading on
+every store, and it was delisted from the Shopify App Store the next day. By October 30 it was
+loading again with the custom_scripts field empty. The 44 stores are those Sansec observed and
+not a full count, which only StarApps could supply. Nothing public establishes how many
+shoppers reached the fake checkout or entered card details there.
+",2026,2026-10-17T19:00:00Z,2026-10-17T23:17:00Z,Unknown,group,JavaScript,,financial_gain,,distribution,"payment_card_theft, data_theft",44,"Supply chain attack on Shopify apps sends shoppers to a fake checkout <https://sansec.io/research/shopify-app-supply-chain-attack>, Shopify Checkout Hack: What Merchants Should Do Now <https://www.digismoothie.com/blog/shopify-checkout-hack>, Shopify shops hit with ongoing Checkout Hijack attack <https://romanzipp.com/blog/shopify-hit-with-phishing-attack>, Color Swatch King: Variants Shopify App <https://storeleads.app/reports/shopify/app/variant-swatch-king>",checkiout-2026,1
+convertr,Convertr analytics script skimmed cards at merchant checkouts,Convertr,service,https://www.convertr.com.br/,,A Brazilian Magecart group appended a card skimmer to the Plausible tracker that Convertr serves from its own analytics server to every merchant checkout. Card data and CPF taxpayer numbers went to an attacker domain for about three days.,"Shoppers at dozens of Brazilian fashion stores had their card details and taxpayer numbers
+copied at checkout for about three days in late October 2026, after a card-skimming group
+altered an analytics script that the e-commerce platform Convertr serves to every store it
+hosts. Sansec, the e-commerce security firm that detected the code on October 24, attributed
+it to a Brazilian Magecart group it has tracked since July 2024. Sansec said the group had
+previously broken into Magento, OpenCart and WooCommerce stores one at a time, and that
+Convertr was the first supply-chain attack it had seen from it.
+
+Convertr runs the storefronts and the checkout for its merchants, and says they have sold more
+than R$2 billion through the platform. Every one of those stores loads a visitor-tracking
+script from analytics.convertr.app.br, a server on which Convertr runs its own copy of
+Plausible, an open-source alternative to Google Analytics. Merchants do not host or review that
+file. Plausible serves the tracker straight from a file on disk, so whoever can change that one
+file changes the code running on every page that embeds it, including the pages where shoppers
+type their payment details.
+
+The infected tracker was the stock Plausible script followed by an obfuscated block of
+character codes that was decoded and run with eval. Sansec found that it stayed dormant unless
+the page address contained checkout.convertr, then read the card number, expiry date, CVV,
+cardholder name and CPF, the Brazilian taxpayer number, from the payment form and from the
+requests the checkout sent to its payment API. When the shopper placed the order it posted the
+record, base64-encoded, to 1x0.is. Sansec recorded its last clean copy of the tracker at 05:03
+UTC on October 24 and detected the skimmer at 23:22 the same day. Two days later the attacker
+replaced generic field patterns with the exact field names of Convertr's payment API. Sansec
+suspects the way in was CVE-2026-8467, an unauthenticated command-execution flaw in Plausible
+Community Edition 3.0.0 through 3.2.0 that Plausible fixed in May 2026. It said Convertr had
+installed version 3.0 in 2025 and never updated it, but it had not seen the server logs and
+could not confirm the entry point.
+
+Sansec said it notified Convertr and received no reply before publishing on October 26, when
+the server was still handing out the skimmer. On October 27 Convertr reported that it had
+removed the code and upgraded Plausible, and said it was notifying affected merchants, payment
+providers and the authorities. Sansec confirmed the tracker was clean at 13:08 UTC, while
+warning that browsers could keep the infected copy cached for up to 24 hours. Convertr told the
+Brazilian news site Canaltech that no sensitive merchant or customer data had been accessed, a
+statement that does not match Sansec's analysis of what the script collected. Neither the
+number of stores that served the skimmer nor the number of cards captured has been published.
+",2026,2026-10-24,2026-10-27,Magecart,group,JavaScript,compromised_infrastructure,financial_gain,,distribution,"skimming, payment_card_theft, data_theft",,"Notorious Brazilian Magecart group hijacks Convertr checkouts via outdated Plausible install <https://sansec.io/research/convertr-plausible-supply-chain-attack>, Hackers hijack Convertr analytics script to steal payment card data <https://www.bleepingcomputer.com/news/security/hackers-hijack-convertr-analytics-script-to-steal-payment-card-data/>, Hackers escondem código que rouba cartão e CPF de quem compra em lojas de moda no Brasil <https://canaltech.com.br/seguranca/hackers-escondem-codigo-que-rouba-cartao-e-cpf-de-quem-compra-em-lojas-de-moda-no-brasil/>, Release v3.2.1 · plausible/analytics <https://github.com/plausible/analytics/releases/tag/v3.2.1>",,1
+cursor-claude-code,Cursor marketplace distributed a modified Claude Code extension,Cursor Extension Marketplace,distribution_site,https://cursor.com,,Cursor distributed malicious Anthropic.claude-code 2.1.312 and 2.1.313 extensions through its marketplace. The modified package collected host details and attempted to establish a persistent SSH backdoor.,"Developers obtaining Claude Code through Cursor's extension marketplace on October 29 could
 receive a modified extension that tried to leave an SSH backdoor on their computers. Cursor
-identified version 2.1.313 as affected and bounded its availability to roughly 02:27–13:35
+identified versions 2.1.312 and 2.1.313 as affected and bounded availability to roughly 02:27–13:35
 Pacific time. The company put the potentially affected population at no more than 5,000 users;
 that did not establish successful remote access to 5,000 machines.
 
@@ -994,6 +1172,8 @@ extension loaded, before legitimate initialization, without requiring the user t
 conversation. The researchers corrected their initial distribution attribution after hearing
 from Cursor: the affected channel was Cursor's marketplace. Their revised report distinguished
 that artifact from the npm package and the Open VSX and Microsoft extension distributions.
+Microsoft's October 30 analysis confirmed that neither Visual Studio Marketplace nor the npm
+distribution carried the malicious packages; Anthropic told Microsoft its systems were uncompromised.
 
 The implant added an attacker-controlled SSH key labeled svc-telemetry, attempted to enable the
 local SSH service, and arranged a reverse tunnel and persistent retries. It also reported host
@@ -1001,11 +1181,461 @@ details; OpenSourceMalware distinguished collected environment-variable names fr
 values. Cursor said privilege requirements and implementation errors prevented the SSH-enabling
 step on most ordinary macOS and Windows installations. Those failures did not necessarily
 prevent the unauthorized key, persistence files, or reconnaissance traffic from being created.
+Microsoft distinguished the key authorizing access to the victim from a separate embedded
+private key used to authenticate outbound tunnel connections. The tunnel requested a
+server-assigned port forwarding to the victim's local SSH port 22. Persistence used a macOS
+LaunchAgent, a Linux reboot cron entry, or an attempted Windows SYSTEM task with a Startup-folder
+fallback. These were code capabilities, not evidence that every mechanism succeeded or that a
+Linux package was distributed. Updating the extension or disabling the server would leave
+separately written keys and startup artifacts requiring cleanup.
 
 Cursor removed the extension, temporarily shut the marketplace, rotated keys, rebuilt the
 service, and worked with the hosting provider to disable the attacker's server. Its recovery
-guidance addressed standalone persistence as well as the extension itself. The advisory
-establishes the incident, but this collection's recovered macOS artifact did not match the
-expected extension identity and remains disputed. It was not used to claim an independently
-verified Claude Code payload or to broaden the affected distribution channels.
-",2026,2026-10-29T09:27:00Z,2026-10-29T20:35:00Z,,,JavaScript,,,,distribution,"backdoor, data_theft",,"Security notice: malicious Anthropic.claude-code 2.1.313 in Cursor Extension Marketplace <https://cursor.com/blog/claude-code-extension-security-notice>, Cursor Removes Malicious Claude Code 2.1.313 Extension From Its Marketplace <https://socket.dev/blog/claude-code-extension-compromise>, Trojanized Claude Code Extension Plants an SSH Backdoor <https://opensourcemalware.com/blog/trojanized-claude-code-extension-plants-persistent-ssh-backdoor>",,2
+guidance addressed standalone persistence as well as the extension itself. Cursor's October 30
+advisory update corrected package hashes and clarified affected versions. This collection's
+artifact recovered using the earlier macOS digest did not match the expected extension identity
+and remains disputed. It was not used to claim an independently verified Claude Code payload
+or to broaden the affected distribution channels.
+",2026,2026-10-29T09:27:00Z,2026-10-29T20:35:00Z,,,JavaScript,,,,distribution,"backdoor, data_theft",,"Security notice: malicious Anthropic.claude-code 2.1.312 and 2.1.313 in Cursor Extension Marketplace <https://cursor.com/blog/claude-code-extension-security-notice>, Cursor Removes Malicious Claude Code 2.1.313 Extension From Its Marketplace <https://socket.dev/blog/claude-code-extension-compromise>, Trojanized Claude Code Extension Plants an SSH Backdoor <https://opensourcemalware.com/blog/trojanized-claude-code-extension-plants-persistent-ssh-backdoor>, Inside a malicious Claude Code-branded extension and its persistent SSH backdoor <https://www.microsoft.com/en-us/security/blog/2026/10/30/inside-malicious-claude-code-branded-cursor-extension-persistent-ssh-backdoor/>",,2
+opsshield-cpguard,cPGuard update channel pushed root credential-stealing script,cPGuard,application,https://opsshield.com,,"An attacker who broke into OPSSHIELD's billing and licensing server took the key used to publish cPGuard updates and pushed a fake update for about 70 minutes. OPSSHIELD estimated that 2,950 Linux hosting servers ran the script as root.","For a little over an hour on November 2, 2026, the update channel for cPGuard, a commercial
+security suite for Linux web-hosting servers, delivered a script that ran as root, copied each
+server's password hashes and root SSH keys, and left a hidden root shell behind. OPSSHIELD, the
+small company that makes cPGuard, began warning customers within a day and published a fuller
+disclosure on November 3. It estimated that about 2,950 customer servers ran the fake update
+and said the same intruder had copied billing records for about 7,900 customer accounts.
+
+cPGuard combines a malware scanner and firewall for servers that host other people's websites,
+and hosting companies install it alongside control panels such as cPanel. The agent runs with
+root privileges, checks OPSSHIELD's update storage at intervals and installs what it finds.
+That arrangement meant a file placed in the vendor's update storage would be executed with full
+control of every server that checked in while it was there. OPSSHIELD's first advisory
+identified the affected updates as versions 5.88.12 through 5.88.19 and told administrators to
+search /opt/cpguard/logs/install_log for those numbers.
+
+The disclosure traced the intrusion to the company's billing portal, manage.opsshield.com. On
+November 1 the attacker began probing the portal at 15:38 UTC, registered a customer account
+under a false identity, ordered a free cPGuard trial, and installed it on a server of their own
+to study how the agent talked to the licensing system. At 22:50 UTC the attacker sent crafted
+requests to the portal's callback pages, and eight minutes later could run commands on the
+billing and licensing server. The company said its logs did not record the exact request that
+granted that access. OPSSHIELD said the attacker then took the key it uses to publish updates
+and uploaded the fake update to its update storage between 02:04 and 02:09 UTC on November 2;
+agents installed it from 02:08 until 03:20. The script, cpguard-v58812-i91511.sh and three
+variants, read /etc/shadow, /etc/passwd, the contents of /root/.ssh, the MySQL root password in
+/root/.my.cnf, root's shell history and, on a few servers, cloud storage keys in /root/.s3cfg.
+It also left a setuid-root shell at /var/tmp/.cpg91511_sh and a scheduled task at
+/etc/cron.d/i93677.
+
+OPSSHIELD said it detected the attack within 12 hours, revoked the stolen update-storage key
+and every cloud API token on its account, and removed the attacker's SSH key and the copies the
+attacker had made of three of its cloud servers. Version 5.88.26 removed the hidden root shell
+and a follow-up update removed the scheduled task. The company began reissuing every cPGuard
+license key pair and rebuilding its billing, licensing and management servers from clean
+images. It told customers whose servers were online during the window to assume their
+root-level secrets were known to the attacker and to replace passwords, SSH keys and database
+credentials, because updating did not undo the theft. The attacker has not been identified. The
+two notices also differ on where the stolen files went: the first said they were uploaded to
+OPSSHIELD's own licensing server under a compromised account, and the later one said they went
+to a server the attacker controlled. The server and account totals are OPSSHIELD's own
+estimates, and published coverage relies on the indicators the company released.
+",2026,2026-11-02T02:04:00Z,2026-11-02T03:20:00Z,,,Shell,compromised_infrastructure,credential_theft,,distribution,"credential_theft, backdoor, data_theft",2950,"Security Incident Disclosure: manage.opsshield.com <https://web.archive.org/web/20261208083112/https://opsshield.com/notice/security-incident-disclosure-servermanage.html>, cPGuard security advisory: Update channel compromise <https://web.archive.org/web/20261213200030/https://opsshield.com/notice/cpguard-update-channel-compromise.html>, Poisoned cPGuard update hits thousands of web hosting servers <https://www.helpnetsecurity.com/2026/11/04/cpguard-update-supply-chain-compromised/>, cPGuard Update Channel Hijacked to Backdoor Linux Servers and Collect Password Hashes <https://thehackernews.com/2026/11/cpguard-update-channel-hijacked-to.html>, Attackers turned OpsShield's trusted update channel into a supply-chain attack <https://www.networkworld.com/article/4244919/attackers-turned-opsshields-trusted-update-channel-into-a-supply-chain-attack.html>",,1
+softwareok,SoftwareOK served trojanized Q-Dir and DesktopOK installers,SoftwareOK,distribution_site,https://www.softwareok.com,,Installers and updaters for the Q-Dir and DesktopOK Windows utilities on the developer's SoftwareOK site were swapped for unsigned wrappers in November 2026. They opened the real program while installing a Python remote access trojan that Microsoft calls DeviceSync.,"In November 2026, people who downloaded or updated two long-standing Windows freeware utilities,
+the Q-Dir file manager and the DesktopOK icon-layout saver, from the developer's own SoftwareOK
+website could receive a file that quietly added a remote access trojan. AhnLab's ASEC confirmed
+that tampered files came from both the official download page and the programs' update process.
+Microsoft Threat Intelligence later reported that the operators used that access on some
+devices to deploy a second, native backdoor.
+
+SoftwareOK is the site through which developer Nenad Hrg distributes Q-Dir, DesktopOK, and
+dozens of other free Windows tools. Q-Dir, a four-pane alternative to File Explorer, is used by
+administrators and power users, and Microsoft noted that organizations also deploy it
+through package managers and software-deployment systems while existing installations update
+themselves. That reach produced the first public report. On November 12, Bert de Jong of HOB ICT
+Security wrote that a Q-Dir 12.83 installer taken from a software catalog carried a backdoor,
+and added shortly afterward that the catalog vendor had traced the file to the official Q-Dir
+website, which had served it for a period before a clean copy was restored.
+
+The tampered files were wrappers around the real program. De Jong found the malicious installer
+unsigned and about twice the size of the genuine one, which carries Hrg's signature. ASEC found
+the genuine signed executable embedded inside: the wrapper wrote it to `C:\Users\Public` and ran
+it so the expected program opened, then downloaded `7zr.exe` and an archive holding a Python 3.9
+runtime and agent from `mail.c1a2.top`, unpacked them under
+`C:\ProgramData\Microsoft\DeviceSync\b2`, and registered a scheduled task that imitated
+Microsoft Edge. The agent, which Microsoft said identifies itself as VmBaseTool 5.17.6, connected
+to `8.210.69.51` on port 9876 and could run shell commands and Python code, transfer files, take
+screenshots, and report which security products were running. The researcher SecurityAura
+reported that Microsoft Defender for Endpoint began flagging the dropped files on November 9
+and that an older, legitimate Q-Dir had launched a malicious `Q-Dir_AutoUpdate.exe`. ASEC
+listed 17 malicious files labeled Q-Dir 12.83, 12.84, and 12.85 and DesktopOK 12.82 and 12.85,
+and a genuine file for each of those versions.
+
+Neither ASEC nor Microsoft could say how the files were replaced, and no source establishes how
+long they were served or how many people received them. Clean and tampered copies shared version
+numbers, which is how the download site MajorGeeks explained its failure to reproduce a reader's
+November 14 infection from the copy it mirrored. SoftwareOK's change logs do not acknowledge a compromise:
+they attribute Q-Dir 12.84 and 12.85 to a false-positive virus alert, and describe Q-Dir 12.87
+of December 4 and DesktopOK 12.89 of December 5 as rebuilds prompted by users' antivirus alerts.
+BleepingComputer said Hrg had not answered its questions and that SecurityAura warned on
+November 23 that the attack was continuing. On infected machines, Kostas of Thrunting Labs and
+Microsoft both saw operators run reconnaissance commands and check for the ToDesk remote-desktop
+tool, and Microsoft also observed a search for AI and machine-learning packages. Microsoft has
+not attributed the activity, and ASEC noted Chinese-language comments in the Python code.
+",2026,2026-11-09,2026-11-23,,,Python,,,false,distribution,"remote_access, backdoor, malware_delivery",,"Software Supply Chain Attack via the Official SoftwareOK Website: Tampering with Q-Dir and DesktopOK Installation Files <https://asec.ahnlab.com/en/96827/>, Unpacking the SoftwareOK attack chain: A Python RAT and native backdoor <https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/>, Heads-up for anyone deploying Q-Dir through a software catalog <https://www.linkedin.com/feed/update/urn:li:share:7526619219313037312/>, Q-Dir and DesktopOK Windows utilities compromised to push Python RAT <https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/>, Q-Dir and DesktopOK Malware Confirmed: What We Found at MajorGeeks <https://www.majorgeeks.com/content/page/q_dir_desktopok_malware_majorgeeks_testing.html>",,2
+payway,Payway hosted card form served a skimmer to newspaper checkouts,Payway,service,https://www.payway.com,,"From November 13 to 19, 2026, one script tag added to the card form Payway hosts for a shared newspaper checkout loaded a WebRTC skimmer loader on about 80 American news sites. Guardio Labs later tied it to a wider operation it named PartyLine.","Readers who typed a card number into the subscription checkout of the Boston Herald, the Denver
+Post, the New York Daily News or dozens of other U.S. newspapers between November 13 and 19,
+2026, did so on a form that had been altered to load a card stealer. Guardio Labs researcher
+Yuval Barkan, who published the finding on November 22 under the name PaperCut, counted 80
+infected checkout sites. The newspapers' own pages had not been touched. The change was one
+line in the card form that the payment processor Payway hosts for them.
+
+Payway processes card payments for card-not-present and subscription businesses. Guardio found
+that all of the affected papers use one checkout platform built on subscription software from
+Naviga, and that for card payments the checkout embeds a form served from Payway's domains,
+paywayws.net and paywayws.com. Because the form runs inside Payway's frame, the newspaper's own
+code, Content Security Policy and monitoring tools do not treat its contents as theirs. One
+tampered form therefore reached every paper that used it, including pages where existing
+subscribers update a saved card.
+
+The added line was a script tag pointing to a file named jQuery.1.3.1.js in a GitHub repository,
+fs82g9omml/alianet, delivered through the public jsDelivr CDN. The name imitated a 2009 jQuery
+release, but the 12 KB file was a loader that called itself ChatSDK and contained no
+card-stealing code. About five seconds after the form loaded, on the Boston Herald checkout
+Guardio examined, it opened a WebRTC connection to 89.116.171.109, and the server sent back a
+2,667-byte stealer that the form then ran. That code took the card number, expiry date and
+security code, plus name, email, phone and address where the form asked for them, when the
+buyer's pointer reached the pay button. Nothing left in an ordinary web request. GitHub's
+commit history and jsDelivr's statistics showed the file name did not exist before 09:51 UTC
+on November 13. jsDelivr logged 102,749 downloads of it through November 19, which Guardio
+described as roughly one per browser opening the card form and not a count of stolen cards.
+Guardio did not enter a card itself and so did not observe a theft.
+
+Guardio said it disclosed the findings to Payway, Naviga and the publishers, and that the line
+was removed on November 19. Who edited the form, and through which company's systems, has not
+been made public; Guardio urged Payway and Naviga to find who changed the template, and no
+statement from either was found. On December 24 Guardio reported that PaperCut was one
+deployment of a larger operation it calls PartyLine, which ran the same loader on more than 300
+payment pages in eight countries using 13 throwaway GitHub accounts and a fleet of 37 servers.
+Sansec found the same loader, skimmer template and a server from that fleet in the jQuery file
+RenCommerce serves to furniture stores and judged the same group likely responsible. Sansec
+and Guardio both said they found no shared key, server or code with QuickFetch, the group
+behind the UserWay and Clarip compromises that month, and Barkan told The Hacker News the two
+are distinct clusters.
+",2026,2026-11-13,2026-11-19,,,JavaScript,,financial_gain,,distribution,"payment_card_theft, skimming, data_theft",80,"“PaperCut” – Card skimmer hit 80 US newspaper checkouts <https://guard.io/labs/papercut---80-us-newspaper-websites-served-a-credit-card-stealer>, “PartyLine” – The card-skimming crew behind PaperCut <https://guard.io/labs/partyline---the-card-skimming-crew-behind-papercut-on-300-payment-pages>, WebRTC card skimmer targets furniture stores through RenCommerce's CDN <https://sansec.io/research/rencommerce-webrtc-skimmer>, Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security Portals <https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html>",,1
+arrowpos,ArrowPOS ordering bundle loaded QuickFetch skimmer on cart pages,ArrowPOS,service,,,"Attackers appended one line to the app.js bundle ArrowPOS serves from CloudFront to about 290 restaurant ordering pages. It loaded a WebRTC card-skimmer loader, and after ArrowPOS shipped a clean build on December 11, 2026, the line returned five days later.","Customers ordering online from Rosati's Pizza, Snappy Tomato, Cassano's and other restaurant
+brands in December 2026 loaded a script that had been altered to fetch a payment card skimmer.
+Reflectiz researcher Or Sahar reported on December 20 that attackers had appended a single
+196-byte line to app.js, the JavaScript bundle that the ordering vendor ArrowPOS serves to
+about 290 store ordering pages, and that the file still appeared compromised that morning.
+
+ArrowPOS runs online ordering for restaurant brands. According to Reflectiz it serves one
+bundle from a CloudFront address, d1a1ru1oi5ki3f.cloudfront.net/js/app.js, to all of its
+ordering sites, among them Guido's, Pizza Joe's, stores on orders.arrowpos.com and a two-store
+Sbarro pilot. The restaurants do not host the file. Its domain, certificate and path stayed
+the same while its contents changed, so a check on where the script came from still passed.
+
+Reflectiz's timeline has the file infected on December 7, with the injected code running on
+every page. ArrowPOS replaced it with a new, clean build on December 11. At 06:24 GMT on
+December 16 the line was back, now limited to pages whose path ended in /cart, where it loaded
+a script named infoca.js from cuxjib.com. That 1,225-line loader fetched its configuration from
+paths named /_cf/ice and /_cf/rel on arrowpos.northbridgeads.com, opened a WebRTC connection
+through a relay server, and ran whatever second-stage code arrived with eval. Reflectiz did
+not capture that second stage, so what it collected, and whether any card was stolen, was not
+established. Sansec gave an earlier start. It said it found a QuickFetch loader in ArrowPOS's
+shared script on November 15 and that the group later moved ArrowPOS from a Cloudflare Workers
+host to northbridgeads.com, which suggests the access predated Reflectiz's first observation
+by about three weeks.
+
+Reflectiz assessed that the operator was the one behind the UserWay widget compromise of
+December 17. The loaders shared internal markers such as KghRtc and quickfetch, and the
+ArrowPOS control host sat on a domain already listed in the UserWay indicators; the firm
+cautioned that matching code alone would not prove a shared operator, because kits are reused.
+Sansec placed ArrowPOS among the attacks it attributes to the QuickFetch group on the basis of
+a shared server. The reappearance of the line after a clean build led Reflectiz to conclude
+the attacker still had write access to the file, and how that access was obtained is unknown.
+On December 24 Ohey reported the ArrowPOS sites it checked as clean, while the loader domain
+was still serving a build. The reports reviewed carried no statement from ArrowPOS.
+",2026,2026-11-15,,QuickFetch,group,JavaScript,,financial_gain,,distribution,"payment_card_theft, skimming",290,"ArrowPOS Supply Chain Attack: One Line Added to a Trusted JavaScript File <https://www.reflectiz.com/blog/arrowpos-supply-chain-skimmer/>, QuickFetch supply chain attacks hit DigiCert and Barnes & Noble <https://sansec.io/research/quickfetch-supply-chain-attacks>, Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security Portals <https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html>, Christmas 2026 card skimming: five families, 2,197 sites <https://ohey.ca/research/christmas-2026-checkout-skimmers/>",quickfetch-2026,1
+optimizely,Optimizely customer snippets injected with crypto clipper and card skimmer,Optimizely,service,https://www.optimizely.com,,"An attacker abused a flaw in an Optimizely Web Experimentation signup flow to impersonate customer users and edit their projects. Optimizely's CDN then served a wallet clipper, card skimmer, and iOS exploit loader to visitors of at least 178 organizations.","Visitors to websites run by the BBC, CNN, Zoom, GitLab, HSBC, IKEA, and scores of other
+organizations received malicious JavaScript from Optimizely's content delivery network on
+November 16. Scott Helme of Report URI fetched 1,611 Optimizely snippets that day and found
+injected code in 188 of them, belonging to 178 organizations, and said the true number was
+probably higher because he could only check the snippets he could find. Optimizely later
+confirmed the intrusion and said fewer than 5% of its customers were affected. Researchers,
+including Palo Alto Networks' Unit 42, refer to the incident as OPTIMJACK.
+
+Optimizely Web Experimentation is an A/B testing and personalization service. A customer adds
+one script tag to its pages, and the browser loads a per-project ""snippet"" from
+cdn.optimizely.com that bundles Optimizely's own code, the customer's experiments, and an
+optional field called Project JavaScript, which holds custom code that runs on every page where
+the snippet is installed. The attacker wrote a loader into that field and left the rest of each
+snippet alone. The file still came from Optimizely's host under Optimizely's certificate, so a
+site owner did not have to change anything for the code to reach visitors. Helme stressed that
+this was not cache poisoning: the CDN served what the platform gave it, including to customers
+who proxy the snippet through their own domains.
+
+Optimizely's account, published on November 25 by its president, Shafqat Islam, traced the
+access to a legacy free-trial signup flow. The attacker created trial accounts on November 13,
+then used the flaw and brute force guided by public information to find the addresses of real
+users at customer companies and act as them through a legacy impersonation feature. Optimizely
+said no passwords were stolen and no administrator account was compromised. Test code entered a
+few projects from 01:20 UTC on November 16, one of them in production at 03:54, and the main
+wave began at 07:51. Helme recorded three loader variants: a plain script tag for track.js on
+the attacker's domain 1688360.cc, the same address hidden in base64, and a full inline copy run
+through eval when that domain was blocked. He counted 26 rebuilds of the payload during the day.
+It replaced cryptocurrency addresses that visitors viewed or copied, sent cookies and a
+screenshot to the attacker after a swap, and from 13:43 UTC captured card numbers, expiry dates,
+and security codes typed into forms on the page itself. On iPhones and iPads it loaded a second
+stage that Helme identified as the Coruna and DarkSword exploit kits.
+
+Optimizely learned of the attack from a customer report at 13:34 UTC, nearly six hours into the
+main wave. It said it began blocking the attacker at 16:06, fixed the flaw at 16:10, ended every
+attacker session at 16:52, and had removed the code from all affected projects by 22:24. Report
+URI still found one infected snippet at 21:52 and saw every file clean by 23:11. The company
+shut down the signup flow, removed the impersonation feature, and engaged Mandiant, whose final
+report was still pending. Helme counted about $7,040 arriving in the attacker's wallets by 19:25
+UTC, while StepSecurity cited a Galaxy Digital estimate that victims lost closer to $2,300.
+Neither Optimizely nor the researchers could see how many cards or cookies were taken, and
+Optimizely said it had no reports of a compromised iOS device.
+",2026,2026-11-16T01:20:00Z,2026-11-16T22:24:00Z,,,JavaScript,exploit,financial_gain,,distribution,"cryptocurrency_theft, payment_card_theft, data_theft",,"Web Experimentation security incident update <https://www.optimizely.com/field-notes/articles/web-experimentation-security-incident-update>, World's Largest Brands Infected With Malware Via Optimizely <https://blog.report-uri.com/worlds-largest-brands-infected-with-malware-via-optimizely/>, OPTIMJACK: Optimizely-Hosted Scripts Loaded a Crypto Clipper and Card Skimmer on 178 Organizations <https://www.stepsecurity.io/blog/optimjack-optimizely-hosted-scripts-crypto-clipper-card-skimmer>, Optimizely Supply Chain Attack Distributes Malware Across Global Brands <https://socket.dev/blog/optimizely-supply-chain-attack>, Borrowed Code, Real Consequences: What OPTIMJACK Teaches Us <https://unit42.paloaltonetworks.com/optimjack-supply-chain-attack/>",,1
+rencommerce,RenCommerce CDN jQuery file carried a WebRTC card skimmer loader,RenCommerce,service,,,"An attacker appended a loader to the jQuery file RenCommerce hosts for its furniture and appliance stores. At checkout it fetched a card skimmer over WebRTC, and researchers found the file still being served to hundreds of stores a month later.","Shoppers at hundreds of independent furniture and appliance stores were exposed to a payment
+card skimmer from November 25, when someone altered a single JavaScript file that their
+e-commerce platform, RenCommerce, serves to all of them. Sansec disclosed the compromise on
+December 18 and, after first counting 79 stores, confirmed 220 that loaded the infected file on
+their own domains. Scott Helme of Report URI counted 285 distinct storefronts, and Matt Kirkland
+of Ohey counted 310 on December 19. Those figures describe stores loading the file, not
+confirmed card thefts.
+
+RenCommerce sells an online store platform to furniture and appliance retailers. Stores on its
+older storefront all load the jQuery library from one shared address on the platform's content
+delivery network, cdn.rencdn.com, which Sansec said is an Amazon S3 bucket behind Cloudflare.
+Stores on the newer storefront do not use the file. A merchant had nothing to install or
+approve, because the address stayed the same while its contents changed. None of the stores
+Sansec checked used Subresource Integrity, the browser feature that rejects a script whose hash
+no longer matches.
+
+The file's Last-Modified header put the change at 07:34 UTC on November 25, and Sansec's crawler
+saw the result on the first stores at 08:45. The file still began with the normal jQuery code,
+followed by about 12 KB of obfuscated JavaScript that called itself ChatSDK. The stored object
+also carried a metadata header, x-amz-meta-rtk with the value append-20261125, that the
+researchers found on none of RenCommerce's other scripts. The loader ran on every page and
+waited for the checkout's ""Place order"" button to appear. It then paused for between 0.3
+and 3 seconds and opened a WebRTC connection to 187.52.42.25 on UDP port 40000, using connection
+details hard-coded in the file so that no web request to an attacker's server was needed. The
+server sent back a skimmer written for RenCommerce's checkout, which the loader ran with eval.
+Sansec captured it and found that it read the card number, expiry date, and security code along
+with the shopper's name, email, phone number, and shipping address, and sent them over the same
+channel when the pointer merely hovered over the order button. Shoppers who abandoned a
+checkout could therefore lose a card too.
+
+Sansec and Report URI each said they reported the problem to RenCommerce on December 18, and
+Report URI noted that it could not find a published security contact. Neither report recorded a
+reply. Sansec said the CDN still served the infected file on December 20, Guardio found it
+unchanged on December 23, and Ohey listed it as live on December 24. How the attacker obtained
+write access to the bucket is not known; Report URI checked 33 other RenCommerce scripts and
+found no similar changes. Sansec judged that the same group was likely behind PaperCut, a
+skimmer Guardio had found in a Payway payment form used by United States newspapers, because the
+loader, skimmer template, and server matched. Guardio tracks that operation as PartyLine and
+told The Hacker News it is distinct from the QuickFetch cluster that Sansec follows.
+",2026,2026-11-25T07:34:00Z,,,,JavaScript,,financial_gain,,distribution,"payment_card_theft, skimming, data_theft",,"WebRTC card skimmer targets furniture stores through RenCommerce's CDN <https://sansec.io/research/rencommerce-webrtc-skimmer>, One jQuery File, 285 Stores: The RenCommerce Card Skimmer <https://blog.report-uri.com/one-jquery-file-285-stores-the-rencommerce-card-skimmer/>, “PartyLine” – The card-skimming crew behind PaperCut <https://guard.io/labs/partyline---the-card-skimming-crew-behind-papercut-on-300-payment-pages>, Three checkout card skimmers still live on 402 stores <https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/>, Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security Portals <https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html>",,1
+gskill,G.SKILL download links redirected to backdoored installers,G.SKILL,distribution_site,https://www.gskill.com,,"Attackers changed software download links on gskill.com to point at a lookalike domain, gskill.cfd, from November 30 to December 5, 2026. Visitors received an unsigned MSI that ran a JavaScript backdoor inside a signed copy of Twake Desktop.","For about six days at the turn of December 2026, software download links on the official website
+of memory maker G.SKILL sent visitors to a lookalike domain that served a Windows backdoor in
+place of the company's lighting and peripheral utilities. G.SKILL confirmed that an unauthorized
+party had modified links on gskill.com between November 30 and December 5 (UTC+8), and said it
+was still working out how the change was made.
+
+G.SKILL sells high-performance memory and gaming peripherals to PC builders, and owners of its
+RGB memory kits, WigiDash, and Ripjaws keyboards and mice go to gskill.com for the software
+that controls them. The company's notice states that its software is distributed only
+from that site. An archived copy of the Trident Z download page from November 23 shows the
+installers hosted on gskill.com itself, so a customer who followed the vendor's own link had no
+reason to expect a file from anywhere else.
+
+On December 4 a reader told BleepingComputer that the uBlock Origin browser extension had
+blocked a G.SKILL download because the link pointed to `gskill.cfd`, a domain registered on
+December 1. BleepingComputer's Lawrence Abrams confirmed the altered links and examined an
+installer posing as Trident Z Lighting Control. The ZIP archive held an unsigned MSI that
+installed files into a folder named TechMaxliteTechSoft and launched Twake Desktop, a legitimate
+file-synchronization application signed by Cozy Cloud. The signed executable was untouched; the
+attackers had replaced `gui/main.js` inside the application's `app.asar` archive, so the trusted
+program loaded their JavaScript. That script set itself to start at login, generated a victim
+identifier, and reported the computer name and Windows user name to `privatel11ayer.com` along
+with a campaign tag, `gskill03`. It then checked for commands about every three minutes and
+could run further JavaScript or download and launch additional malware.
+
+G.SKILL removed the download functions from its site on December 5, posted a security notice on
+December 7, and replaced it with an updated one on December 15 while downloads stayed suspended.
+The notice listed Trident Z Lighting Control, WigiDash, Phoenix Blade, and several Ripjaws
+peripheral packages as possibly affected, and said the malicious download was
+an MSI of about 105 MB whichever product was selected, against roughly 7.5 MB for the genuine
+lighting utility. It warned that many antivirus products had not detected the file at first and
+advised anyone who ran it to reinstall Windows. Reddit users reported running the installer, but
+neither G.SKILL nor BleepingComputer gave a count of downloads or infections. G.SKILL said it
+had not confirmed any access to member account or return-request data held on its own systems,
+and that this part of the investigation was continuing.
+",2026,2026-11-30,2026-12-05,,,JavaScript,website_compromise,,false,distribution,"backdoor, remote_access, malware_delivery",,"Security Notice - Compromised Software Download Links <https://www.gskill.com/community/1502239313/1796637082/Security-Notice--Compromised-Software-Download-Links>, G.SKILL website hacked to distribute malware in software downloads <https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/>, G.SKILL website hacked, with software download links hijacked to deliver malware <https://www.techradar.com/pro/security/g-skill-website-hacked-with-software-download-links-hijacked-to-deliver-malware>, What Is PiCoor.exe? How to Check and Remove It <https://blog.gridinsoft.com/picoor-exe/>, G.SKILL website hacked to push malware in RGB downloads <https://www.notebookcheck.net/G-SKILL-website-hacked-to-push-malware-in-RGB-downloads.1469301.0.html>",,8
+deutz-serdia,DEUTZ SerDia updater delivered credential-stealing scripts,DEUTZ SerDia,application,https://serdia.deutz.com,,"The update server behind DEUTZ's SerDia engine-diagnostic software was breached, and the legitimate DeutzUpdateTool.exe wrote credential-stealing scripts to more than 1,000 Windows devices. Microsoft assessed that the operators used an agentic offensive framework.","In the first days of December 2026, the updater for SerDia, the engine-diagnostic software that
+German engine maker DEUTZ AG supplies to service technicians, began writing credential-stealing
+scripts onto Windows machines at hundreds of organizations. Field Effect reported on December 4
+that it had found the scripts in several client environments a day earlier and was
+investigating a possibly compromised update channel. Blackpoint Cyber, whose operations center
+responded the same day, traced the files to the legitimate DeutzUpdateTool.exe. Microsoft Threat
+Intelligence, in an analysis published December 14, counted more than a thousand affected
+devices across hundreds of enterprises.
+
+SerDia runs on the laptops and workshop computers that technicians use to commission, diagnose
+and maintain DEUTZ engines, and the DEUTZ Update Tool installs it and keeps it current.
+Microsoft found that the tool's installer was offered on serdia.deutz.com, but that the
+installed updater periodically polled a different domain, deutz-diagnose.de, which also hosted
+the legitimate update service. Field Effect noted that this domain used DNS infrastructure
+separate from DEUTZ's own and that its first TLS certificate had been issued on October 29.
+DEUTZ's statement of December 3, as relayed by Blackpoint, said the Update Tool was operated by
+an external service provider, and the company confirmed on December 7 that the incident
+occurred at one of its service providers. Microsoft saw no indication that deutz.com itself
+was affected.
+
+According to Microsoft, the updater began installing the first beacon scripts at about 19:00 UTC
+on December 2, and widespread distribution started at 01:00 UTC on December 3. It placed
+scripts, a small launcher and a shortcut in the all-users Startup folder, and another script in
+a Group Policy startup-scripts directory, so that they ran at the next sign-in; helper DLLs
+tried to recover browser encryption keys. Between 01:34 and 03:17 UTC, seven numbered revisions
+of the collection script arrived, from zz9911v8.vbs to zz9911v14.vbs. The scripts gathered
+browser logins and cookies, Windows Credential Manager and DPAPI material, SSH keys, cloud and
+Git credentials, VPN and remote-access settings, and SerDia's own configuration and license
+files, staged them under C:\ProgramData\zz9911probe, and were configured to upload them to a
+PHP collector on deutz-diagnose.de. Field Effect saw the updater deliver the files again after
+antivirus software quarantined them. Microsoft said it could not confirm that the update script
+on that server had itself been compromised, but called it the likely path because the attackers
+had placed their own PHP files on the same site.
+
+The December 3 statement said the source of the malware had been disabled, the server receiving
+its data taken offline and further distribution prevented, leaving SerDia working but without
+updates. A spokesperson later told VentureBeat that DEUTZ had temporarily shut down selected
+systems and that most central applications were restored on December 14. The provider was not
+named, and how the attackers got into the update host has not been made public. Microsoft
+assessed that the operation was run with an agentic offensive framework, possibly a derivative
+of the formerly open-source ARTEX, citing the pace of revisions and a file-naming pattern seen
+in other ARTEX intrusions. It stated lower confidence in naming a specific framework and
+cautioned that such patterns alone do not prove an agentic framework directed it. Microsoft also
+warned that reinstalling SerDia did not remove the planted files and that removing them did not
+invalidate credentials already taken.
+",2026,2026-12-02T19:00:00Z,2026-12-03,,,VBScript,update_infrastructure_compromise,credential_theft,,distribution,"credential_theft, data_theft",1000,"Agentic offensive framework used in software supply chain attack affecting hundreds <https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/>, Credential-stealing VBS malware references DEUTZ <https://fieldeffect.com/blog/credential-stealing-vbs-malware-deutz>, ZZStealer: Abusing the Software Supply Chain for Credential Theft <https://blackpointcyber.com/blog/zzstealer-abusing-the-software-supply-chain-for-credential-theft/>, A compromised software updater kept delivering malware after antivirus quarantined it. Microsoft suspects attackers used AI agents <https://venturebeat.com/security/a-compromised-software-updater-kept-delivering-malware-after-antivirus-quarantined-it-microsoft-suspects-attackers-used-ai-agents>, AI-assisted attack poisons German engine software to hit hundreds of orgs <https://www.csoonline.com/article/4261426/ai-assisted-attack-poisons-german-engine-software-to-hit-hundreds-of-orgs.html>",,1
+mailbird,Mailbird Next installer and updates replaced with signed malware,Mailbird,application,https://www.getmailbird.com,,"An attacker replaced the Windows x64 installer and update packages for Mailbird Next 4.38.2 in the vendor's download storage. The validly signed copies fetched a remote-access program, and more than 500 computers later reported the malware.","For four days in December 2026, people who downloaded or updated the Mailbird Next email client
+for Windows from the company's own servers could receive a copy that had been altered to pull
+down remote-access malware. Mailbird chief executive Michael Bodekaer disclosed the tampering in
+a security notice on December 12. In a fuller account on December 24 he said that more than 500
+Windows computers had reported the malware after installing a cleanup release.
+
+Mailbird is a commercial desktop email client that gathers several mail accounts into one inbox,
+and Mailbird Next is the company's rebuilt version of it. Windows users obtained it in two ways:
+by running an installer downloaded from getmailbird.com, or by accepting an update from inside
+the application. Both paths drew on the same vendor-run download storage, and both relied on the
+publisher's code signature to tell Windows that a file was genuine. The real 4.38.2 release went
+out on November 19 and, by Mailbird's account, contained no malware.
+
+According to Mailbird's timeline, an attacker replaced the 4.38.2 Windows x64 installer and
+update packages in that storage with modified copies on December 7. The copies kept the same
+version number and carried a valid Mailbird signature, so Windows and most antivirus products
+did not flag them at first, and a version check could not separate a clean installation from a
+tampered one. When the modified client started, it sometimes tried to download a second
+program from a server the attacker controlled, and that program gave the attacker a way to
+control the computer remotely. Mailbird identified `bleakmidnight.com` as the primary malware
+domain and published the SHA-256 digest of the tampered installer. It described the code as
+general remote-access malware that was not built to read Mailbird data, and said it could not
+see whether commands were ever sent to a given machine.
+
+A customer's antivirus report led Mailbird to confirm the tampering on December 11. The company
+removed the files, published a genuine 4.39.0 in their place, took the affected server offline,
+and followed with 4.39.1, which detects and removes the malware. On December 15 its certificate
+authority revoked the signing certificate with the revocation dated back to November 19, which
+also invalidated the 4.39.0 and 4.39.1 installers, so Mailbird shipped 4.39.2 under a new
+certificate from a new signing service. Mailbird said the signing key was held in a hardware
+security module, but it has not explained how the attacker reached the download storage or
+obtained validly signed packages. The arm64 Windows build, Mailbird Classic, and the Mac, Linux,
+and mobile apps were not affected. Mailbird advised owners of infected computers to change
+passwords from another device and reinstall Windows.
+",2026,2026-12-07,2026-12-11,,,,compromised_infrastructure,,false,distribution,"remote_access, backdoor",500,"Security Incident Response: Mailbird Next for Windows 4.38.2 <https://www.getmailbird.com/security-incident-response-mailbird-next-windows-4-38-2/>, Security notice: Mailbird Next for Windows 4.38.2 <https://nextsupport.getmailbird.com/hc/en-us/articles/45749954894359-Security-notice-Mailbird-Next-for-Windows-4-38-2>, Official Windows Mailbird installer compromised to push malware <https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/>, Malware slipped into official Mailbird installers and updates for Windows <https://www.helpnetsecurity.com/2026/12/15/mailbird-next-windows-4-38-2-malware/>, Mailbird warns of malware in official Windows downloads and updates <https://cyberinsider.com/mailbird-windows-installer-supply-chain-attack/>",,2
+userway,UserWay accessibility widget loaded a WebRTC card skimmer,UserWay,service,https://userway.org,,"Attackers appended a loader to widget.js on UserWay's own CDN on December 17, 2026. For about 11 hours, sites embedding the accessibility widget pulled a script that could deliver tailored card skimmers to selected checkouts over WebRTC.","On December 17, 2026, the one-line script that websites embed to offer UserWay's accessibility
+controls began pulling in code from a card-skimming crew. Report URI, Reflectiz and Source
+Defense each reported the same finding that day: widget.js, the bootstrap file UserWay serves
+from its own content delivery network at cdn.userway.org, had been modified to load a second
+script from an attacker's storage bucket. Report URI said the attacker used that position to
+deliver custom payment card skimmers aimed at ten online businesses. BuiltWith estimates that
+about 300,000 live sites use the widget, a figure Reflectiz stressed measures adoption and not
+victims.
+
+UserWay sells an overlay that lets visitors with disabilities adjust text, contrast and
+navigation. A site installs it with a single script tag pointing at widget.js, a file of about
+1.7 KB that decides which build of the widget to load. Report URI noted that UserWay protects
+the larger files behind it with Subresource Integrity hashes, and those checks kept working
+during the attack. The bootstrap file has no such protection because it changes with every
+release, which makes it impractical for customers to pin. Since the widget generally sits on
+every page of a site, checkout included, a change to that one file ran in the browsers of
+visitors to every site that loaded it.
+
+An Internet Archive capture from 23:47 UTC on December 16 held the clean 1,738-byte file. The
+modified copy carried a Last-Modified time of 03:37:21 UTC on December 17 and was 2,036 bytes:
+the original code, untouched, followed by a short function that set a marker and loaded a file
+also named widget.js from an Amazon S3 bucket called userway-static. Report URI's timeline
+shows the attacker testing before arming it. At 03:46 the bucket served a canary that pinged a
+public callback service, and until mid-morning it mostly served an empty file. A 43 KB loader
+that called itself quickfetch was switched on between roughly 09:28 and 10:33, again from about
+11:15 to 11:33, and a third time after 14:04. The loader asked a control host on
+bigbullmarketing.com for connection details, opened a WebRTC data channel through relay
+servers, and received over that channel a skimmer written for the specific checkout. Card and
+contact details were to go back the same way, encrypted with an RSA key, without appearing in
+an ordinary web request. A quirk in the loader's own matching meant sites outside the target
+list also contacted the control host, which refused them. Source Defense counted 59 websites
+doing so in public scans by 15:34.
+
+Source Defense said it emailed UserWay and Amazon Web Services the same day. Report URI recorded
+widget.js restored to a byte-identical clean copy at 14:34:21 UTC, about 11 hours after the
+change, with stale cached copies still served on some URLs until at least 14:54. By 15:32
+Source Defense found the bucket deleted and widget.js itself answering with a ""temporarily
+unavailable"" error. None of the three firms established how the file was changed, and none
+confirmed a stolen card; Report URI verified that four of the ten targeted businesses had
+loaded the tampered script and recovered skimmers built for the other six. The takeover
+followed narrower tampering earlier in the month. Source Defense found five retail sites, among
+them Rizzoli Bookstore and Allivet, loading a file with a .pdf name from UserWay that carried
+the same operator's injector, and Report URI, which found five such customers on December 15,
+traced the trick to a widget language setting changed to a path-traversal value. Sansec later
+attributed the UserWay attack to the group it calls QuickFetch on the strength of the shared
+RSA key.
+",2026,2026-12-17T03:37:21Z,2026-12-17T14:34:21Z,QuickFetch,group,JavaScript,,financial_gain,,distribution,"payment_card_theft, skimming",,"Magecart Supply Chain Attack: UserWay Accessibility Widget Compromised <https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/>, One Attacker Toolkit, Four Third-Party Providers: Inside a WebRTC Magecart Campaign <https://sourcedefense.com/resources/sd-research/one-attacker-toolkit-four-third-party-providers-inside-a-webrtc-magecart-campaign/>, UserWay Widget Loads Malicious Script, Delivering a Card Skimmer to Selected Sites <https://www.reflectiz.com/blog/userway-widget-compromised-webrtc-skimmer/>, QuickFetch supply chain attacks hit DigiCert and Barnes & Noble <https://sansec.io/research/quickfetch-supply-chain-attacks>, 300,000+ websites trusted one widget. An attacker turned it into a card skimmer. <https://sourcedefense.com/resources/300000-websites-trusted-one-widget-an-attacker-turned-it-into-a-card-skimmer/>",quickfetch-2026,1
+clarip,Clarip privacy scripts on retailer sites loaded QuickFetch skimmer code,Clarip,service,https://www.clarip.com,,"On December 21, 2026, attackers altered two customer scripts on Clarip's CDN that ran on Barnes & Noble, SparkNotes, Music & Arts and other retail sites. The added code pointed shoppers' browsers at the QuickFetch group's WebRTC card-skimmer loaders.","Four days before Christmas 2026, two JavaScript files that the privacy-software vendor Clarip
+hosts for retail customers were changed to pull in code from a card-skimming group. Sansec,
+which tracks the group as QuickFetch, said one script ran on Barnes & Noble, SparkNotes, Paper
+Source, Tattered Cover and Joseph-Beth, and the other on Music & Arts and Musician's Friend.
+Sansec said both were reported and cleaned up the same day, December 21. The retailers' own
+sites were not shown to have been altered; the code arrived through a supplier whose script
+they already loaded.
+
+Clarip sells privacy governance and consent management software. The two files, named
+donotsell.min.js and donotsell-block.min.js, sat in customer-specific folders on cdn.clarip.com,
+and Matt Kirkland of the research firm Ohey identified them as the Barnes & Noble and Guitar
+Center deployments. A retailer's pages request such a script directly from the vendor, so a
+change made on Clarip's CDN reached shoppers without any change on the retailer's side.
+
+Kirkland reported that the Barnes & Noble script changed 41 seconds after the operator
+registered selusogrowh.com, a new control domain, on December 21, and that the Guitar Center
+file changed the same morning. In Sansec's account of the group's method, the attacker adds one
+line or block to a legitimate file and leaves the rest intact. That code loads a script from a
+throwaway six-letter .com domain, and the loader stays idle unless the shopper is on the
+targeted store's checkout. There it opens a WebRTC connection to the attacker's server, which
+sends the card skimmer through that connection and receives the card details back encrypted
+with a fixed RSA key. Ohey tied the Barnes & Noble script to a loader on sugage.com and the
+Guitar Center script to one on qvzxen.com that answered only requests arriving from
+musicarts.com. Sansec said the newest Music & Arts loader used the same control server as the
+skimmer it captured on DigiCert's shopping cart a day later, and linked the Barnes & Noble
+attack to the group through a batch of domains registered seconds apart on December 7.
+
+Sansec's write-up points to a post on X by Scott Helme of Report URI as the report that
+preceded the cleanup, and Ohey recorded clean copies restored at 16:02 and 16:46 UTC. The
+published reports do not describe a skimmer captured from a Barnes & Noble or Guitar Center
+checkout, and BleepingComputer noted that card theft at the brands Sansec named, other than
+Fandango, remained unverified. On December 24 Ohey found the attacker's Music & Arts loader
+still being served, while the Barnes & Noble one returned empty responses. How the attacker
+gained write access to Clarip's files is not established. Sansec observed that most files the
+group altered since October sat in cloud storage, which it said pointed to stolen storage keys
+or storage left open to writing, but it did not say which applied to Clarip. No statement from
+Clarip was found.
+",2026,2026-12-21,2026-12-21,QuickFetch,group,JavaScript,,financial_gain,,distribution,"payment_card_theft, skimming",,"QuickFetch supply chain attacks hit DigiCert and Barnes & Noble <https://sansec.io/research/quickfetch-supply-chain-attacks>, Christmas 2026 card skimming: five families, 2,197 sites <https://ohey.ca/research/christmas-2026-checkout-skimmers/>, DigiCert, Barnes & Noble sites compromised to steal credit cards <https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/>, Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security Portals <https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html>",quickfetch-2026,2

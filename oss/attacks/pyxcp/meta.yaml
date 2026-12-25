@@ -1,0 +1,173 @@
+- id: pyxcp
+  title: pyxcp maintainer account pushed an import-time dropper to PyPI
+  synopsis: >-
+    Attackers using the pyxcp maintainer's GitHub account pushed a hidden downloader to master, and
+    the project's own workflow published it to PyPI as 0.31.1 and 0.31.2. Linux x86-64 installs
+    fetched a credential stealer; the account's release pages also served a Windows loader.
+  story: |
+    Engineers who installed pyxcp on a Linux x86-64 machine on December 9 received a library that,
+    within two minutes of being imported, downloaded and ran a credential-stealing program. Two
+    releases, 0.31.1 and 0.31.2, reached PyPI through the project's own publishing workflow and
+    carried valid publishing attestations. Upwind's security research team reported the first
+    release on the project's issue tracker less than an hour after it was uploaded. On December 23,
+    Socket researcher Karlo Zanki tied both releases to weeks of earlier abuse of the maintainer's
+    GitHub account.
+
+    pyxcp is a Python implementation of XCP, the measurement and calibration protocol that
+    automotive and embedded engineers use to talk to electronic control units. Christoph Schueler
+    maintains it under the christoph2 account, and a workflow in the repository published to PyPI
+    on pushes to its main branches through trusted publishing, with no release tag or approval
+    step. Anyone able to push there could therefore ship a release. Socket found that the account
+    had been misused since at least November 24, when a workflow that dumped Actions secrets into
+    build logs was committed to 24 of the maintainer's repositories in about two minutes. On
+    November 29, releases appeared on 24 of his repositories within 107 seconds, each holding the
+    same 61,598-byte Windows executable named after its host project. On December 2 and 8, a
+    workflow named deps-audit.yml was added to write two PyPI secrets, encoded, into build logs.
+
+    Late on December 8, five unsigned commits pushed directly to master under the maintainer's name
+    added what they called a native DAQ timing stub, and the workflow uploaded 0.31.1 at 00:39 UTC.
+    A hook in the C++ extension ran at import, waited 30 to 120 seconds, and started a bundled
+    helper disguised as python3-config. The helper fetched a file from dl.deployreport.io over
+    plain HTTP on port 8897, saved it as /tmp/pyxcp-tcg.bin, and executed it without any integrity
+    check. Upwind found the helper only in the Linux x86-64 wheels and the source distribution; the
+    Windows, macOS, and Linux ARM wheels held the hook with nothing to launch. Upwind retrieved the
+    second stage and described a Linux stealer that collected cloud, package-publishing, CI,
+    Kubernetes, SSH, and wallet material, installed a systemd user timer, and waited for a DNS
+    command before uploading.
+
+    The maintainer merged a cleanup within an hour of Upwind's report, and 0.31.1 came off PyPI.
+    The account was still in hostile hands. At 16:19 UTC a commit titled "Restore native DAQ timing
+    stub, bump version to 0.31.2" landed on master, and the workflow published 0.31.2 at 16:34. A
+    second reporter wrote later that day that PyPI had quarantined the project, and a second
+    cleanup merged early on December 10. Socket did not establish how the account was first
+    accessed, whether one actor ran all three waves, or whether the targeted PyPI secrets were ever
+    used. In a wider sweep it found the same executable in 49 of 52 repositories it examined, which
+    it sorted into compromised maintainer repositories, forks of well-known projects, and
+    purpose-built lures. It said the maintainer's 24 repositories still served the file on December
+    23. No source gave a count of affected installations.
+  pull_quote:
+    text: The account was still in hostile hands.
+    caption: The first cleanup did not hold
+    after: 4
+  start_date: '2026-11-24'
+  target:
+    name: pyxcp
+    kind: library
+    repo: https://github.com/christoph2/pyxcp
+  method:
+    phase: source
+    cause: compromised_account_credentials
+    motive: credential_theft
+  language: C++
+  impact:
+    types:
+      - credential_theft
+      - remote_code_execution
+  artifacts:
+    - id: pyxcp
+      name: pyxcp
+      package: pyxcp
+      ecosystem: pypi
+      kind: binary_archive
+      repo: https://github.com/christoph2/pyxcp
+      start_date: '2026-12-09T00:39:00Z'
+      end_date: '2026-12-09'
+      versions:
+        - 0.31.1
+        - 0.31.2
+      fixed_versions:
+        - 0.31.0
+      commits:
+        - e94c2c64719f9382b1fc72aac92b0a01871b8be3
+        - 0b4814a2baade12eb52b28d616338fecd6ab9a64
+        - 0ab277ba7f3fe44874da468776b7b3e0a2605fd6
+      hashes:
+        - sha256:3f5a57080f59562b49fd4fd90a0b7bdfafe1d84fc1f8bf5a66acc5edf9a38db7
+        - sha256:078325d952f8d5dede1e1bc8d62c80b4a4c97e76391b12f3a84e4abe8977e31d
+        - sha256:80835e26bbf81783ec7e66f1ede8c7a0b969b14fdd9a219f1abec54ddcf5da64
+        - sha256:aa6dc678f3c35a466c9d3d569a3f81459f7b7498bd8ab468316e904f55d16fc7
+        - sha256:be1e6b9139d4219eb02d61c6faf7c7e3e0220c9fdf9ca545b0efc666fe5e3c4c
+        - sha256:11df2bfc74b56f80d4ac7cd252d9e33b2804a4343c97406e51383ca618851117
+        - sha256:e7382f6729336ffca218c901d651d0299fd59103a431c3936b98a9e9d7a50263
+        - sha256:2d5e5c0ccefa0ac1eb098e8a3810edb480eb15ec5b613a33aadf21778b524ee3
+        - sha256:9b2febb0ebe543312658a448f86b06764201e0863ed7c6ea1378ed7b34231cb3
+        - sha256:88836c5df155d47f8522783157c200a5020bdf5224337d0b8acc27e8667db970
+        - sha256:986d21a1ab9d889dc923834d45d5644cc6b3a77e173628df053aa863dc670aa5
+        - sha256:4e0d263a77ff3271d78ada8256e8ce2e9065d24cd160b00cb9d3362deafc9460
+      indicators:
+        - kind: file_sha256
+          value: pyxcp/native/_xcp_daq_stub.so f84d3859baa8a65dbdc0e77066991a16ad871e4973a0377d84ee8c7199fad9b0
+        - kind: file_sha256
+          value: pyxcp/native/win/_xcp_daq_stub.pyd 7468ddd013951471e47b081e22d10207c15ebd1a1fbd15c5d36140d9423c4186
+        - kind: file_sha256
+          value: pyxcp/cpp_ext/extension_wrapper.cpp 42cde21b5d955da7e30ecac33a11ac7c4d526bdd47ca614e3d85138cc6685f08
+        - kind: file_sha256
+          value: pyxcp/native/Fetch.c 05f3a34a8d7bb33b8b4667179887de7e8a4c81fcd90790da813aa7c1af903094
+        - kind: file_sha256
+          value: Linux second stage 44957f7be908f8c284bfe7506052d2625eccceb1a1dbca6ac92743567b629fbd
+        - kind: file_sha256
+          value: Windows second stage cf95cf9c03e6e1438f362ec08b1a7009e0889877c9d74b59b998cfc9810b2b43
+      notes:
+        - >-
+          Digests are the five manylinux_2_28_x86_64 wheels and the sdist of 0.31.1, then of 0.31.2, as
+          listed by Upwind in issue 351. They were not independently recomputed.
+    - id: christoph2-release-executables
+      name: christoph2 repository release executables
+      ecosystem: github releases
+      kind: binary
+      start_date: '2026-11-29T08:04:03Z'
+      hashes:
+        - sha256:acebd909a7cdc6d7de86522ba34866af2c2d45c2b99d87bec9bee9205192b002
+      locations:
+        - uri: https://github.com/christoph2/xcpdump/releases/tag/v1.0.0
+          role: distribution
+      notes:
+        - >-
+          Socket did not name the 24 repositories. GitHub's API on 2026-12-25 listed xcpdump v1.0.0 with
+          xcpdump.exe at this digest and size; pyxcp's own releases listed no such asset that day.
+  indicators:
+    - kind: domain
+      value: dl.deployreport.io
+    - kind: domain
+      value: ex.deployreport.io
+    - kind: domain
+      value: beacon.deployreport.io
+    - kind: ip
+      value: 65.108.137.221
+    - kind: url
+      value: http://dl.deployreport.io:8897/updates/linux64/latest
+    - kind: file
+      value: /tmp/pyxcp-tcg.bin
+    - kind: file
+      value: ~/.local/bin/pip-http-cache
+    - kind: file
+      value: ~/.config/systemd/user/pip-cache-upd.timer
+    - kind: process
+      value: python3-config started by a Python parent with an empty environment
+    - kind: string
+      value: PYXCP_TIMING_STUB
+  references:
+    - url: https://socket.dev/blog/pyxcp-compromise
+      title: pyxcp Supply Chain Compromise Uncovers Widespread Malware Distribution Across GitHub
+    - url: https://github.com/christoph2/pyxcp/issues/351
+      title: >-
+        pyxcp 0.31.1 on PyPI is malicious (import-time download-and-execute dropper) — malicious
+        commits pushed directly to master
+    - url: https://github.com/christoph2/pyxcp/issues/353
+      title: '[BUG] Malicious dropper in pyxcp 0.31.1 and 0.31.2 on PyPI (project quarantined)'
+    - url: https://osv.dev/vulnerability/MAL-2026-22224
+      title: 'MAL-2026-22224: Malicious code in pyxcp (PyPI)'
+  notes:
+    - >-
+      Socket's article gives two sets of publish times: 00:39 and 16:34 UTC in its package list, 00:48
+      and 17:19 UTC in its timeline. Upwind's issue and the workflow run it cites match 00:39 and 16:34.
+    - >-
+      How the GitHub account was first accessed is unknown. Socket could not attribute the three waves
+      to one actor and said the release-asset loader, which it calls UCX, is a different family from
+      the pyxcp payloads.
+    - >-
+      The Windows helper shipped in the repository and sdist but not in the Windows wheels, so Socket
+      and Upwind both treat Windows wheel installs as unable to complete the chain.
+    - >-
+      No top-level end date: PyPI removed both releases, but Socket reported the planted release
+      executables still downloadable on 2026-12-23.

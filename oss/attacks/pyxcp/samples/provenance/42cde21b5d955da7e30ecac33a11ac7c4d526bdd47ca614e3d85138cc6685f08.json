@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "sha256": "42cde21b5d955da7e30ecac33a11ac7c4d526bdd47ca614e3d85138cc6685f08",
+  "size_bytes": 16987,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "extension_wrapper.cpp",
+        "sha256": "42cde21b5d955da7e30ecac33a11ac7c4d526bdd47ca614e3d85138cc6685f08",
+        "size_bytes": 16987
+      },
+      "package": {
+        "ecosystem": "github",
+        "name": "christoph2/pyxcp"
+      },
+      "fetch": {
+        "collector": "github-commit-recovery",
+        "category": "immutable_source_revision",
+        "at": "2026-12-25T13:58:15.453Z",
+        "url": "https://github.com/christoph2/pyxcp/raw/0ab277ba7f3fe44874da468776b7b3e0a2605fd6/pyxcp/cpp_ext/extension_wrapper.cpp",
+        "derivation": [
+          "pyxcp/cpp_ext/extension_wrapper.cpp as commit 0ab277ba7f3fe44874da468776b7b3e0a2605fd6 left it, in christoph2/pyxcp.",
+          "The bytes reproduce the git blob id a9c834fec4274598ed0c9055bde57fc7fd844914 that the commit's own tree names."
+        ]
+      }
+    }
+  ]
+}

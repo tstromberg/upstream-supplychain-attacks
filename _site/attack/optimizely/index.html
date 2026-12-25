@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Optimizely customer snippets injected with crypto clipper and card skimmer</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Courier+Prime&family=Metal+Mania&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="attack-detail">
+  <a href="/" class="back-link">&larr; Return to Chronicle</a>
+  <h1>Optimizely customer snippets injected with crypto clipper and card skimmer</h1>
+  
+  <div class="metadata-grid">
+    <div class="meta-item"><strong>Target:</strong> Optimizely · <a href="https://www.optimizely.com" target="_blank">website</a></div>
+    <div class="meta-item"><strong>Date:</strong> 2026-11-16</div>
+    
+    <div class="meta-item"><strong>Target Kind:</strong> service</div>
+    <div class="meta-item"><strong>Language:</strong> JavaScript</div>
+    <div class="meta-item"><strong>Cause:</strong> exploit</div>
+    <div class="meta-item"><strong>Motive:</strong> financial_gain</div>
+    
+    <div class="meta-item"><strong>Impact:</strong> cryptocurrency_theft, payment_card_theft, data_theft</div>
+    
+    <div class="meta-item"><strong>Phase:</strong> distribution</div>
+  </div>
+
+  <h2>Synopsis</h2>
+  <p class="synopsis">An attacker abused a flaw in an Optimizely Web Experimentation signup flow to impersonate customer users and edit their projects. Optimizely&#39;s CDN then served a wallet clipper, card skimmer, and iOS exploit loader to visitors of at least 178 organizations.</p>
+
+  
+  <h2>Story</h2>
+  <div class="story">
+    
+      <p>Visitors to websites run by the BBC, CNN, Zoom, GitLab, HSBC, IKEA, and scores of other
+organizations received malicious JavaScript from Optimizely's content delivery network on
+November 16. Scott Helme of Report URI fetched 1,611 Optimizely snippets that day and found
+injected code in 188 of them, belonging to 178 organizations, and said the true number was
+probably higher because he could only check the snippets he could find. Optimizely later
+confirmed the intrusion and said fewer than 5% of its customers were affected. Researchers,
+including Palo Alto Networks' Unit 42, refer to the incident as OPTIMJACK.</p>
+    
+      <p>Optimizely Web Experimentation is an A/B testing and personalization service. A customer adds
+one script tag to its pages, and the browser loads a per-project &quot;snippet&quot; from
+cdn.optimizely.com that bundles Optimizely's own code, the customer's experiments, and an
+optional field called Project JavaScript, which holds custom code that runs on every page where
+the snippet is installed. The attacker wrote a loader into that field and left the rest of each
+snippet alone. The file still came from Optimizely's host under Optimizely's certificate, so a
+site owner did not have to change anything for the code to reach visitors. Helme stressed that
+this was not cache poisoning: the CDN served what the platform gave it, including to customers
+who proxy the snippet through their own domains.</p>
+      <figure class="pull-quote">
+        <blockquote>The file still came from Optimizely's host under Optimizely's certificate, so a site owner did not have to change anything for the code to reach visitors.</blockquote>
+        <figcaption>Trusted host, attacker&#39;s code</figcaption>
+      </figure>
+    
+      <p>Optimizely's account, published on November 25 by its president, Shafqat Islam, traced the
+access to a legacy free-trial signup flow. The attacker created trial accounts on November 13,
+then used the flaw and brute force guided by public information to find the addresses of real
+users at customer companies and act as them through a legacy impersonation feature. Optimizely
+said no passwords were stolen and no administrator account was compromised. Test code entered a
+few projects from 01:20 UTC on November 16, one of them in production at 03:54, and the main
+wave began at 07:51. Helme recorded three loader variants: a plain script tag for track.js on
+the attacker's domain 1688360.cc, the same address hidden in base64, and a full inline copy run
+through eval when that domain was blocked. He counted 26 rebuilds of the payload during the day.
+It replaced cryptocurrency addresses that visitors viewed or copied, sent cookies and a
+screenshot to the attacker after a swap, and from 13:43 UTC captured card numbers, expiry dates,
+and security codes typed into forms on the page itself. On iPhones and iPads it loaded a second
+stage that Helme identified as the Coruna and DarkSword exploit kits.</p>
+    
+      <p>Optimizely learned of the attack from a customer report at 13:34 UTC, nearly six hours into the
+main wave. It said it began blocking the attacker at 16:06, fixed the flaw at 16:10, ended every
+attacker session at 16:52, and had removed the code from all affected projects by 22:24. Report
+URI still found one infected snippet at 21:52 and saw every file clean by 23:11. The company
+shut down the signup flow, removed the impersonation feature, and engaged Mandiant, whose final
+report was still pending. Helme counted about $7,040 arriving in the attacker's wallets by 19:25
+UTC, while StepSecurity cited a Galaxy Digital estimate that victims lost closer to $2,300.
+Neither Optimizely nor the researchers could see how many cards or cookies were taken, and
+Optimizely said it had no reports of a compromised iOS device.</p>
+    
+  </div>
+  
+
+  
+  <h2>Affected Artifacts</h2>
+  <div class="artifact-table-wrap">
+    <table class="artifact-table">
+      <thead>
+        <tr>
+          <th>Artifact</th>
+          <th>Dates</th>
+          <th>Versions</th>
+          <th>Fixed</th>
+          <th>Hashes</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td>
+            <strong>Optimizely Web Experimentation snippet</strong>
+            <br><code>Project JavaScript</code>
+            <br><span>hosted javascript · javascript</span>
+            
+            
+          </td>
+          <td>2026-11-16T01:20:00Z<br>to 2026-11-16T22:24:00Z</td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+  
+
+  
+
+  
+  <h2>Indicators</h2>
+  <ul>
+    
+      <li><code>domain:1688360.cc</code></li>
+    
+      <li><code>domain:webshell.lol</code></li>
+    
+      <li><code>domain:5vobauua3ojpklx.icu</code></li>
+    
+      <li><code>domain:eil786npto9u5bq.icu</code></li>
+    
+      <li><code>ip:136.113.106.136</code></li>
+    
+      <li><code>string:aHR0cHM6Ly8xNjg4MzYwLmNjL3RyYWNrLmpz</code></li>
+    
+  </ul>
+  
+
+  
+
+  
+
+  
+  <h2>References</h2>
+  <ul>
+    
+      <li><a href="https://www.optimizely.com/field-notes/articles/web-experimentation-security-incident-update" target="_blank">Web Experimentation security incident update</a></li>
+    
+      <li><a href="https://blog.report-uri.com/worlds-largest-brands-infected-with-malware-via-optimizely/" target="_blank">World&#39;s Largest Brands Infected With Malware Via Optimizely</a></li>
+    
+      <li><a href="https://www.stepsecurity.io/blog/optimjack-optimizely-hosted-scripts-crypto-clipper-card-skimmer" target="_blank">OPTIMJACK: Optimizely-Hosted Scripts Loaded a Crypto Clipper and Card Skimmer on 178 Organizations</a></li>
+    
+      <li><a href="https://socket.dev/blog/optimizely-supply-chain-attack" target="_blank">Optimizely Supply Chain Attack Distributes Malware Across Global Brands</a></li>
+    
+      <li><a href="https://unit42.paloaltonetworks.com/optimjack-supply-chain-attack/" target="_blank">Borrowed Code, Real Consequences: What OPTIMJACK Teaches Us</a></li>
+    
+  </ul>
+  
+</div>
+
+  </div>
+</body>
+</html>

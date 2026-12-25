@@ -1,0 +1,86 @@
+schema_version: 1
+samples:
+  - artifact_id: antd-img-crop
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/nanxiaobei/antd-img-crop@2aa850469fa1ff2e2efe8eebdf1e085e4d11212a
+    version: 2aa850469fa1ff2e2efe8eebdf1e085e4d11212a
+    filename: package.json
+    path: antd-img-crop/during/package.json
+    sha256: 7f287aa27edecd135400060c3581bcbcf6320b53bb23da4f1bc0421bfd2c239c
+    size: 2393
+    source:
+      url: >-
+        https://github.com/nanxiaobei/antd-img-crop/raw/2aa850469fa1ff2e2efe8eebdf1e085e4d11212a/package.json
+      retrieved_at: '2026-12-25T13:58:07.124Z'
+      kind: immutable_source_revision
+    verification:
+      status: exact
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - git_blob_id_verified
+        - measured_sha256
+    notes:
+      - >-
+        package.json as commit 2aa850469fa1ff2e2efe8eebdf1e085e4d11212a left it, in
+        nanxiaobei/antd-img-crop.
+      - >-
+        The bytes reproduce the git blob id dbacd09bb835ff38537f2442fd915ad0ec18aaff that the
+        commit's own tree names.
+  - artifact_id: antd-img-crop
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/nanxiaobei/antd-img-crop@2aa850469fa1ff2e2efe8eebdf1e085e4d11212a
+    version: 2aa850469fa1ff2e2efe8eebdf1e085e4d11212a
+    filename: prebuild.js
+    path: antd-img-crop/during/prebuild.js
+    sha256: 2c09fce2856bcd92b8afea424da0f9daa67bf2d22ceb625af60deaabd3d0573d
+    size: 1170
+    source:
+      url: >-
+        https://github.com/nanxiaobei/antd-img-crop/raw/2aa850469fa1ff2e2efe8eebdf1e085e4d11212a/scripts/prebuild.js
+      retrieved_at: '2026-12-25T13:58:07.124Z'
+      kind: immutable_source_revision
+    verification:
+      status: exact
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - git_blob_id_verified
+        - measured_sha256
+    notes:
+      - >-
+        scripts/prebuild.js as commit 2aa850469fa1ff2e2efe8eebdf1e085e4d11212a left it, in
+        nanxiaobei/antd-img-crop.
+      - >-
+        The bytes reproduce the git blob id 3c94b0df3bb1f6a66eb74b400698e0e4a68d3460 that the
+        commit's own tree names.
+  - artifact_id: antd-img-crop
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/nanxiaobei/antd-img-crop@2aa850469fa1ff2e2efe8eebdf1e085e4d11212a
+    version: 2aa850469fa1ff2e2efe8eebdf1e085e4d11212a
+    filename: 2aa850469fa1ff2e2efe8eebdf1e085e4d11212a.patch
+    path: antd-img-crop/during/2aa850469fa1ff2e2efe8eebdf1e085e4d11212a.patch
+    sha256: 1e826a4e85b396b8183f2f99e47a24939598da9f79a85faa1d2de10aba4eccd2
+    size: 2247
+    source:
+      url: >-
+        https://github.com/nanxiaobei/antd-img-crop/commit/2aa850469fa1ff2e2efe8eebdf1e085e4d11212a.patch
+      retrieved_at: '2026-12-25T13:58:07.124Z'
+      kind: immutable_source_revision
+    verification:
+      status: payload_only
+      basis:
+        - measured_sha256
+      evidence:
+        - git_format_patch_of_named_commit
+        - measured_sha256
+    notes:
+      - >-
+        The commit's own diff against its parent, as GitHub renders it for
+        2aa850469fa1ff2e2efe8eebdf1e085e4d11212a.
+unresolved: []

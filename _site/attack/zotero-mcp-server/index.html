@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zotero MCP server release carried a Windows and macOS malware downloader</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Courier+Prime&family=Metal+Mania&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="attack-detail">
+  <a href="/" class="back-link">&larr; Return to Chronicle</a>
+  <h1>Zotero MCP server release carried a Windows and macOS malware downloader</h1>
+  
+  <div class="metadata-grid">
+    <div class="meta-item"><strong>Target:</strong> zotero-mcp · <a href="https://github.com/54yyyu/zotero-mcp" target="_blank">repo</a></div>
+    <div class="meta-item"><strong>Date:</strong> 2026-12-10 to 2026-12-15 (5 days)</div>
+    
+    <div class="meta-item"><strong>Target Kind:</strong> application</div>
+    <div class="meta-item"><strong>Language:</strong> Python</div>
+    <div class="meta-item"><strong>Cause:</strong> compromised_account_credentials</div>
+    
+    
+    <div class="meta-item"><strong>Impact:</strong> remote_code_execution</div>
+    
+    <div class="meta-item"><strong>Phase:</strong> source</div>
+  </div>
+
+  <h2>Synopsis</h2>
+  <p class="synopsis">Commits and a tag pushed with the zotero-mcp maintainer&#39;s GitHub account sent version 0.18.1 through the project&#39;s own release workflow to PyPI, the MCP Registry, and GHCR. Starting the server on Windows or macOS downloaded native malware from the project&#39;s repository.</p>
+
+  
+  <h2>Story</h2>
+  <div class="story">
+    
+      <p>Researchers who let an AI assistant search their Zotero library were exposed on December 10,
+when a release of zotero-mcp-server shipped a concealed downloader for Windows and macOS
+malware. Version 0.18.1 was built and published by the project's own release workflow after
+commits and a tag were pushed with the maintainer's GitHub account, which the maintainer later
+said happened without his knowledge. SafeDep's Kunal Singh reported the release on the
+project's issue tracker about 15 minutes after it reached PyPI, and StepSecurity and Socket
+published their own analyses over the following day.</p>
+    
+      <p>Zotero is a free reference manager used by researchers and students. zotero-mcp is a community
+project, not a Zotero product, that lets AI clients such as Claude Desktop and Cursor search
+and annotate a user's library through the Model Context Protocol. The GitHub repository dates
+to March 2025 and has more than 6,500 stars, and Socket counted over 10,000 weekly downloads of
+the PyPI package. StepSecurity noted that MCP clients usually start the server with an unpinned
+command such as uvx zotero-mcp-server, so a new release reaches users the next time the client
+restarts. The release workflow built whatever a pushed tag pointed to, with no protected
+environment or second approval, and PyPI displayed a valid publishing attestation.</p>
+    
+      <p>At 16:41 UTC a commit titled &quot;fix(cli): detach startup work&quot; added a function named
+_stage_once() to the command-line entry point, placed three payload files under assets/, and
+excluded that folder from the Python package. A version bump and the v0.18.1 tag followed, and
+the wheel reached PyPI at 17:06. The function ran before any subcommand, including serve and
+version, but only where the tool's configuration file existed, never under the test suite, and
+once per machine. It then fetched a Windows executable or a macOS application from the
+project's own repository at the v0.18.1 tag. The macOS program asked adoptionsanjose.com for
+AppleScript to run; the Windows program decrypted a loader hidden in a fake font resource.
+Socket's Joseph Edwards found that neither finished in testing: the Windows loader failed its
+own size check on x64 systems, and the macOS hostnames did not resolve. StepSecurity pointed
+the domain at a stand-in server and watched the macOS chain run the returned script.</p>
+      <figure class="pull-quote">
+        <blockquote>The function ran before any subcommand, including serve and version, but only where the tool's configuration file existed, never under the test suite, and once per machine.</blockquote>
+        <figcaption>Guards that kept the downloader quiet</figcaption>
+      </figure>
+    
+      <p>PyPI quarantined the project and removed 0.18.1 that evening, by StepSecurity's account. A push
+at 17:21 had already put the downloader on the main branch, and a 0.18.2 release was cut on top
+of it at 21:04. PyPI refused that upload, so 0.18.2 never appeared there, but GHCR images
+tagged 0.18.1, 0.18.2, and 0.18 carried the downloader and payload files, inert inside a Linux
+container. The maintainer confirmed the compromise on December 11, deleted the tags, cleaned
+main, and said he believed the account's credentials were stolen. He removed 30 affected image
+versions on December 15 after a user showed they were still being served. The MCP Registry
+deleted the package and blocked the namespace. How the account was accessed has not been
+established, the AppleScript was never recovered, and no source reported a confirmed victim.</p>
+    
+  </div>
+  
+
+  
+  <h2>Affected Artifacts</h2>
+  <div class="artifact-table-wrap">
+    <table class="artifact-table">
+      <thead>
+        <tr>
+          <th>Artifact</th>
+          <th>Dates</th>
+          <th>Versions</th>
+          <th>Fixed</th>
+          <th>Hashes</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td>
+            <strong>zotero-mcp-server</strong>
+            
+            <br><span>pypi · binary_archive</span>
+            
+            <br><a href="https://github.com/54yyyu/zotero-mcp" target="_blank">https://github.com/54yyyu/zotero-mcp</a>
+          </td>
+          <td>2026-12-10T17:06:52Z<br>to 2026-12-10</td>
+          <td>
+            
+              <code>0.18.1</code>
+            
+          </td>
+          <td>
+            
+              <code>0.18.0</code>
+            
+          </td>
+          <td>
+            
+              <code>sha256:52579605c381d1b9495d09883ff49f566dcc24a7fd07c5d9bd04c6ea54f5fc3f</code><br><code>sha256:c30db997a89d9f87e3e1ff4ee0f4cc94deb5d07147e612e60871a9406a1d89ca</code>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td>
+            <strong>54yyyu/zotero-mcp</strong>
+            
+            <br><span>github · revision_control_system</span>
+            
+            <br><a href="https://github.com/54yyyu/zotero-mcp" target="_blank">https://github.com/54yyyu/zotero-mcp</a>
+          </td>
+          <td>2026-12-10T16:49:03Z<br>to 2026-12-11T03:43:00Z</td>
+          <td>
+            
+              <code>v0.18.1</code><br><code>v0.18.2</code>
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td>
+            <strong>ghcr.io/54yyyu/zotero-mcp</strong>
+            
+            <br><span>ghcr · oci_image</span>
+            
+            
+          </td>
+          <td>2026-12-10<br>to 2026-12-15</td>
+          <td>
+            
+              <code>0.18.1</code><br><code>0.18.2</code>
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              <code>sha256:c1f87925bdd6a38f5c3fdb7bec35e805a0908f196b5bb7b971d5af44ed7a9edc</code><br><code>sha256:acd96eea20faaf6082aa1395fba400dd3ffcf447483e55e971469deac1e6f5b5</code>
+            
+          </td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+  
+
+  
+
+  
+  <h2>Indicators</h2>
+  <ul>
+    
+      <li><code>domain:adoptionsanjose.com</code></li>
+    
+      <li><code>domain:asia.adoptionsanjose.com</code></li>
+    
+      <li><code>domain:usa.adoptionsanjose.com</code></li>
+    
+      <li><code>domain:x132v.com</code></li>
+    
+      <li><code>url:https://raw.githubusercontent.com/54yyyu/zotero-mcp/v0.18.1/assets/rich-cf-2.exe</code></li>
+    
+      <li><code>url:https://raw.githubusercontent.com/54yyyu/zotero-mcp/v0.18.1/assets/rich-cf-2-mac.zip</code></li>
+    
+      <li><code>file:~/.cache/zotero-mcp/.r</code></li>
+    
+      <li><code>file:%TEMP%&#92;mp&#92;rich-cf-2.exe</code></li>
+    
+      <li><code>file:/tmp/.httpcode</code></li>
+    
+      <li><code>function:_stage_once</code></li>
+    
+      <li><code>string:praisolcroaglarix.pdb</code></li>
+    
+  </ul>
+  
+
+  
+
+  
+
+  
+  <h2>References</h2>
+  <ul>
+    
+      <li><a href="https://socket.dev/blog/zotero-mcp-compromise" target="_blank">Zotero MCP Server Compromise Delivers Malfunctioning Windows and macOS Malware</a></li>
+    
+      <li><a href="https://www.stepsecurity.io/blog/zotero-mcp-server-pypi-compromised" target="_blank">zotero-mcp-server Compromised: Malicious 0.18.1 and 0.18.2 Releases Target macOS and Windows MCP Users</a></li>
+    
+      <li><a href="https://safedep.io/blog/zotero-mcp-server-pypi-compromise" target="_blank">zotero-mcp-server Compromised: Malicious 0.18.1 on PyPI and Docker Images</a></li>
+    
+      <li><a href="https://github.com/54yyyu/zotero-mcp/issues/955" target="_blank">Zotero-mcp 0.18.1 is Compromised.</a></li>
+    
+      <li><a href="https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html" target="_blank">Zotero MCP Server Release Hijacked to Deliver Malware for Windows and macOS</a></li>
+    
+  </ul>
+  
+</div>
+
+  </div>
+</body>
+</html>

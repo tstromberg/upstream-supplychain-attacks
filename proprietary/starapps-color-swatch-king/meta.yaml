@@ -1,0 +1,89 @@
+- id: starapps-color-swatch-king
+  title: Color Swatch King custom scripts field redirected shoppers to a fake checkout
+  campaigns:
+    - checkiout-2026
+  synopsis: >-
+    A redirect script appeared within 17 minutes in the vendor-written custom scripts field that
+    StarApps' Color Swatch King served to at least 44 Shopify stores. Shoppers who clicked Checkout
+    were sent to a cloned checkout that collected card details.
+  story: |
+    On the evening of October 17, 2026, a script that sent shoppers to a fake checkout appeared in
+    the configuration that Color Swatch King, a Shopify app from StarApps, served to at least 44
+    unrelated stores, among them skate shoe brand etnies and boot maker Lucchese. Sansec, which
+    recorded the change with its crawler and urlscan data, said the script went in between 19:00
+    and 19:17 UTC and pointed shoppers to checkout-verify.top. It attributed the wave to the gang
+    behind what it named the Checkiout campaign, which had reached shoppers through Hulk Product
+    Options, Selleasy and Swym Wishlist Plus in the preceding days.
+
+    Color Swatch King displays product variants as color swatches and had about 13,000 installs.
+    Sansec found that the app prints each store's configuration into the page as window.vskData,
+    and that a custom_scripts field in that configuration holds JavaScript the app runs on every
+    page. Citing StarApps' help pages, Sansec said the vendor's support team writes those scripts
+    and merchants have no editor for them. That detail is the basis for placing the failure on the
+    vendor's side: dozens of stores changed within minutes, in a field their owners could not
+    write to. StarApps has published no statement that Sansec could find, so how the attacker
+    obtained that write access is unknown.
+
+    The script was gone from the stores by 23:17 UTC, about four hours after it arrived. In the
+    last minutes, five stores served a copy that redirected to 240.1.2.3, an address that leads
+    nowhere, and Sansec does not know who made that change. That night the app stopped loading on
+    every store, and it was delisted from the Shopify App Store the next day. By October 30 it was
+    loading again with the custom_scripts field empty. The 44 stores are those Sansec observed and
+    not a full count, which only StarApps could supply. Nothing public establishes how many
+    shoppers reached the fake checkout or entered card details there.
+  pull_quote:
+    text: >-
+      That detail is the basis for placing the failure on the vendor's side: dozens of stores
+      changed within minutes, in a field their owners could not write to.
+    caption: Why Sansec pointed at the vendor
+    after: 2
+  start_date: '2026-10-17T19:00:00Z'
+  end_date: '2026-10-17T23:17:00Z'
+  target:
+    name: StarApps
+    kind: service
+    website: https://starapps.io
+  actor:
+    name: Unknown
+    kind: group
+  language: JavaScript
+  method:
+    phase: distribution
+    motive: financial_gain
+  impact:
+    types:
+      - payment_card_theft
+      - data_theft
+    users: 44
+  artifacts:
+    - id: color-swatch-king
+      name: 'Color Swatch King: Variants'
+      package: variant-swatch-king
+      ecosystem: hosted javascript
+      kind: javascript
+      website: https://apps.shopify.com/variant-swatch-king
+      start_date: '2026-10-17T19:00:00Z'
+      end_date: '2026-10-17T23:17:00Z'
+      indicators:
+        - kind: domain
+          value: checkout-verify.top
+        - kind: marker
+          value: __CHECKIOUT_FASTBUNDLE_RUNTIME__
+        - kind: string
+          value: window.vskData custom_scripts
+  references:
+    - url: https://sansec.io/research/shopify-app-supply-chain-attack
+      title: Supply chain attack on Shopify apps sends shoppers to a fake checkout
+    - url: https://www.digismoothie.com/blog/shopify-checkout-hack
+      title: 'Shopify Checkout Hack: What Merchants Should Do Now'
+    - url: https://romanzipp.com/blog/shopify-hit-with-phishing-attack
+      title: Shopify shops hit with ongoing Checkout Hijack attack
+    - url: https://storeleads.app/reports/shopify/app/variant-swatch-king
+      title: 'Color Swatch King: Variants Shopify App'
+  notes:
+    - >-
+      Sansec is the only technical source. StarApps published no statement, so vendor-side
+      compromise is Sansec's inference from the field's access model and the 17-minute spread.
+    - >-
+      The users value is the 44 stores Sansec observed, not a shopper count and not the full
+      number of stores affected.

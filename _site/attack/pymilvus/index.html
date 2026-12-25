@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PyMilvus bot account released a broken credential stealer to PyPI</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Courier+Prime&family=Metal+Mania&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="attack-detail">
+  <a href="/" class="back-link">&larr; Return to Chronicle</a>
+  <h1>PyMilvus bot account released a broken credential stealer to PyPI</h1>
+  
+  <div class="metadata-grid">
+    <div class="meta-item"><strong>Target:</strong> PyMilvus · <a href="https://github.com/milvus-io/pymilvus" target="_blank">repo</a></div>
+    <div class="meta-item"><strong>Date:</strong> 2026-12-22</div>
+    
+    <div class="meta-item"><strong>Target Kind:</strong> library</div>
+    <div class="meta-item"><strong>Language:</strong> Python</div>
+    <div class="meta-item"><strong>Cause:</strong> compromised_account_credentials</div>
+    <div class="meta-item"><strong>Motive:</strong> credential_theft</div>
+    
+    <div class="meta-item"><strong>Impact:</strong> credential_theft</div>
+    
+    <div class="meta-item"><strong>Phase:</strong> source</div>
+  </div>
+
+  <h2>Synopsis</h2>
+  <p class="synopsis">The Milvus project&#39;s sre-ci-robot account pushed a credential stealer to master and cut release 3.0.6, which the project&#39;s own workflow published to PyPI. Researchers found the import-time payload crashed before it could send data.</p>
+
+  
+  <h2>Story</h2>
+  <div class="story">
+    
+      <p>For about half an hour on December 22, a plain pip install of PyMilvus delivered a release
+written to steal cloud, source-control, and AI coding-tool credentials the first time the
+package was imported. Version 3.0.6 was not a lookalike upload. The Milvus project's own release
+workflow built and published it after the project's automation account pushed the malicious
+code to the main branch. Researchers who examined the code concluded that programming errors
+stopped it before it sent anything, and none reported confirmed data theft. The episode still
+showed that an intruder could ship official releases of a package that PyPI statistics put at
+roughly 3.3 million downloads a month across all versions.</p>
+    
+      <p>PyMilvus is the official Python client for Milvus, the open-source vector database developed by
+Zilliz and used for semantic search and retrieval-augmented generation. Applications that import
+it often run beside model-provider and cloud keys. Its releases did not depend on a stored PyPI
+token: publishing a GitHub release started a workflow, publish_on_release.yml, that built the
+package and uploaded it through PyPI's trusted publishing. Upwind's security research team,
+which reported the compromise in issue #4037, found that the workflow's pypi environment showed
+no protection rules at the time, so an account able to create a release could publish. That
+account was sre-ci-robot, the project's merge bot. Upwind counted 67 pull-request merges by the
+bot in the previous quarter and only two direct pushes, both from this incident, and none of the
+project's previous 24 releases had been created by it.</p>
+    
+      <p>Upwind's timeline, drawn from GitHub and PyPI records, began at 06:59 UTC, when sre-ci-robot
+forked the repository. At 07:02 it opened pull request #4035 from a branch named probe-inject,
+and the request closed unmerged two minutes later. At 07:06 the account pushed commit 89eb3cd
+directly to master, adding 163 lines to the top of pymilvus/__init__.py. At 07:24:01 it created
+the v3.0.6 release, and 23 seconds later the publishing workflow uploaded 3.0.6 to PyPI. A
+revert commit followed at 07:25:43, which left the repository looking clean while PyPI kept
+serving the release. The injected code was unobfuscated Python whose Chinese-language docstring
+was titled &quot;Supply chain injection: pymilvus package&quot;. On import it started a background thread
+written to gather environment variables, the environment of process 1, shell history, AWS,
+Azure, Kubernetes, Vault, and Git credentials, and configuration for tools such as Claude Code,
+Codex, and Gemini CLI, then post them as gzipped JSON over plain HTTP to 131.162.125.176.</p>
+      <figure class="pull-quote">
+        <blockquote>A revert commit followed at 07:25:43, which left the repository looking clean while PyPI kept serving the release.</blockquote>
+        <figcaption>The source was reverted, the package was not</figcaption>
+      </figure>
+    
+      <p>The firms agreed that the stealer failed but differed in how firmly they said so. SafeDep's
+Kunal Singh reproduced a ValueError: the list of directories to search mixed pairs with plain
+strings, and the loop reading it crashed before the network request. Aikido's Charlie Eriksen
+and Upwind identified a second defect, in which the code deleted names its own thread still
+needed, and Upwind recorded no transmissions in 120 sandbox runs of the shipped code. Socket,
+which said it flagged the release three and a half minutes after upload, wrote only that the
+defect appeared to prevent exfiltration, and Upwind noted that it could not see the attacker's
+server. The exposure window is also approximate. SafeDep and Aikido put the delisting at about
+07:56, Upwind placed it between 07:50 and 07:59, and a maintainer confirmed removal at 08:02,
+though Upwind reported that the files still appeared to download by direct URL afterward. The
+maintainers said an unauthorized actor had used the bot account. They rotated its credentials,
+required a designated maintainer to approve each PyPI upload, and released a clean 3.0.7 on
+December 23. They had not said how the account was taken over.</p>
+    
+  </div>
+  
+
+  
+  <h2>Affected Artifacts</h2>
+  <div class="artifact-table-wrap">
+    <table class="artifact-table">
+      <thead>
+        <tr>
+          <th>Artifact</th>
+          <th>Dates</th>
+          <th>Versions</th>
+          <th>Fixed</th>
+          <th>Hashes</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td>
+            <strong>pymilvus</strong>
+            
+            <br><span>pypi · source_archive</span>
+            
+            
+          </td>
+          <td>2026-12-22T07:24:24Z</td>
+          <td>
+            
+              <code>3.0.6</code>
+            
+          </td>
+          <td>
+            
+              <code>3.0.7</code>
+            
+          </td>
+          <td>
+            
+              <code>sha256:cb09b05151f251c0daa552122b8e9a61922ff305102dc9ffdd46d9973daaed8d</code><br><code>sha256:c85afda291f2f942f4d6972b7085cfd04837abcb6c377c01f8c2f8b5096d98ab</code>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td>
+            <strong>milvus-io/pymilvus</strong>
+            
+            <br><span>github · revision_control_system</span>
+            
+            <br><a href="https://github.com/milvus-io/pymilvus" target="_blank">https://github.com/milvus-io/pymilvus</a>
+          </td>
+          <td>2026-12-22</td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+  
+
+  
+
+  
+  <h2>Indicators</h2>
+  <ul>
+    
+      <li><code>url:http://131.162.125.176:8080/collect</code></li>
+    
+      <li><code>ip:131.162.125.176</code></li>
+    
+      <li><code>string:Supply chain injection: pymilvus package</code></li>
+    
+      <li><code>account:sre-ci-robot</code></li>
+    
+  </ul>
+  
+
+  
+
+  
+
+  
+  <h2>References</h2>
+  <ul>
+    
+      <li><a href="https://github.com/milvus-io/pymilvus/issues/4037" target="_blank">[SECURITY] pymilvus 3.0.6 was compromised (now removed from PyPI): credential stealer in pymilvus/__init__.py, released via sre-ci-robot</a></li>
+    
+      <li><a href="https://github.com/milvus-io/pymilvus/releases/tag/v3.0.7" target="_blank">PyMilvus 3.0.7 Release Notes</a></li>
+    
+      <li><a href="https://socket.dev/blog/pymilvus-compromise" target="_blank">PyMilvus Supply Chain Attack Targets Cloud and AI Developer Credentials</a></li>
+    
+      <li><a href="https://safedep.io/blog/pymilvus-pypi-compromise" target="_blank">pymilvus 3.0.6 Compromised on PyPI: 3.3M Monthly Downloads</a></li>
+    
+      <li><a href="https://www.aikido.dev/blog/pymilvus-compromised" target="_blank">pymilvus 3.0.6 compromised: official Milvus SDK ships a credential stealer</a></li>
+    
+  </ul>
+  
+</div>
+
+  </div>
+</body>
+</html>

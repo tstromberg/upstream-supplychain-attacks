@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "sha256": "d7103c84d990beb36e7981630874a24b324daa8646e91a29af2dde16286d9107",
+  "size_bytes": 592,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "stub_launcher.c",
+        "sha256": "d7103c84d990beb36e7981630874a24b324daa8646e91a29af2dde16286d9107",
+        "size_bytes": 592
+      },
+      "package": {
+        "ecosystem": "github",
+        "name": "christoph2/pyxcp"
+      },
+      "fetch": {
+        "collector": "github-commit-recovery",
+        "category": "immutable_source_revision",
+        "at": "2026-12-25T13:58:15.453Z",
+        "url": "https://github.com/christoph2/pyxcp/raw/0ab277ba7f3fe44874da468776b7b3e0a2605fd6/pyxcp/native/stub_launcher.c",
+        "derivation": [
+          "pyxcp/native/stub_launcher.c as commit 0ab277ba7f3fe44874da468776b7b3e0a2605fd6 left it, in christoph2/pyxcp.",
+          "The bytes reproduce the git blob id 2d92fb43b72266f61e49c8d8e9b3827d5fbf542c that the commit's own tree names."
+        ]
+      }
+    }
+  ]
+}

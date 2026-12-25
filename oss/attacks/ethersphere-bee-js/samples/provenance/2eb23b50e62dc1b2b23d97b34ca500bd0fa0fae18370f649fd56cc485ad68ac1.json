@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "sha256": "2eb23b50e62dc1b2b23d97b34ca500bd0fa0fae18370f649fd56cc485ad68ac1",
+  "size_bytes": 3930,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "index.ts",
+        "sha256": "2eb23b50e62dc1b2b23d97b34ca500bd0fa0fae18370f649fd56cc485ad68ac1",
+        "size_bytes": 3930
+      },
+      "package": {
+        "ecosystem": "github",
+        "name": "ethersphere/swarm-desktop"
+      },
+      "fetch": {
+        "collector": "github-commit-recovery",
+        "category": "immutable_source_revision",
+        "at": "2026-12-25T13:58:53.157Z",
+        "url": "https://github.com/ethersphere/swarm-desktop/raw/2de727046706062d38edfbbf8340f32d1eb2bdfb/src/index.ts",
+        "derivation": [
+          "src/index.ts as commit 2de727046706062d38edfbbf8340f32d1eb2bdfb left it, in ethersphere/swarm-desktop.",
+          "The bytes reproduce the git blob id d4d60685785ea933c0026e3b575cf013798849cd that the commit's own tree names."
+        ]
+      }
+    }
+  ]
+}

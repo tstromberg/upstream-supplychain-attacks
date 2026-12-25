@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkiout gang hijacked Shopify app settings to fake checkouts</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Courier+Prime&family=Metal+Mania&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="attack-detail">
+  <a href="/" class="back-link">&larr; Return to Chronicle</a>
+  <h1>Checkiout gang hijacked Shopify app settings to fake checkouts</h1>
+  
+  <div class="metadata-grid">
+    <div class="meta-item"><strong>Target:</strong> </div>
+    <div class="meta-item"><strong>Date:</strong> 2026-09-01 to 2026-10-20 (49 days)</div>
+    <div class="meta-item"><strong>Actor:</strong> Unknown (group)</div>
+    <div class="meta-item"><strong>Target Kind:</strong> </div>
+    <div class="meta-item"><strong>Language:</strong> N/A</div>
+    
+    
+    
+    <div class="meta-item"><strong>Impact:</strong> payment_card_theft, data_theft</div>
+    <div class="meta-item"><strong>User Impact:</strong> 71</div>
+    <div class="meta-item"><strong>Phase:</strong> </div>
+  </div>
+
+  <h2>Synopsis</h2>
+  <p class="synopsis">One gang wrote redirect scripts into the vendor-held settings of several Shopify apps. Shoppers who clicked Checkout landed on a cloned checkout that took their card details, then were sent on to the real one to pay again.</p>
+
+  
+  <h2>Story</h2>
+  <div class="story">
+    
+      <p>In October 2026, shoppers on Shopify stores who pressed Checkout were sent to a lookalike
+payment page on an unfamiliar .top domain, asked for their card details, and then passed on to
+the store's real checkout to pay again. The stores' own themes had not been touched. The
+redirect arrived through third-party apps that merchants had installed from the Shopify App
+Store. Sansec, which named the campaign Checkiout after a misspelled marker in the
+fake-checkout kit, tied the publicly reported cases at HulkApps, Selleasy and Swym to the same
+operators it found working through four more apps.</p>
+    
+      <p>Storefront apps of this kind keep each store's settings on the vendor's servers and print or
+fetch them on every page load. Several of them wrote setting values into the page as HTML or
+ran a settings field as JavaScript. Anyone able to write to a vendor's settings store could run
+code in shoppers' browsers without changing a single theme file. Developer Roman Zipp
+documented the first public case on October 10, when he traced a redirect on a keyboard
+retailer's store to about 22.7 KB of JavaScript that Hulk Product Options had fetched from
+HulkApps' own API. Sansec's crawl data showed dozens of unrelated stores changing within
+minutes of each other, in fields and keys that merchants cannot edit, which it read as write
+access on the vendor side.</p>
+      <figure class="pull-quote">
+        <blockquote>Anyone able to write to a vendor's settings store could run code in shoppers' browsers without changing a single theme file.</blockquote>
+        <figcaption>Settings became executable code</figcaption>
+      </figure>
+    
+      <p>Sansec dated test runs to September 1, in AVADA Air Reviews on one store, and September 11, in
+Trustify Reviews on two. Air Reviews carried the script on 23 stores on October 9. Hulk Product
+Options followed on October 10, Selleasy on October 13 through what its maker Logbase called a
+legacy internal support tool, and Swym Wishlist Plus on October 14. On October 17 the script
+reached 44 stores running StarApps Color Swatch King inside 17 minutes, and on October 20 it
+turned up in a store's navigation menu beside a link to the 17TRACK app, a route Sansec could
+not confirm. The kit behind all of them had been in use since July, cloned the checkout of
+swimwear brand Vitamin A, and from September 19 encrypted card data in the browser before
+upload. Its domains were registered a day or two before use and hosted in Hong Kong.</p>
+    
+      <p>Shopify delisted affected apps and on October 20 began asking shoppers to confirm before
+leaving a store for an outside site, a prompt it narrowed three days later to sites it judged
+malicious or suspicious. HulkApps, Logbase and Swym each confirmed unauthorized changes;
+StarApps, AVADA and Trustify had published nothing that Sansec could find. Sansec counted 71
+stores outside the three public waves and said only the vendors know the full number. No one
+has published how many cards were captured or how one group obtained write access at so many
+separate vendors within a few weeks, and one kit domain was still serving the fake checkout on
+October 28.</p>
+    
+  </div>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  <h2>References</h2>
+  <ul>
+    
+      <li><a href="https://sansec.io/research/shopify-app-supply-chain-attack" target="_blank">Supply chain attack on Shopify apps sends shoppers to a fake checkout</a></li>
+    
+      <li><a href="https://romanzipp.com/blog/shopify-hit-with-phishing-attack" target="_blank">Shopify shops hit with ongoing Checkout Hijack attack</a></li>
+    
+      <li><a href="https://romanzipp.com/blog/statements-from-companies-involved-in-shopify-checkout-hijack" target="_blank">Statements from Companies involved in Shopify Checkout Hijack</a></li>
+    
+      <li><a href="https://www.itnews.com.au/news/shopify-tells-australian-store-to-stay-shut-after-hijacked-extensions-divert-shoppers-629693" target="_blank">Shopify tells Australian store to stay shut after hijacked extensions divert shoppers</a></li>
+    
+      <li><a href="https://changelog.shopify.com/posts/new-protection-against-unexpected-redirects" target="_blank">New protection against unexpected redirects</a></li>
+    
+  </ul>
+  
+</div>
+
+  </div>
+</body>
+</html>

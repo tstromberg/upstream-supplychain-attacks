@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "sha256": "a08bab7d32838d5a08dbbee673300e4583b0c1614aa7cd74382220a69d0722dd",
+  "size_bytes": 10111,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "CMakeLists.txt",
+        "sha256": "a08bab7d32838d5a08dbbee673300e4583b0c1614aa7cd74382220a69d0722dd",
+        "size_bytes": 10111
+      },
+      "package": {
+        "ecosystem": "github",
+        "name": "christoph2/pyxcp"
+      },
+      "fetch": {
+        "collector": "github-commit-recovery",
+        "category": "immutable_source_revision",
+        "at": "2026-12-25T13:58:15.453Z",
+        "url": "https://github.com/christoph2/pyxcp/raw/0ab277ba7f3fe44874da468776b7b3e0a2605fd6/CMakeLists.txt",
+        "derivation": [
+          "CMakeLists.txt as commit 0ab277ba7f3fe44874da468776b7b3e0a2605fd6 left it, in christoph2/pyxcp.",
+          "The bytes reproduce the git blob id 599314fbba41947fde4f4ff33f83b31914485e6a that the commit's own tree names."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "sha256": "4542c9acb8c2b95306720713ad6a52dafc1de72d6ca2d061c2fd403da98f2c39",
+  "size_bytes": 6464,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "pyproject.toml",
+        "sha256": "4542c9acb8c2b95306720713ad6a52dafc1de72d6ca2d061c2fd403da98f2c39",
+        "size_bytes": 6464
+      },
+      "package": {
+        "ecosystem": "github",
+        "name": "54yyyu/zotero-mcp"
+      },
+      "fetch": {
+        "collector": "github-commit-recovery",
+        "category": "immutable_source_revision",
+        "at": "2026-12-25T13:58:19.720Z",
+        "url": "https://github.com/54yyyu/zotero-mcp/raw/438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d/pyproject.toml",
+        "derivation": [
+          "pyproject.toml as commit 438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d left it, in 54yyyu/zotero-mcp.",
+          "The bytes reproduce the git blob id e980ad30275e71e68f484f67f67074512afb4688 that the commit's own tree names."
+        ]
+      }
+    }
+  ]
+}

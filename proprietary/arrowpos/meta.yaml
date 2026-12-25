@@ -1,0 +1,115 @@
+- id: arrowpos
+  title: ArrowPOS ordering bundle loaded QuickFetch skimmer on cart pages
+  campaigns:
+    - quickfetch-2026
+  synopsis: >-
+    Attackers appended one line to the app.js bundle ArrowPOS serves from CloudFront to about 290
+    restaurant ordering pages. It loaded a WebRTC card-skimmer loader, and after ArrowPOS shipped
+    a clean build on December 11, 2026, the line returned five days later.
+  story: |
+    Customers ordering online from Rosati's Pizza, Snappy Tomato, Cassano's and other restaurant
+    brands in December 2026 loaded a script that had been altered to fetch a payment card skimmer.
+    Reflectiz researcher Or Sahar reported on December 20 that attackers had appended a single
+    196-byte line to app.js, the JavaScript bundle that the ordering vendor ArrowPOS serves to
+    about 290 store ordering pages, and that the file still appeared compromised that morning.
+
+    ArrowPOS runs online ordering for restaurant brands. According to Reflectiz it serves one
+    bundle from a CloudFront address, d1a1ru1oi5ki3f.cloudfront.net/js/app.js, to all of its
+    ordering sites, among them Guido's, Pizza Joe's, stores on orders.arrowpos.com and a two-store
+    Sbarro pilot. The restaurants do not host the file. Its domain, certificate and path stayed
+    the same while its contents changed, so a check on where the script came from still passed.
+
+    Reflectiz's timeline has the file infected on December 7, with the injected code running on
+    every page. ArrowPOS replaced it with a new, clean build on December 11. At 06:24 GMT on
+    December 16 the line was back, now limited to pages whose path ended in /cart, where it loaded
+    a script named infoca.js from cuxjib.com. That 1,225-line loader fetched its configuration from
+    paths named /_cf/ice and /_cf/rel on arrowpos.northbridgeads.com, opened a WebRTC connection
+    through a relay server, and ran whatever second-stage code arrived with eval. Reflectiz did
+    not capture that second stage, so what it collected, and whether any card was stolen, was not
+    established. Sansec gave an earlier start. It said it found a QuickFetch loader in ArrowPOS's
+    shared script on November 15 and that the group later moved ArrowPOS from a Cloudflare Workers
+    host to northbridgeads.com, which suggests the access predated Reflectiz's first observation
+    by about three weeks.
+
+    Reflectiz assessed that the operator was the one behind the UserWay widget compromise of
+    December 17. The loaders shared internal markers such as KghRtc and quickfetch, and the
+    ArrowPOS control host sat on a domain already listed in the UserWay indicators; the firm
+    cautioned that matching code alone would not prove a shared operator, because kits are reused.
+    Sansec placed ArrowPOS among the attacks it attributes to the QuickFetch group on the basis of
+    a shared server. The reappearance of the line after a clean build led Reflectiz to conclude
+    the attacker still had write access to the file, and how that access was obtained is unknown.
+    On December 24 Ohey reported the ArrowPOS sites it checked as clean, while the loader domain
+    was still serving a build. The reports reviewed carried no statement from ArrowPOS.
+  pull_quote:
+    text: >-
+      Its domain, certificate and path stayed the same while its contents changed, so a check on
+      where the script came from still passed.
+    caption: Same address, altered contents
+    after: 2
+  start_date: '2026-11-15'
+  target:
+    name: ArrowPOS
+    kind: service
+  actor:
+    name: QuickFetch
+    kind: group
+  language: JavaScript
+  method:
+    phase: distribution
+    motive: financial_gain
+  artifacts:
+    - id: app-js
+      name: app.js
+      package: app.js
+      ecosystem: hosted javascript
+      kind: javascript
+      locations:
+        - uri: https://d1a1ru1oi5ki3f.cloudfront.net/js/app.js
+          role: distribution
+      hashes:
+        - sha256:d7fc718c4a578552b70dbf7b11e356a8a53d9eced3e47e272ea61404ffc00f26
+      indicators:
+        - kind: url
+          value: https://www.cuxjib.com/v1/infoca.js
+        - kind: file_sha256
+          value: infoca.js loader cbf83a358bbeb72422dc1ea6ef99a32447228db6264cc4701f53d72be18e072d
+  indicators:
+    - kind: family
+      value: quickfetch (KghRtc) loader
+    - kind: domain
+      value: cuxjib.com
+    - kind: domain
+      value: arrowpos.northbridgeads.com
+    - kind: ip
+      value: 39.109.59.58
+    - kind: ip
+      value: 43.255.159.68
+  impact:
+    types:
+      - payment_card_theft
+      - skimming
+    users: 290
+  references:
+    - url: https://www.reflectiz.com/blog/arrowpos-supply-chain-skimmer/
+      title: 'ArrowPOS Supply Chain Attack: One Line Added to a Trusted JavaScript File'
+    - url: https://sansec.io/research/quickfetch-supply-chain-attacks
+      title: QuickFetch supply chain attacks hit DigiCert and Barnes & Noble
+    - url: https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html
+      title: >-
+        Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security
+        Portals
+    - url: https://ohey.ca/research/christmas-2026-checkout-skimmers/
+      title: 'Christmas 2026 card skimming: five families, 2,197 sites'
+  notes:
+    - >-
+      Start dates conflict: Sansec found a QuickFetch loader in the shared script on November 15;
+      Reflectiz dates the infection it tracked to December 7. The earlier date is used.
+    - >-
+      No end date: Reflectiz saw the injected file live on December 20; Ohey found checked sites
+      clean on December 24 but gives no cleanup time.
+    - >-
+      The users value is Reflectiz's count of about 290 store ordering pages loading the bundle,
+      not customers or stolen cards. The hash is the infected build as captured December 20.
+    - >-
+      How the attacker obtained write access to the CloudFront-served file is unknown, so no cause
+      is recorded.

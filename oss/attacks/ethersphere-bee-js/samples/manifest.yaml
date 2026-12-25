@@ -1,0 +1,284 @@
+schema_version: 1
+samples:
+  - artifact_id: ethersphere-bee-js
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/ethersphere/bee-js@de2f74e784b2eafa0d66fbb6d88b42ea11ee34cf
+    version: de2f74e784b2eafa0d66fbb6d88b42ea11ee34cf
+    filename: CHANGELOG.md
+    path: ethersphere-bee-js/during/CHANGELOG.md
+    sha256: f6c09398cc7bb4d21b3657bd486867c21c6152bd6dd5eee7d57db4f076cffa8b
+    size: 94382
+    source:
+      url: >-
+        https://github.com/ethersphere/bee-js/raw/de2f74e784b2eafa0d66fbb6d88b42ea11ee34cf/CHANGELOG.md
+      retrieved_at: '2026-12-25T13:58:50.749Z'
+      kind: immutable_source_revision
+    verification:
+      status: exact
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - git_blob_id_verified
+        - measured_sha256
+    notes:
+      - >-
+        CHANGELOG.md as commit de2f74e784b2eafa0d66fbb6d88b42ea11ee34cf left it, in
+        ethersphere/bee-js.
+      - >-
+        The bytes reproduce the git blob id 0b5d99a824b5829f8a5bbbdec6045a16766efe72 that the
+        commit's own tree names.
+  - artifact_id: ethersphere-bee-js
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/ethersphere/bee-js@de2f74e784b2eafa0d66fbb6d88b42ea11ee34cf
+    version: de2f74e784b2eafa0d66fbb6d88b42ea11ee34cf
+    filename: package-lock.json
+    path: ethersphere-bee-js/during/package-lock.json
+    sha256: f43d6599a414fb587cad8544a02ed3e8eaea402854800b2881d7bf4af5b99c2b
+    size: 414952
+    source:
+      url: >-
+        https://github.com/ethersphere/bee-js/raw/de2f74e784b2eafa0d66fbb6d88b42ea11ee34cf/package-lock.json
+      retrieved_at: '2026-12-25T13:58:50.749Z'
+      kind: immutable_source_revision
+    verification:
+      status: exact
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - git_blob_id_verified
+        - measured_sha256
+    notes:
+      - >-
+        package-lock.json as commit de2f74e784b2eafa0d66fbb6d88b42ea11ee34cf left it, in
+        ethersphere/bee-js.
+      - >-
+        The bytes reproduce the git blob id 2683ccde1c4f1e071aeef6dd8ddd5167721be333 that the
+        commit's own tree names.
+  - artifact_id: ethersphere-bee-js
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/ethersphere/bee-js@de2f74e784b2eafa0d66fbb6d88b42ea11ee34cf
+    version: de2f74e784b2eafa0d66fbb6d88b42ea11ee34cf
+    filename: package.json
+    path: ethersphere-bee-js/during/package.json
+    sha256: 28d3515c147951875ff2565e185294379d5470095ca32ed3b2a8fc0fcacc35eb
+    size: 4213
+    source:
+      url: >-
+        https://github.com/ethersphere/bee-js/raw/de2f74e784b2eafa0d66fbb6d88b42ea11ee34cf/package.json
+      retrieved_at: '2026-12-25T13:58:50.749Z'
+      kind: immutable_source_revision
+    verification:
+      status: exact
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - git_blob_id_verified
+        - measured_sha256
+    notes:
+      - >-
+        package.json as commit de2f74e784b2eafa0d66fbb6d88b42ea11ee34cf left it, in
+        ethersphere/bee-js.
+      - >-
+        The bytes reproduce the git blob id 1a73e8f2023d36c2d87a4ca1a084a566549719c3 that the
+        commit's own tree names.
+  - artifact_id: ethersphere-bee-js
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/ethersphere/bee-js@de2f74e784b2eafa0d66fbb6d88b42ea11ee34cf
+    version: de2f74e784b2eafa0d66fbb6d88b42ea11ee34cf
+    filename: generate-version.cjs
+    path: ethersphere-bee-js/during/generate-version.cjs
+    sha256: ee2f762e9ed3fd89f106e0b80c2e923bf1aed9a280277d3d998a5902c4d9ec0f
+    size: 2510
+    source:
+      url: >-
+        https://github.com/ethersphere/bee-js/raw/de2f74e784b2eafa0d66fbb6d88b42ea11ee34cf/scripts/generate-version.cjs
+      retrieved_at: '2026-12-25T13:58:50.749Z'
+      kind: immutable_source_revision
+    verification:
+      status: exact
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - git_blob_id_verified
+        - measured_sha256
+    notes:
+      - >-
+        scripts/generate-version.cjs as commit de2f74e784b2eafa0d66fbb6d88b42ea11ee34cf left it, in
+        ethersphere/bee-js.
+      - >-
+        The bytes reproduce the git blob id 6a3bc11bcf30224a62800b125fb0320304141843 that the
+        commit's own tree names.
+  - artifact_id: ethersphere-bee-js
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/ethersphere/bee-js@de2f74e784b2eafa0d66fbb6d88b42ea11ee34cf
+    version: de2f74e784b2eafa0d66fbb6d88b42ea11ee34cf
+    filename: de2f74e784b2eafa0d66fbb6d88b42ea11ee34cf.patch
+    path: ethersphere-bee-js/during/de2f74e784b2eafa0d66fbb6d88b42ea11ee34cf.patch
+    sha256: e51e2055bbd4bf9a75f102fe73e99ceae71165c871b1a3e160ac1ca632a5a81d
+    size: 7615
+    source:
+      url: https://github.com/ethersphere/bee-js/commit/de2f74e784b2eafa0d66fbb6d88b42ea11ee34cf.patch
+      retrieved_at: '2026-12-25T13:58:50.749Z'
+      kind: immutable_source_revision
+    verification:
+      status: payload_only
+      basis:
+        - measured_sha256
+      evidence:
+        - git_format_patch_of_named_commit
+        - measured_sha256
+    notes:
+      - >-
+        The commit's own diff against its parent, as GitHub renders it for
+        de2f74e784b2eafa0d66fbb6d88b42ea11ee34cf.
+  - artifact_id: swarm-desktop
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/ethersphere/swarm-desktop@2de727046706062d38edfbbf8340f32d1eb2bdfb
+    version: 2de727046706062d38edfbbf8340f32d1eb2bdfb
+    filename: CHANGELOG.md
+    path: swarm-desktop/during/CHANGELOG.md
+    sha256: d0d7d418199912925efb17f2c196aec3d2675749313964627c75a1434961bd75
+    size: 14717
+    source:
+      url: >-
+        https://github.com/ethersphere/swarm-desktop/raw/2de727046706062d38edfbbf8340f32d1eb2bdfb/CHANGELOG.md
+      retrieved_at: '2026-12-25T13:58:53.157Z'
+      kind: immutable_source_revision
+    verification:
+      status: exact
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - git_blob_id_verified
+        - measured_sha256
+    notes:
+      - >-
+        CHANGELOG.md as commit 2de727046706062d38edfbbf8340f32d1eb2bdfb left it, in
+        ethersphere/swarm-desktop.
+      - >-
+        The bytes reproduce the git blob id bab5f08ce8093cf0bc5253b67959baf665e7202d that the
+        commit's own tree names.
+  - artifact_id: swarm-desktop
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/ethersphere/swarm-desktop@2de727046706062d38edfbbf8340f32d1eb2bdfb
+    version: 2de727046706062d38edfbbf8340f32d1eb2bdfb
+    filename: package.json
+    path: swarm-desktop/during/package.json
+    sha256: f1adbacb70e59121af1ef06e8a038c1092bdce16664397c7fd99bbb34e6f6da4
+    size: 4615
+    source:
+      url: >-
+        https://github.com/ethersphere/swarm-desktop/raw/2de727046706062d38edfbbf8340f32d1eb2bdfb/package.json
+      retrieved_at: '2026-12-25T13:58:53.157Z'
+      kind: immutable_source_revision
+    verification:
+      status: exact
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - git_blob_id_verified
+        - measured_sha256
+    notes:
+      - >-
+        package.json as commit 2de727046706062d38edfbbf8340f32d1eb2bdfb left it, in
+        ethersphere/swarm-desktop.
+      - >-
+        The bytes reproduce the git blob id 12dca861c711906ce214c46fa5f3083bb8885439 that the
+        commit's own tree names.
+  - artifact_id: swarm-desktop
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/ethersphere/swarm-desktop@2de727046706062d38edfbbf8340f32d1eb2bdfb
+    version: 2de727046706062d38edfbbf8340f32d1eb2bdfb
+    filename: pnpm-lock.yaml
+    path: swarm-desktop/during/pnpm-lock.yaml
+    sha256: 8abb991d701c637fd1b2317114db75e46227c9a2f06f4008aa5410a030c719b0
+    size: 334192
+    source:
+      url: >-
+        https://github.com/ethersphere/swarm-desktop/raw/2de727046706062d38edfbbf8340f32d1eb2bdfb/pnpm-lock.yaml
+      retrieved_at: '2026-12-25T13:58:53.157Z'
+      kind: immutable_source_revision
+    verification:
+      status: exact
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - git_blob_id_verified
+        - measured_sha256
+    notes:
+      - >-
+        pnpm-lock.yaml as commit 2de727046706062d38edfbbf8340f32d1eb2bdfb left it, in
+        ethersphere/swarm-desktop.
+      - >-
+        The bytes reproduce the git blob id fbd72d77732e4033a228c186f0265def07742512 that the
+        commit's own tree names.
+  - artifact_id: swarm-desktop
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/ethersphere/swarm-desktop@2de727046706062d38edfbbf8340f32d1eb2bdfb
+    version: 2de727046706062d38edfbbf8340f32d1eb2bdfb
+    filename: index.ts
+    path: swarm-desktop/during/index.ts
+    sha256: 2eb23b50e62dc1b2b23d97b34ca500bd0fa0fae18370f649fd56cc485ad68ac1
+    size: 3930
+    source:
+      url: >-
+        https://github.com/ethersphere/swarm-desktop/raw/2de727046706062d38edfbbf8340f32d1eb2bdfb/src/index.ts
+      retrieved_at: '2026-12-25T13:58:53.157Z'
+      kind: immutable_source_revision
+    verification:
+      status: exact
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - git_blob_id_verified
+        - measured_sha256
+    notes:
+      - >-
+        src/index.ts as commit 2de727046706062d38edfbbf8340f32d1eb2bdfb left it, in
+        ethersphere/swarm-desktop.
+      - >-
+        The bytes reproduce the git blob id d4d60685785ea933c0026e3b575cf013798849cd that the
+        commit's own tree names.
+  - artifact_id: swarm-desktop
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/ethersphere/swarm-desktop@2de727046706062d38edfbbf8340f32d1eb2bdfb
+    version: 2de727046706062d38edfbbf8340f32d1eb2bdfb
+    filename: 2de727046706062d38edfbbf8340f32d1eb2bdfb.patch
+    path: swarm-desktop/during/2de727046706062d38edfbbf8340f32d1eb2bdfb.patch
+    sha256: 2356521e32a0a576f860d0c1794015831c0cd8bc96c2a6e9c253f66116b37d2d
+    size: 3360
+    source:
+      url: >-
+        https://github.com/ethersphere/swarm-desktop/commit/2de727046706062d38edfbbf8340f32d1eb2bdfb.patch
+      retrieved_at: '2026-12-25T13:58:53.157Z'
+      kind: immutable_source_revision
+    verification:
+      status: payload_only
+      basis:
+        - measured_sha256
+      evidence:
+        - git_format_patch_of_named_commit
+        - measured_sha256
+    notes:
+      - >-
+        The commit's own diff against its parent, as GitHub renders it for
+        2de727046706062d38edfbbf8340f32d1eb2bdfb.
+unresolved: []

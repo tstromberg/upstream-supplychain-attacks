@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "sha256": "f68e9dd8e068be391f9b7852dd9f9c5fd35b26a4ddc139972fd53a282dc19506",
+  "size_bytes": 5329,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "pyproject.toml",
+        "sha256": "f68e9dd8e068be391f9b7852dd9f9c5fd35b26a4ddc139972fd53a282dc19506",
+        "size_bytes": 5329
+      },
+      "package": {
+        "ecosystem": "github",
+        "name": "christoph2/pyxcp"
+      },
+      "fetch": {
+        "collector": "github-commit-recovery",
+        "category": "immutable_source_revision",
+        "at": "2026-12-25T13:58:15.453Z",
+        "url": "https://github.com/christoph2/pyxcp/raw/0ab277ba7f3fe44874da468776b7b3e0a2605fd6/pyproject.toml",
+        "derivation": [
+          "pyproject.toml as commit 0ab277ba7f3fe44874da468776b7b3e0a2605fd6 left it, in christoph2/pyxcp.",
+          "The bytes reproduce the git blob id c6d041ffabf8b9fc0af98b4258430561c60ee512 that the commit's own tree names."
+        ]
+      }
+    }
+  ]
+}

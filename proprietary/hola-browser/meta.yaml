@@ -1,0 +1,93 @@
+- id: hola-browser
+  title: Hola Browser distribution pipeline delivered a cryptominer
+  synopsis: >-
+    Attackers compromised Hola's update distribution pipeline, and some Windows installations of
+    Hola Browser 1.251.91.0 received an XMRig-based cryptominer. AppEsteem certification testing
+    with Sophos exposed the file, and Hola said 0.1% of users were affected.
+  story: |
+    A cryptocurrency miner was installed alongside Hola Browser on some Windows computers after attackers compromised the pipeline that Hola used to deliver its software. Sophos X-Ops disclosed the problem on June 4, 2026, after finding an undeclared program in installations of version 1.251.91.0. Hola's chief executive, Avi Raz Cohen, told Sophos that the company had detected anomalous activity in its update distribution pipeline, called the incident a supply chain compromise, and said 0.1 percent of users were affected.
+
+    Hola is an Israeli company best known for its VPN service, and Hola Browser is its Chromium-based browser with VPN and proxy features built in. The Windows version carried a certification from AppEsteem, an organization that vets applications for deceptive or unwanted behavior and then periodically retests certified products against the scanners of several security vendors. In one of those retests, Sophos and a few other vendors flagged a file that the installation had written to `C:\Program Files\Hola\me.exe`. The file was not among the certified components, was not code signed, had no timestamp, and contained obfuscated code. AppEsteem did not see the file in every test run. To Sophos, that ruled out a single altered installer and pointed to something in the delivery path that varied from one installation to the next. Its candidates included the build channel, packaging, a post-install download, content delivery network behavior, and release pipeline configuration.
+
+    Sophos found the same file in its own telemetry and analyzed it. The program added an exclusion to Windows Defender and contained strings such as "user active, stopping miner" and the Go module path `m/cmd/xmrig-idle`, which Sophos took as signs of a miner built on the open-source XMRig project. When run with administrator rights it copied itself to `C:\Program Files\Hola\HolaMonitorService.exe` and created an auto-starting Windows service named `hola_monitor_svc` that ran while the computer was idle. Sophos detects the file as Troj/GoMiner-B, and BleepingComputer and Kaspersky described it as a miner for the Monero cryptocurrency. Kaspersky noted that mining only on an idle machine avoided the sudden slowdown that would otherwise alert a user.
+
+    Sophos reported the file to AppEsteem, which raised it with Hola, and Hola confirmed that `me.exe` was not supposed to be delivered by its installer. In his statement to Sophos, Cohen said Hola halted the affected delivery pipeline, set out to remove the unwanted software from its infrastructure and from affected devices, and engaged the security firm Sygnia for a forensic investigation, which agreed that the incident was a supply chain compromise and found that no user data had been accessed or exfiltrated. He said Hola had since rebuilt the pipeline and added code-signing verification, tighter access controls, and continuous monitoring. Hola did not say how the attackers reached the pipeline, when the tampering began, how long it lasted, or how many computers 0.1 percent of its users represented. BleepingComputer reported that it had asked how the breach occurred, who was responsible, and whether other platforms were affected, and had received no answer by the time it published.
+  pull_quote:
+    text: >-
+      AppEsteem did not see the file in every test run. To Sophos, that ruled out a single altered
+      installer and pointed to something in the delivery path that varied from one installation to
+      the next.
+    caption: Why a swapped installer did not fit
+    after: 2
+  start_date: '2026-06-04'
+  target:
+    name: Hola Browser
+    kind: application
+    website: https://hola.org
+  language: Go
+  method:
+    cause: update_infrastructure_compromise
+    phase: distribution
+    motive: cryptojacking
+    transitive: false
+  impact:
+    types:
+      - cryptojacking
+  indicators:
+    - kind: detection
+      value: Troj/GoMiner-B
+    - kind: file
+      value: me.exe
+    - kind: file
+      value: HolaMonitorService.exe
+    - kind: path
+      value: C:\Program Files\Hola\me.exe
+    - kind: path
+      value: C:\Program Files\Hola\HolaMonitorService.exe
+    - kind: file_sha256
+      value: me.exe e3541caf708c075f0bb22fc68b03acd8457fea7cf0732ea935b1eb016d1c7721
+    - kind: string
+      value: m/cmd/xmrig-idle
+    - kind: string
+      value: user active, stopping miner
+    - kind: string
+      value: killed orphan miner pid %d
+    - kind: observable
+      value: Windows service hola_monitor_svc, set to start automatically and run when the host is idle.
+    - kind: observable
+      value: The miner added a Windows Defender exclusion.
+  artifacts:
+    - id: hola-browser-windows
+      name: Hola Browser for Windows
+      package: Hola Browser
+      ecosystem: windows installer
+      kind: installer
+      website: https://hola.org
+      start_date: '2026-06-04'
+      versions:
+        - '1.251.91.0'
+      notes:
+        - >-
+          Sophos listed SHA-256 174086534a2de730058465a4a4e231ce3778ab17ebebfd7f62b3bf9750bc7bdb as
+          the certified installer under test. It is not recorded as a malicious hash because the
+          miner did not appear in every run.
+  references:
+    - url: https://www.sophos.com/en-us/blog/you-do-surprise-me-exe-an-unexpected-executable-in-hola-browser
+      title: 'You do surprise me.exe: An unexpected executable in Hola Browser'
+    - url: https://www.bleepingcomputer.com/news/security/hola-browser-for-windows-compromised-to-deliver-cryptominer/
+      title: Hola Browser for Windows compromised to deliver cryptominer
+    - url: https://www.kaspersky.com/blog/hola-browser-supply-chain-attack-cryptominer/55999/
+      title: Hackers hijacked Hola Browser for secret crypto mining
+    - url: https://cyberinsider.com/hola-browser-supply-chain-breach-delivered-crypto-miner-to-users/
+      title: Hola Browser supply chain breach delivered crypto-miner to users
+  notes:
+    - >-
+      start_date is the 2026-06-04 disclosure date. Neither Hola nor Sophos published when the
+      pipeline was compromised or when delivery of the miner stopped.
+    - >-
+      BleepingComputer wrote that Sygnia independently detected the compromise. Hola's statement to
+      Sophos says its own monitoring detected it and that Sygnia was engaged for the forensic
+      investigation.
+    - >-
+      The 0.1% figure is Hola's own and was given without a user base, so impact.users is omitted.
+      Sophos published a hash for the miner only, not for any altered installer or update package.

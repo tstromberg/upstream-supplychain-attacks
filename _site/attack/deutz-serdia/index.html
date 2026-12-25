@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DEUTZ SerDia updater delivered credential-stealing scripts</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Courier+Prime&family=Metal+Mania&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="attack-detail">
+  <a href="/" class="back-link">&larr; Return to Chronicle</a>
+  <h1>DEUTZ SerDia updater delivered credential-stealing scripts</h1>
+  
+  <div class="metadata-grid">
+    <div class="meta-item"><strong>Target:</strong> DEUTZ SerDia · <a href="https://serdia.deutz.com" target="_blank">website</a></div>
+    <div class="meta-item"><strong>Date:</strong> 2026-12-02 to 2026-12-03</div>
+    
+    <div class="meta-item"><strong>Target Kind:</strong> application</div>
+    <div class="meta-item"><strong>Language:</strong> VBScript</div>
+    <div class="meta-item"><strong>Cause:</strong> update_infrastructure_compromise</div>
+    <div class="meta-item"><strong>Motive:</strong> credential_theft</div>
+    
+    <div class="meta-item"><strong>Impact:</strong> credential_theft, data_theft</div>
+    <div class="meta-item"><strong>User Impact:</strong> 1000</div>
+    <div class="meta-item"><strong>Phase:</strong> distribution</div>
+  </div>
+
+  <h2>Synopsis</h2>
+  <p class="synopsis">The update server behind DEUTZ&#39;s SerDia engine-diagnostic software was breached, and the legitimate DeutzUpdateTool.exe wrote credential-stealing scripts to more than 1,000 Windows devices. Microsoft assessed that the operators used an agentic offensive framework.</p>
+
+  
+  <h2>Story</h2>
+  <div class="story">
+    
+      <p>In the first days of December 2026, the updater for SerDia, the engine-diagnostic software that
+German engine maker DEUTZ AG supplies to service technicians, began writing credential-stealing
+scripts onto Windows machines at hundreds of organizations. Field Effect reported on December 4
+that it had found the scripts in several client environments a day earlier and was
+investigating a possibly compromised update channel. Blackpoint Cyber, whose operations center
+responded the same day, traced the files to the legitimate DeutzUpdateTool.exe. Microsoft Threat
+Intelligence, in an analysis published December 14, counted more than a thousand affected
+devices across hundreds of enterprises.</p>
+    
+      <p>SerDia runs on the laptops and workshop computers that technicians use to commission, diagnose
+and maintain DEUTZ engines, and the DEUTZ Update Tool installs it and keeps it current.
+Microsoft found that the tool's installer was offered on serdia.deutz.com, but that the
+installed updater periodically polled a different domain, deutz-diagnose.de, which also hosted
+the legitimate update service. Field Effect noted that this domain used DNS infrastructure
+separate from DEUTZ's own and that its first TLS certificate had been issued on October 29.
+DEUTZ's statement of December 3, as relayed by Blackpoint, said the Update Tool was operated by
+an external service provider, and the company confirmed on December 7 that the incident
+occurred at one of its service providers. Microsoft saw no indication that deutz.com itself
+was affected.</p>
+    
+      <p>According to Microsoft, the updater began installing the first beacon scripts at about 19:00 UTC
+on December 2, and widespread distribution started at 01:00 UTC on December 3. It placed
+scripts, a small launcher and a shortcut in the all-users Startup folder, and another script in
+a Group Policy startup-scripts directory, so that they ran at the next sign-in; helper DLLs
+tried to recover browser encryption keys. Between 01:34 and 03:17 UTC, seven numbered revisions
+of the collection script arrived, from zz9911v8.vbs to zz9911v14.vbs. The scripts gathered
+browser logins and cookies, Windows Credential Manager and DPAPI material, SSH keys, cloud and
+Git credentials, VPN and remote-access settings, and SerDia's own configuration and license
+files, staged them under C:\ProgramData\zz9911probe, and were configured to upload them to a
+PHP collector on deutz-diagnose.de. Field Effect saw the updater deliver the files again after
+antivirus software quarantined them. Microsoft said it could not confirm that the update script
+on that server had itself been compromised, but called it the likely path because the attackers
+had placed their own PHP files on the same site.</p>
+      <figure class="pull-quote">
+        <blockquote>Microsoft said it could not confirm that the update script on that server had itself been compromised, but called it the likely path because the attackers had placed their own PHP files on the same site.</blockquote>
+        <figcaption>Likely, not confirmed</figcaption>
+      </figure>
+    
+      <p>The December 3 statement said the source of the malware had been disabled, the server receiving
+its data taken offline and further distribution prevented, leaving SerDia working but without
+updates. A spokesperson later told VentureBeat that DEUTZ had temporarily shut down selected
+systems and that most central applications were restored on December 14. The provider was not
+named, and how the attackers got into the update host has not been made public. Microsoft
+assessed that the operation was run with an agentic offensive framework, possibly a derivative
+of the formerly open-source ARTEX, citing the pace of revisions and a file-naming pattern seen
+in other ARTEX intrusions. It stated lower confidence in naming a specific framework and
+cautioned that such patterns alone do not prove an agentic framework directed it. Microsoft also
+warned that reinstalling SerDia did not remove the planted files and that removing them did not
+invalidate credentials already taken.</p>
+    
+  </div>
+  
+
+  
+  <h2>Affected Artifacts</h2>
+  <div class="artifact-table-wrap">
+    <table class="artifact-table">
+      <thead>
+        <tr>
+          <th>Artifact</th>
+          <th>Dates</th>
+          <th>Versions</th>
+          <th>Fixed</th>
+          <th>Hashes</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td>
+            <strong>DEUTZ Update Tool update channel</strong>
+            <br><code>DeutzUpdateTool.exe</code>
+            <br><span>windows updater · update</span>
+            <br><a href="https://serdia.deutz.com" target="_blank">https://serdia.deutz.com</a>
+            
+          </td>
+          <td>2026-12-02T19:00:00Z<br>to 2026-12-03</td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  <h2>References</h2>
+  <ul>
+    
+      <li><a href="https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/" target="_blank">Agentic offensive framework used in software supply chain attack affecting hundreds</a></li>
+    
+      <li><a href="https://fieldeffect.com/blog/credential-stealing-vbs-malware-deutz" target="_blank">Credential-stealing VBS malware references DEUTZ</a></li>
+    
+      <li><a href="https://blackpointcyber.com/blog/zzstealer-abusing-the-software-supply-chain-for-credential-theft/" target="_blank">ZZStealer: Abusing the Software Supply Chain for Credential Theft</a></li>
+    
+      <li><a href="https://venturebeat.com/security/a-compromised-software-updater-kept-delivering-malware-after-antivirus-quarantined-it-microsoft-suspects-attackers-used-ai-agents" target="_blank">A compromised software updater kept delivering malware after antivirus quarantined it. Microsoft suspects attackers used AI agents</a></li>
+    
+      <li><a href="https://www.csoonline.com/article/4261426/ai-assisted-attack-poisons-german-engine-software-to-hit-hundreds-of-orgs.html" target="_blank">AI-assisted attack poisons German engine software to hit hundreds of orgs</a></li>
+    
+  </ul>
+  
+</div>
+
+  </div>
+</body>
+</html>

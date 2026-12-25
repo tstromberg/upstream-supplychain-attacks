@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "sha256": "3c6ea2ac0f888cb99996986640d6a52e500c0a93c0a6e112181ccd42de5febd0",
+  "size_bytes": 7043,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "06caa8c6f5f06e47900d5466289b4aab2753add3.patch",
+        "sha256": "3c6ea2ac0f888cb99996986640d6a52e500c0a93c0a6e112181ccd42de5febd0",
+        "size_bytes": 7043
+      },
+      "package": {
+        "ecosystem": "github",
+        "name": "wppconnect-team/wppconnect"
+      },
+      "fetch": {
+        "collector": "github-commit-recovery",
+        "category": "immutable_source_revision",
+        "at": "2026-12-25T13:58:45.185Z",
+        "url": "https://github.com/wppconnect-team/wppconnect/commit/06caa8c6f5f06e47900d5466289b4aab2753add3.patch",
+        "derivation": [
+          "The commit's own diff against its parent, as GitHub renders it for 06caa8c6f5f06e47900d5466289b4aab2753add3."
+        ]
+      }
+    }
+  ]
+}

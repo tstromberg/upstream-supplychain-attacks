@@ -1,0 +1,135 @@
+- id: antd-img-crop
+  title: antd-img-crop repository force-push added OverLord stealer build hook
+  synopsis: >-
+    A forged commit force-pushed from the maintainer's account left a malicious prebuild hook
+    on the antd-img-crop GitHub repository for three days. Developers who built from source ran
+    a dropper for the OverLord stealer, while the published npm package was not changed.
+  story: |
+    For about three days from October 31, building antd-img-crop from its GitHub repository meant
+    running an attacker's downloader. SafeDep researcher Kunal Singh reported on November 3 that
+    someone had force-pushed a forged commit to the project's default branch, adding a build hook
+    that fetched the first stage of a credential stealer its authors call OverLord. The package
+    that most users install was untouched. The latest npm release, 4.30.0, was published on
+    March 12, and no new version followed the forged commit.
+
+    antd-img-crop is an image cropper for Ant Design's Upload component, maintained by the
+    developer nanxiaobei; SafeDep put its npm traffic at about 98,000 downloads a week.
+    Applications receive it from npm, where the package ships only built files. The repository is
+    the trusted path for a smaller group: contributors, people who fork the code or build it
+    themselves, and any automated job that runs npm run build on a checkout. npm runs a script
+    named prebuild before the build script, so one added line in package.json was enough to
+    execute code on those machines.
+
+    The commit, 2aa8504, was a rebuild of the real 4.30.0 release commit. It kept the original
+    author, the March 12 date, and the message, and added a prebuild entry pointing at a new
+    35-line file, scripts/prebuild.js. Git lets a committer set the author and date freely, so
+    GitHub's commit list still showed a change made in March. The repository's activity log, which
+    GitHub records itself, showed a force push to main from the maintainer's account at 15:12 UTC
+    on October 31 that replaced the genuine commit. The script chose a file named verify_w on
+    Windows or verify_m elsewhere, downloaded it with curl from icagllmbt.space into a temporary
+    directory, and started it detached with errors suppressed. SafeDep followed the chain from
+    there: a fake deepfake_guard installer set up Node.js and fetched encrypted JavaScript that ran
+    in memory and located its server through a GitLab dead drop. The final stage stole browser
+    passwords and cookies, keychains, cryptocurrency wallets, SSH keys, and .env files, then
+    installed a remote-access agent disguised as Google software.
+
+    Singh opened an issue on the repository at 10:16 UTC on November 3. At 18:32 UTC the
+    maintainer's account pushed a commit titled "remove prebuild" that deleted the hook and the
+    script, ending an exposure of about three days and three hours; the forged commit remained in
+    the branch history. No source said how the account was taken over or how many builds ran the
+    hook. SafeDep noted that the same account had added a similar dropper to hugo-paper, a Hugo
+    theme, on August 21 and treated the account as still compromised. It said the methods matched
+    the Contagious Interview campaign against developers, a match that rested on technique and did
+    not identify the operators. Stormshield later placed icagllmbt.space within
+    a campaign it named Trigram, where the same domain also served a social-engineering decoy.
+  pull_quote:
+    text: >-
+      Git lets a committer set the author and date freely, so GitHub's commit list still showed
+      a change made in March.
+    caption: The push record told a different story
+    after: 3
+  start_date: '2026-10-31'
+  end_date: '2026-11-03'
+  target:
+    name: antd-img-crop
+    kind: library
+    repo: https://github.com/nanxiaobei/antd-img-crop
+  method:
+    phase: source
+    cause: compromised_account_credentials
+    motive: credential_theft
+  language: JavaScript
+  impact:
+    types:
+      - credential_theft
+      - data_exfiltration
+      - backdoor
+  indicators:
+    - kind: domain
+      value: icagllmbt.space
+    - kind: url
+      value: https://icagllmbt.space/verify_m
+    - kind: url
+      value: https://icagllmbt.space/verify_w
+    - kind: domain
+      value: api.gaganata.ink
+    - kind: domain
+      value: api.fallgganata.ink
+    - kind: domain
+      value: buildwithknexus.xyz
+    - kind: file_sha256
+      value: verify_m c7c22e322c17bda8198257342d4034af6250a5c433242461b870879ba9aa285d
+    - kind: file_sha256
+      value: verify_w 465cd1a445782c72cbb30e82e57ebbae38f1535f248bf821b11bc4897d90180e
+  artifacts:
+    - id: antd-img-crop
+      name: antd-img-crop
+      kind: revision_control_system
+      ecosystem: github
+      repo: https://github.com/nanxiaobei/antd-img-crop
+      start_date: '2026-10-31T15:12:09Z'
+      end_date: '2026-11-03T18:32:26Z'
+      commits:
+        - 2aa850469fa1ff2e2efe8eebdf1e085e4d11212a
+      locations:
+        - uri: >-
+            https://github.com/nanxiaobei/antd-img-crop/blob/2aa850469fa1ff2e2efe8eebdf1e085e4d11212a/scripts/prebuild.js
+          role: distribution
+      indicators:
+        - kind: file_sha256
+          value: >-
+            scripts/prebuild.js
+            2c09fce2856bcd92b8afea424da0f9daa67bf2d22ceb625af60deaabd3d0573d
+        - kind: file_sha256
+          value: package.json 7f287aa27edecd135400060c3581bcbcf6320b53bb23da4f1bc0421bfd2c239c
+      notes:
+        - >-
+          Start and end are the force push and the cleanup push to main in GitHub's repository
+          activity log. Commit 9ed87c0 is the genuine 4.30.0 commit that the force push replaced.
+  references:
+    - url: https://safedep.io/blog/antd-img-crop-forged-commit-overlord-stealer
+      title: antd-img-crop GitHub Repository Hijacked to Deliver OverLord Stealer
+    - url: https://github.com/nanxiaobei/antd-img-crop/issues/329
+      title: >-
+        Malicious Code in package.json and scripts/prebuild.js · Issue #329 ·
+        nanxiaobei/antd-img-crop
+    - url: >-
+        https://github.com/nanxiaobei/antd-img-crop/commit/987da3c533b76b6790e55639885d2cd03ce06584
+      title: remove prebuild · nanxiaobei/antd-img-crop@987da3c
+    - url: https://www.stormshield.com/news/cti-trigram-campaign/
+      title: Trigram Campaign
+    - url: https://thehackernews.com/2026/11/trigram-campaign-impersonates-about-50.html
+      title: >-
+        Trigram Campaign Impersonates About 50 AI and Blockchain Brands to Target Devs with
+        Infostealers
+  notes:
+    - >-
+      The poisoned source tree is the affected artifact. No npm release was built from the forged
+      commit: 4.30.0, published on 2026-03-12, remained the latest version and carries no prebuild
+      script.
+    - >-
+      The forged commit 2aa8504 is still an ancestor of main after the cleanup, so the dropper
+      remains retrievable by commit id.
+    - >-
+      SafeDep's link to Contagious Interview rests on technique. Stormshield assessed with high
+      confidence that Trigram continues the cluster Proofpoint tracks as UNK_DeadDrop.

@@ -1,0 +1,43 @@
+schema_version: 1
+samples:
+  - artifact_id: anacron-debian
+    phase: during
+    classification: malicious
+    version: 2.3-46
+    filename: anacron_2.3-46.debian.tar.xz
+    path: anacron-debian/during/anacron_2.3-46.debian.tar.xz
+    sha256: 3b47f90bbf186d38fea86ec11c490257d7c0e23c271e386e4f691567e6a8cd11
+    size: 40096
+    source:
+      url: https://snapshot.debian.org/file/b3ffd675af02882b93f305466fe88eed8c86bf95
+      retrieved_at: '2026-12-25T13:59:11.902Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+  - artifact_id: anacron-debian
+    phase: during
+    classification: malicious
+    version: 2.3-53
+    filename: anacron_2.3-53.debian.tar.xz
+    path: anacron-debian/during/anacron_2.3-53.debian.tar.xz
+    sha256: 376c5b2852a8791eef9bfaa893c670925ea8e857e538046f1dc0fc58defe5c34
+    size: 40864
+    source:
+      url: https://snapshot.debian.org/file/d6424ffe628b0671f22e969d9dc7835d50453fdc
+      retrieved_at: '2026-12-25T13:59:12.097Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+unresolved: []

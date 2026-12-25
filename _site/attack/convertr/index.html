@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convertr analytics script skimmed cards at merchant checkouts</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Courier+Prime&family=Metal+Mania&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="attack-detail">
+  <a href="/" class="back-link">&larr; Return to Chronicle</a>
+  <h1>Convertr analytics script skimmed cards at merchant checkouts</h1>
+  
+  <div class="metadata-grid">
+    <div class="meta-item"><strong>Target:</strong> Convertr · <a href="https://www.convertr.com.br/" target="_blank">website</a></div>
+    <div class="meta-item"><strong>Date:</strong> 2026-10-24 to 2026-10-27 (3 days)</div>
+    <div class="meta-item"><strong>Actor:</strong> Magecart (group)</div>
+    <div class="meta-item"><strong>Target Kind:</strong> service</div>
+    <div class="meta-item"><strong>Language:</strong> JavaScript</div>
+    <div class="meta-item"><strong>Cause:</strong> compromised_infrastructure</div>
+    <div class="meta-item"><strong>Motive:</strong> financial_gain</div>
+    
+    <div class="meta-item"><strong>Impact:</strong> skimming, payment_card_theft, data_theft</div>
+    
+    <div class="meta-item"><strong>Phase:</strong> distribution</div>
+  </div>
+
+  <h2>Synopsis</h2>
+  <p class="synopsis">A Brazilian Magecart group appended a card skimmer to the Plausible tracker that Convertr serves from its own analytics server to every merchant checkout. Card data and CPF taxpayer numbers went to an attacker domain for about three days.</p>
+
+  
+  <h2>Story</h2>
+  <div class="story">
+    
+      <p>Shoppers at dozens of Brazilian fashion stores had their card details and taxpayer numbers
+copied at checkout for about three days in late October 2026, after a card-skimming group
+altered an analytics script that the e-commerce platform Convertr serves to every store it
+hosts. Sansec, the e-commerce security firm that detected the code on October 24, attributed
+it to a Brazilian Magecart group it has tracked since July 2024. Sansec said the group had
+previously broken into Magento, OpenCart and WooCommerce stores one at a time, and that
+Convertr was the first supply-chain attack it had seen from it.</p>
+    
+      <p>Convertr runs the storefronts and the checkout for its merchants, and says they have sold more
+than R$2 billion through the platform. Every one of those stores loads a visitor-tracking
+script from analytics.convertr.app.br, a server on which Convertr runs its own copy of
+Plausible, an open-source alternative to Google Analytics. Merchants do not host or review that
+file. Plausible serves the tracker straight from a file on disk, so whoever can change that one
+file changes the code running on every page that embeds it, including the pages where shoppers
+type their payment details.</p>
+      <figure class="pull-quote">
+        <blockquote>Plausible serves the tracker straight from a file on disk, so whoever can change that one file changes the code running on every page that embeds it, including the pages where shoppers type their payment details.</blockquote>
+        <figcaption>One file reached every checkout</figcaption>
+      </figure>
+    
+      <p>The infected tracker was the stock Plausible script followed by an obfuscated block of
+character codes that was decoded and run with eval. Sansec found that it stayed dormant unless
+the page address contained checkout.convertr, then read the card number, expiry date, CVV,
+cardholder name and CPF, the Brazilian taxpayer number, from the payment form and from the
+requests the checkout sent to its payment API. When the shopper placed the order it posted the
+record, base64-encoded, to 1x0.is. Sansec recorded its last clean copy of the tracker at 05:03
+UTC on October 24 and detected the skimmer at 23:22 the same day. Two days later the attacker
+replaced generic field patterns with the exact field names of Convertr's payment API. Sansec
+suspects the way in was CVE-2026-8467, an unauthenticated command-execution flaw in Plausible
+Community Edition 3.0.0 through 3.2.0 that Plausible fixed in May 2026. It said Convertr had
+installed version 3.0 in 2025 and never updated it, but it had not seen the server logs and
+could not confirm the entry point.</p>
+    
+      <p>Sansec said it notified Convertr and received no reply before publishing on October 26, when
+the server was still handing out the skimmer. On October 27 Convertr reported that it had
+removed the code and upgraded Plausible, and said it was notifying affected merchants, payment
+providers and the authorities. Sansec confirmed the tracker was clean at 13:08 UTC, while
+warning that browsers could keep the infected copy cached for up to 24 hours. Convertr told the
+Brazilian news site Canaltech that no sensitive merchant or customer data had been accessed, a
+statement that does not match Sansec's analysis of what the script collected. Neither the
+number of stores that served the skimmer nor the number of cards captured has been published.</p>
+    
+  </div>
+  
+
+  
+  <h2>Affected Artifacts</h2>
+  <div class="artifact-table-wrap">
+    <table class="artifact-table">
+      <thead>
+        <tr>
+          <th>Artifact</th>
+          <th>Dates</th>
+          <th>Versions</th>
+          <th>Fixed</th>
+          <th>Hashes</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td>
+            <strong>script.pageview-props.tagged-events.js</strong>
+            
+            <br><span>hosted javascript · javascript</span>
+            
+            
+          </td>
+          <td>2026-10-24<br>to 2026-10-27</td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              <code>sha256:ee4618d24737eff785e5a267b55903d5ef6ff7ecbeb099347a67fee77734d7f7</code>
+            
+          </td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  <h2>References</h2>
+  <ul>
+    
+      <li><a href="https://sansec.io/research/convertr-plausible-supply-chain-attack" target="_blank">Notorious Brazilian Magecart group hijacks Convertr checkouts via outdated Plausible install</a></li>
+    
+      <li><a href="https://www.bleepingcomputer.com/news/security/hackers-hijack-convertr-analytics-script-to-steal-payment-card-data/" target="_blank">Hackers hijack Convertr analytics script to steal payment card data</a></li>
+    
+      <li><a href="https://canaltech.com.br/seguranca/hackers-escondem-codigo-que-rouba-cartao-e-cpf-de-quem-compra-em-lojas-de-moda-no-brasil/" target="_blank">Hackers escondem código que rouba cartão e CPF de quem compra em lojas de moda no Brasil</a></li>
+    
+      <li><a href="https://github.com/plausible/analytics/releases/tag/v3.2.1" target="_blank">Release v3.2.1 · plausible/analytics</a></li>
+    
+  </ul>
+  
+</div>
+
+  </div>
+</body>
+</html>

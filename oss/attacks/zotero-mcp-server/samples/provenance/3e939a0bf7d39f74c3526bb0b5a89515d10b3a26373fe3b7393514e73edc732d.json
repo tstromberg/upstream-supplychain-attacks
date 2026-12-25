@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "sha256": "3e939a0bf7d39f74c3526bb0b5a89515d10b3a26373fe3b7393514e73edc732d",
+  "size_bytes": 196447,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "CHANGELOG.md",
+        "sha256": "3e939a0bf7d39f74c3526bb0b5a89515d10b3a26373fe3b7393514e73edc732d",
+        "size_bytes": 196447
+      },
+      "package": {
+        "ecosystem": "github",
+        "name": "54yyyu/zotero-mcp"
+      },
+      "fetch": {
+        "collector": "github-commit-recovery",
+        "category": "immutable_source_revision",
+        "at": "2026-12-25T13:58:23.410Z",
+        "url": "https://github.com/54yyyu/zotero-mcp/raw/5ee06c5ef648f20c4e648c6eba27a8734b93e684/CHANGELOG.md",
+        "derivation": [
+          "CHANGELOG.md as commit 5ee06c5ef648f20c4e648c6eba27a8734b93e684 left it, in 54yyyu/zotero-mcp.",
+          "The bytes reproduce the git blob id 55ffcc0590fb9859f0960aa2857b1437f881ae6b that the commit's own tree names."
+        ]
+      }
+    }
+  ]
+}

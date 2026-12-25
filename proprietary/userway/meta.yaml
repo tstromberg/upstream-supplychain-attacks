@@ -1,0 +1,152 @@
+- id: userway
+  title: UserWay accessibility widget loaded a WebRTC card skimmer
+  campaigns:
+    - quickfetch-2026
+  synopsis: >-
+    Attackers appended a loader to widget.js on UserWay's own CDN on December 17, 2026. For about
+    11 hours, sites embedding the accessibility widget pulled a script that could deliver tailored
+    card skimmers to selected checkouts over WebRTC.
+  story: |
+    On December 17, 2026, the one-line script that websites embed to offer UserWay's accessibility
+    controls began pulling in code from a card-skimming crew. Report URI, Reflectiz and Source
+    Defense each reported the same finding that day: widget.js, the bootstrap file UserWay serves
+    from its own content delivery network at cdn.userway.org, had been modified to load a second
+    script from an attacker's storage bucket. Report URI said the attacker used that position to
+    deliver custom payment card skimmers aimed at ten online businesses. BuiltWith estimates that
+    about 300,000 live sites use the widget, a figure Reflectiz stressed measures adoption and not
+    victims.
+
+    UserWay sells an overlay that lets visitors with disabilities adjust text, contrast and
+    navigation. A site installs it with a single script tag pointing at widget.js, a file of about
+    1.7 KB that decides which build of the widget to load. Report URI noted that UserWay protects
+    the larger files behind it with Subresource Integrity hashes, and those checks kept working
+    during the attack. The bootstrap file has no such protection because it changes with every
+    release, which makes it impractical for customers to pin. Since the widget generally sits on
+    every page of a site, checkout included, a change to that one file ran in the browsers of
+    visitors to every site that loaded it.
+
+    An Internet Archive capture from 23:47 UTC on December 16 held the clean 1,738-byte file. The
+    modified copy carried a Last-Modified time of 03:37:21 UTC on December 17 and was 2,036 bytes:
+    the original code, untouched, followed by a short function that set a marker and loaded a file
+    also named widget.js from an Amazon S3 bucket called userway-static. Report URI's timeline
+    shows the attacker testing before arming it. At 03:46 the bucket served a canary that pinged a
+    public callback service, and until mid-morning it mostly served an empty file. A 43 KB loader
+    that called itself quickfetch was switched on between roughly 09:28 and 10:33, again from about
+    11:15 to 11:33, and a third time after 14:04. The loader asked a control host on
+    bigbullmarketing.com for connection details, opened a WebRTC data channel through relay
+    servers, and received over that channel a skimmer written for the specific checkout. Card and
+    contact details were to go back the same way, encrypted with an RSA key, without appearing in
+    an ordinary web request. A quirk in the loader's own matching meant sites outside the target
+    list also contacted the control host, which refused them. Source Defense counted 59 websites
+    doing so in public scans by 15:34.
+
+    Source Defense said it emailed UserWay and Amazon Web Services the same day. Report URI recorded
+    widget.js restored to a byte-identical clean copy at 14:34:21 UTC, about 11 hours after the
+    change, with stale cached copies still served on some URLs until at least 14:54. By 15:32
+    Source Defense found the bucket deleted and widget.js itself answering with a "temporarily
+    unavailable" error. None of the three firms established how the file was changed, and none
+    confirmed a stolen card; Report URI verified that four of the ten targeted businesses had
+    loaded the tampered script and recovered skimmers built for the other six. The takeover
+    followed narrower tampering earlier in the month. Source Defense found five retail sites, among
+    them Rizzoli Bookstore and Allivet, loading a file with a .pdf name from UserWay that carried
+    the same operator's injector, and Report URI, which found five such customers on December 15,
+    traced the trick to a widget language setting changed to a path-traversal value. Sansec later
+    attributed the UserWay attack to the group it calls QuickFetch on the strength of the shared
+    RSA key.
+  pull_quote:
+    text: >-
+      The bootstrap file has no such protection because it changes with every release, which makes
+      it impractical for customers to pin.
+    caption: The one file customers could not pin
+    after: 2
+  start_date: '2026-12-17T03:37:21Z'
+  end_date: '2026-12-17T14:34:21Z'
+  target:
+    name: UserWay
+    kind: service
+    website: https://userway.org
+  actor:
+    name: QuickFetch
+    kind: group
+  language: JavaScript
+  method:
+    phase: distribution
+    motive: financial_gain
+  artifacts:
+    - id: widget-js
+      name: widget.js
+      package: widget.js
+      ecosystem: hosted javascript
+      kind: javascript
+      start_date: '2026-12-17T03:37:21Z'
+      end_date: '2026-12-17T14:34:21Z'
+      locations:
+        - uri: https://cdn.userway.org/widget.js
+          role: distribution
+      hashes:
+        - sha256:29dc89246a8c1037735d668a982816f4ca3524a5d24f73faa187ff5d0c610c5a
+      indicators:
+        - kind: url
+          value: https://userway-static.s3.amazonaws.com/widget.js
+        - kind: file_sha256
+          value: >-
+            userway-static widget.js loader (09:42 UTC)
+            51ca67b56b90c78678ae8acd659f9638d9bb0a56a9f65d9eb0ea39ffa63a2d39
+        - kind: file_sha256
+          value: >-
+            userway-static widget.js loader (11:28 UTC)
+            38f156af3c5b98443ee5dade6cd5141ae244234b0642e0e1fab5016ef2ab1dce
+        - kind: file_sha256
+          value: >-
+            userway-static widget.js loader (14:17 UTC)
+            aa6beb5938036cde14fe4406a0b490088ffc1d3cc30f34debf2467c09054c305
+        - kind: string
+          value: window.__uwExtMarker
+        - kind: string
+          value: data-uw-ext="7feb316976a382f48271b72e0ed0b248"
+  indicators:
+    - kind: family
+      value: quickfetch (KghRtc) loader
+    - kind: domain
+      value: shoeshowmega.bigbullmarketing.com
+    - kind: domain
+      value: bigbullmarketing.com
+    - kind: domain
+      value: topadi.com
+    - kind: observable
+      value: >-
+        RSA public key, SHA-256 of DER encoding
+        789dbf42834d7ec7a8a103be4e59830778ec925cebafdb5e911ee067634466b3
+  impact:
+    types:
+      - payment_card_theft
+      - skimming
+  references:
+    - url: https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/
+      title: 'Magecart Supply Chain Attack: UserWay Accessibility Widget Compromised'
+    - url: >-
+        https://sourcedefense.com/resources/sd-research/one-attacker-toolkit-four-third-party-providers-inside-a-webrtc-magecart-campaign/
+      title: 'One Attacker Toolkit, Four Third-Party Providers: Inside a WebRTC Magecart Campaign'
+    - url: https://www.reflectiz.com/blog/userway-widget-compromised-webrtc-skimmer/
+      title: UserWay Widget Loads Malicious Script, Delivering a Card Skimmer to Selected Sites
+    - url: https://sansec.io/research/quickfetch-supply-chain-attacks
+      title: QuickFetch supply chain attacks hit DigiCert and Barnes & Noble
+    - url: >-
+        https://sourcedefense.com/resources/300000-websites-trusted-one-widget-an-attacker-turned-it-into-a-card-skimmer/
+      title: 300,000+ websites trusted one widget. An attacker turned it into a card skimmer.
+  notes:
+    - >-
+      The 300,000-site figure is BuiltWith's adoption estimate. Source Defense saw 59 sites contact
+      the control host; Report URI named ten targeted businesses. No card theft was confirmed, so
+      no user count is recorded.
+    - >-
+      Dates cover the widget.js change only. The earlier per-customer language-file tampering
+      (files modified December 5 and 11, per Source Defense) is described in the story but not
+      modeled as an artifact.
+    - >-
+      Timings differ slightly: Reflectiz saw the bucket payload served intermittently until about
+      14:45 UTC and a loader reference on one site at 16:36; Report URI dates the clean restore to
+      14:34:21.
+    - >-
+      How widget.js was modified is unknown, so no cause is recorded. Report URI said it tried to
+      reach UserWay through multiple channels; no UserWay statement was found.

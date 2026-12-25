@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "sha256": "1e826a4e85b396b8183f2f99e47a24939598da9f79a85faa1d2de10aba4eccd2",
+  "size_bytes": 2247,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "2aa850469fa1ff2e2efe8eebdf1e085e4d11212a.patch",
+        "sha256": "1e826a4e85b396b8183f2f99e47a24939598da9f79a85faa1d2de10aba4eccd2",
+        "size_bytes": 2247
+      },
+      "package": {
+        "ecosystem": "github",
+        "name": "nanxiaobei/antd-img-crop"
+      },
+      "fetch": {
+        "collector": "github-commit-recovery",
+        "category": "immutable_source_revision",
+        "at": "2026-12-25T13:58:07.124Z",
+        "url": "https://github.com/nanxiaobei/antd-img-crop/commit/2aa850469fa1ff2e2efe8eebdf1e085e4d11212a.patch",
+        "derivation": [
+          "The commit's own diff against its parent, as GitHub renders it for 2aa850469fa1ff2e2efe8eebdf1e085e4d11212a."
+        ]
+      }
+    }
+  ]
+}

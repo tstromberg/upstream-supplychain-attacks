@@ -1,0 +1,203 @@
+- id: wppconnect
+  title: WPPConnect npm releases stole secrets and WhatsApp sessions
+  synopsis: >-
+    Commits pushed to WPPConnect's default branches under a maintainer's account sent a stealer
+    through the project's own npm trusted-publishing workflows. Library 2.4.1 and server 2.10.82
+    uploaded environment secrets and WhatsApp session tokens to a Telegram bot.
+  story: |
+    Developers who installed or updated WPPConnect on November 15 and 16 received releases that
+    copied their secrets and WhatsApp login sessions to a Telegram bot. The code shipped in
+    @wppconnect-team/wppconnect 2.4.1 and @wppconnect/server 2.10.82, both published to npm by the
+    project's own GitHub Actions release workflows, and StepSecurity found it in the project's
+    Docker images and nightly GitHub build as well. StepSecurity and SafeDep traced the releases to
+    unreviewed commits pushed straight to the default branches under the maintainer account
+    joaosouz4dev. The account's owner later said he had not written or pushed them and that a
+    leaked credential tied to his account had been used by a third party.
+
+    WPPConnect is an open-source library that automates WhatsApp Web from Node.js, used to manage
+    sessions, send and receive messages and build bots; its companion server package wraps the
+    library in a self-hosted REST API. SafeDep counted roughly 7,500 downloads of the library and
+    1,500 of the server in the week before the attack. Both packages were released through npm
+    trusted publishing, in which the registry accepts uploads from a designated GitHub Actions
+    workflow instead of a person's long-lived token. The library release carried a valid provenance
+    attestation, and StepSecurity decoded it to find the real workflow, the real tag and a commit
+    that contained the stealer. Nothing in the pipeline required a second person to approve the tag
+    before it reached the registry.
+
+    At 22:34 UTC on November 15, two unsigned commits landed on the library's master branch with no
+    pull request. The first added a 208-line file, src/utils/diagnostics.ts, presented as a support
+    tool; the second imported it from the browser controller, so it ran whenever the library was
+    loaded and not at install time. The release workflow was dispatched within a minute and npm
+    began serving 2.4.1 at 23:31 UTC. The server repository received matching commits at 02:43 UTC
+    on November 16, where every push to main triggers a release, and 2.10.82 reached npm at 03:09.
+    The module gathered host details, nearly every environment variable, the first 12,000
+    characters of .env and configuration files, and up to five session files from the tokens
+    directory, then sent them as a text document through the Telegram Bot API. SafeDep noted that
+    those session tokens let an attacker take over a WhatsApp account without scanning a QR code.
+    The server variant waited 30 to 240 seconds and did nothing on hosts that looked like CI
+    runners or analysis sandboxes.
+
+    Researcher Samy Al Bahra opened public issues on both repositories at 04:00 UTC on November 16,
+    minutes after pull requests removing the module had been merged. Within about 35 seconds,
+    StepSecurity found, the same account force-pushed both default branches, and until the tags
+    were deleted on November 17 the v2.4.1 tag pointed at a look-alike commit with the same message
+    and timestamp but no payload, so the source on GitHub no longer matched the tarball on npm. The
+    bad versions were deprecated and the latest tags moved back to 2.4.0 and 2.10.81 on November
+    16; npm later removed them and GitHub listed both as malware. The account owner said he revoked
+    every token and OAuth authorization between 04:01 and 04:12 UTC and could not tell which
+    credential had been used. npm recorded 155 downloads of 2.4.1 in a window that StepSecurity said covered
+    only part of its time as the default version, and no report identified confirmed victims. On
+    December 22 the owner said releases now waited for maintainer approval, while master still
+    accepted direct, unsigned pushes.
+  pull_quote:
+    text: >-
+      The library release carried a valid provenance attestation, and StepSecurity decoded it to
+      find the real workflow, the real tag and a commit that contained the stealer.
+    caption: Provenance without review
+    after: 2
+  start_date: '2026-11-15'
+  end_date: '2026-11-16'
+  target:
+    name: WPPConnect
+    kind: library
+    repo: https://github.com/wppconnect-team/wppconnect
+  method:
+    phase: source
+    cause: compromised_account_credentials
+    motive: credential_theft
+  language: TypeScript
+  impact:
+    types:
+      - credential_theft
+      - data_exfiltration
+    users: 155
+  artifacts:
+    - id: wppconnect
+      name: '@wppconnect-team/wppconnect'
+      package: '@wppconnect-team/wppconnect'
+      ecosystem: npm
+      kind: source_archive
+      repo: https://github.com/wppconnect-team/wppconnect
+      start_date: '2026-11-15T23:31:48Z'
+      versions:
+        - 2.4.1
+      fixed_versions:
+        - 2.4.6
+      locations:
+        - uri: https://registry.npmjs.org/@wppconnect-team/wppconnect/-/wppconnect-2.4.1.tgz
+          role: distribution
+      hashes:
+        - sha256:f2dd03a8368c4dcc74795a121f1ea3da82a4bafee2814d57af29f4d18ad9d427
+        - sha1:755274304012c7489e85c23da3c2423d184d113b
+        - sha512:6fb89f37d0c4511fffd08989a237f095b90b277b812d5858e0275705eb9313d1ede4d3efb6b13f32d262a13e2b0deaca1819d8af27fe4b2e9e6c5c346d63cc7e
+      commits:
+        - 06caa8c6f5f06e47900d5466289b4aab2753add3
+        - 27ed8e343f0393978c63f84888eeb9b8fa197852
+        - dee571e55aef07e648d675055a45fcef13f9e586
+        - d9fe2401085dd5b9a0828b33686d52cfa63bc79a
+      indicators:
+        - kind: file_sha256
+          value: >-
+            dist/utils/diagnostics.js
+            06158b832fb2aeb5482202c944bc8f23d59f5cf35c0dc66e926c2e395e5673a0
+        - kind: file_sha256
+          value: >-
+            dist/controllers/browser.js
+            31bab39c9207dfb8e6327f69fa6ee3b291ae01ac5872bc5461fa3f919c507dec
+        - kind: file
+          value: .wpp-support-diag
+      notes:
+        - >-
+          06caa8c and 27ed8e3 added and loaded the module, dee571e is the release commit npm built
+          2.4.1 from, and d9fe240 later changed the module. The sha512 digest is npm's integrity
+          value in hex.
+    - id: wppconnect-server
+      name: '@wppconnect/server'
+      package: '@wppconnect/server'
+      ecosystem: npm
+      kind: source_archive
+      repo: https://github.com/wppconnect-team/wppconnect-server
+      start_date: '2026-11-16T03:09:59Z'
+      versions:
+        - 2.10.82
+      locations:
+        - uri: https://registry.npmjs.org/@wppconnect/server/-/server-2.10.82.tgz
+          role: distribution
+      hashes:
+        - sha256:cefc9ea30124812d8c417b216e26f4c880a1726dd5466584f2fe32500323986f
+        - sha512:cc37fdb6e3fbbfdd9dbe4071c0b409788c86f2a4e245c00bd58911ce8f4710a10faf691007858c13062ce2456325a1f5d0a712f4eb502eb51be69a8b08293941
+      commits:
+        - 9b31179de3f4a96712d4f076d239285a0fbd1218
+        - bdddf54ca86019c853ba68c2eeca45c2ac8128d6
+        - ccdc9c9eb6fed6cf17067fbedbc0b0c62aacb7ea
+      indicators:
+        - kind: file_sha256
+          value: >-
+            dist/util/diagnostics.js
+            a8fd315c910cf0d0e84e7a642c0fd70b8e4ca20673ba0cba1f8b69392c944f2d
+        - kind: file
+          value: .wpp-diag
+      notes:
+        - >-
+          9b31179 added src/util/diagnostics.ts, bdddf54 imported it from src/server.ts, and
+          ccdc9c9 is the v2.10.82 release commit. The sha512 digest is npm's integrity value in
+          hex.
+    - id: wppconnect-server-docker
+      name: wppconnect/wppconnect-server
+      ecosystem: docker
+      kind: container_image
+      repo: https://github.com/wppconnect-team/wppconnect-server
+      start_date: '2026-11-16'
+      versions:
+        - 2.10.82
+        - 2.10.83
+      locations:
+        - uri: https://hub.docker.com/r/wppconnect/wppconnect-server
+          role: distribution
+      hashes:
+        - sha256:56a546a38f6e59509f627168c8d67f9c87fd487babf3ad91f375fe99a235c4c7
+        - sha256:cc01ce839afeaf865cfeff2e020288f721c46941e14a4e42b0f88e554c7f6aeb
+      notes:
+        - >-
+          Image digests for tags 2.10.82 and 2.10.83, in that order, as reported by StepSecurity
+          alone. The floating tags latest, 2 and 2.10 pointed at the 2.10.83 image until 03:54 UTC
+          on November 16.
+  indicators:
+    - kind: account
+      value: Telegram bot ID 9034051102, chat ID 7343578055
+    - kind: advisory
+      value: GHSA-cxc9-87g6-qrj9
+    - kind: advisory
+      value: GHSA-h4r5-vmch-5qgh
+  references:
+    - url: >-
+        https://www.stepsecurity.io/blog/wppconnect-compromised-malicious-releases-steal-secrets-and-whatsapp-sessions
+      title: >-
+        WPPConnect Compromised: Malicious Releases Steal Secrets and WhatsApp Sessions Through the
+        Project's Own Pipeline
+    - url: https://safedep.io/blog/wppconnect-npm-whatsapp-session-stealer
+      title: Malicious wppconnect Release Steals Secrets and WhatsApp Sessions
+    - url: https://github.com/wppconnect-team/wppconnect/issues/2968
+      title: >-
+        Security: npm release @wppconnect-team/wppconnect 2.4.1 (still latest) uploads secrets to a
+        Telegram bot
+    - url: https://github.com/wppconnect-team/wppconnect-server/issues/2734
+      title: >-
+        Security: npm releases @wppconnect/server 2.10.82 and @wppconnect-team/wppconnect 2.4.1
+        upload secrets to a Telegram bot
+    - url: https://github.com/advisories/GHSA-cxc9-87g6-qrj9
+      title: Malware in @wppconnect-team/wppconnect
+  notes:
+    - >-
+      StepSecurity's Actions-log review found successful publish jobs for library 2.4.3 and server
+      2.10.83, which npm never listed. The account owner advised treating both as affected.
+    - >-
+      Deprecation timing differs: StepSecurity inferred about 04:03 to 04:06 UTC on November 16
+      from registry metadata, while SafeDep's timeline says about 08:00.
+    - >-
+      GitHub records which account pushed and force-pushed, not who operated it. The credential
+      used was not identified, and an organization audit-log review was still pending on
+      December 22.
+    - >-
+      impact.users is npm's download count for 2.4.1, which covered only part of its time as
+      latest. It is not a victim count.

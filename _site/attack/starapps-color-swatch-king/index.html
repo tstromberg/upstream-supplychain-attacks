@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Swatch King custom scripts field redirected shoppers to a fake checkout</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Courier+Prime&family=Metal+Mania&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="attack-detail">
+  <a href="/" class="back-link">&larr; Return to Chronicle</a>
+  <h1>Color Swatch King custom scripts field redirected shoppers to a fake checkout</h1>
+  
+  <div class="metadata-grid">
+    <div class="meta-item"><strong>Target:</strong> StarApps · <a href="https://starapps.io" target="_blank">website</a></div>
+    <div class="meta-item"><strong>Date:</strong> 2026-10-17</div>
+    <div class="meta-item"><strong>Actor:</strong> Unknown (group)</div>
+    <div class="meta-item"><strong>Target Kind:</strong> service</div>
+    <div class="meta-item"><strong>Language:</strong> JavaScript</div>
+    
+    <div class="meta-item"><strong>Motive:</strong> financial_gain</div>
+    
+    <div class="meta-item"><strong>Impact:</strong> payment_card_theft, data_theft</div>
+    <div class="meta-item"><strong>User Impact:</strong> 44</div>
+    <div class="meta-item"><strong>Phase:</strong> distribution</div>
+  </div>
+
+  <h2>Synopsis</h2>
+  <p class="synopsis">A redirect script appeared within 17 minutes in the vendor-written custom scripts field that StarApps&#39; Color Swatch King served to at least 44 Shopify stores. Shoppers who clicked Checkout were sent to a cloned checkout that collected card details.</p>
+
+  
+  <h2>Story</h2>
+  <div class="story">
+    
+      <p>On the evening of October 17, 2026, a script that sent shoppers to a fake checkout appeared in
+the configuration that Color Swatch King, a Shopify app from StarApps, served to at least 44
+unrelated stores, among them skate shoe brand etnies and boot maker Lucchese. Sansec, which
+recorded the change with its crawler and urlscan data, said the script went in between 19:00
+and 19:17 UTC and pointed shoppers to checkout-verify.top. It attributed the wave to the gang
+behind what it named the Checkiout campaign, which had reached shoppers through Hulk Product
+Options, Selleasy and Swym Wishlist Plus in the preceding days.</p>
+    
+      <p>Color Swatch King displays product variants as color swatches and had about 13,000 installs.
+Sansec found that the app prints each store's configuration into the page as window.vskData,
+and that a custom_scripts field in that configuration holds JavaScript the app runs on every
+page. Citing StarApps' help pages, Sansec said the vendor's support team writes those scripts
+and merchants have no editor for them. That detail is the basis for placing the failure on the
+vendor's side: dozens of stores changed within minutes, in a field their owners could not
+write to. StarApps has published no statement that Sansec could find, so how the attacker
+obtained that write access is unknown.</p>
+      <figure class="pull-quote">
+        <blockquote>That detail is the basis for placing the failure on the vendor's side: dozens of stores changed within minutes, in a field their owners could not write to.</blockquote>
+        <figcaption>Why Sansec pointed at the vendor</figcaption>
+      </figure>
+    
+      <p>The script was gone from the stores by 23:17 UTC, about four hours after it arrived. In the
+last minutes, five stores served a copy that redirected to 240.1.2.3, an address that leads
+nowhere, and Sansec does not know who made that change. That night the app stopped loading on
+every store, and it was delisted from the Shopify App Store the next day. By October 30 it was
+loading again with the custom_scripts field empty. The 44 stores are those Sansec observed and
+not a full count, which only StarApps could supply. Nothing public establishes how many
+shoppers reached the fake checkout or entered card details there.</p>
+    
+  </div>
+  
+
+  
+  <h2>Affected Artifacts</h2>
+  <div class="artifact-table-wrap">
+    <table class="artifact-table">
+      <thead>
+        <tr>
+          <th>Artifact</th>
+          <th>Dates</th>
+          <th>Versions</th>
+          <th>Fixed</th>
+          <th>Hashes</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td>
+            <strong>Color Swatch King: Variants</strong>
+            <br><code>variant-swatch-king</code>
+            <br><span>hosted javascript · javascript</span>
+            <br><a href="https://apps.shopify.com/variant-swatch-king" target="_blank">https://apps.shopify.com/variant-swatch-king</a>
+            
+          </td>
+          <td>2026-10-17T19:00:00Z<br>to 2026-10-17T23:17:00Z</td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  <h2>References</h2>
+  <ul>
+    
+      <li><a href="https://sansec.io/research/shopify-app-supply-chain-attack" target="_blank">Supply chain attack on Shopify apps sends shoppers to a fake checkout</a></li>
+    
+      <li><a href="https://www.digismoothie.com/blog/shopify-checkout-hack" target="_blank">Shopify Checkout Hack: What Merchants Should Do Now</a></li>
+    
+      <li><a href="https://romanzipp.com/blog/shopify-hit-with-phishing-attack" target="_blank">Shopify shops hit with ongoing Checkout Hijack attack</a></li>
+    
+      <li><a href="https://storeleads.app/reports/shopify/app/variant-swatch-king" target="_blank">Color Swatch King: Variants Shopify App</a></li>
+    
+  </ul>
+  
+</div>
+
+  </div>
+</body>
+</html>

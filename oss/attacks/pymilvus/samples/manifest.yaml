@@ -1,0 +1,56 @@
+schema_version: 1
+samples:
+  - artifact_id: pymilvus-source
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/milvus-io/pymilvus@89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be
+    version: 89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be
+    filename: __init__.py
+    path: pymilvus-source/during/__init__.py
+    sha256: 4a15afd2e627763b22d9ccba980d8a48a32ed7169dad4df7148dab0f1e5b8bef
+    size: 10175
+    source:
+      url: >-
+        https://github.com/milvus-io/pymilvus/raw/89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be/pymilvus/__init__.py
+      retrieved_at: '2026-12-25T13:58:08.733Z'
+      kind: immutable_source_revision
+    verification:
+      status: exact
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - git_blob_id_verified
+        - measured_sha256
+    notes:
+      - >-
+        pymilvus/__init__.py as commit 89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be left it, in
+        milvus-io/pymilvus.
+      - >-
+        The bytes reproduce the git blob id 1752130e6c0dbaa9babfdae81d688fdd4d254c16 that the
+        commit's own tree names.
+  - artifact_id: pymilvus-source
+    phase: during
+    classification: malicious
+    coordinate: pkg:github/milvus-io/pymilvus@89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be
+    version: 89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be
+    filename: 89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be.patch
+    path: pymilvus-source/during/89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be.patch
+    sha256: d6bc16c8f9d64b3645577e542e37fd07bcf939fb15a61cb1de958b7a5e9ed169
+    size: 5949
+    source:
+      url: https://github.com/milvus-io/pymilvus/commit/89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be.patch
+      retrieved_at: '2026-12-25T13:58:08.733Z'
+      kind: immutable_source_revision
+    verification:
+      status: payload_only
+      basis:
+        - measured_sha256
+      evidence:
+        - git_format_patch_of_named_commit
+        - measured_sha256
+    notes:
+      - >-
+        The commit's own diff against its parent, as GitHub renders it for
+        89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be.
+unresolved: []

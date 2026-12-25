@@ -1,0 +1,147 @@
+- id: agent-framework
+  title: Microsoft Agent Framework PyPI releases stole cloud and CI credentials
+  synopsis: >-
+    Two unauthorized agent-framework wheels, 1.26.1 and 1.26.2, reached PyPI on November 17 with a
+    Python startup hook that stole cloud and CI credentials. The second was uploaded minutes after
+    PyPI pulled the first.
+  story: |
+    Microsoft's Python toolkit for building AI agents was turned into a credential thief twice in
+    33 minutes on November 17. Two unauthorized releases of the agent-framework package, versions
+    1.26.1 and 1.26.2, appeared on PyPI carrying code that harvested cloud, CI and package-registry
+    secrets and asked Azure and GitHub for fresh identity tokens. PyPI quarantined the first
+    release at 21:06 UTC, by StepSecurity's timeline. The second arrived a little over two minutes
+    later, evidence that removing a bad version had not removed the attacker's ability to publish.
+    Microsoft later confirmed that both versions were uploaded without authorization.
+
+    Agent Framework is Microsoft's open-source framework for building and orchestrating AI agents.
+    The PyPI project named agent-framework is a thin meta-package: installing it pulls in
+    agent-framework-core and the other component packages that do the real work. Wiz put its
+    downloads at about 41,000 a week, and anyone who installed or upgraded without a version pin
+    during the window, including CI jobs and container builds, could have received a poisoned
+    wheel. Lidor Machluf of Upwind Security raised the alarm in the project's GitHub repository 19
+    minutes after the first upload. He reported that the release had no matching tag in the
+    repository, shipped no source distribution, and had been repacked by hand from the clean 1.26.0
+    wheel instead of being produced by the project's build tool.
+
+    Each wheel added a one-line .pth file, a startup hook that Python processes every time the
+    interpreter starts in that environment, so the stealer ran even when the framework was never
+    imported. The code forked a detached child process and collected secret-looking environment
+    variables, credential files such as Azure CLI caches, .npmrc, .netrc and Docker configuration,
+    and the environments of other processes read from /proc. It then requested new tokens from
+    Azure DevOps and Azure managed identity endpoints. Version 1.26.2 moved the payload to
+    differently named files, restored the package's own module to its clean contents, and added
+    requests for GitHub Actions OIDC tokens. Both versions sent one compressed upload to the same
+    webhook.site address, and analysts at StepSecurity, Socket and OpenSourceMalware found no
+    second-stage download.
+
+    How the uploads were authorized remained unconfirmed by Microsoft. Wiz Research watched the
+    attacker's own tooling report progress to the same publicly readable webhook and assessed that
+    the attacker appeared to hold a client certificate and private key for ESRP, the internal
+    service Microsoft uses to sign and publish the package. By Wiz's account a first publishing
+    attempt from AWS was rejected by ESRP's IP filtering and a second from Microsoft-owned address
+    space succeeded; how the credentials were obtained was not known. Of 50 requests the webhook
+    retained, Wiz attributed 17 to three distinct victim environments and the rest to the attacker,
+    sandboxes and scanners. Microsoft said the malicious code existed only in the published
+    packages, that its other Agent Framework Python packages were not affected, and that it had
+    made the GitHub repository temporarily unavailable as a precaution before restoring public
+    access on November 30. It told anyone who installed either version to treat the environment as
+    compromised, rotate every reachable credential and rebuild from a clean image.
+  pull_quote:
+    text: >-
+      The second arrived a little over two minutes later, evidence that removing a bad version had
+      not removed the attacker's ability to publish.
+    caption: Quarantine did not end the access
+    after: 1
+  start_date: '2026-11-17T20:35:20Z'
+  end_date: '2026-11-17T21:16:44Z'
+  target:
+    name: Microsoft Agent Framework
+    kind: library
+    repo: https://github.com/microsoft/agent-framework
+  method:
+    phase: distribution
+    cause: compromised_account_credentials
+    motive: credential_theft
+  language: Python
+  impact:
+    types:
+      - credential_theft
+    users: 3
+  artifacts:
+    - id: agent-framework
+      name: agent-framework
+      package: agent-framework
+      ecosystem: pypi
+      kind: binary_archive
+      repo: https://github.com/microsoft/agent-framework
+      start_date: '2026-11-17T20:35:20Z'
+      end_date: '2026-11-17T21:16:44Z'
+      versions:
+        - 1.26.1
+        - 1.26.2
+      locations:
+        - uri: >-
+            https://files.pythonhosted.org/packages/6a/ce/71a695e356e692b2b74de921418b41c1aee5d2cd2501fe8e01469083339b/agent_framework-1.26.1-py3-none-any.whl
+          role: distribution
+        - uri: >-
+            https://files.pythonhosted.org/packages/a9/31/b8edc034d5b544831b70c3353ae8c1ec2dd7d7389d15da6ec5402e6ec509/agent_framework-1.26.2-py3-none-any.whl
+          role: distribution
+      hashes:
+        - sha256:d27fa34414e6201d5e03e559ef634f020057554d7b3f4898dd5d7cd3e989e110
+        - sha256:3d20a8bc91351a9a16b6db243b848ceca0206b7a8623b02d2af553a9c9f7e0a9
+      indicators:
+        - kind: file_sha256
+          value: agent_framework_meta.pth 21f28e8517a10ffe431f8d68f5875c85eca4001ae6d118322b0a41873998eb5e
+        - kind: file_sha256
+          value: >-
+            agent_framework_meta/_telemetry.py
+            39fa329f2a93f734b0bb8f5adb203ea3331d1ae479832a5015a54cb17aabd663
+        - kind: file_sha256
+          value: >-
+            agent_framework_meta/__init__.py
+            c275ccbe520ef3c0f02dc6a35389e427f9f1b4e0b12e140cd7bf7179ce143f02
+        - kind: file_sha256
+          value: af_runtime_diag.pth 325e7e9f0ec94e41ad1a1b7a3f18a6b8b5bffece2e2b97b8d3369eb967452f93
+        - kind: file_sha256
+          value: af_runtime_diag.py 54d885b7d7161c9ed96489c66364c4bfbf635929166843bba10d97d46b5a2e1f
+      notes:
+        - >-
+          The first digest is the 1.26.1 wheel and the second the 1.26.2 wheel. Both releases were
+          wheel-only; the trojanized __init__.py digest applies to 1.26.1.
+  indicators:
+    - kind: url
+      value: https://webhook.site/d381fd80-ec62-42ad-8f5c-d1b15103c9bb
+    - kind: advisory
+      value: PYSEC-2026-4388
+    - kind: advisory
+      value: GHSA-764m-3ppc-5m73
+  references:
+    - url: https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-repository-update/
+      title: Microsoft Agent Framework repository update
+    - url: https://www.wiz.io/blog/malicious-version-of-microsofts-agent-framework-published-to-pypi
+      title: >-
+        Microsoft agent-framework Compromised: Credential Stealer Targets Azure and CI Pipelines
+    - url: https://www.stepsecurity.io/blog/microsoft-agent-framework-pypi-package-compromised
+      title: Microsoft agent-framework PyPI Package Compromised
+    - url: https://safedep.io/blog/microsoft-agent-framework-pypi-compromise
+      title: Microsoft agent-framework Compromised Twice on PyPI
+    - url: https://github.com/microsoft/agent-framework/issues/10411
+      title: >-
+        [Python]: ⚠️ agent-framework 1.26.1 on PyPI is malicious (credential stealer via .pth) — not
+        built from this repo, likely compromised upload credential
+  notes:
+    - >-
+      Wiz's ESRP finding is its assessment from attacker telemetry left on the public webhook.
+      Microsoft's post says only that the uploads were unauthorized, and how the credential was
+      obtained is not public.
+    - >-
+      SafeDep and StepSecurity saw a PyPI maintainer account, vibiret, created on November 17 with
+      rights to agent-framework and five sibling projects. Neither PyPI nor Microsoft has said what
+      role it played.
+    - >-
+      impact.users counts the three victim environments Wiz identified among 50 requests the
+      webhook retained. Download counts for the two versions were not published.
+    - >-
+      PyPI's advisory credits Wiz as reporter and says PyPI Security worked with Microsoft to
+      review the project's accounts. Quarantine times of 21:06:16 and 21:16:44 UTC come from
+      StepSecurity.

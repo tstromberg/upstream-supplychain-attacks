@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "sha256": "0709355e5c06ebad46b321ee55e95da40370f7f7cbb2652eb93ada3e78ec51af",
+  "size_bytes": 101035,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "e94c2c64719f9382b1fc72aac92b0a01871b8be3.patch",
+        "sha256": "0709355e5c06ebad46b321ee55e95da40370f7f7cbb2652eb93ada3e78ec51af",
+        "size_bytes": 101035
+      },
+      "package": {
+        "ecosystem": "github",
+        "name": "christoph2/pyxcp"
+      },
+      "fetch": {
+        "collector": "github-commit-recovery",
+        "category": "immutable_source_revision",
+        "at": "2026-12-25T13:58:10.005Z",
+        "url": "https://github.com/christoph2/pyxcp/commit/e94c2c64719f9382b1fc72aac92b0a01871b8be3.patch",
+        "derivation": [
+          "The commit's own diff against its parent, as GitHub renders it for e94c2c64719f9382b1fc72aac92b0a01871b8be3."
+        ]
+      }
+    }
+  ]
+}

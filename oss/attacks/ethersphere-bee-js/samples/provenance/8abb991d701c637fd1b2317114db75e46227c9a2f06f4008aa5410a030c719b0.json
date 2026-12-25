@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "sha256": "8abb991d701c637fd1b2317114db75e46227c9a2f06f4008aa5410a030c719b0",
+  "size_bytes": 334192,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "pnpm-lock.yaml",
+        "sha256": "8abb991d701c637fd1b2317114db75e46227c9a2f06f4008aa5410a030c719b0",
+        "size_bytes": 334192
+      },
+      "package": {
+        "ecosystem": "github",
+        "name": "ethersphere/swarm-desktop"
+      },
+      "fetch": {
+        "collector": "github-commit-recovery",
+        "category": "immutable_source_revision",
+        "at": "2026-12-25T13:58:53.157Z",
+        "url": "https://github.com/ethersphere/swarm-desktop/raw/2de727046706062d38edfbbf8340f32d1eb2bdfb/pnpm-lock.yaml",
+        "derivation": [
+          "pnpm-lock.yaml as commit 2de727046706062d38edfbbf8340f32d1eb2bdfb left it, in ethersphere/swarm-desktop.",
+          "The bytes reproduce the git blob id fbd72d77732e4033a228c186f0265def07742512 that the commit's own tree names."
+        ]
+      }
+    }
+  ]
+}

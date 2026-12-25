@@ -1,0 +1,193 @@
+- id: gskill
+  title: G.SKILL download links redirected to backdoored installers
+  synopsis: >-
+    Attackers changed software download links on gskill.com to point at a lookalike domain,
+    gskill.cfd, from November 30 to December 5, 2026. Visitors received an unsigned MSI that ran a
+    JavaScript backdoor inside a signed copy of Twake Desktop.
+  story: |
+    For about six days at the turn of December 2026, software download links on the official website
+    of memory maker G.SKILL sent visitors to a lookalike domain that served a Windows backdoor in
+    place of the company's lighting and peripheral utilities. G.SKILL confirmed that an unauthorized
+    party had modified links on gskill.com between November 30 and December 5 (UTC+8), and said it
+    was still working out how the change was made.
+
+    G.SKILL sells high-performance memory and gaming peripherals to PC builders, and owners of its
+    RGB memory kits, WigiDash, and Ripjaws keyboards and mice go to gskill.com for the software
+    that controls them. The company's notice states that its software is distributed only
+    from that site. An archived copy of the Trident Z download page from November 23 shows the
+    installers hosted on gskill.com itself, so a customer who followed the vendor's own link had no
+    reason to expect a file from anywhere else.
+
+    On December 4 a reader told BleepingComputer that the uBlock Origin browser extension had
+    blocked a G.SKILL download because the link pointed to `gskill.cfd`, a domain registered on
+    December 1. BleepingComputer's Lawrence Abrams confirmed the altered links and examined an
+    installer posing as Trident Z Lighting Control. The ZIP archive held an unsigned MSI that
+    installed files into a folder named TechMaxliteTechSoft and launched Twake Desktop, a legitimate
+    file-synchronization application signed by Cozy Cloud. The signed executable was untouched; the
+    attackers had replaced `gui/main.js` inside the application's `app.asar` archive, so the trusted
+    program loaded their JavaScript. That script set itself to start at login, generated a victim
+    identifier, and reported the computer name and Windows user name to `privatel11ayer.com` along
+    with a campaign tag, `gskill03`. It then checked for commands about every three minutes and
+    could run further JavaScript or download and launch additional malware.
+
+    G.SKILL removed the download functions from its site on December 5, posted a security notice on
+    December 7, and replaced it with an updated one on December 15 while downloads stayed suspended.
+    The notice listed Trident Z Lighting Control, WigiDash, Phoenix Blade, and several Ripjaws
+    peripheral packages as possibly affected, and said the malicious download was
+    an MSI of about 105 MB whichever product was selected, against roughly 7.5 MB for the genuine
+    lighting utility. It warned that many antivirus products had not detected the file at first and
+    advised anyone who ran it to reinstall Windows. Reddit users reported running the installer, but
+    neither G.SKILL nor BleepingComputer gave a count of downloads or infections. G.SKILL said it
+    had not confirmed any access to member account or return-request data held on its own systems,
+    and that this part of the investigation was continuing.
+  pull_quote:
+    text: >-
+      The signed executable was untouched; the attackers had replaced `gui/main.js` inside the
+      application's `app.asar` archive, so the trusted program loaded their JavaScript.
+    caption: A signed app ran the backdoor
+    after: 3
+  start_date: '2026-11-30'
+  end_date: '2026-12-05'
+  target:
+    name: G.SKILL
+    kind: distribution_site
+    website: https://www.gskill.com
+  language: JavaScript
+  method:
+    cause: website_compromise
+    phase: distribution
+    transitive: false
+  impact:
+    types:
+      - backdoor
+      - remote_access
+      - malware_delivery
+  indicators:
+    - kind: domain
+      value: gskill.cfd
+    - kind: ip
+      value: 91.219.238.66
+    - kind: domain
+      value: privatel11ayer.com
+    - kind: campaign_tag
+      value: gskill03
+    - kind: path
+      value: TechMaxliteTechSoft
+    - kind: file
+      value: Twake.exe
+    - kind: file
+      value: PiCoor.exe
+    - kind: file_sha256
+      value: app.asar bf878c05d10404c1f778c4e72771f7dd3d5488e008ad1c1ad80fd6e21f556d29
+    - kind: file_sha256
+      value: gui/main.js 9ee40187db95128483518fb102b432e15ee9383c404342733c666a8d11d3d281
+    - kind: observable
+      value: The substituted download was an MSI of about 105 MB, sometimes inside a ZIP archive.
+    - kind: observable
+      value: Startup entries named Twake Desktop or PiCoor.exe appeared after installation.
+  artifacts:
+    - id: trident-z-lighting-control
+      name: Trident Z Lighting Control
+      package: G.SKILL-Trident-Z-Lighting-Control
+      ecosystem: windows installer
+      kind: installer
+      website: https://www.gskill.com
+      start_date: '2026-11-30'
+      end_date: '2026-12-05'
+      versions:
+        - 1.00.31 - 1.00.38
+      locations:
+        - uri: >-
+            https://www.gskill.com/download/1502180912/1551690847/Trident-Z--Trident-Z5--Ripjaws-M5-RGB-Family
+          role: distribution
+      notes:
+        - >-
+          BleepingComputer analyzed the installer served in place of this utility. No digest of the
+          ZIP or MSI was published; the component digests are recorded as indicators.
+    - id: wigidash-software
+      name: WigiDash Software
+      ecosystem: windows installer
+      kind: installer
+      website: https://www.gskill.com
+      versions:
+        - v1.0.8755.30239 - v1.2.9760.30359
+    - id: phoenix-blade-toolbox-and-driver
+      name: Phoenix Blade Toolbox and Driver
+      ecosystem: windows installer
+      kind: installer
+      website: https://www.gskill.com
+      versions:
+        - v1.0
+      notes:
+        - G.SKILL also listed Phoenix Blade driver packages r1709 and r2321.
+    - id: ripjaws-km570-km780-keyboard-software
+      name: RIPJAWS KM570/KM780 Series Keyboard Software
+      ecosystem: windows installer
+      kind: installer
+      website: https://www.gskill.com
+      versions:
+        - '0.90'
+        - '2.00'
+        - '2.01'
+        - '2.02'
+        - '2.03'
+        - '2.04'
+    - id: ripjaws-mx780-mouse-software
+      name: RIPJAWS MX780 Mouse Software
+      ecosystem: windows installer
+      kind: installer
+      website: https://www.gskill.com
+      versions:
+        - '0.78'
+        - '1.01'
+        - '1.03'
+    - id: ripjaws-km570-mx-keyboard-firmware
+      name: RIPJAWS KM570 MX Keyboard Firmware
+      ecosystem: windows installer
+      kind: installer
+      website: https://www.gskill.com
+      versions:
+        - v21
+    - id: ripjaws-sr910-software
+      name: RIPJAWS SR910 Software
+      ecosystem: windows installer
+      kind: installer
+      website: https://www.gskill.com
+      versions:
+        - 0.1.0.19
+    - id: ripjaws-sv710-software
+      name: RIPJAWS SV710 Software
+      ecosystem: windows installer
+      kind: installer
+      website: https://www.gskill.com
+      versions:
+        - 0.1.0.18
+  references:
+    - url: >-
+        https://www.gskill.com/community/1502239313/1796637082/Security-Notice--Compromised-Software-Download-Links
+      title: Security Notice - Compromised Software Download Links
+    - url: >-
+        https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/
+      title: G.SKILL website hacked to distribute malware in software downloads
+    - url: >-
+        https://www.techradar.com/pro/security/g-skill-website-hacked-with-software-download-links-hijacked-to-deliver-malware
+      title: G.SKILL website hacked, with software download links hijacked to deliver malware
+    - url: https://blog.gridinsoft.com/picoor-exe/
+      title: What Is PiCoor.exe? How to Check and Remove It
+    - url: https://www.notebookcheck.net/G-SKILL-website-hacked-to-push-malware-in-RGB-downloads.1469301.0.html
+      title: G.SKILL website hacked to push malware in RGB downloads
+  notes:
+    - >-
+      Version lists are the downloads G.SKILL named as possibly redirected. The substituted file was
+      the same roughly 105 MB MSI whichever product was chosen, not a build of those versions.
+    - >-
+      G.SKILL gave its dates in UTC+8 and said they may be revised. BleepingComputer reported that
+      gskill.cfd was registered on December 1, a day after the start date G.SKILL gave.
+    - >-
+      Gridinsoft, citing telemetry from Kostas of ThruntingLabs, reported that the backdoor fetched
+      more files, including a signed PiCoor.exe that loaded an unsigned nvimage.dll. G.SKILL's
+      notice also names PiCoor.exe.
+    - >-
+      Notebookcheck and Gridinsoft associated the malware with HijackLoader. BleepingComputer
+      described a JavaScript backdoor and named no family. G.SKILL had not said how the links were
+      changed.

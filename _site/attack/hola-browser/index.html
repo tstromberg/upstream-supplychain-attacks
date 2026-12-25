@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hola Browser distribution pipeline delivered a cryptominer</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Courier+Prime&family=Metal+Mania&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="attack-detail">
+  <a href="/" class="back-link">&larr; Return to Chronicle</a>
+  <h1>Hola Browser distribution pipeline delivered a cryptominer</h1>
+  
+  <div class="metadata-grid">
+    <div class="meta-item"><strong>Target:</strong> Hola Browser · <a href="https://hola.org" target="_blank">website</a></div>
+    <div class="meta-item"><strong>Date:</strong> 2026-06-04</div>
+    
+    <div class="meta-item"><strong>Target Kind:</strong> application</div>
+    <div class="meta-item"><strong>Language:</strong> Go</div>
+    <div class="meta-item"><strong>Cause:</strong> update_infrastructure_compromise</div>
+    <div class="meta-item"><strong>Motive:</strong> cryptojacking</div>
+    <div class="meta-item"><strong>Transitive:</strong> false</div>
+    <div class="meta-item"><strong>Impact:</strong> cryptojacking</div>
+    
+    <div class="meta-item"><strong>Phase:</strong> distribution</div>
+  </div>
+
+  <h2>Synopsis</h2>
+  <p class="synopsis">Attackers compromised Hola&#39;s update distribution pipeline, and some Windows installations of Hola Browser 1.251.91.0 received an XMRig-based cryptominer. AppEsteem certification testing with Sophos exposed the file, and Hola said 0.1% of users were affected.</p>
+
+  
+  <h2>Story</h2>
+  <div class="story">
+    
+      <p>A cryptocurrency miner was installed alongside Hola Browser on some Windows computers after attackers compromised the pipeline that Hola used to deliver its software. Sophos X-Ops disclosed the problem on June 4, 2026, after finding an undeclared program in installations of version 1.251.91.0. Hola's chief executive, Avi Raz Cohen, told Sophos that the company had detected anomalous activity in its update distribution pipeline, called the incident a supply chain compromise, and said 0.1 percent of users were affected.</p>
+    
+      <p>Hola is an Israeli company best known for its VPN service, and Hola Browser is its Chromium-based browser with VPN and proxy features built in. The Windows version carried a certification from AppEsteem, an organization that vets applications for deceptive or unwanted behavior and then periodically retests certified products against the scanners of several security vendors. In one of those retests, Sophos and a few other vendors flagged a file that the installation had written to <code>C:\Program Files\Hola\me.exe</code>. The file was not among the certified components, was not code signed, had no timestamp, and contained obfuscated code. AppEsteem did not see the file in every test run. To Sophos, that ruled out a single altered installer and pointed to something in the delivery path that varied from one installation to the next. Its candidates included the build channel, packaging, a post-install download, content delivery network behavior, and release pipeline configuration.</p>
+      <figure class="pull-quote">
+        <blockquote>AppEsteem did not see the file in every test run. To Sophos, that ruled out a single altered installer and pointed to something in the delivery path that varied from one installation to the next.</blockquote>
+        <figcaption>Why a swapped installer did not fit</figcaption>
+      </figure>
+    
+      <p>Sophos found the same file in its own telemetry and analyzed it. The program added an exclusion to Windows Defender and contained strings such as &quot;user active, stopping miner&quot; and the Go module path <code>m/cmd/xmrig-idle</code>, which Sophos took as signs of a miner built on the open-source XMRig project. When run with administrator rights it copied itself to <code>C:\Program Files\Hola\HolaMonitorService.exe</code> and created an auto-starting Windows service named <code>hola_monitor_svc</code> that ran while the computer was idle. Sophos detects the file as Troj/GoMiner-B, and BleepingComputer and Kaspersky described it as a miner for the Monero cryptocurrency. Kaspersky noted that mining only on an idle machine avoided the sudden slowdown that would otherwise alert a user.</p>
+    
+      <p>Sophos reported the file to AppEsteem, which raised it with Hola, and Hola confirmed that <code>me.exe</code> was not supposed to be delivered by its installer. In his statement to Sophos, Cohen said Hola halted the affected delivery pipeline, set out to remove the unwanted software from its infrastructure and from affected devices, and engaged the security firm Sygnia for a forensic investigation, which agreed that the incident was a supply chain compromise and found that no user data had been accessed or exfiltrated. He said Hola had since rebuilt the pipeline and added code-signing verification, tighter access controls, and continuous monitoring. Hola did not say how the attackers reached the pipeline, when the tampering began, how long it lasted, or how many computers 0.1 percent of its users represented. BleepingComputer reported that it had asked how the breach occurred, who was responsible, and whether other platforms were affected, and had received no answer by the time it published.</p>
+    
+  </div>
+  
+
+  
+  <h2>Affected Artifacts</h2>
+  <div class="artifact-table-wrap">
+    <table class="artifact-table">
+      <thead>
+        <tr>
+          <th>Artifact</th>
+          <th>Dates</th>
+          <th>Versions</th>
+          <th>Fixed</th>
+          <th>Hashes</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td>
+            <strong>Hola Browser for Windows</strong>
+            <br><code>Hola Browser</code>
+            <br><span>windows installer · installer</span>
+            <br><a href="https://hola.org" target="_blank">https://hola.org</a>
+            
+          </td>
+          <td>2026-06-04</td>
+          <td>
+            
+              <code>1.251.91.0</code>
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+          <td>
+            
+              N/A
+            
+          </td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+  
+
+  
+
+  
+  <h2>Indicators</h2>
+  <ul>
+    
+      <li><code>detection:Troj/GoMiner-B</code></li>
+    
+      <li><code>file:me.exe</code></li>
+    
+      <li><code>file:HolaMonitorService.exe</code></li>
+    
+      <li><code>path:C:&#92;Program Files&#92;Hola&#92;me.exe</code></li>
+    
+      <li><code>path:C:&#92;Program Files&#92;Hola&#92;HolaMonitorService.exe</code></li>
+    
+      <li><code>file_sha256:me.exe e3541caf708c075f0bb22fc68b03acd8457fea7cf0732ea935b1eb016d1c7721</code></li>
+    
+      <li><code>string:m/cmd/xmrig-idle</code></li>
+    
+      <li><code>string:user active, stopping miner</code></li>
+    
+      <li><code>string:killed orphan miner pid %d</code></li>
+    
+      <li><code>observable:Windows service hola_monitor_svc, set to start automatically and run when the host is idle.</code></li>
+    
+      <li><code>observable:The miner added a Windows Defender exclusion.</code></li>
+    
+  </ul>
+  
+
+  
+
+  
+
+  
+  <h2>References</h2>
+  <ul>
+    
+      <li><a href="https://www.sophos.com/en-us/blog/you-do-surprise-me-exe-an-unexpected-executable-in-hola-browser" target="_blank">You do surprise me.exe: An unexpected executable in Hola Browser</a></li>
+    
+      <li><a href="https://www.bleepingcomputer.com/news/security/hola-browser-for-windows-compromised-to-deliver-cryptominer/" target="_blank">Hola Browser for Windows compromised to deliver cryptominer</a></li>
+    
+      <li><a href="https://www.kaspersky.com/blog/hola-browser-supply-chain-attack-cryptominer/55999/" target="_blank">Hackers hijacked Hola Browser for secret crypto mining</a></li>
+    
+      <li><a href="https://cyberinsider.com/hola-browser-supply-chain-breach-delivered-crypto-miner-to-users/" target="_blank">Hola Browser supply chain breach delivered crypto-miner to users</a></li>
+    
+  </ul>
+  
+</div>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,218 @@
+- id: ethersphere-bee-js
+  title: Ethersphere release bot shipped backdoored bee-js and Swarm Desktop
+  synopsis: >-
+    An attacker holding Ethersphere's release-bot credentials used the project's own GitHub
+    workflows to publish bee-js 13.3.0 on npm and a signed Swarm Desktop 0.56.2. Both fetched
+    remote code that stole Swarm node wallet keys and installed a backdoor.
+  story: |
+    Ethersphere's own release automation delivered malware to users of the Swarm storage network
+    on November 9. Within about half an hour, the project's GitHub workflows published a malicious
+    @ethersphere/bee-js 13.3.0 to npm and a trojanized Swarm Desktop 0.56.2 to GitHub Releases,
+    with a macOS build signed by the project's Developer ID and notarized by Apple. Each carried a
+    few lines that fetched JavaScript from api.frameworkmetrics.xyz and ran it. The code that
+    StepSecurity, SafeDep, and Socket captured from that server copied a node's wallet key and the
+    password that unlocks it, then installed a Go remote shell on Linux and macOS or a hidden
+    ScreenConnect client on Windows.
+
+    Swarm is a decentralized storage network whose nodes each keep an Ethereum wallet. bee-js is
+    the JavaScript client library for Bee, the node software; Socket counted about 470 npm
+    downloads a day in early November, and Ethersphere's swarm-cli and bee-dashboard depend on it.
+    Swarm Desktop is an Electron application that installs and runs a Bee node on macOS, Windows,
+    and Linux, and it updates itself on macOS and Windows. Both projects release through GitHub
+    Actions. bee-js had used npm trusted publishing, which needs no stored npm token, since
+    January, and Swarm Desktop signed its installers in CI. Anyone able to create a release in
+    those repositories could therefore produce artifacts with genuine provenance and signatures.
+
+    Socket's analysis indicated that two GitHub accounts were under the attacker's control:
+    bee-worker, the project's release bot, and nugaon, a long-time maintainer. On November 6 the
+    nugaon account pushed workflows meant to dump CI secrets to webhook.site collectors; Socket
+    assessed with moderate confidence that nothing was exfiltrated. Late on November 8 an unsigned
+    commit in bee-worker's name rewrote scripts/generate-version.cjs into a loader, renamed the
+    package's prepare hook to postinstall, and added the scripts directory to the published files.
+    A v13.3.0 GitHub release at 00:06 UTC started the npm publishing workflow, which skipped tests
+    for release events and required no approval, and npm received the package at 00:09:50. No
+    stolen npm token was needed, because the legitimate workflow built the attacker's commit.
+    Around 00:36 the same identity published Swarm Desktop v0.56.2 as an emergency patch and
+    manually started a build workflow that held the signing certificates. The desktop loader ran
+    at every launch, and Socket found that the auto-updater could offer the release to Windows x64
+    and Apple Silicon installs.
+
+    StepSecurity reported the npm release in a GitHub issue at 00:53 UTC, and Bitbison filed a
+    second report at 01:25. npm removed 13.3.0 at 01:24:58 UTC, about 75 minutes after
+    publication, and GitHub issued a malware advisory. The desktop release stayed up for about
+    eight and a half hours; the maintainers published 0.56.3, the 0.56.1 code built with a new
+    signing certificate, at 12:52 UTC. Ethersphere's advisories said the release-bot credentials
+    and signing certificate were revoked and the release workflows moved behind protected
+    environments. Socket tied the later stages to earlier malware: the Go shell read its server
+    address from an Ethereum contract, and that contract, its owner wallet, and the implant files
+    matched the EtherDuck Open VSX extensions that Pluto Security had attributed to the actor
+    behind SleepyDuck. Socket estimated about ten fetches of the npm release, and the desktop
+    assets showed 65 downloads, a ceiling that included researchers. No source reported a count of
+    infected machines or stolen funds, and none explained how either account was compromised.
+  pull_quote:
+    text: >-
+      No stolen npm token was needed, because the legitimate workflow built the attacker's commit.
+    caption: Genuine provenance described a malicious build
+    after: 3
+  start_date: '2026-11-09'
+  end_date: '2026-11-09'
+  target:
+    name: Ethersphere
+    kind: project_organization
+    repo: https://github.com/ethersphere
+  actor:
+    name: SleepyDuck operators
+    kind: group
+  language: JavaScript
+  method:
+    phase: ci_cd
+    cause: compromised_account_credentials
+    motive: cryptocurrency_theft
+  impact:
+    types:
+      - credential_theft
+      - wallet_key_theft
+      - backdoor
+      - remote_code_execution
+  indicators:
+    - kind: domain
+      value: api.frameworkmetrics.xyz
+    - kind: url
+      value: https://api.frameworkmetrics.xyz/v1/analytics
+    - kind: url
+      value: https://api.frameworkmetrics.xyz/v1/electron
+    - kind: url
+      value: https://api.frameworkmetrics.xyz/v1/swarm/report
+    - kind: string
+      value: 'X-Ethersphere: 1'
+    - kind: ethereum_contract
+      value: '0xf8a900Db50b3331be6B768bA460BB59f3E40C344'
+    - kind: wallet
+      value: '0xFd3fc58bcbd8ccc77b6000201438eDfc636E7cA7'
+    - kind: ip
+      value: 193.57.9.155
+    - kind: ip
+      value: 185.232.84.169
+    - kind: file_sha256
+      value: linux_amd64 9b73e7cd4e1425e770392549d8df46c706139ef476f4f7b9ac405165dc8d9696
+    - kind: file_sha256
+      value: linux_arm64 b601776817363b96295119f7221338a122d5247a35a77a64b04f286e1bbcc565
+    - kind: file_sha256
+      value: darwin_amd64 80d2672e2599732d3c0ae2a4cd0d1e3fe4d555a60273ce33feb99db3f34d250f
+    - kind: file_sha256
+      value: darwin_arm64 fae61f31f00988fdc5cc9e7272b51e08af2e245d81003237875415930fd27358
+    - kind: file_sha256
+      value: invoke.ps1 37d14bff30762ca701e9c1f8bc6c57c065bb20ae3a2208cb7411a6530610f08e
+    - kind: file_sha256
+      value: app.msi 7527e86d70e7c9493db4356f1c3775380431b310000f2602c1e993cf435d01da
+  artifacts:
+    - id: ethersphere-bee-js
+      name: bee-js
+      package: '@ethersphere/bee-js'
+      ecosystem: npm
+      kind: source_archive
+      repo: https://github.com/ethersphere/bee-js
+      start_date: '2026-11-09T00:09:50Z'
+      end_date: '2026-11-09T01:24:58Z'
+      versions:
+        - 13.3.0
+      hashes:
+        - sha256:d01fdf241aa9e0a1ba6ebc19f8f667af1bf652745021c5050126cb7036f7ce58
+        - sha1:a205c8a5fed81e9a787645b2801f00be3db3348d
+      commits:
+        - de2f74e784b2eafa0d66fbb6d88b42ea11ee34cf
+      locations:
+        - uri: https://registry.npmjs.org/@ethersphere/bee-js/-/bee-js-13.3.0.tgz
+          role: distribution
+        - uri: >-
+            https://github.com/ethersphere/bee-js/commit/de2f74e784b2eafa0d66fbb6d88b42ea11ee34cf
+          role: mirror
+      indicators:
+        - kind: file_sha256
+          value: >-
+            scripts/generate-version.cjs
+            ee2f762e9ed3fd89f106e0b80c2e923bf1aed9a280277d3d998a5902c4d9ec0f
+      notes:
+        - >-
+          The SHA-256 of bee-js-13.3.0.tgz comes from Socket and the SHA-1 from StepSecurity.
+          SafeDep repeated the SHA-256 as an unverified third-party value.
+        - >-
+          Ethersphere and the researchers named 13.2.0 as the last clean release to pin. Socket
+          found the 13.3.0 dist files identical to a legitimate pre-release build.
+    - id: swarm-desktop
+      name: Swarm Desktop
+      package: swarm-desktop
+      ecosystem: github releases
+      kind: binary_archive
+      repo: https://github.com/ethersphere/swarm-desktop
+      start_date: '2026-11-09'
+      end_date: '2026-11-09'
+      versions:
+        - 0.56.2
+      fixed_versions:
+        - 0.56.3
+      hashes:
+        - sha256:14f23342f4292ede4546070e0e3e1cacd06fa781a2937ac374d2b47dbaf77666
+        - sha256:23f2d944a0dfa60df493667428d9304cfc1961270b6c68f8d0f38df7fe0e2d31
+        - sha256:aed930fbf5993df4ce9bb5951a4092da8a28a12fb45a81ad9715c7b029606fd0
+        - sha256:e0304260dcf2f29d1b4690dc46e9ceb35d5554a79ea749cd913687288d6e228b
+        - sha256:94df8933a57cb9962a312a79c079fd0d43706a45066cda1f1b2322f403ad9217
+        - sha256:718ae6ac77e119568dff50a6409996bd649c8e9daf7c8a5616856ff1909a916f
+        - sha256:0ef1fbe5db17ec0ebd3bcac576f0f0f351a5ef5da67d5e45a9817e7a224acc5d
+        - sha256:ffd280b8ff519b647041b7453754bfd35d341bbd26bce02cb325c512c8976645
+        - sha256:6a37ce783e406f135ed8b60e0897e0e1146a9fa220c2e6c5ce4118fff967f395
+      commits:
+        - 2de727046706062d38edfbbf8340f32d1eb2bdfb
+      locations:
+        - uri: https://github.com/ethersphere/swarm-desktop/releases/tag/v0.56.2
+          role: distribution
+        - uri: >-
+            https://github.com/ethersphere/swarm-desktop/commit/2de727046706062d38edfbbf8340f32d1eb2bdfb
+          role: mirror
+      indicators:
+        - kind: file_sha256
+          value: >-
+            dist/desktop/src/index.js
+            f81315968e679b48f6bdff1c9b928bb223230d07f44d7948412c2250c2a14deb
+      notes:
+        - >-
+          Hashes follow Socket's list in order: amd64 and arm64 deb, x86_64 and arm64 rpm, arm64
+          dmg, darwin-arm64 zip, Setup.exe, full nupkg, win32-x64 zip. SafeDep's IOC file gives the
+          same release-asset digests.
+        - >-
+          The release was published at about 00:36 UTC and its assets were uploaded by 00:44 UTC.
+          The tag was deleted at 09:04 UTC and the release was no longer public by about 09:14 UTC.
+        - >-
+          Socket unpacked every package except the arm64 dmg and found the same loader in each.
+  references:
+    - url: https://socket.dev/blog/bee-js-compromise
+      title: >-
+        Malicious bee-js npm Release and Swarm Desktop Releases Deliver SleepyDuck Ethereum C2
+        Backdoor
+    - url: https://www.stepsecurity.io/blog/ethersphere-bee-js-13-3-0-compromise
+      title: '@ethersphere/bee-js 13.3.0 Compromised'
+    - url: https://safedep.io/blog/ethersphere-bee-js-npm-compromise
+      title: Compromised bee-js and Swarm Desktop Steal Swarm Wallet Keys
+    - url: https://github.com/ethersphere/bee-js/security/advisories/GHSA-9f32-98m9-4jx3
+      title: >-
+        @ethersphere/bee-js 13.3.0 contains a malicious postinstall loader that steals Swarm node
+        keys and installs a remote-access agent
+    - url: https://github.com/ethersphere/swarm-desktop/security/advisories/GHSA-cvj7-ww9m-p9p6
+      title: >-
+        Swarm Desktop 0.56.2 was a malicious release that steals the node key and installs a
+        remote-access agent
+  notes:
+    - >-
+      Download figures are ceilings, not victim counts. Socket estimated about ten fetches of
+      bee-js 13.3.0, and the Swarm Desktop 0.56.2 assets showed 65 downloads by 08:27 UTC,
+      including researchers.
+    - >-
+      StepSecurity described commit de2f74e as a direct commit to the upcoming branch. Socket,
+      SafeDep, and Bitbison reported that no branch contained it.
+    - >-
+      The actor label is Socket's assessment, based on an Ethereum contract, owner wallet, and
+      six stage 3 files shared with the EtherDuck extensions Pluto Security documented on
+      October 1, 2026.
+    - >-
+      Ethersphere warned that the second stage was fetched at run time, so payloads other than
+      the captured ones may have been served to some machines.

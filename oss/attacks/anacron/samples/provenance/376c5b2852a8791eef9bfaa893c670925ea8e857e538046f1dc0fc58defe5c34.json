@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "376c5b2852a8791eef9bfaa893c670925ea8e857e538046f1dc0fc58defe5c34",
+  "size_bytes": 40864,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "anacron_2.3-53.debian.tar.xz",
+        "sha256": "376c5b2852a8791eef9bfaa893c670925ea8e857e538046f1dc0fc58defe5c34",
+        "size_bytes": 40864
+      },
+      "fetch": {
+        "collector": "url-sample-recovery",
+        "category": "distribution",
+        "at": "2026-12-25T13:59:12.097Z",
+        "url": "https://snapshot.debian.org/file/d6424ffe628b0671f22e969d9dc7835d50453fdc"
+      }
+    }
+  ]
+}

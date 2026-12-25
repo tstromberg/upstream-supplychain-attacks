@@ -1,0 +1,317 @@
+reviewed_at: '2026-12-25'
+publication_window:
+  from: '2026-10-29'
+  through: '2026-12-25'
+  basis: >-
+    The newest existing attack was dated October 29 and the catalog was last committed on October
+    31. Older incidents found during this review are included: Hola Browser (disclosed June 4),
+    QuickFox (disclosed August 4), and the October Convertr and Shopify app incidents.
+rules:
+  - assets/AGENTS.md
+  - assets/oss_prompt.txt
+  - assets/proprietary_prompt.txt
+  - assets/refresh_prompt.txt
+  - SAMPLE_ACQUISITION.md
+boundary: >-
+  An established upstream project or commercial vendor must have distributed malicious code to its
+  users through its own source, release, update, or hosted-script channel. Compromises whose only
+  effect was theft of the project's own CI secrets are excluded, including when the attacker's
+  commits reached the default branch. Source-only incidents name the affected repository state;
+  they do not imply a poisoned registry release.
+sources:
+  - name: Socket
+    url: https://socket.dev/blog
+  - name: StepSecurity
+    url: https://www.stepsecurity.io/blog
+  - name: SafeDep
+    url: https://safedep.io/blog/
+  - name: Aikido
+    url: https://www.aikido.dev/software-supply-chain-news
+  - name: Sansec
+    url: https://sansec.io/research
+  - name: OpenSourceMalware
+    url: https://opensourcemalware.com/blog
+  - name: JFrog
+    url: https://jfrog.com/blog/
+  - name: Wiz
+    url: https://www.wiz.io/blog
+  - name: BleepingComputer
+    url: https://www.bleepingcomputer.com/
+  - name: The Hacker News
+    url: https://thehackernews.com/
+  - name: Guardio Labs
+    url: https://guard.io/labs
+  - name: Report URI
+    url: https://blog.report-uri.com/
+  - name: Wordfence
+    url: https://www.wordfence.com/blog/
+  - name: Microsoft Threat Intelligence
+    url: https://www.microsoft.com/en-us/security/blog/
+  - name: AhnLab ASEC
+    url: https://asec.ahnlab.com/en/
+  - name: Sophos X-Ops
+    url: https://www.sophos.com/en-us/blog
+  - name: Fortinet FortiGuard
+    url: https://www.fortinet.com/blog/threat-research
+added:
+  - id: anacron
+    path: oss/attacks/anacron/meta.yaml
+  - id: pymilvus
+    path: oss/attacks/pymilvus/meta.yaml
+  - id: adalflow
+    path: oss/attacks/adalflow/meta.yaml
+  - id: pyxcp
+    path: oss/attacks/pyxcp/meta.yaml
+  - id: zotero-mcp-server
+    path: oss/attacks/zotero-mcp-server/meta.yaml
+  - id: agent-framework
+    path: oss/attacks/agent-framework/meta.yaml
+  - id: wppconnect
+    path: oss/attacks/wppconnect/meta.yaml
+  - id: ethersphere-bee-js
+    path: oss/attacks/ethersphere-bee-js/meta.yaml
+  - id: antd-img-crop
+    path: oss/attacks/antd-img-crop/meta.yaml
+  - id: popup-maker
+    path: oss/attacks/popup-maker/meta.yaml
+  - id: extendthemes
+    path: oss/attacks/extendthemes/meta.yaml
+  - id: optimizely
+    path: proprietary/optimizely/meta.yaml
+  - id: rencommerce
+    path: proprietary/rencommerce/meta.yaml
+  - id: payway
+    path: proprietary/payway/meta.yaml
+  - id: deutz-serdia
+    path: proprietary/deutz-serdia/meta.yaml
+  - id: opsshield-cpguard
+    path: proprietary/opsshield-cpguard/meta.yaml
+  - id: mailbird
+    path: proprietary/mailbird/meta.yaml
+  - id: gskill
+    path: proprietary/gskill/meta.yaml
+  - id: softwareok
+    path: proprietary/softwareok/meta.yaml
+  - id: userway
+    path: proprietary/userway/meta.yaml
+  - id: clarip
+    path: proprietary/clarip/meta.yaml
+  - id: arrowpos
+    path: proprietary/arrowpos/meta.yaml
+  - id: quickfetch-2026
+    path: proprietary/campaigns/quickfetch-2026/meta.yaml
+  - id: convertr
+    path: proprietary/convertr/meta.yaml
+  - id: selleasy
+    path: proprietary/selleasy/meta.yaml
+  - id: swym-wishlist-plus
+    path: proprietary/swym-wishlist-plus/meta.yaml
+  - id: hulk-product-options
+    path: proprietary/hulk-product-options/meta.yaml
+  - id: starapps-color-swatch-king
+    path: proprietary/starapps-color-swatch-king/meta.yaml
+  - id: checkiout-2026
+    path: proprietary/campaigns/checkiout-2026/meta.yaml
+  - id: hola-browser
+    path: proprietary/hola-browser/meta.yaml
+  - id: quickfox
+    path: proprietary/quickfox/meta.yaml
+updated: []
+excluded:
+  - topic: bex main-branch commits (December 15-16)
+    reason: >-
+      A stolen maintainer token pushed hooks that leaked the project's own CI secrets. No release,
+      package, or image is known to have carried the code. Draft kept at /tmp/noscope/bex.
+  - topic: wfx / WFX Phantom GitHub campaign, including nextcloud/docker and WebdriverIO (November 10-12)
+    reason: >-
+      Stolen tokens pushed a CI secret stealer to default branches for minutes at a time. No
+      established project's release carried it; the three registry versions SafeDep found belong to
+      repositories with 1, 0 and 8 stars. Drafts kept at /tmp/noscope/wfx-2026.
+  - topic: Frappe develop-branch commit (December 23)
+    reason: Two lines on a development branch, removed the next day; no release affected.
+  - topic: Redis, HashiCorp, Fivetran, Open Interpreter, Julia SciML, cBioPortal, Anaconda
+    reason: CI or repository secrets were stolen or exposed; no malicious artifact was distributed.
+  - topic: gemini-cli and other fork pull-request attacks (December 18-20)
+    reason: Malicious contributions were not merged or released.
+  - topic: PolinRider November wave (CircuitVerse, Open Food Facts, AsyncAPI, Jaeger pull requests)
+    reason: Loader arrived in pull requests that were not merged; default branches stayed clean.
+  - topic: '@adminide-stack, cdeops and related npm packages (Sonatype, November 4)'
+    reason: >-
+      Real publisher hijack, but the ten packages have no independent project history beyond npm,
+      matching the October 30 rule against adding from package names alone.
+  - topic: digitalelvis/neuronai-studio, vkuznet/gocurl, onuragtas/redock
+    reason: wfx payload reached registry versions of repositories that are not established projects.
+  - topic: strutil-core gem, Searchjacked extensions, GlassWorm themes, Mops Stealer repositories, skills.sh fake skills, aurum-pay
+    reason: Typosquats or attacker-created packages, extensions, and repositories.
+  - topic: NemesIIS, React2STEAL, 80-Second Kraken, Brotli vulnerability posts, Databricks report
+    reason: Vulnerability, intrusion, or malware research without a compromised upstream distribution.
+  - topic: Scylla Cloud, W3C, JetBrains Cadence, eMudhra, Railway, Pipedream, Binance
+    reason: Service or data breaches; no malicious code reached customers through a product.
+  - topic: Vimm's Lair, MyRealGames, Ziperto, Windows10Download, ETS2World
+    reason: Third-party download sites, not the affected software's own distribution point.
+  - topic: AVADA Air Reviews, Trustify Reviews, 17TRACK (Checkiout campaign)
+    reason: >-
+      Single-source observations with no vendor response; the 17TRACK route is unconfirmed. Kept
+      as campaign context in checkiout-2026.
+  - topic: TransPerfect OneLink, Milestone, accessiBe, Queue-Fair, Opentender, NextBee, ABlyft, Adora POS (QuickFetch)
+    reason: >-
+      Only one customer's settings or script changed in each, which fits a hijacked customer
+      account as well as vendor-side access. Kept as campaign context in quickfetch-2026.
+follow_up:
+  - topic: Scope ruling on default-branch CI-secret theft
+    reason: >-
+      bex, nextcloud/docker and WebdriverIO are validated drafts outside the catalog. WebdriverIO is
+      the strongest: a root postinstall hook sat on main for about fifteen minutes. Owner decision.
+  - topic: Adoptium / Temurin marketplace listing (December 24)
+    reason: >-
+      A signed listing for JDK 17.0.21.1+2 pointed to an outside host for about four minutes with
+      the checksum unchanged. Not established that a tampered binary was served. Owner decision.
+  - topic: Trezor Safe 5 units sold through reseller CryptoBilis (August 20 to September 23)
+    reason: Hardware implants through a then-authorized reseller; unclear fit for the scope. Owner decision.
+  - topic: fragment-api-py 14.4.2 on PyPI (November 8)
+    reason: Wallet drainer in a small project; how the publisher account was reached is unknown.
+  - topic: Kissmetrics, StorifyMe and Minute Media script injections (from November 13)
+    reason: Report URI and Hudson Rock tie them to the OPTIMJACK infrastructure; vendor-side evidence not reviewed.
+  - topic: SkyGlue, Preciso, BrightEdge, Lunchbox, Theater Toolkit, NuCitrus (QuickFetch)
+    reason: Shared vendor files were reportedly altered, but public detail is a few sentences each.
+  - topic: Funraisin, Grupo Aviatur, Everyware, Capture CAMA (PartyLine)
+    reason: Named by Guardio and Ohey beside Payway and RenCommerce; not researched in depth.
+  - topic: PartyLine campaign record
+    reason: >-
+      Payway and RenCommerce share an operation that Sansec and Guardio separate from QuickFetch.
+      They are unlinked; a campaign record could join them.
+  - topic: Privoce/vocechat-web, semperai/amica, scandipwa/scandipwa, farseer-go/fs (wfx)
+    reason: Payload on default branches in short waves; evidence is SafeDep's list and the GitHub API only.
+  - topic: Qikify settings-field redirect (July 22)
+    url: https://qikify.com/pages/security-incident-notice
+    reason: Same pattern as Checkiout; Qikify says it is separate. Not catalogued.
+  - topic: '@common-stack/generate-plugin hijack (Sonatype, May 2026)'
+    reason: Same publisher group as the excluded November npm packages; not catalogued.
+  - topic: Popup Maker and ExtendThemes link to wordpress-admin-persistence-2026
+    reason: >-
+      The two December incidents share a C2 path, but Wordfence reported no evidence of a common
+      actor with the earlier campaign. Left unlinked.
+sample_storage:
+  canonical_tree: /Users/t/data/supplychain-attack-data
+  staging: <attack>/samples/<artifact>/<phase>/
+  tracked_evidence: <attack>/samples/manifest.yaml and samples/provenance/<sha256>.json
+  remote: r2:isotope13-compendium
+  remote_publish_performed: false
+  canonical_tree_rebuilt: false
+  source_state: uncommitted_worktree
+sample_review:
+  - id: antd-img-crop
+    captures: 3
+    disputed: 0
+    unresolved: []
+  - id: pymilvus
+    captures: 2
+    disputed: 0
+    unresolved:
+      - artifact_id: pymilvus
+        coordinate: pkg:pypi/pymilvus@3.0.6
+        status: not_attempted
+  - id: pyxcp
+    captures: 11
+    disputed: 0
+    unresolved:
+      - artifact_id: pyxcp
+        coordinate: pkg:pypi/pyxcp@0.31.1
+        status: not_attempted
+      - artifact_id: pyxcp
+        coordinate: pkg:pypi/pyxcp@0.31.2
+        status: not_attempted
+      - artifact_id: christoph2-release-executables
+        status: not_attempted
+  - id: zotero-mcp-server
+    captures: 14
+    disputed: 0
+    unresolved:
+      - artifact_id: zotero-mcp-server
+        coordinate: pkg:pypi/zotero-mcp-server@0.18.1
+        status: not_attempted
+      - artifact_id: zotero-mcp-container
+        status: not_attempted
+  - id: wppconnect
+    captures: 8
+    disputed: 0
+    unresolved:
+      - artifact_id: wppconnect
+        coordinate: pkg:npm/%40wppconnect-team/wppconnect@2.4.1
+        status: unavailable
+      - artifact_id: wppconnect-server
+        coordinate: pkg:npm/%40wppconnect/server@2.10.82
+        status: unavailable
+      - artifact_id: wppconnect-server-docker
+        status: not_attempted
+  - id: ethersphere-bee-js
+    captures: 10
+    disputed: 0
+    unresolved:
+      - artifact_id: ethersphere-bee-js
+        coordinate: pkg:npm/%40ethersphere/bee-js@13.3.0
+        status: unavailable
+      - artifact_id: swarm-desktop
+        status: not_attempted
+  - id: anacron
+    captures: 2
+    disputed: 0
+    unresolved:
+      - artifact_id: anacron-ubuntu
+        status: not_attempted
+  - id: agent-framework
+    captures: 0
+    disputed: 0
+    unresolved:
+      - artifact_id: agent-framework
+        coordinate: pkg:pypi/agent-framework@1.26.1
+        status: blocked_by_local_security_filter
+      - artifact_id: agent-framework
+        coordinate: pkg:pypi/agent-framework@1.26.2
+        status: blocked_by_local_security_filter
+  - id: adalflow
+    captures: 0
+    disputed: 0
+    unresolved:
+      - artifact_id: adalflow
+        status: not_attempted
+limitations:
+  - >-
+    This is a review of the named sources and independently verified upstream cases, not a claim
+    that every campaign victim is enumerated.
+  - >-
+    Forager was not available, so only the commit and digest-bound URL collectors were used. No
+    samples were sought for the WordPress, hosted-script, or proprietary installer records.
+  - >-
+    Commit captures hold the files as they were at each malicious commit, including unchanged
+    housekeeping files such as changelogs, all labeled by the collector as the during phase.
+  - >-
+    Several records rest on researcher inference with no vendor statement: StarApps, Clarip,
+    ArrowPOS, UserWay, Payway and SoftwareOK. Each says so in its notes and omits a cause.
+  - >-
+    Some pages could not be read (a local security filter, HTTP 403, or removed vendor notices).
+    Affected records cite archived copies or omit the source.
+validation:
+  metadata_compiler: >-
+    All 31 new files (29 attacks, 2 campaigns) passed strict validation in isolated trees.
+  compiler_tests: go test ./... passed
+  site_build: 380 files rendered.
+  new_sample_digests_and_provenance: >-
+    50 captures in seven records pass tools/verify-oss-samples.js. Its one remaining error is an
+    unlisted payload in proprietary/cursor-claude-code, which predates this review.
+  canonical_tree: Not rebuilt; new captures are in staging directories only.
+  complete_dataset: >-
+    Strict validation reports 170 legacy entries missing pull quotes, unchanged from before this
+    review; none are among the 31 new files.
+editorial_review:
+  reviewed_at: '2026-12-25'
+  records: 31
+  story_paragraphs: Four in every record except starapps-color-swatch-king, which has three.
+  pull_quotes: One exact story excerpt per entry, with its paragraph position checked.
+  limits: >-
+    Titles are 56 to 77 characters, synopses 212 to 275 characters, and every record has at most
+    four notes.
+  scope: >-
+    Each catalogued record is a case where the project or vendor's own channel delivered malicious
+    code. antd-img-crop is source-only, following the hugo-paper precedent for the same maintainer
+    account.

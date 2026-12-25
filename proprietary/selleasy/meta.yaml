@@ -1,0 +1,97 @@
+- id: selleasy
+  title: Selleasy internal support tool pushed a fake-checkout script to stores
+  campaigns:
+    - checkiout-2026
+  synopsis: >-
+    An attacker reached a legacy internal support tool at Logbase and used it to write a redirect
+    script into the Selleasy settings of many Shopify stores. Shoppers who clicked Checkout were
+    sent to a card-collecting fake checkout.
+  story: |
+    On October 13, 2026 an attacker used an internal support tool at Logbase, the maker of the
+    Shopify upsell app Selleasy, to plant a script in the app settings of many merchants' stores at
+    once. Shoppers on those stores who pressed Checkout were redirected to an outside page that
+    imitated a Shopify checkout and asked for their card details. Logbase confirmed the intrusion
+    in an incident report, and Sansec attributed the wave to the gang behind what it named the
+    Checkiout campaign against Shopify apps.
+
+    Selleasy adds upsell and cross-sell offers to product and cart pages, and Logbase claims more
+    than 49,000 active stores use it, iTnews reported. Like many storefront apps it runs as an embed on
+    every page and reads each store's settings from the vendor's servers. Those settings include a
+    Custom JS option that the app executes in the shopper's browser. Anyone able to write that
+    setting could run code on a store without touching its theme or its Shopify account.
+
+    Logbase said the attacker gained access to a legacy support tool in the early hours of October
+    13, working through an anonymising network, and at 07:47 UTC began adding the script to stores
+    at scale, in some cases overwriting custom code that merchants had put there themselves. It
+    said merchants' Shopify accounts and credentials were not used. A Brazilian merchant who wrote
+    in the comments on developer Roman Zipp's report said his store had sent shoppers to
+    biliing.top, the domain Zipp had found three days earlier in Hulk Product Options. Digismoothie,
+    a Shopify app developer and agency, traced the redirect on client stores to Selleasy that day, and
+    Australian retailer WAGD told iTnews it learned of the redirect from a customer who sent a
+    screenshot.
+
+    Logbase switched off custom scripts across every Selleasy store at 12:22 UTC, which stopped the
+    redirect, reported the incident to Shopify at 14:59, and said the script was removed from every
+    affected store by 15:58. It restored overwritten merchant settings, permanently shut down the
+    legacy tool, rotated the app's secret keys on October 15, and commissioned Astra Security to
+    assess the incident and test the app between October 16 and 20. Shopify re-listed Selleasy on
+    October 27. Logbase has not said how many stores carried the script. It reported no evidence of
+    a breach of its backend or database, and told iTnews it could not know what shoppers typed
+    into the outside page.
+  pull_quote:
+    text: >-
+      Anyone able to write that setting could run code on a store without touching its theme or
+      its Shopify account.
+    caption: One setting, every storefront
+    after: 2
+  start_date: '2026-10-13T07:47:00Z'
+  end_date: '2026-10-13T15:58:00Z'
+  target:
+    name: Logbase
+    kind: service
+    website: https://www.logbase.io
+  actor:
+    name: Unknown
+    kind: group
+  language: JavaScript
+  method:
+    cause: compromised_infrastructure
+    phase: distribution
+    motive: financial_gain
+  impact:
+    types:
+      - payment_card_theft
+      - data_theft
+  artifacts:
+    - id: selleasy
+      name: 'Selleasy: Upsell & Cross Sell'
+      package: upsell-cross-sell-kit-1
+      ecosystem: hosted javascript
+      kind: javascript
+      website: https://apps.shopify.com/upsell-cross-sell-kit-1
+      start_date: '2026-10-13T07:47:00Z'
+      end_date: '2026-10-13T15:58:00Z'
+      indicators:
+        - kind: domain
+          value: biliing.top
+  references:
+    - url: https://www.logbase.io/selleasy/updates/incident-20261013
+      title: Selleasy service status - LogBase
+    - url: https://www.itnews.com.au/news/shopify-tells-australian-store-to-stay-shut-after-hijacked-extensions-divert-shoppers-629693
+      title: Shopify tells Australian store to stay shut after hijacked extensions divert shoppers
+    - url: https://sansec.io/research/shopify-app-supply-chain-attack
+      title: Supply chain attack on Shopify apps sends shoppers to a fake checkout
+    - url: https://romanzipp.com/blog/shopify-hit-with-phishing-attack
+      title: Shopify shops hit with ongoing Checkout Hijack attack
+    - url: https://www.digismoothie.com/blog/shopify-checkout-hack
+      title: 'Shopify Checkout Hack: What Merchants Should Do Now'
+  notes:
+    - >-
+      Logbase's first merchant notice gave the window as 07:47 to 15:00 UTC and iTnews reported
+      Shopify confirming removal at 15:40. The later incident page gives 15:58, used here.
+    - >-
+      Redirects stopped at 12:22 UTC when Logbase disabled custom scripts on all stores. The end
+      date is when it says the script was removed from every affected store.
+    - >-
+      Logbase has not published the number of affected stores. The 49,000 figure is its claimed
+      install base, not a victim count.

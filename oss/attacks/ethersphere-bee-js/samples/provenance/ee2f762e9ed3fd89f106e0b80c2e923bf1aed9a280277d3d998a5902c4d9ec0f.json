@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "sha256": "ee2f762e9ed3fd89f106e0b80c2e923bf1aed9a280277d3d998a5902c4d9ec0f",
+  "size_bytes": 2510,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "generate-version.cjs",
+        "sha256": "ee2f762e9ed3fd89f106e0b80c2e923bf1aed9a280277d3d998a5902c4d9ec0f",
+        "size_bytes": 2510
+      },
+      "package": {
+        "ecosystem": "github",
+        "name": "ethersphere/bee-js"
+      },
+      "fetch": {
+        "collector": "github-commit-recovery",
+        "category": "immutable_source_revision",
+        "at": "2026-12-25T13:58:50.749Z",
+        "url": "https://github.com/ethersphere/bee-js/raw/de2f74e784b2eafa0d66fbb6d88b42ea11ee34cf/scripts/generate-version.cjs",
+        "derivation": [
+          "scripts/generate-version.cjs as commit de2f74e784b2eafa0d66fbb6d88b42ea11ee34cf left it, in ethersphere/bee-js.",
+          "The bytes reproduce the git blob id 6a3bc11bcf30224a62800b125fb0320304141843 that the commit's own tree names."
+        ]
+      }
+    }
+  ]
+}
