@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "143a7366df1389281b958badda4208199d89111a2f5c9ab49010db29421893cd",
+  "size_bytes": 1160228,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "zotero_mcp_server-0.18.0-py3-none-any.whl",
+        "sha256": "143a7366df1389281b958badda4208199d89111a2f5c9ab49010db29421893cd",
+        "size_bytes": 1160228
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "distribution",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://files.pythonhosted.org/packages/b7/fb/76e850b0db96f94cb8a7f965701c24b868d3dd1cf7609f8f280aa80e4831/zotero_mcp_server-0.18.0-py3-none-any.whl"
+      }
+    }
+  ]
+}

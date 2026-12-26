@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "afba86729b86fca23010c6f1b467ed28c02948268d37373349baa514654a261a",
+  "size_bytes": 951210,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "memoryos-2.0.33-py3-none-any.whl",
+        "sha256": "afba86729b86fca23010c6f1b467ed28c02948268d37373349baa514654a261a",
+        "size_bytes": 951210
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "distribution",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://files.pythonhosted.org/packages/3e/99/132e7479839b216150bcf45de463045bc2246079b573a09363e0fd58db58/memoryos-2.0.33-py3-none-any.whl"
+      }
+    }
+  ]
+}

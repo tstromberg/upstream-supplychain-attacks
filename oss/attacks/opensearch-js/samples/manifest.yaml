@@ -253,6 +253,49 @@ samples:
         It is probable_exact rather than exact because npm drops the dist block for an unpublished
         version, so no publisher digest survives to reproduce.
     subject: opensearch-project-opensearch
+  - artifact_id: opensearch-project-opensearch
+    phase: during
+    classification: malicious
+    coordinate: pkg:npm/%40opensearch-project/opensearch@3.6.2
+    version: 3.6.2
+    filename: opensearch-project-opensearch-3.6.2-RECONSTRUCTED.tgz
+    path: opensearch-project-opensearch/during/opensearch-project-opensearch-3.6.2-RECONSTRUCTED.tgz
+    sha256: 371444a9cba355a2d5cad486439665cb922434016085d859d8121329ee2eccfd
+    size: 466912
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@opensearch-project%40opensearch/3.6.2/2026-05-12-@opensearch-project_opensearch-v3.6.2.zip
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: reconstructed_distribution
+      reconstruction:
+        method: retained_tree_repack
+        retained_tree:
+          url: >-
+            https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@opensearch-project%40opensearch/3.6.2/2026-05-12-@opensearch-project_opensearch-v3.6.2.zip
+          kind: datadog_dataset_archive
+          verification: 1037 files totalling 2752253 bytes, equal to npm's unpackedSize
+        packaging:
+          format: ustar+gzip
+          path_order: npm-packlist order
+          original_archive_bytes_recovered: false
+    verification:
+      status: tree_equivalent
+      basis:
+        - reconstruction_documented
+        - coordinate_matches
+        - measured_sha256
+      evidence:
+        - reconstruction_from_complete_retained_tree
+        - exact_package_name_and_version
+        - retained_tree_size_equals_npm_unpackedSize
+        - measured_sha256
+    notes:
+      - >-
+        Every file of the release, from Datadog's copy: 1037 files and 2752253 bytes, the unpacked
+        size npm recorded. npm counted 1076 entries; the difference equals the number of
+        directories, so the original archive probably listed them. The archive itself was rebuilt
+        here and does not match npm's published digest (SHA-1
+        bebb8a2f4b779318fb0a7dafde4abf4584c09160).
 unresolved:
   - artifact_id: opensearch-project-opensearch
     phase: during
@@ -265,17 +308,6 @@ unresolved:
       - 'npmmirror: HTTP 404'
       - 'tencent: HTTP 404'
     last_attempted_at: '2026-09-10T12:34:53.976Z'
-  - artifact_id: opensearch-project-opensearch
-    phase: during
-    coordinate: pkg:npm/%40opensearch-project/opensearch@3.6.2
-    status: unavailable
-    attempts:
-      - 'Forager PURL: per-target timeout'
-      - 'Forager batch: per-target timeout'
-      - 'huaweicloud: HTTP 404'
-      - 'npmmirror: HTTP 404'
-      - 'tencent: HTTP 404'
-    last_attempted_at: '2026-09-10T12:34:55.864Z'
   - artifact_id: opensearch-project-opensearch
     phase: during
     coordinate: pkg:npm/%40opensearch-project/opensearch@3.7.0

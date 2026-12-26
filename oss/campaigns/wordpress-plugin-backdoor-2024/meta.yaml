@@ -11,6 +11,12 @@
     The useful lesson is the distribution boundary. WordPress.org plugin updates are a normal maintenance workflow, so a malicious commit in that channel can reach sites without any phishing, typosquatting, or manual upload by the site owner.
 
     This campaign record carries the shared method and indicators. The individual plugin records carry the package names, affected versions, and specific WordPress.org distribution paths.
+  pull_quote:
+    text: >-
+      Site owners did not have to install a lookalike plugin or download from
+      a third-party site. Updating a trusted plugin was enough.
+    caption: Keeping up to date was enough
+    after: 1
   start_date: 2024-06-21
   end_date: 2024-06-25
   actor:

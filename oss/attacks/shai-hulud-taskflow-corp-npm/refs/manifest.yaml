@@ -98,3 +98,22 @@ references:
     via: anubis-fetch
     visible_text: 1569
     sha256: f0c4a838b514cff9e059416590152a571255f6340586db5b2266c5a88a94dfb3
+  - record: shai-hulud-taskflow-corp-npm
+    url: https://registry.npmjs.org/@taskflow-corp/cli
+    title: npm registry record for @taskflow-corp/cli, with publish times
+    attempted_at: '2026-12-25T19:02:15Z'
+    status: 200
+    path: 10-registry-npmjs-org.json
+    bytes: 19392
+    sha256: 2988b4d80b32124dbd57f86292112ef4bc24f4024d90fff23f136506fd4a718a
+    content_type: application/json
+  - record: shai-hulud-taskflow-corp-npm
+    url: https://github.com/AbhiShake1/taskflow/issues/1
+    title: Latest npm release seems compromised - AbhiShake1/taskflow issue 1
+    attempted_at: '2026-12-25T19:02:16Z'
+    status: 200
+    path: 11-github-com.html
+    bytes: 170921
+    sha256: 76ba02ed968b0664b4e3a1751f292c23dcaf0350f1ab852537a68086edea9ab9
+    content_type: text/html; charset=utf-8
+    visible_text: 2813

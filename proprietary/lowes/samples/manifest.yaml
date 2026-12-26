@@ -25,4 +25,24 @@ samples:
       - >-
         Clean copy archived December 7, 2026, gzip-decoded; digest matches the clean value Report
         URI published.
-unresolved: []
+unresolved:
+  - artifact_id: react-js
+    phase: during
+    status: unavailable
+    hashes:
+      - 'sha256: 71f3f0c3e7648675194fefa1f02818e4568cbdca6d7542138a7c8174b1a0bbbf'
+    locations: []
+    attempts:
+      - >-
+        Forager SHA256 71f3f0c3e7648675194fefa1f02818e4568cbdca6d7542138a7c8174b1a0bbbf:
+        time=2026-12-25T10:07:15.345-05:00 level=ERROR msg="command failed" error="hash
+        71f3f0c3e7648675194fefa1f02818e4568cbdca6d7542138a7c8174b1a0bbbf unavailable from configured
+        sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/71f3f0c3e7648675194fefa1f02818e4568cbdca6d7542138a7c8174b1a0bbbf;
+        malwarebazaar: MalwareBazaar has no sample for
+        71f3f0c3e7648675194fefa1f02818e4568cbdca6d7542138a7c8174b1a0bbbf: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        71f3f0c3e7648675194fefa1f02818e4568cbdca6d7542138a7c8174b1a0bbbf; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+      - 'Wayback Machine, 2026-12-25: the newest capture is December 11, before the change.'
+    last_attempted_at: '2026-12-25T15:32:53.201Z'

@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "sha256": "097f17da2e0045e58c1651f97f85e80e0864f9b3f4c237823d1ab037d974f75b",
+  "size_bytes": 348922,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "mastra-mysql-0.1.1.tgz",
+        "sha256": "097f17da2e0045e58c1651f97f85e80e0864f9b3f4c237823d1ab037d974f75b",
+        "size_bytes": 348922
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "research_corpus",
+        "at": "2026-12-25T19:55:51.866Z",
+        "url": "https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40mysql/0.1.1/2026-06-17-@mastra_mysql-v0.1.1.zip"
+      },
+      "derivation": {
+        "method": "npm_pack_repack_of_retained_tree",
+        "archive_password": "infected",
+        "steps": [
+          "Extracted the package/ tree from the dataset ZIP.",
+          "Packed it with the tar module bundled with npm, in npm-packlist order, with the npm fixed modification time and file modes.",
+          "Compressed it with the zlib of an official Node.js build.",
+          "Compared the result with dist.shasum and dist.integrity in the npm metadata kept in the same ZIP; both match."
+        ],
+        "npm_dist": {
+          "shasum": "f59d7a7c6241ed47c8f7d0cc1987da1481c25756",
+          "integrity": "sha512-n1hraPB2br+ZmpJaSvEKovSPYa54zaxOUxU5tqRMXosbmlGrOr6KS/1ty+83tDlTe48qIxLoquSA6HVUYQ4dGg=="
+        }
+      }
+    }
+  ]
+}

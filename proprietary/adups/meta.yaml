@@ -13,6 +13,13 @@
     The FTC later alleged that this was not needed for updates. Its complaint said ADUPS transmitted text messages every 72 hours and real-time location data every 24 hours, and that BLU failed to vet and oversee the service provider. BLU publicly said ADUPS had updated its software after the report, but the FTC alleged ADUPS continued to operate on older devices without adequate oversight.
 
     The case sits at the boundary of supply chain and surveillance. The software was not a rogue typo package or malware added after shipment. It was an official third-party firmware component distributed through device manufacturing and update paths. That made the blast radius large, quiet, and hard for users to correct.
+  pull_quote:
+    text: >-
+      The FTC's complaint said ADUPS transmitted text messages every 72 hours
+      and real-time location data every 24 hours, and that BLU failed to vet
+      and oversee the service provider.
+    caption: Texts every 72 hours, location daily
+    after: 3
   start_date: 2015-01-01
   end_date: 2016-11-15
   target:

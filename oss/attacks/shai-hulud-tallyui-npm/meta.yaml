@@ -3,16 +3,11 @@
   title: Tally UI npm packages carried Shai-Hulud
   campaigns:
   - shai-hulud-here-we-go-again
-  synopsis: JFrog listed 10 Tally UI npm packages in the May 2026 Shai-Hulud wave.
-    This record scopes those artifacts to their own official distribution surface.
+  synopsis: >-
+    The Shai-Hulud worm republished ten Tally UI point-of-sale packages three times each on
+    May 11, 2026, leaving 30 malicious versions on npm.
   story: |-
-    Tally UI was a multi-package namespace compromise in the May 2026 Shai-Hulud wave. JFrog listed ten affected `@tallyui/*` packages and thirty affected versions, spanning core components, database code, point-of-sale modules, and connectors for commerce platforms.
-
-    The package mix made the risk broader than one dependency. Connector and platform packages often live in projects with API keys, deployment tokens, database access, and CI secrets. Shai-Hulud used the install-time position to harvest that material and, when possible, republish more infected packages from the victim environment.
-
-    This page keeps the Tally UI namespace as its own distribution boundary. The campaign record carries the shared TeamPCP loader, infrastructure, and propagation behavior; this record preserves the exact package list, affected versions, registry paths, and May 11-12 exposure window.
-
-    For responders, the package family is the search unit. Lockfiles, caches, private mirrors, build images, and CI logs should be checked for every affected `@tallyui/*` release, with credential rotation prioritized for systems that had publishing or deployment authority.
+    Tally UI is a toolkit for building point-of-sale screens, with connectors for Medusa, Shopify, Vendure and WooCommerce stores. On May 11, 2026, the [[shai-hulud-here-we-go-again|Shai-Hulud worm]] republished ten of its npm packages in three rounds, at 21:41, 22:49 and 22:55 UTC, leaving 30 malicious versions behind.
   start_date: '2026-05-11'
   end_date: '2026-05-12'
   target:
@@ -34,12 +29,9 @@
     users: 0
   notes:
   - >-
-    The network and payload indicators are the campaign-level set JFrog published for this wave,
-    not observations of this package's own bytes. Indicators read from an acquired sample are
-    marked as such where they appear.
-  - >-
-    Minimal campaign-linked record created to keep Shai-Hulud package evidence scoped by vendor,
-    organization, maintainer account, or package distribution surface.
+    The network and payload indicators are the campaign-level set JFrog published for this
+    wave, not observations of this package's own bytes. Indicators read from an acquired
+    sample are marked as such where they appear.
   indicators:
   - kind: file_sha256
     value: npm payload 29c729852fce5a53e30a1541d9fec79c915b2e13f1eda94a5978cf0aae0d88d9
@@ -325,3 +317,5 @@
     title: Socket file listing for @tallyui/theme 0.2.2
   - url: https://socket.dev/npm/package/@tallyui/theme/files/0.2.3
     title: Socket file listing for @tallyui/theme 0.2.3
+  - url: "https://registry.npmjs.org/@tallyui/core"
+    title: "npm registry record for @tallyui/core, with publish times"

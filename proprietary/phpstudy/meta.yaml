@@ -12,6 +12,12 @@
     The execution path was direct. Requests used `Accept-Encoding: gzip,deflate` and a base64 payload in `Accept-Charset`; the extension decoded the payload and passed it to PHP evaluation. That turned any exposed phpStudy-hosted application into unauthenticated remote code execution as the web server user.
 
     NSFOCUS cited Hangzhou police reporting that the planted backdoor was used to control more than 670,000 computers and collect more than 100,000 pieces of data, including accounts, passwords, chat data, and device identifiers. This record tracks the software supply-chain insertion, not later exploitation of individual exposed servers.
+  pull_quote:
+    text: >-
+      The backdoor turned any exposed phpStudy-hosted application into
+      unauthenticated remote code execution as the web server user.
+    caption: A web request was enough
+    after: 3
   start_date: 2016-01-01
   end_date: 2019-01-31
   target:

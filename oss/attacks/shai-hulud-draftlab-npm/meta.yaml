@@ -3,16 +3,11 @@
   title: DraftLab npm packages carried Shai-Hulud
   campaigns:
   - shai-hulud-here-we-go-again
-  synopsis: JFrog listed 3 DraftLab npm packages in the May 2026 Shai-Hulud wave.
-    This record scopes those artifacts to their own official distribution surface.
+  synopsis: >-
+    The Shai-Hulud worm published two malicious versions each of DraftLab's authentication,
+    routing and database packages in May 2026.
   story: |-
-    DraftLab's Shai-Hulud exposure spanned three related npm packages: `@draftlab/auth`, `@draftlab/auth-router`, and `@draftlab/db`. JFrog listed six affected releases across that small package family during the May 11-12 TeamPCP wave.
-
-    The grouping is important. A developer who installed one DraftLab component could plausibly install the others in the same project or CI job, putting the malware inside an environment already handling authentication and database integration. Shai-Hulud used that kind of install-time access to harvest secrets and search for new package-publishing authority.
-
-    This record keeps the DraftLab namespace as its own trust boundary. The campaign page carries the shared TeamPCP mechanics; this page preserves the exact package names, affected releases, registry distribution paths, and response window needed for inventory searches.
-
-    Defenders should treat the listed packages as exposure indicators, not just vulnerable dependencies. A match in a build log, package cache, or lockfile means the install environment deserves credential rotation and a review of any packages it could publish during or after the compromise window.
+    The [[shai-hulud-here-we-go-again|Shai-Hulud worm]] published two malicious versions each of DraftLab's authentication, routing and database packages in May 2026. Two other projects by the same developer, [[shai-hulud-safe-action-npm|`safe-action`]] and [[shai-hulud-draftauth-npm|DraftAuth]], were compromised as well.
   start_date: '2026-05-11'
   end_date: '2026-05-12'
   target:
@@ -34,12 +29,9 @@
     users: 0
   notes:
   - >-
-    The network and payload indicators are the campaign-level set JFrog published for this wave,
-    not observations of this package's own bytes. Indicators read from an acquired sample are
-    marked as such where they appear.
-  - >-
-    Minimal campaign-linked record created to keep Shai-Hulud package evidence scoped by vendor,
-    organization, maintainer account, or package distribution surface.
+    The network and payload indicators are the campaign-level set JFrog published for this
+    wave, not observations of this package's own bytes. Indicators read from an acquired
+    sample are marked as such where they appear.
   indicators:
   - kind: file_sha256
     value: npm payload 29c729852fce5a53e30a1541d9fec79c915b2e13f1eda94a5978cf0aae0d88d9
@@ -142,3 +134,7 @@
     title: Socket retained file listing for @draftlab/db 0.16.1
   - url: https://socket.dev/npm/package/@draftlab/db/files/0.16.2
     title: Socket retained file listing for @draftlab/db 0.16.2
+  - url: "https://registry.npmjs.org/@draftlab/auth"
+    title: "npm registry record for @draftlab/auth, with publish times"
+  - url: "https://registry.npmjs.org/@draftlab/db"
+    title: "npm registry record for @draftlab/db, with publish times"

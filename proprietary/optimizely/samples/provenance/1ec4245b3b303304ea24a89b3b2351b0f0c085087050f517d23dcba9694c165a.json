@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "1ec4245b3b303304ea24a89b3b2351b0f0c085087050f517d23dcba9694c165a",
+  "size_bytes": 19513,
+  "acquisitions": [
+    {
+      "fetch": {
+        "at": "2026-11-18T01:40:04Z",
+        "category": "submitted",
+        "collector": "scan+elrond.local",
+        "url": "http://10.9.8.10:8081/v1/files/1ec4245b3b303304ea24a89b3b2351b0f0c085087050f517d23dcba9694c165a"
+      },
+      "artifact": {
+        "sha256": "1ec4245b3b303304ea24a89b3b2351b0f0c085087050f517d23dcba9694c165a",
+        "filename": "track.js",
+        "size_bytes": 19513
+      },
+      "schema_version": "1.0"
+    }
+  ]
+}

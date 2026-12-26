@@ -12,6 +12,12 @@
     The code was distributed through normal extension stores. Users who installed or auto-updated Stylish received the behavior as part of the trusted package, not through a separate exploit.
 
     Mozilla and Google removed Stylish from their extension stores after the reporting. The record is included because the official distribution channel shipped privacy-invasive code after an ownership change, converting a trusted extension into a surveillance endpoint.
+  pull_quote:
+    text: >-
+      The extension sent full URLs to `api.userstyles.org`, along with
+      tracking identifiers that could link activity to a user.
+    caption: Every address, in full
+    after: 2
   start_date: 2017-01-01
   end_date: 2018-07-04
   target:

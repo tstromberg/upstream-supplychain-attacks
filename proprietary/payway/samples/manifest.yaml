@@ -1,0 +1,55 @@
+schema_version: 1
+samples:
+  - artifact_id: hosted-form
+    phase: during
+    classification: malicious
+    coordinate: sha256:6eb26be78a5dbf7c9d9e37009bdf1d6d599896c0ec76c5bc42bc23af34cbc1ed
+    filename: jQuery.1.3.1.js
+    path: hosted-form/during/jQuery.1.3.1.js
+    sha256: 6eb26be78a5dbf7c9d9e37009bdf1d6d599896c0ec76c5bc42bc23af34cbc1ed
+    size: 12033
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/6eb26be78a5dbf7c9d9e37009bdf1d6d599896c0ec76c5bc42bc23af34cbc1ed
+      retrieved_at: '2026-11-26T02:22:58Z'
+      kind: research_corpus
+    notes:
+      - >-
+        A file from inside the distributed artifact, named by a reported file_sha256 indicator as
+        jQuery.1.3.1.js ChatSDK loader. It is not the distribution itself; the container remains
+        unresolved unless a separate entry holds it.
+    verification:
+      status: payload_only
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+  - artifact_id: hosted-form
+    phase: during
+    classification: malicious
+    coordinate: sha256:bea71e248fc90b54bbd4db74570d1497a519b9323bbe6020332f533238f22e2d
+    filename: modalcomerco.js
+    path: hosted-form/during/modalcomerco.js
+    sha256: bea71e248fc90b54bbd4db74570d1497a519b9323bbe6020332f533238f22e2d
+    size: 11997
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/bea71e248fc90b54bbd4db74570d1497a519b9323bbe6020332f533238f22e2d
+      retrieved_at: '2026-11-26T02:23:00Z'
+      kind: research_corpus
+    notes:
+      - >-
+        A file from inside the distributed artifact, named by a reported file_sha256 indicator as
+        jQuery.1.3.1.js earlier loader build. It is not the distribution itself; the container
+        remains unresolved unless a separate entry holds it.
+    verification:
+      status: payload_only
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+unresolved: []

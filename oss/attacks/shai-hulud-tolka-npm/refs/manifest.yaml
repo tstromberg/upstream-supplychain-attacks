@@ -106,3 +106,12 @@ references:
     bytes: 1792
     sha256: 2f1999bac03cb646dd3b0440121454fd2379c10db68aa92bf5f40ceee2e8d4d3
     content_type: application/json
+  - record: shai-hulud-tolka-npm
+    url: https://registry.npmjs.org/@tolka/cli
+    title: npm registry record for @tolka/cli, with publish times
+    attempted_at: '2026-12-25T19:02:16Z'
+    status: 200
+    path: 12-registry-npmjs-org.json
+    bytes: 4437
+    sha256: c7448ca7626e4e6be59671f7effa412648ce67da0468a7ee94e230033d6ab8e1
+    content_type: application/json

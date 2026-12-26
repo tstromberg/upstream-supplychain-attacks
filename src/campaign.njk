@@ -59,7 +59,7 @@ eleventyComputed:
   <h2>Notes</h2>
   <ul>
     {% for note in campaign.notes %}
-      <li>{{ note }}</li>
+      <li>{{ note | inlineCode | safe }}</li>
     {% endfor %}
   </ul>
   {% endif %}

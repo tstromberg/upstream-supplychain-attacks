@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "2c9bd91aaa33862a02d1d5349107ab9f440f6708f8d66604e1672d7be5f5471f",
+  "size_bytes": 142681778,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "Anthropic.claude-code-2.1.314@win32-x64.vsix",
+        "sha256": "2c9bd91aaa33862a02d1d5349107ab9f440f6708f8d66604e1672d7be5f5471f",
+        "size_bytes": 142681778
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "distribution",
+        "at": "2026-12-25T15:32:53.201Z",
+        "url": "https://open-vsx.org/api/Anthropic/claude-code/win32-x64/2.1.314/file/Anthropic.claude-code-2.1.314@win32-x64.vsix"
+      }
+    }
+  ]
+}

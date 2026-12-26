@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "sha256": "c671b66dfde41a0d570bba3d0fb807af687c06cc43dac2963d246ed9cf3adaac",
+  "size_bytes": 713893,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "mastra-twilio-1.0.2.tgz",
+        "sha256": "c671b66dfde41a0d570bba3d0fb807af687c06cc43dac2963d246ed9cf3adaac",
+        "size_bytes": 713893
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "research_corpus",
+        "at": "2026-12-25T19:55:51.866Z",
+        "url": "https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40twilio/1.0.2/2026-06-17-@mastra_twilio-v1.0.2.zip"
+      },
+      "derivation": {
+        "method": "npm_pack_repack_of_retained_tree",
+        "archive_password": "infected",
+        "steps": [
+          "Extracted the package/ tree from the dataset ZIP.",
+          "Packed it with the tar module bundled with npm, in npm-packlist order, with the npm fixed modification time and file modes.",
+          "Compressed it with the zlib of an official Node.js build.",
+          "Compared the result with dist.shasum and dist.integrity in the npm metadata kept in the same ZIP; both match."
+        ],
+        "npm_dist": {
+          "shasum": "84b11401217f73434bc62c1424f7ec1dbf22a61d",
+          "integrity": "sha512-xTlDogivBmmDYxRuE2jZQv/N0TFAOmQEYZt2yv0gD/f2hbfb8RpXC92xyCpkj+S5UvuKLgST6PXcCaZwdksR7Q=="
+        }
+      }
+    }
+  ]
+}

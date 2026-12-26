@@ -13,6 +13,12 @@
     Because `napi-postinstall` is pulled in as a transitive dependency of packages that build native modules, a developer or CI job updating an unrelated tool could end up resolving the bad version without naming it directly. The payload mirrored the rest of the cluster: a Windows-only loader that ran `node-gyp.dll` through `rundll32` to drop the Scavenger infostealer.
 
     The release was deprecated and removed from npm after JounQin revoked the leaked token. Operators who installed during the window were advised to rotate any credential reachable from the affected machine.
+  pull_quote:
+    text: >-
+      The package's whole purpose is to execute code at install time, which
+      made it an unusually convenient carrier for a registry-side compromise.
+    caption: Running at install was its job
+    after: 1
   start_date: 2025-07-18
   end_date: 2025-07-19
   target:

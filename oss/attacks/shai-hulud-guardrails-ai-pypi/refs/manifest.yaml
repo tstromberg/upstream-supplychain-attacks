@@ -201,3 +201,12 @@ references:
     content_type: text/html; charset=utf-8
     via: anubis-fetch
     visible_text: 83918
+  - record: shai-hulud-guardrails-ai-pypi
+    url: https://pypi.org/pypi/guardrails-ai/0.10.2/json
+    title: PyPI record for guardrails-ai 0.10.2, with upload time
+    attempted_at: '2026-12-25T19:02:14Z'
+    status: 200
+    path: 20-pypi-org.json
+    bytes: 14699
+    sha256: 570b7fdd5091d82359ac0394df853413af88aa259297e29d5227dea2db1fd10b
+    content_type: application/json

@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "6fa6ccdde5e9eb12d21aab04f1e52ce261c070a48429c4a65abda30aac069286",
+  "size_bytes": 68564,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "memos-cloud-openclaw-plugin-0.1.22.tgz",
+        "sha256": "6fa6ccdde5e9eb12d21aab04f1e52ce261c070a48429c4a65abda30aac069286",
+        "size_bytes": 68564
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "distribution",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://registry.npmjs.org/@memtensor/memos-cloud-openclaw-plugin/-/memos-cloud-openclaw-plugin-0.1.22.tgz"
+      }
+    }
+  ]
+}

@@ -12,6 +12,13 @@
     The malicious update loaded attacker-controlled JavaScript associated with the broader campaign. Reporting linked the activity to ad substitution, redirect chains, and credential-theft-capable behavior across several hijacked extensions.
 
     This leaf record preserves the Web Developer version and store distribution boundary. The campaign record carries the shared phishing domains, redirect infrastructure, and cross-extension behavior.
+  pull_quote:
+    text: >-
+      This was not a typosquat or a cloned listing; the attack used the real
+      Chrome Web Store extension account, so existing users received the
+      hostile build through the normal update mechanism.
+    caption: The genuine listing turned hostile
+    after: 2
   start_date: 2017-07-28
   end_date: 2017-08-15
   target:

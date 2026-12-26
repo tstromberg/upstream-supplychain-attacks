@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "sha256": "e422be9818c80b8f69e8688dbde64dad5196017e33a9e42991dad6baedccbb17",
+  "size_bytes": 10536,
+  "acquisitions": [
+    {
+      "feed": {
+        "at": "2026-12-25T00:33:56.897574Z",
+        "raw": {
+          "url": "https://api.github.com/advisories/GHSA-5cp2-4275-j6mq",
+          "cvss": {
+            "score": null,
+            "vector_string": null
+          },
+          "cwes": [
+            {
+              "name": "Embedded Malicious Code",
+              "cwe_id": "CWE-506"
+            }
+          ],
+          "type": "malware",
+          "cve_id": null,
+          "credits": [],
+          "ghsa_id": "GHSA-5cp2-4275-j6mq",
+          "summary": "Malicious code in adalflow-common (PyPI)",
+          "comments": 0,
+          "html_url": "https://github.com/advisories/GHSA-5cp2-4275-j6mq",
+          "severity": "critical",
+          "references": [
+            "https://bad-packages.kam193.eu/pypi/package/adalflow-common",
+            "https://github.com/ossf/malicious-packages/blob/37df15800df712e462c4927b93e5c7a8dae6d7a0/osv/malicious/pypi/adalflow-common/MAL-2026-22344.json",
+            "https://github.com/advisories/GHSA-5cp2-4275-j6mq"
+          ],
+          "updated_at": "2026-12-25T00:30:33Z",
+          "description": "## Source: kam193 (8cecf7b220c23160f71495880c02e4ef74100aab48ec29f949f3a09b8b6456b5)\nPackage \"adalflow\" was compromised. As a fallback, the malicious payload is hidden in the metadata of another package, e.g. \"adalflow-runtime\", and further name-similar packages with malicious payloads were published from the compromised account.  The payload exfiltrates credentials, sensitive env variables, cryptowallet secrets, browser data, and more.\n\n\n---\n\nCategory: MALICIOUS - The campaign has clearly malicious intent, like infostealers.\n\n\nCampaign: 2026-12-adalflow-runtime\n\n\nReasons (based on the campaign):\n\n\n - infostealer\n\n\n - files-exfiltration\n\n\n - exfiltration-env-variables\n\n\n - obfuscation\n\n\n - exfiltration-browser-data\n\n\n - exfiltration-crypto\n\n\n - exfiltration-credentials\n\n\n - persistence\n\n\n - abuses-pth\n\n---\n\nCredit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/37df15800df712e462c4927b93e5c7a8dae6d7a0/osv/malicious/pypi/adalflow-common/MAL-2026-22344.json))",
+          "identifiers": [
+            {
+              "type": "GHSA",
+              "value": "GHSA-5cp2-4275-j6mq"
+            }
+          ],
+          "published_at": "2026-12-25T00:30:26Z",
+          "withdrawn_at": null,
+          "cvss_severities": {
+            "cvss_v3": {
+              "score": 0,
+              "vector_string": null
+            },
+            "cvss_v4": {
+              "score": 0,
+              "vector_string": null
+            }
+          },
+          "vulnerabilities": [
+            {
+              "package": {
+                "name": "adalflow-common",
+                "ecosystem": "pip"
+              },
+              "vulnerable_functions": [],
+              "first_patched_version": null,
+              "vulnerable_version_range": "= 0.1798155361.0"
+            }
+          ],
+          "nvd_published_at": null,
+          "github_reviewed_at": "2026-12-25T00:30:26Z",
+          "source_code_location": "",
+          "repository_advisory_url": null
+        },
+        "url": "https://api.github.com/advisories?direction=desc&per_page=100&sort=published&type=malware",
+        "format": "ghsa.advisory.v1",
+        "status": "complete",
+        "ecosystem": "pypi",
+        "source_id": "ghsa"
+      },
+      "fetch": {
+        "at": "2026-12-25T00:34:23.036603778Z",
+        "url": "https://pypi.tuna.tsinghua.edu.cn/packages/13/48/3eec619099a77642d8a2ab650da0d6bf5d33fab6ea7d695a7ef0429f2f50/adalflow_common-0.1798155361.0-py3-none-any.whl",
+        "category": "bad",
+        "collector": "forager"
+      },
+      "package": {
+        "feed": "ghsa",
+        "name": "adalflow-common",
+        "purl": "pkg:pypi/adalflow-common@0.1798155361.0",
+        "version": "0.1798155361.0",
+        "ecosystem": "python"
+      },
+      "artifact": {
+        "sha256": "e422be9818c80b8f69e8688dbde64dad5196017e33a9e42991dad6baedccbb17",
+        "filename": "adalflow_common-0.1798155361.0-py3-none-any.whl",
+        "size_bytes": 10536
+      },
+      "schema_version": "1.0"
+    }
+  ]
+}

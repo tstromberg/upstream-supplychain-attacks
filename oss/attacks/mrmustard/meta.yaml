@@ -46,6 +46,13 @@
     node ran for every user who started Python there. Anyone who imported the
     affected version was told to treat the host as compromised and rotate every
     credential that had been present on it.
+  pull_quote:
+    text: >-
+      The stealer ran on any `python` invocation, survived `pip uninstall
+      mrmustard`, and on a shared HPC login node ran for every user who
+      started Python there.
+    caption: Uninstalling did not remove it
+    after: 4
   start_date: 2026-07-23
   end_date: 2026-07-24
   target:

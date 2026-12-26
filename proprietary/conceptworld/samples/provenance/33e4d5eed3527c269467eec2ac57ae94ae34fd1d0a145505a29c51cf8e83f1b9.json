@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "33e4d5eed3527c269467eec2ac57ae94ae34fd1d0a145505a29c51cf8e83f1b9",
+  "size_bytes": 1304727,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "dllTemp32.exe",
+        "sha256": "33e4d5eed3527c269467eec2ac57ae94ae34fd1d0a145505a29c51cf8e83f1b9",
+        "size_bytes": 1304727
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "malware_sandbox",
+        "at": "2026-12-25T19:55:51.866Z",
+        "url": "https://tria.ge/api/v0/samples/240911-wdaacatemk/sample"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "6d86f66c81c2c3e1a524fd8a8598e76d939bdf3cd8f7411036f7d5ca15afe622",
+  "size_bytes": 64410631,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "L800_x86_672HomeExportAsia_MP.exe",
+        "sha256": "6d86f66c81c2c3e1a524fd8a8598e76d939bdf3cd8f7411036f7d5ca15afe622",
+        "size_bytes": 64410631
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "malware_sandbox",
+        "at": "2026-12-25T19:55:51.866Z",
+        "url": "https://tria.ge/api/v0/samples/250521-3ltsaafk81/sample"
+      }
+    }
+  ]
+}

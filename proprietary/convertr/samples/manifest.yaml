@@ -1,0 +1,69 @@
+schema_version: 1
+samples:
+  - artifact_id: convertr-plausible-tracker
+    phase: after
+    classification: clean
+    filename: script.pageview-props.tagged-events-20261029230034.js
+    path: convertr-plausible-tracker/after/script.pageview-props.tagged-events-20261029230034.js
+    sha256: 39c6abdcea49b971866b7ae5d5744a94e8f9b17b8e0fde48c1422634b18201d1
+    size: 4536
+    source:
+      url: >-
+        https://web.archive.org/web/20261029230034id_/https://analytics.convertr.app.br/js/script.pageview-props.tagged-events.js
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: web_archive
+    verification:
+      status: probable_exact
+      basis:
+        - web_archive_replay
+        - measured_sha256
+      evidence:
+        - wayback_original_replay
+        - no_1x0_is_reference_in_file
+        - measured_sha256
+    notes:
+      - Archived two days after the recorded end of the incident.
+  - artifact_id: convertr-plausible-tracker
+    phase: before
+    classification: clean
+    filename: script.pageview-props.tagged-events-20260924143852.js
+    path: convertr-plausible-tracker/before/script.pageview-props.tagged-events-20260924143852.js
+    sha256: 42178833804370f71809af7abc9161d6530056816f4f1a4e820fe039e648ba0d
+    size: 4510
+    source:
+      url: >-
+        https://web.archive.org/web/20260924143852id_/https://analytics.convertr.app.br/js/script.pageview-props.tagged-events.js
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: web_archive
+    verification:
+      status: probable_exact
+      basis:
+        - web_archive_replay
+        - measured_sha256
+      evidence:
+        - wayback_original_replay
+        - no_1x0_is_reference_in_file
+        - measured_sha256
+    notes:
+      - Archived a month before the recorded start of the incident.
+unresolved:
+  - artifact_id: convertr-plausible-tracker
+    phase: during
+    status: unavailable
+    hashes:
+      - 'sha256: ee4618d24737eff785e5a267b55903d5ef6ff7ecbeb099347a67fee77734d7f7'
+    locations: []
+    attempts:
+      - >-
+        Forager SHA256 ee4618d24737eff785e5a267b55903d5ef6ff7ecbeb099347a67fee77734d7f7:
+        time=2026-12-25T10:07:15.369-05:00 level=ERROR msg="command failed" error="hash
+        ee4618d24737eff785e5a267b55903d5ef6ff7ecbeb099347a67fee77734d7f7 unavailable from configured
+        sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/ee4618d24737eff785e5a267b55903d5ef6ff7ecbeb099347a67fee77734d7f7;
+        malwarebazaar: MalwareBazaar has no sample for
+        ee4618d24737eff785e5a267b55903d5ef6ff7ecbeb099347a67fee77734d7f7: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        ee4618d24737eff785e5a267b55903d5ef6ff7ecbeb099347a67fee77734d7f7; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+      - 'Wayback Machine, 2026-12-25: no capture between October 20 and the clean one of October 29.'
+    last_attempted_at: '2026-12-25T15:32:53.201Z'

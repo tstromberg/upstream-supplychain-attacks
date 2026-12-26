@@ -12,6 +12,13 @@
     The malicious 10.0.8 Electron application contained a JavaScript backdoor in `main.js` inside the embedded ASAR archive. It downloaded a second-stage script from `api.amazonawsreplay.com`, gathered host data, and exposed remote shell functionality through `cmd.exe`. Follow-on activity dropped `MidlrtMd.dll`, used DLL search-order hijacking with `mdmerge.exe`, decrypted a `license` payload with a hard-coded RC4 key, and injected shellcode into `notepad.exe`.
 
     CrowdStrike assessed with moderate confidence that the actor likely had a China nexus, based on malware comments, C2 naming, Alibaba-hosted infrastructure, and overlap with targeting of online gambling entities in East and Southeast Asia. The Cyber Centre reported active compromise and advised more than simple product removal. Comm100 published a clean 10.0.9 installer and remediation guidance for 10.0.8.
+  pull_quote:
+    text: >-
+      The trojanized installer was signed on September 26 with a valid Comm100
+      Network Corporation certificate, so the package looked like normal
+      vendor software.
+    caption: Signed the day before it was seen
+    after: 2
   start_date: 2022-09-27
   end_date: 2022-09-29
   target:

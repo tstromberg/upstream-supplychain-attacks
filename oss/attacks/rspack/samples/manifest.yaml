@@ -182,23 +182,49 @@ samples:
         The first version the registry publishes above the last compromised release, which is the
         remediated build.
     subject: rspack-cli
-unresolved:
   - artifact_id: rspack-cli
     phase: during
+    classification: malicious
     coordinate: pkg:npm/%40rspack/cli@1.1.7
-    status: unavailable
-    attempts:
-      - 'Forager PURL: per-target timeout'
+    version: 1.1.7
+    filename: rspack-cli-1.1.7-RECONSTRUCTED.tgz
+    path: rspack-cli/during/rspack-cli-1.1.7-RECONSTRUCTED.tgz
+    sha256: bbad77b0bc35d53f9860326a3f107d7a8e7beb2d50fad315a796ab598ac04915
+    size: 163088
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@rspack%40cli/1.1.7/2024-12-20-@rspack_cli-v1.1.7.zip
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: reconstructed_distribution
+      reconstruction:
+        method: retained_tree_repack
+        retained_tree:
+          url: >-
+            https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@rspack%40cli/1.1.7/2024-12-20-@rspack_cli-v1.1.7.zip
+          kind: datadog_dataset_archive
+          verification: 24 files totalling 720582 bytes, equal to npm's unpackedSize
+        packaging:
+          format: ustar+gzip
+          path_order: npm-packlist order
+          original_archive_bytes_recovered: false
+    verification:
+      status: tree_equivalent
+      basis:
+        - reconstruction_documented
+        - coordinate_matches
+        - measured_sha256
+      evidence:
+        - reconstruction_from_complete_retained_tree
+        - exact_package_name_and_version
+        - retained_tree_size_equals_npm_unpackedSize
+        - measured_sha256
+    notes:
       - >-
-        Forager batch: time=2026-08-12T12:13:01.600-04:00 level=INFO msg="starting PURL download"
-        purl=pkg:npm/%40rspack/cli@1.1.7
-      - >-
-        npm mirror lane, 2026-09-10: @rspack/cli is still published and 1.1.7 is not among its
-        versions, so this is a version-level unpublish rather than a package removal -- npm shows no
-        0.0.1-security holder. registry.npmmirror.com, r.cnpmjs.org and the Huawei mirror all omit
-        1.1.7 from their version lists and 404 its tarball path, so no mirror cached the release
-        while it was live.
-    last_attempted_at: '2026-09-10T21:53:20Z'
+        Every file of the release, from Datadog's copy: 24 files and 720582 bytes, the unpacked size
+        npm recorded. npm counted 29 entries; the difference equals the number of directories, so
+        the original archive probably listed them. The archive itself was rebuilt here and does not
+        match npm's published digest (SHA-1 ea80123d650b9ecaddcbf740fa6cd57337fb0bac).
+unresolved:
   - artifact_id: rspack-core
     phase: during
     coordinate: pkg:npm/%40rspack/core@1.1.7

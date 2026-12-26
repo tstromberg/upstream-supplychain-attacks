@@ -11,6 +11,12 @@
     The implant was SlowStepper, a PlushDaemon backdoor with a modular toolkit of more than 30 components. Public ESET summaries describe DNS-based multi-stage C2 and broad data collection from compromised machines.
 
     ESET notified the VPN developer, and the malicious installer was removed from the site. The affected public window remains approximate because the installer was discovered in May 2024 and public reporting did not give exact first-hosted and removal times.
+  pull_quote:
+    text: >-
+      The package installed IPany and a backdoor, so the visible product still
+      worked.
+    caption: The VPN worked as advertised
+    after: 1
   start_date: 2024-05-01
   end_date: 2024-05-31
   target:

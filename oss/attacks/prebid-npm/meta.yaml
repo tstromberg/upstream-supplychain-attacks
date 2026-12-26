@@ -14,6 +14,12 @@
     The shared campaign code targeted cryptocurrency activity. Reporting tied the family to web3 transaction monitoring and destination-address replacement, turning a normal dependency update into a possible payment-redirection path.
 
     This record keeps the Prebid package coordinates together because the exposure query is package-specific: look for `prebid.js@10.9.2` and `prebid-universal-creative@1.17.3` in lockfiles, build caches, private mirrors, and deployed bundles. The parent campaign record carries the phishing infrastructure and wider Qix wallet-drainer context.
+  pull_quote:
+    text: >-
+      If the malicious package was built into client-side code, it could run
+      where users, wallets, and transaction prompts meet.
+    caption: From ad code to wallet prompts
+    after: 2
   start_date: '2025-09-08'
   end_date: '2025-09-09'
   target:

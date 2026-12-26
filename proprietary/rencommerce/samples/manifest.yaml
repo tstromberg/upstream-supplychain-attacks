@@ -1,0 +1,47 @@
+schema_version: 1
+samples:
+  - artifact_id: jquery-min
+    phase: during
+    classification: affected
+    coordinate: sha256:e62495e1e7195c1dbcec684d15e62944d4986fb2d1d05e1523c3f723ec7f3038
+    filename: rencdn_jquery.min.js
+    path: jquery-min/during/rencdn_jquery.min.js
+    sha256: e62495e1e7195c1dbcec684d15e62944d4986fb2d1d05e1523c3f723ec7f3038
+    size: 109114
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/e62495e1e7195c1dbcec684d15e62944d4986fb2d1d05e1523c3f723ec7f3038
+      retrieved_at: '2026-12-25T01:34:22Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+  - artifact_id: jquery-min
+    phase: before
+    classification: clean
+    filename: jquery.min-20261122035109.js
+    path: jquery-min/before/jquery.min-20261122035109.js
+    sha256: c5aff4c33cfd63995781d8918e4c77753c1151bc3179efbd19f0ef0946d2a103
+    size: 97092
+    source:
+      url: >-
+        https://web.archive.org/web/20261122035109id_/https://cdn.rencdn.com/assets/global/plugins/front/jquery.min.js
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: web_archive
+    verification:
+      status: probable_exact
+      basis:
+        - web_archive_replay
+        - measured_sha256
+      evidence:
+        - wayback_original_replay
+        - no_ChatSDK_loader_in_file
+        - measured_sha256
+    notes:
+      - Archived three days before the change; Last-Modified April 14, 2023.
+unresolved: []

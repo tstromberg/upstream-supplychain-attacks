@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "8cf0256a2e5d99c1a65ec42f554ac38a72d42aab813cf96e88a159670c657e0b",
+  "size_bytes": 324563936,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "Mailbird-x64-4.39.2.exe",
+        "sha256": "8cf0256a2e5d99c1a65ec42f554ac38a72d42aab813cf96e88a159670c657e0b",
+        "size_bytes": 324563936
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "distribution",
+        "at": "2026-12-25T15:32:53.201Z",
+        "url": "https://download.getmailbird.com/installers/mailbird_next/windows/x64/Mailbird-x64-4.39.2.exe"
+      }
+    }
+  ]
+}

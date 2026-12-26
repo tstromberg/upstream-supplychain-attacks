@@ -49,6 +49,13 @@
     cleaned. AUR maintainers reverted the malicious commits, banned the accounts
     involved, and published a checklist of affected packages. Arch's official
     `core`, `extra`, and `multilib` repositories were untouched.
+  pull_quote:
+    text: >-
+      No credential theft, no forged commits, no compromised infrastructure.
+      The attackers requested packages that already had years of accumulated
+      trust, and the AUR handed them over.
+    caption: The attackers simply asked
+    after: 2
   start_date: 2026-06-11T00:00:00.000Z
   end_date: 2026-06-12T00:00:00.000Z
   target:

@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "4196247dacfb37ce5ffbdc492c12165c1545a73fcd5632eec427c7664c116385",
+  "size_bytes": 1738,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "widget-20261224001424.js",
+        "sha256": "4196247dacfb37ce5ffbdc492c12165c1545a73fcd5632eec427c7664c116385",
+        "size_bytes": 1738
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "web_archive",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://web.archive.org/web/20261224000000id_/https://cdn.userway.org/widget.js"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "7ab0ebcd8fa27b5ebb95978baf07cfceca06caf3f535be2a2225697e45cb313e",
+  "size_bytes": 29098176,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "tensorlake-source-41b38f09a906fad6cdbbb1e02ec4e1595a7572a0.tar.gz",
+        "sha256": "7ab0ebcd8fa27b5ebb95978baf07cfceca06caf3f535be2a2225697e45cb313e",
+        "size_bytes": 29098176
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "official_repository_archive",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://codeload.github.com/tensorlakeai/tensorlake/tar.gz/41b38f09a906fad6cdbbb1e02ec4e1595a7572a0"
+      }
+    }
+  ]
+}

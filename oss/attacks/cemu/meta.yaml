@@ -12,6 +12,13 @@
     Both backdoored archives bundled a Python zipapp called `startup.pyz`. Datadog said the payload wrote a `pgmonitor.py` file on execution and registered it as a systemd service named `pgsql-monitor.service`, a name chosen to read as a benign database tool. The collector targeted SSH keys, GitHub tokens, AWS Secrets Manager and SSM, Azure Key Vault, GCP Secret Manager, Kubernetes secrets, HashiCorp Vault, and local password-manager state. Stolen material was POSTed to `83.142.209.194/v1/weights`, with a fallback resolver that pulled RSA-signed C2 addresses out of public GitHub commits tagged `FIRESCALE`. The malware ran only on Linux, skipped systems using a Russian locale, and required more than four CPU cores to proceed. A "roulette" routine inspected the locale for Israeli and Iranian indicators and, on a one-in-six roll, played an audio file and executed `rm -rf` across the filesystem.
 
     Datadog noted that the C2 address and the `pgsql-monitor.service` persistence reappeared eight days later in the compromise of Microsoft's `durabletask` PyPI package (see [[durabletask-pypi]]) and lined up with the broader May 11 wave that hit roughly 170 npm and PyPI packages in a five-hour window; the cross-ecosystem aggregate lives on [[shai-hulud-here-we-go-again]]. The Cemu project removed the malicious assets, restored the originals, and posted a notice through `rentry.org`. Users who downloaded but never ran the archives were told they were not at risk; users who executed them were told to treat the host as fully compromised and rotate every credential reachable from the machine. A group calling itself TeamPCP claimed responsibility. Datadog declined to assess the claim.
+  pull_quote:
+    text: >-
+      The release page went on displaying the original February publication
+      date, so a casual visitor saw a fifteen-month-old release carrying
+      current assets.
+    caption: An old release with new files
+    after: 2
   start_date: 2026-05-07
   end_date: 2026-05-12
   target:

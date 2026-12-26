@@ -1,0 +1,536 @@
+schema_version: 1
+samples:
+  - artifact_id: q-dir
+    phase: during
+    classification: affected
+    coordinate: sha256:434b67dd403c74752b336fbb4fc94ee3a6fb615168e3fd31baea71d1a356ecd8
+    filename: 2026-11-24_9af3095fd4bdb67224382f1a1c5cc4ef_glassworm_icedid_njrat_vidar
+    path: q-dir/during/2026-11-24_9af3095fd4bdb67224382f1a1c5cc4ef_glassworm_icedid_njrat_vidar
+    sha256: 434b67dd403c74752b336fbb4fc94ee3a6fb615168e3fd31baea71d1a356ecd8
+    size: 2866688
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/434b67dd403c74752b336fbb4fc94ee3a6fb615168e3fd31baea71d1a356ecd8
+      retrieved_at: '2026-11-27T00:01:17Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    version: 12.85.0.0
+    notes:
+      - Version from the ASEC digest-to-version mapping recorded in meta.yaml.
+  - artifact_id: desktopok
+    phase: during
+    classification: affected
+    coordinate: sha256:c12651f2988bb5e05afd1f4b1e6bce618111a4703f1aadc006bfacc6ac7e1d90
+    filename: c12651f2988bb5e05afd1f4b1e6bce618111a4703f1aadc006bfacc6ac7e1d90.fil
+    path: desktopok/during/c12651f2988bb5e05afd1f4b1e6bce618111a4703f1aadc006bfacc6ac7e1d90.fil
+    sha256: c12651f2988bb5e05afd1f4b1e6bce618111a4703f1aadc006bfacc6ac7e1d90
+    size: 1470976
+    source:
+      url: https://tria.ge/api/v0/samples/261209-qchx7sdd38/sample
+      retrieved_at: '2026-12-25T15:07:22.164243Z'
+      kind: malware_repository
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    version: 12.85.0.0
+    notes:
+      - Version from the ASEC digest-to-version mapping recorded in meta.yaml.
+  - artifact_id: desktopok
+    phase: during
+    classification: affected
+    coordinate: sha256:f96cab94d9f0e0000dfef8b9fce16bcefd23679443cc8ba8f7811a55ea5799ec
+    filename: 2026-11-24_a5517bd80c34fc321d9c4dc12809f72c_glassworm_icedid_njrat_vidar
+    path: desktopok/during/2026-11-24_a5517bd80c34fc321d9c4dc12809f72c_glassworm_icedid_njrat_vidar
+    sha256: f96cab94d9f0e0000dfef8b9fce16bcefd23679443cc8ba8f7811a55ea5799ec
+    size: 1470976
+    source:
+      url: https://tria.ge/api/v0/samples/261125-rdb2qafv7l/sample
+      retrieved_at: '2026-11-27T00:30:24.01327083Z'
+      kind: malware_repository
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    version: 12.85.0.0
+    notes:
+      - Version from the ASEC digest-to-version mapping recorded in meta.yaml.
+  - artifact_id: q-dir
+    phase: during
+    classification: affected
+    coordinate: sha256:8ac6901a941788ab9675a9ec9bebdbc00074cb76f19a7d84c2e1b0ddbcee4f48
+    filename: 8ac6901a941788ab9675a9ec9bebdbc00074cb76f19a7d84c2e1b0ddbcee4f48.fil
+    path: q-dir/during/8ac6901a941788ab9675a9ec9bebdbc00074cb76f19a7d84c2e1b0ddbcee4f48.fil
+    sha256: 8ac6901a941788ab9675a9ec9bebdbc00074cb76f19a7d84c2e1b0ddbcee4f48
+    size: 2866688
+    source:
+      url: https://tria.ge/api/v0/samples/261209-qdqdnsz12q/sample
+      retrieved_at: '2026-12-25T15:07:27.462883Z'
+      kind: malware_repository
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    version: 12.85.0.0
+    notes:
+      - Version from the ASEC digest-to-version mapping recorded in meta.yaml.
+  - artifact_id: desktopok
+    phase: during
+    classification: affected
+    coordinate: sha256:8c172c421129bda890b504e89d1bb72af477be9896b22a576920c050442b4a04
+    filename: 2026-11-19_b4db946db9f39bbfd2a4db747c9327f0_glassworm_icedid_njrat_vidar
+    path: desktopok/during/2026-11-19_b4db946db9f39bbfd2a4db747c9327f0_glassworm_icedid_njrat_vidar
+    sha256: 8c172c421129bda890b504e89d1bb72af477be9896b22a576920c050442b4a04
+    size: 1472512
+    source:
+      url: https://tria.ge/api/v0/samples/261120-mc7d1sys4n/sample
+      retrieved_at: '2026-11-27T00:25:21.093838421Z'
+      kind: malware_repository
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    version: 12.82.0.0
+    notes:
+      - Version from the ASEC digest-to-version mapping recorded in meta.yaml.
+  - artifact_id: q-dir
+    phase: during
+    classification: affected
+    coordinate: sha256:cf9e2433540d0b8ae8c9f4c9d5f11770343d413c1cfb201c5edae7155f88585a
+    filename: cf9e2433540d0b8ae8c9f4c9d5f11770343d413c1cfb201c5edae7155f88585a
+    path: q-dir/during/cf9e2433540d0b8ae8c9f4c9d5f11770343d413c1cfb201c5edae7155f88585a
+    sha256: cf9e2433540d0b8ae8c9f4c9d5f11770343d413c1cfb201c5edae7155f88585a
+    size: 2281472
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/cf9e2433540d0b8ae8c9f4c9d5f11770343d413c1cfb201c5edae7155f88585a
+      retrieved_at: '2026-11-27T00:44:44Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    version: 12.84.0.0
+    notes:
+      - Version from the ASEC digest-to-version mapping recorded in meta.yaml.
+  - artifact_id: desktopok
+    phase: during
+    classification: affected
+    coordinate: sha256:5b43284e48edee4acbab49bc5a68eb21d3a369a058d859689b6a5dd2042a5e2a
+    filename: 5b43284e48edee4acbab49bc5a68eb21d3a369a058d859689b6a5dd2042a5e2a.exe
+    path: desktopok/during/5b43284e48edee4acbab49bc5a68eb21d3a369a058d859689b6a5dd2042a5e2a.exe
+    sha256: 5b43284e48edee4acbab49bc5a68eb21d3a369a058d859689b6a5dd2042a5e2a
+    size: 1472512
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/5b43284e48edee4acbab49bc5a68eb21d3a369a058d859689b6a5dd2042a5e2a
+      retrieved_at: '2026-11-27T00:21:01Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    version: 12.82.0.0
+    notes:
+      - Version from the ASEC digest-to-version mapping recorded in meta.yaml.
+  - artifact_id: q-dir
+    phase: during
+    classification: affected
+    coordinate: sha256:d1a2cf8882c254156848f4a12b6c6837a3cf0e460f876c6f8b00d32a1560640a
+    filename: 2026-11-19_7773b8aa69a11955087edff18955aebc_glassworm_icedid_njrat_vidar
+    path: q-dir/during/2026-11-19_7773b8aa69a11955087edff18955aebc_glassworm_icedid_njrat_vidar
+    sha256: d1a2cf8882c254156848f4a12b6c6837a3cf0e460f876c6f8b00d32a1560640a
+    size: 2281472
+    source:
+      url: https://tria.ge/api/v0/samples/261120-tznzhsts3n/sample
+      retrieved_at: '2026-11-27T00:24:51.249751783Z'
+      kind: malware_repository
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    version: 12.84.0.0
+    notes:
+      - Version from the ASEC digest-to-version mapping recorded in meta.yaml.
+  - artifact_id: desktopok
+    phase: during
+    classification: affected
+    coordinate: sha256:bdbbe28cde3dee061536e524bc2a14316015db0c958cad83023790d32a4f8d99
+    filename: 2026-11-14_8d58b169e8326315ebf23552068a8857_glassworm_icedid_njrat_vidar
+    path: desktopok/during/2026-11-14_8d58b169e8326315ebf23552068a8857_glassworm_icedid_njrat_vidar
+    sha256: bdbbe28cde3dee061536e524bc2a14316015db0c958cad83023790d32a4f8d99
+    size: 1348608
+    source:
+      url: https://tria.ge/api/v0/samples/261115-pgqyyavs9l/sample
+      retrieved_at: '2026-11-27T00:33:24.747446095Z'
+      kind: malware_repository
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    version: 12.82.0.0
+    notes:
+      - Version from the ASEC digest-to-version mapping recorded in meta.yaml.
+  - artifact_id: q-dir
+    phase: during
+    classification: affected
+    coordinate: sha256:7afa1e77c115eaa7798237039fde67c8a69686e7d9a4034a8df54aff2d1a126d
+    filename: 7afa1e77c115eaa7798237039fde67c8a69686e7d9a4034a8df54aff2d1a126d
+    path: q-dir/during/7afa1e77c115eaa7798237039fde67c8a69686e7d9a4034a8df54aff2d1a126d
+    sha256: 7afa1e77c115eaa7798237039fde67c8a69686e7d9a4034a8df54aff2d1a126d
+    size: 2160128
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/7afa1e77c115eaa7798237039fde67c8a69686e7d9a4034a8df54aff2d1a126d
+      retrieved_at: '2026-11-27T00:22:57Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    version: 12.84.0.0
+    notes:
+      - Version from the ASEC digest-to-version mapping recorded in meta.yaml.
+  - artifact_id: desktopok
+    phase: during
+    classification: affected
+    coordinate: sha256:393d2f9f05affa88aaa19f29f041d28fe5c3e1fc2fd84c76d1e2f1aa6da74a83
+    filename: 393d2f9f05affa88aaa19f29f041d28fe5c3e1fc2fd84c76d1e2f1aa6da74a83.exe
+    path: desktopok/during/393d2f9f05affa88aaa19f29f041d28fe5c3e1fc2fd84c76d1e2f1aa6da74a83.exe
+    sha256: 393d2f9f05affa88aaa19f29f041d28fe5c3e1fc2fd84c76d1e2f1aa6da74a83
+    size: 1351168
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/393d2f9f05affa88aaa19f29f041d28fe5c3e1fc2fd84c76d1e2f1aa6da74a83
+      retrieved_at: '2026-11-27T00:20:13Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    version: 12.82.0.0
+    notes:
+      - Version from the ASEC digest-to-version mapping recorded in meta.yaml.
+  - artifact_id: q-dir
+    phase: during
+    classification: affected
+    coordinate: sha256:1b7b7947527a05f0fae268b16894440549c2dd512d421a06960e27b5fb1d5fa0
+    filename: 1b7b7947527a05f0fae268b16894440549c2dd512d421a06960e27b5fb1d5fa0
+    path: q-dir/during/1b7b7947527a05f0fae268b16894440549c2dd512d421a06960e27b5fb1d5fa0
+    sha256: 1b7b7947527a05f0fae268b16894440549c2dd512d421a06960e27b5fb1d5fa0
+    size: 2160128
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/1b7b7947527a05f0fae268b16894440549c2dd512d421a06960e27b5fb1d5fa0
+      retrieved_at: '2026-11-27T00:01:27Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    version: 12.84.0.0
+    notes:
+      - Version from the ASEC digest-to-version mapping recorded in meta.yaml.
+  - artifact_id: desktopok
+    phase: during
+    classification: affected
+    coordinate: sha256:ff4ec1cca4746e33d1205ed434e1e2ac9cee71fec477b032f56d3bde577626d2
+    filename: 2026-11-19_b19056a9d1b10dca8c70f37da348f788_glassworm_icedid_njrat_vidar
+    path: desktopok/during/2026-11-19_b19056a9d1b10dca8c70f37da348f788_glassworm_icedid_njrat_vidar
+    sha256: ff4ec1cca4746e33d1205ed434e1e2ac9cee71fec477b032f56d3bde577626d2
+    size: 1351168
+    source:
+      url: https://tria.ge/api/v0/samples/261120-mnt8tses4s/sample
+      retrieved_at: '2026-11-26T23:58:25.194995035Z'
+      kind: malware_repository
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    version: 12.82.0.0
+    notes:
+      - Version from the ASEC digest-to-version mapping recorded in meta.yaml.
+  - artifact_id: q-dir
+    phase: during
+    classification: affected
+    coordinate: sha256:c41bd9eefd7a63fa329b24144a3483abac012ebc11bd5606b6c8295251d46422
+    filename: 2026-11-19_7ab3ec0781e179a294d8af6faa60d133_glassworm_icedid_njrat_vidar
+    path: q-dir/during/2026-11-19_7ab3ec0781e179a294d8af6faa60d133_glassworm_icedid_njrat_vidar
+    sha256: c41bd9eefd7a63fa329b24144a3483abac012ebc11bd5606b6c8295251d46422
+    size: 2742784
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/c41bd9eefd7a63fa329b24144a3483abac012ebc11bd5606b6c8295251d46422
+      retrieved_at: '2026-11-27T00:22:28Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    version: 12.83.0.0
+    notes:
+      - Version from the ASEC digest-to-version mapping recorded in meta.yaml.
+  - artifact_id: desktopok
+    phase: during
+    classification: affected
+    coordinate: sha256:ee782d990bdeb1d8dd12ad36f1202f8810c63be92a56ad382ba8f117a5c05be3
+    filename: ee782d990bdeb1d8dd12ad36f1202f8810c63be92a56ad382ba8f117a5c05be3
+    path: desktopok/during/ee782d990bdeb1d8dd12ad36f1202f8810c63be92a56ad382ba8f117a5c05be3
+    sha256: ee782d990bdeb1d8dd12ad36f1202f8810c63be92a56ad382ba8f117a5c05be3
+    size: 1348608
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/ee782d990bdeb1d8dd12ad36f1202f8810c63be92a56ad382ba8f117a5c05be3
+      retrieved_at: '2026-12-03T04:18:35Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+  - artifact_id: q-dir
+    phase: during
+    classification: affected
+    coordinate: sha256:551e5744b24019f016f9ee8dd3a2c00429da587b20321abaef55c18c0a655a5d
+    filename: 551e5744b24019f016f9ee8dd3a2c00429da587b20321abaef55c18c0a655a5d.exe
+    path: q-dir/during/551e5744b24019f016f9ee8dd3a2c00429da587b20321abaef55c18c0a655a5d.exe
+    sha256: 551e5744b24019f016f9ee8dd3a2c00429da587b20321abaef55c18c0a655a5d
+    size: 2742784
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/551e5744b24019f016f9ee8dd3a2c00429da587b20321abaef55c18c0a655a5d
+      retrieved_at: '2026-11-27T00:20:52Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    version: 12.83.0.0
+    notes:
+      - Version from the ASEC digest-to-version mapping recorded in meta.yaml.
+  - artifact_id: q-dir
+    phase: during
+    classification: affected
+    coordinate: sha256:7524fcf3ffc44fc2e9a53af761c2a308edac31d02df3dfb1a4b57504243aec48
+    filename: 7524fcf3ffc44fc2e9a53af761c2a308edac31d02df3dfb1a4b57504243aec48
+    path: q-dir/during/7524fcf3ffc44fc2e9a53af761c2a308edac31d02df3dfb1a4b57504243aec48
+    sha256: 7524fcf3ffc44fc2e9a53af761c2a308edac31d02df3dfb1a4b57504243aec48
+    size: 2745344
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/7524fcf3ffc44fc2e9a53af761c2a308edac31d02df3dfb1a4b57504243aec48
+      retrieved_at: '2026-11-27T00:22:26Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    version: 12.83.0.0
+    notes:
+      - Version from the ASEC digest-to-version mapping recorded in meta.yaml.
+  - artifact_id: q-dir
+    phase: during
+    classification: affected
+    coordinate: sha256:b45ba4a1d9a25116b94e95ef48d63fffda7d77bd358d17d74c7575ce39986b84
+    filename: 2026-11-19_116ce1fbde482dd2cc128908c296dd5a_glassworm_icedid_njrat_vidar
+    path: q-dir/during/2026-11-19_116ce1fbde482dd2cc128908c296dd5a_glassworm_icedid_njrat_vidar
+    sha256: b45ba4a1d9a25116b94e95ef48d63fffda7d77bd358d17d74c7575ce39986b84
+    size: 2742784
+    source:
+      url: https://tria.ge/api/v0/samples/261121-y8hlbasx7p/sample
+      retrieved_at: '2026-11-27T00:29:39.994903799Z'
+      kind: malware_repository
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+    version: 12.83.0.0
+    notes:
+      - Version from the ASEC digest-to-version mapping recorded in meta.yaml.
+  - artifact_id: softwareok
+    phase: during
+    classification: malicious
+    coordinate: sha256:2d382bd5998d06dc6a7ab111c077e4468c6d7694af94933f869976115f8e139c
+    filename: vmbasetool-python-agent
+    path: softwareok/during/vmbasetool-python-agent
+    sha256: 2d382bd5998d06dc6a7ab111c077e4468c6d7694af94933f869976115f8e139c
+    size: 189736
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/2d382bd5998d06dc6a7ab111c077e4468c6d7694af94933f869976115f8e139c
+      retrieved_at: '2026-11-27T11:30:20Z'
+      kind: research_corpus
+    verification:
+      status: payload_only
+      basis:
+        - reported_digest_matched
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - hopper_custody
+        - measured_sha256
+    notes:
+      - >-
+        Named by the record's indicators as vmbasetool-python-agent. A payload or later stage, not
+        the distributed release.
+    scope: incident
+  - artifact_id: softwareok
+    phase: during
+    classification: malicious
+    coordinate: sha256:40ef846a2ba6fa5b072d4314916a8dea6cc284244e53a14aa190f58342f85c46
+    filename: check_deps.py
+    path: softwareok/during/check_deps.py
+    sha256: 40ef846a2ba6fa5b072d4314916a8dea6cc284244e53a14aa190f58342f85c46
+    size: 1183
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/40ef846a2ba6fa5b072d4314916a8dea6cc284244e53a14aa190f58342f85c46
+      retrieved_at: '2026-12-25T15:03:06.177663Z'
+      kind: research_corpus
+    verification:
+      status: payload_only
+      basis:
+        - reported_digest_matched
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - hopper_custody
+        - measured_sha256
+    notes:
+      - >-
+        Named by the record's indicators as check_deps.py. A payload or later stage, not the
+        distributed release.
+    scope: incident
+  - artifact_id: softwareok
+    phase: during
+    classification: malicious
+    coordinate: sha256:2035d4fd9474e8f765ea23b16b748018c0001cdd82e68991b768d7d4b654ce55
+    filename: dsv2-agent-archive
+    path: softwareok/during/dsv2-agent-archive
+    sha256: 2035d4fd9474e8f765ea23b16b748018c0001cdd82e68991b768d7d4b654ce55
+    size: 22346310
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/2035d4fd9474e8f765ea23b16b748018c0001cdd82e68991b768d7d4b654ce55
+      retrieved_at: '2026-11-27T00:01:17Z'
+      kind: research_corpus
+    verification:
+      status: payload_only
+      basis:
+        - reported_digest_matched
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - hopper_custody
+        - measured_sha256
+    notes:
+      - >-
+        Named by the record's indicators as dsv2-agent-archive. A payload or later stage, not the
+        distributed release.
+    scope: incident
+  - artifact_id: softwareok
+    phase: during
+    classification: malicious
+    coordinate: sha256:ca512d73d5b91f415342e8dfd98aaacb8125cbd448ef95e784af64ab45705ff6
+    filename: b2-agent-archive
+    path: softwareok/during/b2-agent-archive
+    sha256: ca512d73d5b91f415342e8dfd98aaacb8125cbd448ef95e784af64ab45705ff6
+    size: 21967226
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/ca512d73d5b91f415342e8dfd98aaacb8125cbd448ef95e784af64ab45705ff6
+      retrieved_at: '2026-12-03T04:07:27.099582056Z'
+      kind: research_corpus
+    verification:
+      status: payload_only
+      basis:
+        - reported_digest_matched
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - hopper_custody
+        - measured_sha256
+    notes:
+      - >-
+        Named by the record's indicators as b2-agent-archive. A payload or later stage, not the
+        distributed release.
+    scope: incident
+unresolved: []

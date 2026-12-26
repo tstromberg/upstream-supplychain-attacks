@@ -120,3 +120,22 @@ references:
     content_type: text/html; charset=utf-8
     via: anubis-fetch
     visible_text: 1666
+  - record: shai-hulud-cross-stitch-npm
+    url: https://github.com/neilcochran/squawk/discussions/251
+    title: Squawk maintainer's incident report on the Mini Shai-Hulud compromise
+    attempted_at: '2026-12-25T19:02:13Z'
+    status: 200
+    path: 13-github-com.html
+    bytes: 223990
+    sha256: 8d93fae6c915f1511e68e691c8e9a9f56713e46892a1e96a2d516a714a93ad95
+    content_type: text/html; charset=utf-8
+    visible_text: 11529
+  - record: shai-hulud-cross-stitch-npm
+    url: https://registry.npmjs.org/cross-stitch
+    title: npm registry record for cross-stitch, with publish times
+    attempted_at: '2026-12-25T19:02:13Z'
+    status: 200
+    path: 14-registry-npmjs-org.json
+    bytes: 37239
+    sha256: 9cbc74657c48fd3255d1327b95b141c486457e0f50ddf469201ec63ee37bd283
+    content_type: application/json

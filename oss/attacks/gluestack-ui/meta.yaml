@@ -35,6 +35,12 @@
     compromises or data exfiltration from downstream consumers, though given
     the install-time exposure, anyone who ran a build during the window should
     treat any reachable credentials as suspect.
+  pull_quote:
+    text: >-
+      Gluestack said the compromise traced to an npm publishing token that had
+      not been protected with two-factor authentication.
+    caption: One token, no second factor
+    after: 4
   start_date: 2025-06-06
   end_date: 2025-06-08
   target:

@@ -15,6 +15,12 @@
     Aiming began emergency maintenance at 02:00 on 27 May and ended it at 23:30 the same day. The number of players who received a tampered update is not published, and no public source gives file names or hashes for the altered update files, so this record is scoped to what the timeline and the provider's own disclosure establish.
 
     The case is worth keeping separate from the Buffalo record because the delivery path differs in a way that matters: a game client fetches updates automatically, without a user choosing to download and run an installer. The same intrusion therefore reached one set of victims through a deliberate download and another through software updating itself.
+  pull_quote:
+    text: >-
+      A game client fetches updates automatically, without a user choosing to
+      download and run an installer.
+    caption: No click required
+    after: 4
   start_date: '2014-05-26'
   end_date: '2014-05-27'
   target:

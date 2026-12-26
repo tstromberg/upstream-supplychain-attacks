@@ -304,4 +304,381 @@ samples:
         - measured_sha256
     notes:
       - Removed from npm; retained by the Huawei Cloud npm mirror.
-unresolved: []
+  - artifact_id: ethersphere-bee-js
+    phase: before
+    classification: clean
+    coordinate: pkg:npm/%40ethersphere/bee-js@13.3.0-upcoming.g4568f7a
+    version: 13.3.0-upcoming.g4568f7a
+    filename: bee-js-13.3.0-upcoming.g4568f7a.tgz
+    path: ethersphere-bee-js/before/bee-js-13.3.0-upcoming.g4568f7a.tgz
+    sha256: 99bbbc8e953f4d77ecbdc92e4c842260bc652b918e031943a8b4f70cdcfb1a2e
+    size: 617097
+    source:
+      url: https://registry.npmjs.org/@ethersphere/bee-js/-/bee-js-13.3.0-upcoming.g4568f7a.tgz
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - registry_integrity_sha512
+        - official_registry_distribution
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 13.3.0
+    notes:
+      - Published 2026-10-27T14:53:20.715Z. Newest release published before the affected one.
+      - >-
+        Built from commit 4568f7a4, the parent of the malicious commit. 13.3.0 differs only by
+        package.json and the added scripts/generate-version.cjs.
+  - artifact_id: ethersphere-bee-js
+    phase: after
+    classification: clean
+    coordinate: pkg:npm/%40ethersphere/bee-js@14.0.0
+    version: 14.0.0
+    filename: bee-js-14.0.0.tgz
+    path: ethersphere-bee-js/after/bee-js-14.0.0.tgz
+    sha256: 2e699e61bf8f51194e9d73248f973c8a0644a80080890185a46e2f22a18784e2
+    size: 716487
+    source:
+      url: https://registry.npmjs.org/@ethersphere/bee-js/-/bee-js-14.0.0.tgz
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - registry_integrity_sha512
+        - official_registry_distribution
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 13.3.0
+    notes:
+      - >-
+        Published 2026-12-14T14:42:09.234Z. First release still served after the incident window;
+        the record names no fixed version.
+  - artifact_id: swarm-desktop
+    phase: before
+    classification: clean
+    coordinate: pkg:github/ethersphere/swarm-desktop@d1a81533432077b7626486ba2e312cb02db335d6
+    version: d1a81533432077b7626486ba2e312cb02db335d6
+    filename: swarm-desktop-d1a81533432077b7626486ba2e312cb02db335d6.tar.gz
+    path: swarm-desktop/before/swarm-desktop-d1a81533432077b7626486ba2e312cb02db335d6.tar.gz
+    sha256: 8abed0b6ea4acf2d75ce7c7886e5ee283c16c461a1cec82d5149c5e0762e2bf6
+    size: 440719
+    source:
+      url: >-
+        https://codeload.github.com/ethersphere/swarm-desktop/tar.gz/d1a81533432077b7626486ba2e312cb02db335d6
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: official_repository_archive
+    verification:
+      status: tree_equivalent
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - immutable_git_revision_d1a81533432077b7626486ba2e312cb02db335d6
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 2de727046706062d38edfbbf8340f32d1eb2bdfb
+    notes:
+      - Parent of the malicious commit.
+      - >-
+        GitHub generates source archives on request, so the container digest is not a publisher
+        digest; the archive names its commit id.
+  - artifact_id: swarm-desktop
+    phase: after
+    classification: remediated
+    coordinate: pkg:github/ethersphere/swarm-desktop@90461efa24f3cc54155e62546faf1f70f91e47e1
+    version: 90461efa24f3cc54155e62546faf1f70f91e47e1
+    filename: swarm-desktop-90461efa24f3cc54155e62546faf1f70f91e47e1.tar.gz
+    path: swarm-desktop/after/swarm-desktop-90461efa24f3cc54155e62546faf1f70f91e47e1.tar.gz
+    sha256: 97fe5fecdaa545148a5663f6edf0c8fffc47e2b75a5db4f3a786a6ef27a531ed
+    size: 440806
+    source:
+      url: >-
+        https://codeload.github.com/ethersphere/swarm-desktop/tar.gz/90461efa24f3cc54155e62546faf1f70f91e47e1
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: official_repository_archive
+    verification:
+      status: tree_equivalent
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - immutable_git_revision_90461efa24f3cc54155e62546faf1f70f91e47e1
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 2de727046706062d38edfbbf8340f32d1eb2bdfb
+    notes:
+      - Tag v0.56.3, the fixed release named by the incident record.
+      - >-
+        GitHub generates source archives on request, so the container digest is not a publisher
+        digest; the archive names its commit id.
+  - artifact_id: ethersphere-bee-js
+    phase: during
+    classification: malicious
+    coordinate: sha256:9b73e7cd4e1425e770392549d8df46c706139ef476f4f7b9ac405165dc8d9696
+    filename: linux_amd64
+    path: ethersphere-bee-js/during/linux_amd64
+    sha256: 9b73e7cd4e1425e770392549d8df46c706139ef476f4f7b9ac405165dc8d9696
+    size: 6291618
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/9b73e7cd4e1425e770392549d8df46c706139ef476f4f7b9ac405165dc8d9696
+      retrieved_at: '2026-12-25T15:03:39.819467Z'
+      kind: research_corpus
+    verification:
+      status: payload_only
+      basis:
+        - reported_digest_matched
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - hopper_custody
+        - measured_sha256
+    notes:
+      - >-
+        Named by the record's indicators as linux_amd64. A payload or later stage, not the
+        distributed release.
+    scope: incident
+  - artifact_id: ethersphere-bee-js
+    phase: during
+    classification: malicious
+    coordinate: sha256:b601776817363b96295119f7221338a122d5247a35a77a64b04f286e1bbcc565
+    filename: linux_arm64
+    path: ethersphere-bee-js/during/linux_arm64
+    sha256: b601776817363b96295119f7221338a122d5247a35a77a64b04f286e1bbcc565
+    size: 5832866
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/b601776817363b96295119f7221338a122d5247a35a77a64b04f286e1bbcc565
+      retrieved_at: '2026-12-25T15:03:50.327478Z'
+      kind: research_corpus
+    verification:
+      status: payload_only
+      basis:
+        - reported_digest_matched
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - hopper_custody
+        - measured_sha256
+    notes:
+      - >-
+        Named by the record's indicators as linux_arm64. A payload or later stage, not the
+        distributed release.
+    scope: incident
+  - artifact_id: ethersphere-bee-js
+    phase: during
+    classification: malicious
+    coordinate: sha256:80d2672e2599732d3c0ae2a4cd0d1e3fe4d555a60273ce33feb99db3f34d250f
+    filename: darwin_amd64
+    path: ethersphere-bee-js/during/darwin_amd64
+    sha256: 80d2672e2599732d3c0ae2a4cd0d1e3fe4d555a60273ce33feb99db3f34d250f
+    size: 6392832
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/80d2672e2599732d3c0ae2a4cd0d1e3fe4d555a60273ce33feb99db3f34d250f
+      retrieved_at: '2026-12-25T15:03:33.444163Z'
+      kind: research_corpus
+    verification:
+      status: payload_only
+      basis:
+        - reported_digest_matched
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - hopper_custody
+        - measured_sha256
+    notes:
+      - >-
+        Named by the record's indicators as darwin_amd64. A payload or later stage, not the
+        distributed release.
+    scope: incident
+  - artifact_id: ethersphere-bee-js
+    phase: during
+    classification: malicious
+    coordinate: sha256:fae61f31f00988fdc5cc9e7272b51e08af2e245d81003237875415930fd27358
+    filename: darwin_arm64
+    path: ethersphere-bee-js/during/darwin_arm64
+    sha256: fae61f31f00988fdc5cc9e7272b51e08af2e245d81003237875415930fd27358
+    size: 5918146
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/fae61f31f00988fdc5cc9e7272b51e08af2e245d81003237875415930fd27358
+      retrieved_at: '2026-12-25T15:04:21.178246Z'
+      kind: research_corpus
+    verification:
+      status: payload_only
+      basis:
+        - reported_digest_matched
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - hopper_custody
+        - measured_sha256
+    notes:
+      - >-
+        Named by the record's indicators as darwin_arm64. A payload or later stage, not the
+        distributed release.
+    scope: incident
+unresolved:
+  - artifact_id: swarm-desktop
+    phase: during
+    coordinate: sha256:14f23342f4292ede4546070e0e3e1cacd06fa781a2937ac374d2b47dbaf77666
+    status: unavailable
+    attempts:
+      - >-
+        Forager PURL/SHA-256: time=2026-12-25T10:06:01.411-05:00 level=ERROR msg="command failed"
+        error="hash 14f23342f4292ede4546070e0e3e1cacd06fa781a2937ac374d2b47dbaf77666 unavailable
+        from configured sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/14f23342f4292ede4546070e0e3e1cacd06fa781a2937ac374d2b47dbaf77666;
+        malwarebazaar: MalwareBazaar has no sample for
+        14f23342f4292ede4546070e0e3e1cacd06fa781a2937ac374d2b47dbaf77666: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        14f23342f4292ede4546070e0e3e1cacd06fa781a2937ac374d2b47dbaf77666; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+    last_attempted_at: '2026-12-25T15:06:01.432Z'
+  - artifact_id: swarm-desktop
+    phase: during
+    coordinate: sha256:23f2d944a0dfa60df493667428d9304cfc1961270b6c68f8d0f38df7fe0e2d31
+    status: unavailable
+    attempts:
+      - >-
+        Forager PURL/SHA-256: time=2026-12-25T10:06:02.211-05:00 level=ERROR msg="command failed"
+        error="hash 23f2d944a0dfa60df493667428d9304cfc1961270b6c68f8d0f38df7fe0e2d31 unavailable
+        from configured sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/23f2d944a0dfa60df493667428d9304cfc1961270b6c68f8d0f38df7fe0e2d31;
+        malwarebazaar: MalwareBazaar has no sample for
+        23f2d944a0dfa60df493667428d9304cfc1961270b6c68f8d0f38df7fe0e2d31: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        23f2d944a0dfa60df493667428d9304cfc1961270b6c68f8d0f38df7fe0e2d31; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+    last_attempted_at: '2026-12-25T15:06:02.230Z'
+  - artifact_id: swarm-desktop
+    phase: during
+    coordinate: sha256:aed930fbf5993df4ce9bb5951a4092da8a28a12fb45a81ad9715c7b029606fd0
+    status: unavailable
+    attempts:
+      - >-
+        Forager PURL/SHA-256: time=2026-12-25T10:06:03.094-05:00 level=ERROR msg="command failed"
+        error="hash aed930fbf5993df4ce9bb5951a4092da8a28a12fb45a81ad9715c7b029606fd0 unavailable
+        from configured sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/aed930fbf5993df4ce9bb5951a4092da8a28a12fb45a81ad9715c7b029606fd0;
+        malwarebazaar: MalwareBazaar has no sample for
+        aed930fbf5993df4ce9bb5951a4092da8a28a12fb45a81ad9715c7b029606fd0: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        aed930fbf5993df4ce9bb5951a4092da8a28a12fb45a81ad9715c7b029606fd0; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+    last_attempted_at: '2026-12-25T15:06:03.109Z'
+  - artifact_id: swarm-desktop
+    phase: during
+    coordinate: sha256:e0304260dcf2f29d1b4690dc46e9ceb35d5554a79ea749cd913687288d6e228b
+    status: unavailable
+    attempts:
+      - >-
+        Forager PURL/SHA-256: time=2026-12-25T10:06:03.967-05:00 level=ERROR msg="command failed"
+        error="hash e0304260dcf2f29d1b4690dc46e9ceb35d5554a79ea749cd913687288d6e228b unavailable
+        from configured sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/e0304260dcf2f29d1b4690dc46e9ceb35d5554a79ea749cd913687288d6e228b;
+        malwarebazaar: MalwareBazaar has no sample for
+        e0304260dcf2f29d1b4690dc46e9ceb35d5554a79ea749cd913687288d6e228b: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        e0304260dcf2f29d1b4690dc46e9ceb35d5554a79ea749cd913687288d6e228b; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+    last_attempted_at: '2026-12-25T15:06:03.983Z'
+  - artifact_id: swarm-desktop
+    phase: during
+    coordinate: sha256:94df8933a57cb9962a312a79c079fd0d43706a45066cda1f1b2322f403ad9217
+    status: unavailable
+    attempts:
+      - >-
+        Forager PURL/SHA-256: time=2026-12-25T10:06:04.916-05:00 level=ERROR msg="command failed"
+        error="hash 94df8933a57cb9962a312a79c079fd0d43706a45066cda1f1b2322f403ad9217 unavailable
+        from configured sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/94df8933a57cb9962a312a79c079fd0d43706a45066cda1f1b2322f403ad9217;
+        malwarebazaar: MalwareBazaar has no sample for
+        94df8933a57cb9962a312a79c079fd0d43706a45066cda1f1b2322f403ad9217: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        94df8933a57cb9962a312a79c079fd0d43706a45066cda1f1b2322f403ad9217; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+    last_attempted_at: '2026-12-25T15:06:04.935Z'
+  - artifact_id: swarm-desktop
+    phase: during
+    coordinate: sha256:718ae6ac77e119568dff50a6409996bd649c8e9daf7c8a5616856ff1909a916f
+    status: unavailable
+    attempts:
+      - >-
+        Forager PURL/SHA-256: time=2026-12-25T10:06:05.811-05:00 level=ERROR msg="command failed"
+        error="hash 718ae6ac77e119568dff50a6409996bd649c8e9daf7c8a5616856ff1909a916f unavailable
+        from configured sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/718ae6ac77e119568dff50a6409996bd649c8e9daf7c8a5616856ff1909a916f;
+        malwarebazaar: MalwareBazaar has no sample for
+        718ae6ac77e119568dff50a6409996bd649c8e9daf7c8a5616856ff1909a916f: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        718ae6ac77e119568dff50a6409996bd649c8e9daf7c8a5616856ff1909a916f; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+    last_attempted_at: '2026-12-25T15:06:05.837Z'
+  - artifact_id: swarm-desktop
+    phase: during
+    coordinate: sha256:0ef1fbe5db17ec0ebd3bcac576f0f0f351a5ef5da67d5e45a9817e7a224acc5d
+    status: unavailable
+    attempts:
+      - >-
+        Forager PURL/SHA-256: time=2026-12-25T10:06:06.534-05:00 level=ERROR msg="command failed"
+        error="hash 0ef1fbe5db17ec0ebd3bcac576f0f0f351a5ef5da67d5e45a9817e7a224acc5d unavailable
+        from configured sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/0ef1fbe5db17ec0ebd3bcac576f0f0f351a5ef5da67d5e45a9817e7a224acc5d;
+        malwarebazaar: MalwareBazaar has no sample for
+        0ef1fbe5db17ec0ebd3bcac576f0f0f351a5ef5da67d5e45a9817e7a224acc5d: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        0ef1fbe5db17ec0ebd3bcac576f0f0f351a5ef5da67d5e45a9817e7a224acc5d; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+    last_attempted_at: '2026-12-25T15:06:06.551Z'
+  - artifact_id: swarm-desktop
+    phase: during
+    coordinate: sha256:ffd280b8ff519b647041b7453754bfd35d341bbd26bce02cb325c512c8976645
+    status: unavailable
+    attempts:
+      - >-
+        Forager PURL/SHA-256: time=2026-12-25T10:06:07.352-05:00 level=ERROR msg="command failed"
+        error="hash ffd280b8ff519b647041b7453754bfd35d341bbd26bce02cb325c512c8976645 unavailable
+        from configured sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/ffd280b8ff519b647041b7453754bfd35d341bbd26bce02cb325c512c8976645;
+        malwarebazaar: MalwareBazaar has no sample for
+        ffd280b8ff519b647041b7453754bfd35d341bbd26bce02cb325c512c8976645: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        ffd280b8ff519b647041b7453754bfd35d341bbd26bce02cb325c512c8976645; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+    last_attempted_at: '2026-12-25T15:06:07.368Z'
+  - artifact_id: swarm-desktop
+    phase: during
+    coordinate: sha256:6a37ce783e406f135ed8b60e0897e0e1146a9fa220c2e6c5ce4118fff967f395
+    status: unavailable
+    attempts:
+      - >-
+        Forager PURL/SHA-256: time=2026-12-25T10:06:07.604-05:00 level=ERROR msg="command failed"
+        error="hash 6a37ce783e406f135ed8b60e0897e0e1146a9fa220c2e6c5ce4118fff967f395 unavailable
+        from configured sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/6a37ce783e406f135ed8b60e0897e0e1146a9fa220c2e6c5ce4118fff967f395;
+        malwarebazaar: MalwareBazaar has no sample for
+        6a37ce783e406f135ed8b60e0897e0e1146a9fa220c2e6c5ce4118fff967f395: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        6a37ce783e406f135ed8b60e0897e0e1146a9fa220c2e6c5ce4118fff967f395; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+    last_attempted_at: '2026-12-25T15:06:07.620Z'

@@ -3,16 +3,11 @@
   title: git-branch-selector npm package carried Shai-Hulud
   campaigns:
   - shai-hulud-here-we-go-again
-  synopsis: JFrog listed 1 git-branch-selector npm package in the May 2026 Shai-Hulud
-    wave. This record scopes those artifacts to their own official distribution surface.
+  synopsis: >-
+    The Shai-Hulud worm published five malicious versions of git-branch-selector, a terminal
+    tool for switching Git branches, on May 11, 2026.
   story: |-
-    git-branch-selector sat directly in the developer-tooling lane Shai-Hulud liked to abuse. JFrog listed five affected npm releases, all under the `git-branch-selector` package name, during the May 11-12 TeamPCP wave.
-
-    The package's purpose made the compromise more than a random registry hit. A tool used around Git workflows is likely to run on machines with repository access, SSH keys, GitHub tokens, npm credentials, and local configuration files. Those are the same assets the Shai-Hulud payload family was built to collect and turn into new publishing opportunities.
-
-    This record scopes that risk to the official npm distribution surface. The campaign page explains the shared loader, infrastructure, and propagation behavior; this page keeps the exact package name, version list, and registry URLs available for concrete exposure checks.
-
-    The response question is whether `git-branch-selector` appeared in a lockfile, build cache, CI job, or developer install during the affected window. Any hit should be handled as a possible credential-theft event, even if no production service imported the package.
+    The [[shai-hulud-here-we-go-again|Shai-Hulud worm]] published five malicious versions of `git-branch-selector`, a terminal tool for switching between Git branches, on May 11, 2026. It was one of four packages on the same npm account to be hit, along with [[shai-hulud-git-git-git-npm|`git-git-git`]], [[shai-hulud-nextmove-mcp-npm|`nextmove-mcp`]] and [[shai-hulud-tolka-npm|`@tolka/cli`]].
   start_date: '2026-05-11'
   end_date: '2026-05-12'
   target:
@@ -34,12 +29,9 @@
     users: 0
   notes:
   - >-
-    The network and payload indicators are the campaign-level set JFrog published for this wave,
-    not observations of this package's own bytes. Indicators read from an acquired sample are
-    marked as such where they appear.
-  - >-
-    Minimal campaign-linked record created to keep Shai-Hulud package evidence scoped by vendor,
-    organization, maintainer account, or package distribution surface.
+    The network and payload indicators are the campaign-level set JFrog published for this
+    wave, not observations of this package's own bytes. Indicators read from an acquired
+    sample are marked as such where they appear.
   indicators:
   - kind: file_sha256
     value: npm payload 29c729852fce5a53e30a1541d9fec79c915b2e13f1eda94a5978cf0aae0d88d9
@@ -121,3 +113,5 @@
     title: Retained jsDelivr flat member manifest for git-branch-selector 1.3.7
   - url: https://github.com/christianalares/git-branch-selector/tree/2612990f45cfad3e18079e7106895a7c6a6cc83a
     title: Upstream git-branch-selector tree used for the exact screenshot overlay
+  - url: "https://registry.npmjs.org/git-branch-selector"
+    title: "npm registry record for git-branch-selector, with publish times"

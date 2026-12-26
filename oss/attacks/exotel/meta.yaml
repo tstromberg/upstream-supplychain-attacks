@@ -13,6 +13,12 @@
     The campaign was notable because it targeted maintainers through PyPI-themed phishing rather than package consumers directly. Once credentials were stolen, PyPI became the distribution system for code that looked ordinary by package coordinate but hostile by content.
 
     The affected release was removed and advisories were published through GitHub and PyPA. This record stays package-specific because the JuiceLedger campaign hit more than one project, but the affected version, hashes, and package archive here are specific to exotel.
+  pull_quote:
+    text: >-
+      The campaign was notable because it targeted maintainers through
+      PyPI-themed phishing rather than package consumers directly.
+    caption: They phished the maintainers
+    after: 3
   start_date: 2022-08-24
   end_date: 2022-08-24
   target:

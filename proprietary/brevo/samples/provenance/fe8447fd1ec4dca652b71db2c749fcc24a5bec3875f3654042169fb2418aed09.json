@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "fe8447fd1ec4dca652b71db2c749fcc24a5bec3875f3654042169fb2418aed09",
+  "size_bytes": 3442,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "sdk-loader-20260914144451.js",
+        "sha256": "fe8447fd1ec4dca652b71db2c749fcc24a5bec3875f3654042169fb2418aed09",
+        "size_bytes": 3442
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "web_archive",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://web.archive.org/web/20260914144451id_/https://cdn.brevo.com/js/sdk-loader.js"
+      }
+    }
+  ]
+}

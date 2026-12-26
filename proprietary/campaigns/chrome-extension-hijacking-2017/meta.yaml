@@ -11,6 +11,13 @@
     The payload was built for patience and reach. Proofpoint and Cloudflare both described a ten-minute delay after install or update, then a request for `ga.js` from a DGA-generated `.win` domain such as `wd7bdb20e4d622f6569f3e8503138c859d.win`. The loader could call second-stage scripts for ad replacement, fake repair popups, affiliate redirects, and Cloudflare credential harvesting from the victim's browser.
 
     The ad-fraud work was not generic spray. The substituted banners covered 33 common ad sizes and focused heavily on adult sites and known ad networks, while the traffic redirection infrastructure overlapped with older fake browser-update and cookie-consent campaigns. The campaign shows why extension stores are software supply chains: a maintainer account is a release key, and once it is stolen the attacker can ship code through the same automatic update path users already trust.
+  pull_quote:
+    text: >-
+      A maintainer account is a release key, and once it is stolen the
+      attacker can ship code through the same automatic update path users
+      already trust.
+    caption: Extension stores are software supply chains
+    after: 4
   start_date: 2017-07-28
   end_date: 2017-08-15
   actor:

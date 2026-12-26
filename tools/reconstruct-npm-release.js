@@ -182,8 +182,8 @@ async function main() {
       if (sha256(candidate) === m.sha256) { bytes = candidate; origin = options.baseTarball ? "base archive" : `predecessor ${options.predecessor}`; }
     }
     if (!bytes) {
-      const got = await fetchBuffer(`${options.hopper}/api/file/${m.sha256}`,
-        token ? { Authorization: `Bearer ${token}` } : {});
+      const got = await fetchBuffer(`${options.hopper}/v1/files/${m.sha256}`,
+        { "User-Agent": "supplychain-samples/1.0", ...(token ? { Authorization: `Bearer ${token}` } : {}) });
       // Hopper answers 200 with a short error body for digests it cannot serve, so
       // the measured digest is the only acceptable proof.
       if (got && sha256(got) === m.sha256) { bytes = got; origin = "hopper"; }

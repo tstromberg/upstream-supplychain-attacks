@@ -14,6 +14,12 @@
     Tigren is modeled separately from Meetanshi and MGS because its package portfolio and vendor download site were their own trust boundary. Sansec named Tigren Ajaxsuite, Ajaxcart, Ajaxlogin, Ajaxcompare, Ajaxwishlist, and MultiCOD in the affected set, and reported that Tigren denied compromise while backdoored packages were still available from its site on April 30, 2025.
 
     This page preserves the Tigren-specific package and indicator evidence. The parent [[magento-license-backdoor-2025]] record carries the shared license-backdoor pattern, years-long dwell time, and cross-vendor exposure estimate.
+  pull_quote:
+    text: >-
+      Sansec reported that Tigren denied compromise while backdoored packages
+      were still available from its site on April 30, 2025.
+    caption: Denied, and still downloadable
+    after: 3
   start_date: 2019-01-01
   end_date: 2025-04-30
   target:

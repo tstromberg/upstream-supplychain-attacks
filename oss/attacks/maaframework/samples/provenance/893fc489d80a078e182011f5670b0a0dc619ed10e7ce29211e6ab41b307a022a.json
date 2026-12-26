@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "893fc489d80a078e182011f5670b0a0dc619ed10e7ce29211e6ab41b307a022a",
+  "size_bytes": 865633,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "maaframework-b96ab05ace1c14533144fedfcbb7358dad785579.tar.gz",
+        "sha256": "893fc489d80a078e182011f5670b0a0dc619ed10e7ce29211e6ab41b307a022a",
+        "size_bytes": 865633
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "official_repository_archive",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://codeload.github.com/MaaXYZ/MaaFramework/tar.gz/b96ab05ace1c14533144fedfcbb7358dad785579"
+      }
+    }
+  ]
+}

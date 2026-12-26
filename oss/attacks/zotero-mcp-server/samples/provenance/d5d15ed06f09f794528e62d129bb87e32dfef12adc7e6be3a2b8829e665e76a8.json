@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "d5d15ed06f09f794528e62d129bb87e32dfef12adc7e6be3a2b8829e665e76a8",
+  "size_bytes": 759667,
+  "acquisitions": [
+    {
+      "fetch": {
+        "at": "2026-12-12T12:04:00Z",
+        "category": "submitted",
+        "collector": "scan+elrond.local",
+        "url": "http://10.9.8.10:8081/v1/files/d5d15ed06f09f794528e62d129bb87e32dfef12adc7e6be3a2b8829e665e76a8"
+      },
+      "artifact": {
+        "sha256": "d5d15ed06f09f794528e62d129bb87e32dfef12adc7e6be3a2b8829e665e76a8",
+        "filename": "donut.bin",
+        "size_bytes": 759667
+      },
+      "schema_version": "1.0"
+    }
+  ]
+}

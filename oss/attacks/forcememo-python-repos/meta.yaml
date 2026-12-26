@@ -36,6 +36,13 @@
     control, evidence that the same operator was behind both. This record
     covers the Python repository delivery path; the GlassWorm campaign as a
     whole is tracked separately.
+  pull_quote:
+    text: >-
+      The attacker took the most recent legitimate commit on each repository,
+      kept its message, author, and author date, then rebased it with a
+      malicious tail appended to a likely entry point.
+    caption: Rewritten to survive a log review
+    after: 2
   start_date: 2026-03-08
   end_date: 2026-03-14
   target:

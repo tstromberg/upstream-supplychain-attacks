@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "sha256": "9dc77305618742dbcdbcd1146f0205181c6ade35ad4727f160093d934e4dc7eb",
+  "size_bytes": 175463,
+  "acquisitions": [
+    {
+      "fetch": {
+        "at": "2026-09-19T22:03:48Z",
+        "url": "https://codeload.github.com/actions-cool/issues-helper/tar.gz/v2.5.0",
+        "category": "submitted",
+        "collector": "scan+uruk-hai"
+      },
+      "package": {
+        "purl": "pkg:github/actions-cool/issues-helper@v2.5.0"
+      },
+      "artifact": {
+        "sha256": "9dc77305618742dbcdbcd1146f0205181c6ade35ad4727f160093d934e4dc7eb",
+        "filename": "v2.5.0",
+        "size_bytes": 175463
+      },
+      "registry": {
+        "at": "2026-11-24T23:38:56Z",
+        "url": "",
+        "format": "fletch.registry",
+        "record": {
+          "name": "actions-cool/issues-helper",
+          "title": "actions-cool/issues-helper",
+          "author": "actions-cool",
+          "rating": null,
+          "license": "MIT",
+          "version": "",
+          "age_days": 125,
+          "homepage": "https://actions-cool.github.io/issues-helper/",
+          "ecosystem": "github",
+          "favorites": null,
+          "publisher": null,
+          "deprecated": null,
+          "file_count": null,
+          "repository": "https://github.com/actions-cool/issues-helper",
+          "description": "🤖 A GitHub Action easily helps you automatically manage issues. Welcome to try.",
+          "maintainers": null,
+          "published_at": 1779132370,
+          "rating_count": 406,
+          "releases_24h": null,
+          "releases_48h": null,
+          "release_count": null,
+          "security_hold": null,
+          "unpacked_size": null,
+          "latest_version": null,
+          "downloads_total": null,
+          "version_removed": null,
+          "downloads_recent": null,
+          "package_age_days": null,
+          "repository_commit": null,
+          "first_published_at": null,
+          "has_install_script": null,
+          "publisher_verified": null,
+          "vulnerability_count": null,
+          "previous_published_at": null,
+          "publisher_email_domain": null,
+          "publisher_in_maintainers": null
+        },
+        "status": "partial",
+        "ecosystem": "github",
+        "source_id": "github"
+      },
+      "schema_version": "1.0"
+    }
+  ]
+}

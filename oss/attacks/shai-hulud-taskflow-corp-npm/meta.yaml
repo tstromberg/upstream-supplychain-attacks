@@ -3,16 +3,11 @@
   title: Taskflow Corp npm package carried Shai-Hulud
   campaigns:
   - shai-hulud-here-we-go-again
-  synopsis: JFrog listed 1 Taskflow Corp npm package in the May 2026 Shai-Hulud wave.
-    This record scopes those artifacts to their own official distribution surface.
+  synopsis: >-
+    The Shai-Hulud worm published six malicious versions of the Taskflow command-line tool
+    on May 11, 2026, two of them after a public warning.
   story: |-
-    Taskflow Corp appeared in the May 2026 Shai-Hulud wave through `@taskflow-corp/cli`. JFrog listed six affected npm releases, all within the campaign's May 11-12 package-publishing window.
-
-    A CLI package is a direct route into developer and automation environments. It can be installed globally, pulled into CI images, or run during build setup, which puts it near npm tokens, GitHub credentials, cloud configuration, and local secrets. That is the environment Shai-Hulud was built to mine.
-
-    This record keeps the Taskflow Corp package separate from the aggregate campaign count. The campaign page explains the shared loader and self-propagation machinery; this page preserves the package name, version set, registry URLs, and dates for inventory and cleanup.
-
-    A matching install should be handled as an install-time compromise, not merely a vulnerable library import. Any host or runner that resolved the affected `@taskflow-corp/cli` versions should have its credentials rotated and its subsequent package-publishing activity reviewed.
+    A public warning did not stop the worm. By 20:15 UTC on May 11, 2026, [[shai-hulud-here-we-go-again|Shai-Hulud]] had published four malicious versions of `@taskflow-corp/cli`, a tool for running several AI coding agents at once. At 20:36, a notice linking to security firm StepSecurity's findings was posted on the project's GitHub page. Two more malicious versions followed, at 22:49 and 22:55. The same npm account maintained [[shai-hulud-cmux-agent-mcp-npm|`cmux-agent-mcp`]] and [[shai-hulud-supersurkhet-npm|Supersurkhet]], which were hit in the same six rounds.
   start_date: '2026-05-11'
   end_date: '2026-05-12'
   target:
@@ -34,12 +29,9 @@
     users: 0
   notes:
   - >-
-    The network and payload indicators are the campaign-level set JFrog published for this wave,
-    not observations of this package's own bytes. Indicators read from an acquired sample are
-    marked as such where they appear.
-  - >-
-    Minimal campaign-linked record created to keep Shai-Hulud package evidence scoped by vendor,
-    organization, maintainer account, or package distribution surface.
+    The network and payload indicators are the campaign-level set JFrog published for this
+    wave, not observations of this package's own bytes. Indicators read from an acquired
+    sample are marked as such where they appear.
   indicators:
   - kind: file_sha256
     value: npm payload 29c729852fce5a53e30a1541d9fec79c915b2e13f1eda94a5978cf0aae0d88d9
@@ -124,3 +116,7 @@
     title: Socket retained file listing for @taskflow-corp/cli 0.1.28
   - url: https://socket.dev/npm/package/@taskflow-corp/cli/files/0.1.29
     title: Socket retained file listing for @taskflow-corp/cli 0.1.29
+  - url: "https://registry.npmjs.org/@taskflow-corp/cli"
+    title: "npm registry record for @taskflow-corp/cli, with publish times"
+  - url: "https://github.com/AbhiShake1/taskflow/issues/1"
+    title: "Latest npm release seems compromised - AbhiShake1/taskflow issue 1"

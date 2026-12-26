@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "94012ef42a6b6ddb8fcb03e3d9a7a33d3a2aea0ac66e0480456e7e5c0f280f1e",
+  "size_bytes": 414437,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "pymilvus-3.0.7.tar.gz",
+        "sha256": "94012ef42a6b6ddb8fcb03e3d9a7a33d3a2aea0ac66e0480456e7e5c0f280f1e",
+        "size_bytes": 414437
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "distribution",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://files.pythonhosted.org/packages/0e/1e/3e2bc9707ff9e09e5f366549af6f3382b9ec34662199d142d0d913f101d6/pymilvus-3.0.7.tar.gz"
+      }
+    }
+  ]
+}

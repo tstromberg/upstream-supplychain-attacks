@@ -11,6 +11,13 @@
     A later Steam discussion comment quoted the Bean Battles Discord saying the game was safe again on February 16, 2024, after users were told to fully uninstall before reinstalling. This record is included because the attack path matches our scope: the official Steam update channel for a real game appears to have delivered the payload.
 
     The uncertainty stays explicit. This is not modeled with the same confidence as incidents backed by vendor advisories or malware writeups, but it is still useful evidence for the pattern of compromised game distribution accounts turning a normal update into credential-stealing code.
+  pull_quote:
+    text: >-
+      Steam community and subreddit posts on February 15, 2024 warned that the
+      developer's Steam account had been hacked and that a new update was
+      malware.
+    caption: The warning came from players
+    after: 1
   start_date: 2024-02-15
   end_date: 2024-02-16
   target:

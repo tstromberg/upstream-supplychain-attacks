@@ -1,0 +1,185 @@
+schema_version: 1
+samples:
+  - artifact_id: web-experimentation-snippet
+    phase: during
+    classification: malicious
+    coordinate: sha256:1ec4245b3b303304ea24a89b3b2351b0f0c085087050f517d23dcba9694c165a
+    filename: track.js
+    path: web-experimentation-snippet/during/track.js
+    sha256: 1ec4245b3b303304ea24a89b3b2351b0f0c085087050f517d23dcba9694c165a
+    size: 19513
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/1ec4245b3b303304ea24a89b3b2351b0f0c085087050f517d23dcba9694c165a
+      retrieved_at: '2026-11-18T01:40:04Z'
+      kind: research_corpus
+    notes:
+      - >-
+        A file from inside the distributed artifact, named by a reported file_sha256 indicator as
+        track.js. It is not the distribution itself; the container remains unresolved unless a
+        separate entry holds it.
+    verification:
+      status: payload_only
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+  - artifact_id: web-experimentation-snippet
+    phase: during
+    classification: malicious
+    coordinate: sha256:f7b84b9a94f749f8ced3f0112d0a66894e8bbc3b4aa5592021d1b8976a9bad40
+    filename: web-experimentation-snippet-f7b84b9a94f7.js
+    path: web-experimentation-snippet/during/web-experimentation-snippet-f7b84b9a94f7.js
+    sha256: f7b84b9a94f749f8ced3f0112d0a66894e8bbc3b4aa5592021d1b8976a9bad40
+    size: 29882
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/f7b84b9a94f749f8ced3f0112d0a66894e8bbc3b4aa5592021d1b8976a9bad40
+      retrieved_at: '2026-11-17T23:43:01Z'
+      kind: research_corpus
+    notes:
+      - >-
+        A file from inside the distributed artifact, named by a reported file_sha256 indicator as
+        track.js. It is not the distribution itself; the container remains unresolved unless a
+        separate entry holds it.
+    verification:
+      status: payload_only
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+  - artifact_id: web-experimentation-snippet
+    phase: during
+    classification: malicious
+    coordinate: sha256:c2a34c579e4c2e8802752c93b3a9cca0230610f3e4dd6688f4272459c7c7c162
+    filename: optimjack_inline.js
+    path: web-experimentation-snippet/during/optimjack_inline.js
+    sha256: c2a34c579e4c2e8802752c93b3a9cca0230610f3e4dd6688f4272459c7c7c162
+    size: 24392
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/c2a34c579e4c2e8802752c93b3a9cca0230610f3e4dd6688f4272459c7c7c162
+      retrieved_at: '2026-12-01T18:14:16Z'
+      kind: research_corpus
+    notes:
+      - >-
+        A file from inside the distributed artifact, named by a reported file_sha256 indicator as
+        decoded inline fallback payload. It is not the distribution itself; the container remains
+        unresolved unless a separate entry holds it.
+    verification:
+      status: payload_only
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+  - artifact_id: web-experimentation-snippet
+    phase: before
+    classification: clean
+    filename: 5113954737848320-20261115165002.js
+    path: web-experimentation-snippet/before/5113954737848320-20261115165002.js
+    sha256: 5949183689d018c7246e185776750dfdddb93319039fd916fff460cbf066aca5
+    size: 354293
+    source:
+      url: >-
+        https://web.archive.org/web/20261115165002id_/https://cdn.optimizely.com/js/5113954737848320.js
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: web_archive
+    verification:
+      status: probable_exact
+      basis:
+        - web_archive_replay
+        - indicator_absent
+        - measured_sha256
+      evidence:
+        - wayback_original_replay
+        - no_1688360_in_file
+        - measured_sha256
+    notes:
+      - >-
+        Project snippet 5113954737848320. Archived the day before the attack; Last-Modified November
+        14.
+  - artifact_id: web-experimentation-snippet
+    phase: during
+    classification: malicious
+    filename: 5113954737848320-20261116120429.js
+    path: web-experimentation-snippet/during/5113954737848320-20261116120429.js
+    sha256: 07530633946871dae25ee3a800a9c45137b543ed26a6bdcbcfff11f3d9313488
+    size: 354471
+    source:
+      url: >-
+        https://web.archive.org/web/20261116120429id_/https://cdn.optimizely.com/js/5113954737848320.js
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: web_archive
+    verification:
+      status: probable_exact
+      basis:
+        - web_archive_replay
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - wayback_original_replay
+        - payload_indicator_1688360
+        - measured_sha256
+    notes:
+      - >-
+        Project snippet 5113954737848320. Last-Modified November 16 at 10:58:15 UTC, inside the main
+        wave. References 1688360.
+  - artifact_id: web-experimentation-snippet
+    phase: during
+    classification: malicious
+    filename: 5113954737848320-20261116154132.js
+    path: web-experimentation-snippet/during/5113954737848320-20261116154132.js
+    sha256: a87a2eaea9cfb74aae7283d15fbdb499b5a8ebc3fab4c453df7d62e503996240
+    size: 354471
+    source:
+      url: >-
+        https://web.archive.org/web/20261116154132id_/https://cdn.optimizely.com/js/5113954737848320.js
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: web_archive
+    verification:
+      status: probable_exact
+      basis:
+        - web_archive_replay
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - wayback_original_replay
+        - payload_indicator_1688360
+        - measured_sha256
+    notes:
+      - >-
+        Project snippet 5113954737848320. Last-Modified November 16 at 14:06:13 UTC, a second
+        malicious build. References 1688360.
+  - artifact_id: web-experimentation-snippet
+    phase: after
+    classification: remediated
+    filename: 5113954737848320-20261116232458.js
+    path: web-experimentation-snippet/after/5113954737848320-20261116232458.js
+    sha256: ffb735ba7ba7e82f0ccf66fd90940408e4eab0578968788e7f0d18ddc48930ec
+    size: 354293
+    source:
+      url: >-
+        https://web.archive.org/web/20261116232458id_/https://cdn.optimizely.com/js/5113954737848320.js
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: web_archive
+    verification:
+      status: probable_exact
+      basis:
+        - web_archive_replay
+        - indicator_absent
+        - measured_sha256
+      evidence:
+        - wayback_original_replay
+        - no_1688360_in_file
+        - measured_sha256
+    notes:
+      - >-
+        Project snippet 5113954737848320. Last-Modified November 16 at 21:29:18 UTC. The 1688360
+        reference is gone.
+unresolved: []

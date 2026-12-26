@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "c5aff4c33cfd63995781d8918e4c77753c1151bc3179efbd19f0ef0946d2a103",
+  "size_bytes": 97092,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "jquery.min-20261122035109.js",
+        "sha256": "c5aff4c33cfd63995781d8918e4c77753c1151bc3179efbd19f0ef0946d2a103",
+        "size_bytes": 97092
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "web_archive",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://web.archive.org/web/20261122035109id_/https://cdn.rencdn.com/assets/global/plugins/front/jquery.min.js"
+      }
+    }
+  ]
+}

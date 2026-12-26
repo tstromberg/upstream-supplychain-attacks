@@ -1698,3 +1698,12 @@ references:
     bytes: 3172
     sha256: 1ed865b7e47cb4633b602b34f59ce27d58e60084f3f0b40c7c383f6abf9be496
     content_type: application/json
+  - record: shai-hulud-uipath-npm
+    url: https://registry.npmjs.org/@uipath/access-policy-sdk
+    title: npm registry record for @uipath/access-policy-sdk, with publish times
+    attempted_at: '2026-12-25T19:02:16Z'
+    status: 200
+    path: 164-registry-npmjs-org.json
+    bytes: 5818
+    sha256: c9ba2632eab7ccfe66eeb8cb1c4617aa4454f9d2203bc78eceb111c1963b3e3f
+    content_type: application/json

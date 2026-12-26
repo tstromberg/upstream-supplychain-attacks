@@ -1,0 +1,24 @@
+{
+  "schema_version": 2,
+  "sha256": "80d2672e2599732d3c0ae2a4cd0d1e3fe4d555a60273ce33feb99db3f34d250f",
+  "size_bytes": 6392832,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "80d2672e2599732d3c0ae2a4cd0d1e3fe4d555a60273ce33feb99db3f34d250f.sample",
+        "sha256": "80d2672e2599732d3c0ae2a4cd0d1e3fe4d555a60273ce33feb99db3f34d250f",
+        "size_bytes": 6392832
+      },
+      "package": {
+        "feed": "hopper"
+      },
+      "fetch": {
+        "collector": "forager",
+        "category": "submitted",
+        "at": "2026-12-25T15:03:33.444163Z",
+        "url": "http://10.9.8.10:8081/v1/files/80d2672e2599732d3c0ae2a4cd0d1e3fe4d555a60273ce33feb99db3f34d250f"
+      }
+    }
+  ]
+}

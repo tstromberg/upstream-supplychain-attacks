@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "2d382bd5998d06dc6a7ab111c077e4468c6d7694af94933f869976115f8e139c",
+  "size_bytes": 189736,
+  "acquisitions": [
+    {
+      "fetch": {
+        "at": "2026-11-27T11:30:20Z",
+        "category": "submitted",
+        "collector": "scan+elrond.local",
+        "url": "http://10.9.8.10:8081/v1/files/2d382bd5998d06dc6a7ab111c077e4468c6d7694af94933f869976115f8e139c"
+      },
+      "artifact": {
+        "sha256": "2d382bd5998d06dc6a7ab111c077e4468c6d7694af94933f869976115f8e139c",
+        "filename": "py_client_dsv2.py",
+        "size_bytes": 189736
+      },
+      "schema_version": "1.0"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "sha256": "43b1ffa78ad9cb8c3ea1a7066ba0259f37c3a0790d26b920a9067894057fd5ca",
+  "size_bytes": 218576,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "mastra-voice-openai-realtime-0.12.6.tgz",
+        "sha256": "43b1ffa78ad9cb8c3ea1a7066ba0259f37c3a0790d26b920a9067894057fd5ca",
+        "size_bytes": 218576
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "research_corpus",
+        "at": "2026-12-25T19:55:51.866Z",
+        "url": "https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40voice-openai-realtime/0.12.6/2026-06-17-@mastra_voice-openai-realtime-v0.12.6.zip"
+      },
+      "derivation": {
+        "method": "npm_pack_repack_of_retained_tree",
+        "archive_password": "infected",
+        "steps": [
+          "Extracted the package/ tree from the dataset ZIP.",
+          "Packed it with the tar module bundled with npm, in npm-packlist order, with the npm fixed modification time and file modes.",
+          "Compressed it with the zlib of an official Node.js build.",
+          "Compared the result with dist.shasum and dist.integrity in the npm metadata kept in the same ZIP; both match."
+        ],
+        "npm_dist": {
+          "shasum": "bfde6f299ec4c20aa68f017afd706694fffdf93a",
+          "integrity": "sha512-iftKgu6dC2gZZb6keOJUBR/nXZLjoxOQXC8B9FUix6C8Ew0hZBwG/1QjjwkLmg7QkosfMxfApofusBhEqyXfsw=="
+        }
+      }
+    }
+  ]
+}

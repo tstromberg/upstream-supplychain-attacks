@@ -12,6 +12,13 @@
     The method was simple and effective. Attackers changed the server-side delivery path so the official download carried more than the product. Administrators and support users were natural victims because they expected remote-access software to look unusual to security tools.
 
     The impact was theft and access. Lurk and Buhtrap targeted banking. Corebot and Ranbyus carried credential and financial-theft capability. Netwire provided remote control. The trusted vendor site did the hard work of delivery.
+  pull_quote:
+    text: >-
+      The droppers were the same across payload changes, suggesting the
+      website compromise was a service: access to the download path could be
+      rented or handed to different groups.
+    caption: Five malware families in eight days
+    after: 2
   start_date: 2015-10-26
   end_date: 2015-11-02
   target:
@@ -274,6 +281,13 @@
     Kasidet searched for files likely to contain passwords or cryptocurrency wallet material, including `wallet.dat`, `pass.txt`, and `passwords.txt`. It also reported running processes tied to wallets, password managers, remote desktop tools, and administration tools, including Electrum, Exodus, KeePass, PuTTY, WinSCP, Xshell, Radmin, and vSphere.
 
     The command server was `fifa2018start.info`, a name chosen to blend into World Cup noise. The attack was short, but the lesson was familiar: a vendor download for a remote-administration tool gives criminals both reach and plausible cover.
+  pull_quote:
+    text: >-
+      Kasidet searched for files likely to contain passwords or cryptocurrency
+      wallet material, including `wallet.dat`, `pass.txt`, and
+      `passwords.txt`.
+    caption: It went looking for wallets
+    after: 3
   start_date: 2018-06-13
   end_date: 2018-06-14
   target:

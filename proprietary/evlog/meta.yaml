@@ -12,6 +12,12 @@
     The backdoor decrypted `http://www.oraclesoft.net/mailcheck.png`, beaconed only during a narrow weekly schedule, and could load a second-stage executable from the image response. RSA called that suspected secondary implant K2; forensic evidence on one administrator workstation showed SYSTEM-level execution, file transfer, and uploaded-program execution.
 
     RSA sinkholed oraclesoft.net in April 2016 and saw signs that sensitive organizations were still exposed. The public disclosure was weak. Krebs identified the unnamed vendor as Altair and tied the RSA timeline to an EvLog notice published on June 30, 2016 and revised on July 17, 2016. Those are disclosure dates. The compromised distribution window was April 9 through April 25, 2015.
+  pull_quote:
+    text: >-
+      EvLog was a small Windows event-log tool, but it sat in the right hands.
+      System administrators used it to read the signals of large networks.
+    caption: A small tool in important hands
+    after: 1
   start_date: 2015-04-09
   end_date: 2015-04-25
   target:

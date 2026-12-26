@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "sha256": "5c28bb9f78dbac3fe800e6b676a8e768655658149d94142be5af0b40e05ba9cf",
+  "size_bytes": 75366,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "mastra-pinecone-1.0.2.tgz",
+        "sha256": "5c28bb9f78dbac3fe800e6b676a8e768655658149d94142be5af0b40e05ba9cf",
+        "size_bytes": 75366
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "research_corpus",
+        "at": "2026-12-25T19:55:51.866Z",
+        "url": "https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40pinecone/1.0.2/2026-06-17-@mastra_pinecone-v1.0.2.zip"
+      },
+      "derivation": {
+        "method": "npm_pack_repack_of_retained_tree",
+        "archive_password": "infected",
+        "steps": [
+          "Extracted the package/ tree from the dataset ZIP.",
+          "Packed it with the tar module bundled with npm, in npm-packlist order, with the npm fixed modification time and file modes.",
+          "Compressed it with the zlib of an official Node.js build.",
+          "Compared the result with dist.shasum and dist.integrity in the npm metadata kept in the same ZIP; both match."
+        ],
+        "npm_dist": {
+          "shasum": "ce11d04cd15e5666f1f2670e9dde65b0017faac4",
+          "integrity": "sha512-U0SRWWXbq9Xz4yMnOgnDjDJ7JLhdSYCbvmiE/UF7l2E9Qjfnj87Ex9mj4bcTEsGxbAV/0FLROOkvmGIlsuu29A=="
+        }
+      }
+    }
+  ]
+}

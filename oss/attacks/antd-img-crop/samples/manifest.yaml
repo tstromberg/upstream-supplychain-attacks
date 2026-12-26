@@ -83,4 +83,206 @@ samples:
       - >-
         The commit's own diff against its parent, as GitHub renders it for
         2aa850469fa1ff2e2efe8eebdf1e085e4d11212a.
+  - artifact_id: antd-img-crop
+    phase: after
+    classification: remediated
+    coordinate: pkg:github/nanxiaobei/antd-img-crop@987da3c533b76b6790e55639885d2cd03ce06584
+    version: 987da3c533b76b6790e55639885d2cd03ce06584
+    filename: antd-img-crop-987da3c533b76b6790e55639885d2cd03ce06584.tar.gz
+    path: antd-img-crop/after/antd-img-crop-987da3c533b76b6790e55639885d2cd03ce06584.tar.gz
+    sha256: f42bbdabb65fadfb2cbb29560861e27de317df0e8b17a63a47fc04347385b677
+    size: 94310
+    source:
+      url: >-
+        https://codeload.github.com/nanxiaobei/antd-img-crop/tar.gz/987da3c533b76b6790e55639885d2cd03ce06584
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: official_repository_archive
+    verification:
+      status: tree_equivalent
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - immutable_git_revision_987da3c533b76b6790e55639885d2cd03ce06584
+        - no_injected_file_in_tree
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 2aa850469fa1ff2e2efe8eebdf1e085e4d11212a
+    notes:
+      - Upstream commit that removed the injected files.
+      - >-
+        GitHub generates source archives on request, so the container digest is not a publisher
+        digest; the archive names its commit id.
+  - artifact_id: antd-img-crop
+    phase: before
+    classification: clean
+    coordinate: pkg:github/nanxiaobei/antd-img-crop@9ed87c0c7b5f161c89db82af53e5adb5b77c129c
+    version: 9ed87c0c7b5f161c89db82af53e5adb5b77c129c
+    filename: antd-img-crop-9ed87c0c7b5f161c89db82af53e5adb5b77c129c.tar.gz
+    path: antd-img-crop/before/antd-img-crop-9ed87c0c7b5f161c89db82af53e5adb5b77c129c.tar.gz
+    sha256: 1af1c4437280bee20d7b37c62c53d5e396756bd57503fcccc5e759e04b5b4073
+    size: 94315
+    source:
+      url: >-
+        https://codeload.github.com/nanxiaobei/antd-img-crop/tar.gz/9ed87c0c7b5f161c89db82af53e5adb5b77c129c
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: official_repository_archive
+    verification:
+      status: tree_equivalent
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - immutable_git_revision_9ed87c0c7b5f161c89db82af53e5adb5b77c129c
+        - no_injected_file_in_tree
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 2aa850469fa1ff2e2efe8eebdf1e085e4d11212a
+    notes:
+      - The genuine 4.30.0 commit that the force push replaced with 2aa85046.
+      - >-
+        GitHub generates source archives on request, so the container digest is not a publisher
+        digest; the archive names its commit id.
+  - artifact_id: antd-img-crop
+    phase: during
+    classification: malicious
+    coordinate: sha256:c7c22e322c17bda8198257342d4034af6250a5c433242461b870879ba9aa285d
+    filename: verify_m
+    path: antd-img-crop/during/verify_m
+    sha256: c7c22e322c17bda8198257342d4034af6250a5c433242461b870879ba9aa285d
+    size: 49916
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/c7c22e322c17bda8198257342d4034af6250a5c433242461b870879ba9aa285d
+      retrieved_at: '2026-10-31T02:02:16.357033404Z'
+      kind: research_corpus
+    verification:
+      status: payload_only
+      basis:
+        - reported_digest_matched
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - hopper_custody
+        - measured_sha256
+    notes:
+      - >-
+        Named by the record's indicators as verify_m. A payload or later stage, not the distributed
+        release.
+    scope: incident
+  - artifact_id: antd-img-crop
+    phase: during
+    classification: malicious
+    coordinate: sha256:465cd1a445782c72cbb30e82e57ebbae38f1535f248bf821b11bc4897d90180e
+    filename: verify_w
+    path: antd-img-crop/during/verify_w
+    sha256: 465cd1a445782c72cbb30e82e57ebbae38f1535f248bf821b11bc4897d90180e
+    size: 52108
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/465cd1a445782c72cbb30e82e57ebbae38f1535f248bf821b11bc4897d90180e
+      retrieved_at: '2026-11-03T11:14:49.401497261Z'
+      kind: research_corpus
+    verification:
+      status: payload_only
+      basis:
+        - reported_digest_matched
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - hopper_custody
+        - measured_sha256
+    notes:
+      - >-
+        Named by the record's indicators as verify_w. A payload or later stage, not the distributed
+        release.
+    scope: incident
+  - artifact_id: antd-img-crop
+    phase: during
+    classification: malicious
+    coordinate: sha256:89918bef29cd6081ea88488a0259da269bd3d633efb319e98110bf7587d88460
+    filename: install_guard.js
+    path: antd-img-crop/during/install_guard.js
+    sha256: 89918bef29cd6081ea88488a0259da269bd3d633efb319e98110bf7587d88460
+    size: 1627835
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/89918bef29cd6081ea88488a0259da269bd3d633efb319e98110bf7587d88460
+      retrieved_at: '2026-11-03T21:42:21Z'
+      kind: research_corpus
+    verification:
+      status: payload_only
+      basis:
+        - reported_digest_matched
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - hopper_custody
+        - measured_sha256
+    notes:
+      - >-
+        Named by the record's indicators as install_guard.js. A payload or later stage, not the
+        distributed release.
+    scope: incident
+  - artifact_id: antd-img-crop
+    phase: during
+    classification: malicious
+    coordinate: sha256:68f76004af3c2774edc1897a02814ba185230b324ca0d3ef28414b1eb079f6f4
+    filename: google-update-support-linux-amd64
+    path: antd-img-crop/during/google-update-support-linux-amd64
+    sha256: 68f76004af3c2774edc1897a02814ba185230b324ca0d3ef28414b1eb079f6f4
+    size: 15835298
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/68f76004af3c2774edc1897a02814ba185230b324ca0d3ef28414b1eb079f6f4
+      retrieved_at: '2026-10-31T02:10:44.538649354Z'
+      kind: research_corpus
+    verification:
+      status: payload_only
+      basis:
+        - reported_digest_matched
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - hopper_custody
+        - measured_sha256
+    notes:
+      - >-
+        Named by the record's indicators as google-update-support-linux-amd64. A payload or later
+        stage, not the distributed release.
+    scope: incident
+  - artifact_id: antd-img-crop
+    phase: during
+    classification: malicious
+    coordinate: sha256:97af1c38ffa8fea94e4574481bda8cc6ae02d345f4443c28de385b2484ceceae
+    filename: update-agent.js
+    path: antd-img-crop/during/update-agent.js
+    sha256: 97af1c38ffa8fea94e4574481bda8cc6ae02d345f4443c28de385b2484ceceae
+    size: 8422
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/97af1c38ffa8fea94e4574481bda8cc6ae02d345f4443c28de385b2484ceceae
+      retrieved_at: '2026-11-03T21:42:12Z'
+      kind: research_corpus
+    verification:
+      status: payload_only
+      basis:
+        - reported_digest_matched
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - hopper_custody
+        - measured_sha256
+    notes:
+      - >-
+        Named by the record's indicators as update-agent.js. A payload or later stage, not the
+        distributed release.
+    scope: incident
 unresolved: []

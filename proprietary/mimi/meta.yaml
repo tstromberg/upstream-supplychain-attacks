@@ -12,6 +12,11 @@
     The macOS path delivered rshell. SEKOIA documented a MiMi 2.3.0 DMG hosted at `mimi.mimi3.org` on 2022-05-26, with the payload placed under `MiMi.app/Contents/Resources/rshell`. The implant collected host data and opened a remote shell.
 
     Public reporting attributed the operation to Iron Tiger, also tracked as LuckyMouse or APT27. The campaign was espionage-focused and cross-platform; public sources did not give a reliable victim count.
+  pull_quote:
+    text: >-
+      Users received a working chat client and a covert access channel.
+    caption: It still delivered your messages
+    after: 1
   start_date: 2021-11-23
   end_date: 2022-08-16
   target:

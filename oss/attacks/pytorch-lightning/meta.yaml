@@ -36,6 +36,13 @@
     This record stays scoped to the Lightning wheels; the wider
     Mini Shai-Hulud propagation pattern is tracked under the
     TeamPCP campaign.
+  pull_quote:
+    text: >-
+      The GitHub issue that first flagged the compromise was closed quickly
+      with dismissive responses, which StepSecurity took as a sign that the
+      attacker held some level of control over project accounts.
+    caption: The warning was waved away
+    after: 4
   start_date: 2026-04-30
   end_date: 2026-04-30
   target:

@@ -1,18 +1,24 @@
 ---
 - id: shai-hulud-squawk-npm
-  title: Squawk npm packages carried Shai-Hulud
+  title: "Dependabot update exposed Squawk's npm token to Shai-Hulud"
   campaigns:
   - shai-hulud-here-we-go-again
-  synopsis: JFrog listed 22 Squawk npm packages in the May 2026 Shai-Hulud wave. This
-    record scopes those artifacts to their own official distribution surface.
+  synopsis: >-
+    A routine Dependabot update pulled poisoned TanStack tools into the release workflow of
+    Squawk, a set of aviation libraries. The Shai-Hulud worm stole its npm token and
+    published 110 malicious versions.
   story: |-
-    Squawk was one of the broad package-family hits in the May 2026 Shai-Hulud wave. JFrog listed 22 affected `@squawk/*` npm packages and 110 affected versions, covering data, route, airport, airway, procedure, and utility modules under the same namespace.
+    On May 11, 2026, the maintainer of Squawk, a set of open-source aviation libraries covering airports, airspace and weather, merged a routine update to the project's development tools. It had been proposed by Dependabot, the GitHub service that keeps dependencies current. Within five minutes, the [[shai-hulud-here-we-go-again|Shai-Hulud worm]] was publishing malware under Squawk's name. Over the next 95 minutes it released 110 malicious versions across all 22 Squawk packages on npm.
 
-    That scale made Squawk more than a single bad tarball. A project using one aviation-data package could pull several related packages into the same lockfile or CI job, giving the TeamPCP payload repeated chances to execute in the same trusted environment. The worm's goal was not the package's business logic; it was the credentials and publishing authority around the install.
+    The maintainer's incident report explains how. The update had pulled in two TanStack tools that were [[tanstack-router|compromised earlier that day]]. When Squawk's release workflow installed them, a hidden script stole the npm token the workflow used for publishing. The worm then worked through everything that token could publish, including three of the maintainer's personal packages that did not use TanStack at all: [[shai-hulud-cross-stitch-npm|`cross-stitch`]], [[shai-hulud-ts-dna-npm|`ts-dna`]] and [[shai-hulud-wot-api-npm|`wot-api`]]. They were, the maintainer wrote, "collateral damage from a single overly broad classic npm token."
 
-    This record keeps the Squawk namespace separate from the aggregate campaign because responders need the full package family for inventory searches. The campaign page explains the common Shai-Hulud loader, credential theft, and self-propagation path; this page preserves the package names, version lists, registry URLs, and May 11-12 window.
-
-    Cleanup should treat the namespace as a cluster. Teams should search lockfiles, npm caches, artifact mirrors, and build logs for every listed `@squawk/*` release, then rotate credentials for any environment that installed them and review package publications made from those systems.
+    Notifications about the new releases gave the worm away. By 00:04 UTC on May 12, the maintainer had begun revoking the token and shutting down the project's automation, and by 03:41 GitHub's Trust and Safety team had removed all 110 versions from npm. The project later blocked dependencies from running scripts at install time, the feature the worm had used to get in.
+  pull_quote:
+    text: >-
+      They were, the maintainer wrote, "collateral damage from a single overly broad classic
+      npm token."
+    caption: Three hobby packages fell too
+    after: 2
   start_date: '2026-05-11'
   end_date: '2026-05-12'
   target:
@@ -34,16 +40,13 @@
     users: 0
   notes:
   - >-
-    The network and payload indicators are the campaign-level set JFrog published for this wave,
-    not observations of this package's own bytes. Indicators read from an acquired sample are
-    marked as such where they appear.
-  - >-
-    Minimal campaign-linked record created to keep Shai-Hulud package evidence scoped by vendor,
-    organization, maintainer account, or package distribution surface.
+    The network and payload indicators are the campaign-level set JFrog published for this
+    wave, not observations of this package's own bytes. Indicators read from an acquired
+    sample are marked as such where they appear.
   - >-
     The sample manifest documents 19 complete synthetic tree reconstructions, including four
-    generated-data releases closed with exact clean-predecessor dataset bytes. They stay named
-    RECONSTRUCTED and are absent from artifact hashes.
+    generated-data releases closed with exact clean-predecessor dataset bytes. They stay
+    named RECONSTRUCTED and are absent from artifact hashes.
   - >-
     Later affected releases whose router variants are unavailable remain explicitly
     RECONSTRUCTED-PARTIAL.
@@ -864,3 +867,9 @@
     title: npm registry metadata for clean @squawk/airway-data 0.5.3
   - url: https://registry.npmjs.org/@squawk%2ffix-data/0.6.3
     title: npm registry metadata for clean @squawk/fix-data 0.6.3
+  - url: "https://github.com/neilcochran/squawk/discussions/251"
+    title: "Squawk maintainer's incident report on the Mini Shai-Hulud compromise"
+  - url: "https://github.com/neilcochran/squawk/pull/246"
+    title: "Dependabot pull request that installed the compromised TanStack tools"
+  - url: "https://github.com/neilcochran/squawk/pull/309"
+    title: "Block dependency install scripts via .npmrc ignore-scripts - neilcochran/squawk"

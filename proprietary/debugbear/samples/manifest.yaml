@@ -23,4 +23,52 @@ samples:
       - >-
         Clean copy archived at 12:06:55 UTC on October 29, 2026, gzip-decoded; digest matches the
         clean value Ohey published.
-unresolved: []
+  - artifact_id: rum-script
+    phase: after
+    classification: clean
+    filename: C7xcKKrjUnXK-20261103195553.js
+    path: rum-script/after/C7xcKKrjUnXK-20261103195553.js
+    sha256: 91f9fdce2f4256d80cb087475e271b3fbddec42a6a9d7e9ae5c615153b8fa03d
+    size: 60967
+    source:
+      url: https://web.archive.org/web/20261103195553id_/https://cdn.debugbear.com/C7xcKKrjUnXK.js
+      retrieved_at: '2026-12-25T15:32:53.201Z'
+      kind: web_archive
+    verification:
+      status: probable_exact
+      basis:
+        - web_archive_replay
+        - indicator_absent
+        - measured_sha256
+      evidence:
+        - wayback_original_replay
+        - no_drainer_indicator_in_file
+        - measured_sha256
+    notes:
+      - >-
+        First capture that returned the script after the incident; Last-Modified November 3 at
+        15:27:53 UTC. Contains none of the recorded wallet, endpoint or campaign strings that were
+        searched for.
+unresolved:
+  - artifact_id: rum-script
+    phase: during
+    status: unavailable
+    hashes:
+      - 'sha256: 0755e767504d8103f6c27b9e765a1026507a17c04513242adb503df7777879e5'
+    locations: []
+    attempts:
+      - >-
+        Forager SHA256 0755e767504d8103f6c27b9e765a1026507a17c04513242adb503df7777879e5:
+        time=2026-12-25T10:07:15.363-05:00 level=ERROR msg="command failed" error="hash
+        0755e767504d8103f6c27b9e765a1026507a17c04513242adb503df7777879e5 unavailable from configured
+        sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/0755e767504d8103f6c27b9e765a1026507a17c04513242adb503df7777879e5;
+        malwarebazaar: MalwareBazaar has no sample for
+        0755e767504d8103f6c27b9e765a1026507a17c04513242adb503df7777879e5: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        0755e767504d8103f6c27b9e765a1026507a17c04513242adb503df7777879e5; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+      - >-
+        Wayback Machine, 2026-12-25: the only capture inside the window (16:54:57 UTC) is an HTTP
+        521 error page.
+    last_attempted_at: '2026-12-25T15:32:53.201Z'

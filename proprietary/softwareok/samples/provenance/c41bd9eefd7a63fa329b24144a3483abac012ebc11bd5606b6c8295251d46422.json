@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "c41bd9eefd7a63fa329b24144a3483abac012ebc11bd5606b6c8295251d46422",
+  "size_bytes": 2742784,
+  "acquisitions": [
+    {
+      "fetch": {
+        "at": "2026-11-27T00:22:28Z",
+        "category": "submitted",
+        "collector": "scan+elrond.local",
+        "url": "http://10.9.8.10:8081/v1/files/c41bd9eefd7a63fa329b24144a3483abac012ebc11bd5606b6c8295251d46422"
+      },
+      "artifact": {
+        "sha256": "c41bd9eefd7a63fa329b24144a3483abac012ebc11bd5606b6c8295251d46422",
+        "filename": "2026-11-19_7ab3ec0781e179a294d8af6faa60d133_glassworm_icedid_njrat_vidar",
+        "size_bytes": 2742784
+      },
+      "schema_version": "1.0"
+    }
+  ]
+}

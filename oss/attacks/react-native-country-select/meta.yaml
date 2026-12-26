@@ -38,6 +38,12 @@
     `@usebioerhold8733/s-format`. The combined react-native-country-select and
     react-native-international-phone-number packages drew roughly 130,000
     monthly downloads at the time of compromise.
+  pull_quote:
+    text: >-
+      The loader queried Solana RPC to look up a transaction memo, decoded a
+      URL out of the memo, and fetched a second stage.
+    caption: Its instructions were on a blockchain
+    after: 3
   start_date: 2026-03-16
   end_date: 2026-03-18
   target:

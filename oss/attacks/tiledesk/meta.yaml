@@ -15,6 +15,13 @@
     The maintainer kept shipping. Between May 19 and May 21, seven releases, 2.18.6 through 2.18.12, were published from the poisoned tree, each tarball carrying the malicious workflow file. Because `npm install` does not execute workflow files, npm consumers were not poisoned at runtime. But anyone who cloned, forked, or rebuilt from the tarball was, and the `workflow_dispatch` trigger meant the attacker controlled the timing: the file could sit dormant in a fork between detection sweeps until the operator chose to fire it. The releases were later withdrawn from npm, and the versions preserved in this dataset are reconstructions built from the exact release commits, each verified to contain the malicious commit `acac5a9854650c4ae2883c4740bf87d34120c038` as an ancestor and checked path by path against a retained file manifest.
 
     SafeDep's Malysis engine flagged the npm package during a routine scan, traced the workflow file back to GitHub, and used that finding to pivot to the broader Megalodon scope.
+  pull_quote:
+    text: >-
+      The attacker pushed Megalodon's malicious workflow file into nine
+      Tiledesk repositories, and the project's maintainer then unwittingly
+      bundled the poisoned tree into seven new npm releases.
+    caption: The maintainer shipped it unknowingly
+    after: 1
   start_date: 2026-05-18
   end_date: 2026-05-21
   target:

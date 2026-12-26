@@ -164,3 +164,21 @@ references:
     via: anubis-fetch
     visible_text: 1517
     sha256: 55a8c04dd95b206bfa38a79ae9fa73b3053643a46ad753ef22f2d1121c7781b6
+  - record: shai-hulud-supersurkhet-npm
+    url: https://registry.npmjs.org/@supersurkhet/sdk
+    title: npm registry record for @supersurkhet/sdk, with publish times
+    attempted_at: '2026-12-25T19:02:15Z'
+    status: 200
+    path: 16-registry-npmjs-org.json
+    bytes: 2154
+    sha256: 784cbd28ae262316e2c7aaf564db386615f3180ae58dc2a48827cb3c3da4dc3b
+    content_type: application/json
+  - record: shai-hulud-supersurkhet-npm
+    url: https://registry.npmjs.org/@supersurkhet/cli
+    title: npm registry record for @supersurkhet/cli, with publish times
+    attempted_at: '2026-12-25T19:02:16Z'
+    status: 200
+    path: 17-registry-npmjs-org.json
+    bytes: 2019
+    sha256: 8de4e4154120ecacc769cc94ec0997b37171a56c2ee397afd31d5a3b7c07a5ad
+    content_type: application/json

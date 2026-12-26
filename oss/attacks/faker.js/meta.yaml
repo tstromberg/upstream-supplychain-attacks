@@ -13,6 +13,12 @@
     The effect was amplified by dependency graphs. Projects that treated faker.js as a routine utility saw builds and applications fail after an ordinary dependency resolution step. The release channel did exactly what it was designed to do: distribute the maintainer's latest package.
 
     The community moved the project under new stewardship at faker-js/faker and downstream users pinned, replaced, or upgraded dependencies. The incident remains useful because it separates provenance from safety: official code can still be hostile code.
+  pull_quote:
+    text: >-
+      The release channel did exactly what it was designed to do: distribute
+      the maintainer's latest package.
+    caption: Official code, hostile by choice
+    after: 3
   start_date: 2022-01-04
   end_date: 2022-01-09
   target:

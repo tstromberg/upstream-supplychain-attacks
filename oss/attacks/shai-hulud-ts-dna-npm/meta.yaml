@@ -3,16 +3,11 @@
   title: ts-dna npm package carried Shai-Hulud
   campaigns:
   - shai-hulud-here-we-go-again
-  synopsis: JFrog listed 1 ts-dna npm package in the May 2026 Shai-Hulud wave. This
-    record scopes those artifacts to their own official distribution surface.
+  synopsis: >-
+    The Shai-Hulud worm published five malicious versions of ts-dna on May 11, 2026, using
+    an npm token stolen from another project by the same maintainer.
   story: |-
-    ts-dna was a single-package entry in the May 2026 Shai-Hulud wave. JFrog listed five affected npm releases under the `ts-dna` name, all tied to the campaign's May 11-12 publishing window.
-
-    The package's importance is not measured by its size. Shai-Hulud used registry trust and install-time execution to reach developer machines and CI runners, then searched those environments for npm tokens, GitHub credentials, cloud material, and other secrets that could help it propagate.
-
-    This record separates `ts-dna` from the campaign aggregate so responders have a precise dependency indicator. The campaign page explains the common loader, infrastructure, and TeamPCP behavior; this page keeps the package name, versions, dates, and registry URLs attached to one distribution surface.
-
-    Any matching install should be treated as credential exposure until proven otherwise. The relevant evidence may live in lockfiles, npm caches, build logs, private mirrors, or CI images rather than in deployed production code.
+    `ts-dna`, a library for simulating molecular biology, did not use the software that led to its compromise. The [[shai-hulud-here-we-go-again|Shai-Hulud worm]] stole an npm token from [[shai-hulud-squawk-npm|Squawk]], another project by the same maintainer, and used it to publish five malicious versions of `ts-dna` on May 11, 2026.
   start_date: '2026-05-11'
   end_date: '2026-05-12'
   target:
@@ -34,12 +29,9 @@
     users: 0
   notes:
   - >-
-    The network and payload indicators are the campaign-level set JFrog published for this wave,
-    not observations of this package's own bytes. Indicators read from an acquired sample are
-    marked as such where they appear.
-  - >-
-    Minimal campaign-linked record created to keep Shai-Hulud package evidence scoped by vendor,
-    organization, maintainer account, or package distribution surface.
+    The network and payload indicators are the campaign-level set JFrog published for this
+    wave, not observations of this package's own bytes. Indicators read from an acquired
+    sample are marked as such where they appear.
   indicators:
   - kind: file_sha256
     value: npm payload 29c729852fce5a53e30a1541d9fec79c915b2e13f1eda94a5978cf0aae0d88d9
@@ -119,3 +111,7 @@
     title: Retained jsDelivr flat member manifest for ts-dna 3.0.4
   - url: https://socket.dev/npm/package/ts-dna/files/3.0.5
     title: Socket retained file tree for ts-dna 3.0.5
+  - url: "https://github.com/neilcochran/squawk/discussions/251"
+    title: "Squawk maintainer's incident report on the Mini Shai-Hulud compromise"
+  - url: "https://registry.npmjs.org/ts-dna"
+    title: "npm registry record for ts-dna, with publish times"

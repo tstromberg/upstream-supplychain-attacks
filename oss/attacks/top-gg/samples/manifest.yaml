@@ -52,6 +52,36 @@ samples:
         No authoritative digest for the release survives to bind it, which is why it is
         probable_exact rather than exact.
     subject: yocolor
+  - artifact_id: top-gg
+    phase: during
+    classification: carrier
+    coordinate: pkg:github/top-gg/python-sdk@ecb87731286d72c8b8172db9671f74bd42c6c534
+    version: ecb87731286d72c8b8172db9671f74bd42c6c534
+    filename: python-sdk-ecb87731286d72c8b8172db9671f74bd42c6c534.tar.gz
+    path: top-gg/during/python-sdk-ecb87731286d72c8b8172db9671f74bd42c6c534.tar.gz
+    sha256: fd830bdf55baae0bb464df0d9eea5b0537b61a43489f5c497da23eeff9bc065d
+    size: 33781
+    source:
+      url: >-
+        https://codeload.github.com/Top-gg-Community/python-sdk/tar.gz/ecb87731286d72c8b8172db9671f74bd42c6c534
+      retrieved_at: '2026-12-25T20:00:13.971Z'
+      kind: immutable_source_revision
+    verification:
+      status: exact
+      basis:
+        - git_object_id_verified
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - immutable_git_commit_ecb87731286d72c8b8172db9671f74bd42c6c534
+        - payload_indicator_files_pypihosted_org_in_requirements_txt
+        - measured_sha256
+    notes:
+      - >-
+        The project at the malicious commit "Allow lower versions of aiohttp", which GitHub still
+        serves. Its requirements.txt installs colorama 0.4.3 from files.pypihosted.org, the
+        look-alike of PyPI's file host. The poisoned colorama archives themselves have not been
+        found.
 unresolved:
   - artifact_id: top-gg
     phase: during

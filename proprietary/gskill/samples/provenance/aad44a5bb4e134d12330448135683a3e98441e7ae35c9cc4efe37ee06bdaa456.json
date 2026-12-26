@@ -1,0 +1,305 @@
+{
+  "schema_version": 2,
+  "sha256": "aad44a5bb4e134d12330448135683a3e98441e7ae35c9cc4efe37ee06bdaa456",
+  "size_bytes": 3361420,
+  "acquisitions": [
+    {
+      "feed": {
+        "at": "2026-12-05T01:12:05.439920246Z",
+        "raw": {
+          "tags": [
+            "exe",
+            "gskill",
+            "gskill compromise"
+          ],
+          "tlsh": "T1A7F59D23A988427DD3D20234CE5CBB1453ECB63887F2D9E77B9815C96A70CE2753A647",
+          "trid": [
+            "29.5% (.EXE) Win64 Executable (generic) (6522/11/2)",
+            "22.8% (.EXE) Win16 NE executable (generic) (5038/12/1)",
+            "20.3% (.EXE) Win32 Executable (generic) (4504/4/1)",
+            "9.1% (.EXE) OS/2 Executable (generic) (2029/13)",
+            "9.0% (.EXE) Generic Win/DOS Executable (2002/3)"
+          ],
+          "magika": "pebin",
+          "ssdeep": "98304:FXSc+MghgDRfQq7wSJvXEb0Mb4Hj8Ws12GadHKXlTGz:FicfjDRfQq1SUukBx",
+          "comment": null,
+          "imphash": "b9d66567527b8677e80d7b2355ca2cea",
+          "comments": null,
+          "gimphash": null,
+          "md5_hash": "069db1110957a0079b1fc2c47c98ceba",
+          "reporter": "rc4",
+          "telfhash": null,
+          "anonymous": 0,
+          "code_sign": null,
+          "file_arch": "I386",
+          "file_name": "stage3_snappyclient_unpacked.exe",
+          "file_size": 3361420,
+          "file_type": "exe",
+          "last_seen": null,
+          "sha1_hash": "c11be36ecfee25b3f6ad08f9c52e55d5b872956a",
+          "signature": null,
+          "archive_pw": null,
+          "dhash_icon": null,
+          "first_seen": "2026-12-05 01:07:37",
+          "yara_rules": [
+            {
+              "author": "Serhii Kocherhan",
+              "reference": null,
+              "rule_name": "data_manipulation",
+              "description": "Detects data manipulation routines including XOR encoding, Base64 references, and RC4 PRGA encryption"
+            },
+            {
+              "author": null,
+              "reference": "https://github.com/naxonez/yaraRules/blob/master/AntiDebugging.yara",
+              "rule_name": "DebuggerCheck__API",
+              "description": null
+            },
+            {
+              "author": null,
+              "reference": "https://github.com/naxonez/yaraRules/blob/master/AntiDebugging.yara",
+              "rule_name": "DebuggerCheck__QueryInfo",
+              "description": null
+            },
+            {
+              "author": null,
+              "reference": "https://github.com/naxonez/yaraRules/blob/master/AntiDebugging.yara",
+              "rule_name": "DebuggerException__ConsoleCtrl",
+              "description": null
+            },
+            {
+              "author": null,
+              "reference": "https://github.com/naxonez/yaraRules/blob/master/AntiDebugging.yara",
+              "rule_name": "DebuggerException__SetConsoleCtrl",
+              "description": null
+            },
+            {
+              "author": "Zinyth",
+              "reference": null,
+              "rule_name": "DetectEncryptedVariants",
+              "description": "Detects 'encrypted' in ASCII, Unicode, base64, or hex-encoded"
+            },
+            {
+              "author": "Jeff White [karttoon@gmail.com] @noottrak",
+              "reference": null,
+              "rule_name": "exploit_any_poppopret",
+              "description": "Identify POP -> POP -> RET opcodes for quick ROP Gadget creation in target binaries."
+            },
+            {
+              "author": "Justin Cornwell",
+              "reference": null,
+              "rule_name": "golang_bin_JCorn_CSC846",
+              "description": "CSC-846 Golang detection ruleset"
+            },
+            {
+              "author": "kevoreilly",
+              "reference": null,
+              "rule_name": "HeavensGate",
+              "description": "Heaven's Gate: Switch from 32-bit to 64-mode"
+            },
+            {
+              "author": "phoul (@phoul)",
+              "reference": null,
+              "rule_name": "MD5_Constants",
+              "description": "Look for MD5 constants"
+            },
+            {
+              "author": null,
+              "reference": null,
+              "rule_name": "pe_detect_tls_callbacks",
+              "description": null
+            },
+            {
+              "author": "ToroGuitar",
+              "reference": null,
+              "rule_name": "RANSOMWARE",
+              "description": null
+            },
+            {
+              "author": "phoul (@phoul)",
+              "reference": null,
+              "rule_name": "RIPEMD160_Constants",
+              "description": "Look for RIPEMD-160 constants"
+            },
+            {
+              "author": null,
+              "reference": "https://github.com/naxonez/yaraRules/blob/master/AntiDebugging.yara",
+              "rule_name": "SEH__vectored",
+              "description": null
+            },
+            {
+              "author": "phoul (@phoul)",
+              "reference": null,
+              "rule_name": "SHA1_Constants",
+              "description": "Look for SHA1 constants"
+            },
+            {
+              "author": null,
+              "reference": "https://github.com/naxonez/yaraRules/blob/master/AntiDebugging.yara",
+              "rule_name": "ThreadControl__Context",
+              "description": null
+            },
+            {
+              "author": "CYFARE",
+              "reference": "https://cyfare.net/",
+              "rule_name": "TH_AntiVM_MassHunt_Win_Malware_2026_CYFARE",
+              "description": "Detects Windows malware employing anti-VM / anti-sandbox evasion techniques across VMware, VirtualBox, Hyper-V, QEMU, Xen, and generic sandbox environments"
+            },
+            {
+              "author": "Thengavar",
+              "reference": null,
+              "rule_name": "Win_Clipboard_Clipper_Thengavar",
+              "description": "Detects malware manipulating the Windows clipboard for clipping or crypto stealing attacks"
+            },
+            {
+              "author": "Marjoriefort",
+              "reference": null,
+              "rule_name": "WIN_Malware_PythonStealer_ForgeAuto_b24cb5bd",
+              "description": "Detects PythonStealer (pe, etat binaire)"
+            },
+            {
+              "author": "Marjoriefort",
+              "reference": null,
+              "rule_name": "WIN_Malware_Sliver_ForgeAuto_2ddb463c",
+              "description": "Detects Sliver (pe, etat binaire)"
+            },
+            {
+              "author": "Marjoriefort",
+              "reference": null,
+              "rule_name": "WIN_Malware_Unknown_ForgeAuto_2ffc3572",
+              "description": "Detects Unknown (pe, etat binaire)"
+            },
+            {
+              "author": "Marjoriefort",
+              "reference": null,
+              "rule_name": "WIN_Malware_Unknown_ForgeAuto_74566f98",
+              "description": "Detects Unknown (pe, etat binaire)"
+            },
+            {
+              "author": "Marjoriefort",
+              "reference": null,
+              "rule_name": "WIN_Malware_Unknown_ForgeAuto_79234c04",
+              "description": "Detects Unknown (pe, etat binaire)"
+            },
+            {
+              "author": "Marjoriefort",
+              "reference": null,
+              "rule_name": "WIN_Malware_Unknown_ForgeAuto_7e8e91c4",
+              "description": "Detects Unknown (pe, etat binaire)"
+            },
+            {
+              "author": "Marjoriefort",
+              "reference": null,
+              "rule_name": "WIN_Malware_Unknown_ForgeAuto_92a28498",
+              "description": "Detects Unknown (pe, etat binaire)"
+            },
+            {
+              "author": "Marjoriefort",
+              "reference": null,
+              "rule_name": "WIN_Malware_ValleyRAT_ForgeAuto_401c5e16",
+              "description": "Detects ValleyRAT (pe, etat binaire)"
+            }
+          ],
+          "file_format": "PE",
+          "sha256_hash": "aad44a5bb4e134d12330448135683a3e98441e7ae35c9cc4efe37ee06bdaa456",
+          "intelligence": {
+            "mail": null,
+            "clamav": null,
+            "uploads": "1",
+            "downloads": "33"
+          },
+          "vendor_intel": {
+            "Triage": {
+              "link": "https://tria.ge/reports/261205-bg9jdsay3v/",
+              "tags": [
+                "discovery"
+              ],
+              "score": "3",
+              "signatures": [
+                {
+                  "score": "3",
+                  "signature": "Program crash"
+                },
+                {
+                  "score": "3",
+                  "signature": "System Location Discovery: System Language Discovery"
+                },
+                {
+                  "score": null,
+                  "signature": "Suspicious behavior: EnumeratesProcesses"
+                }
+              ],
+              "malware_config": [],
+              "malware_family": null
+            },
+            "Intezer": {
+              "verdict": "malicious",
+              "family_name": "SnappyClient",
+              "analysis_url": "https://analyze.intezer.com/analyses/5393dddd-aeae-42ea-b096-1a13fda79947?utm_source=MalwareBazaar"
+            },
+            "UnpacMe": [
+              {
+                "link": "https://www.unpac.me/results/74148320-2b21-40c4-a7ac-b48c9992ab18/",
+                "md5_hash": "069db1110957a0079b1fc2c47c98ceba",
+                "sha1_hash": "c11be36ecfee25b3f6ad08f9c52e55d5b872956a",
+                "detections": [],
+                "sha256_hash": "aad44a5bb4e134d12330448135683a3e98441e7ae35c9cc4efe37ee06bdaa456"
+              },
+              {
+                "link": "https://www.unpac.me/results/74148320-2b21-40c4-a7ac-b48c9992ab18/",
+                "md5_hash": "d85743e70bd1eda9b3919bc4ac44b435",
+                "sha1_hash": "fcb643d3e8ac7c9b1e6db4183697949ffd701381",
+                "detections": [],
+                "sha256_hash": "ab6dbd75070a0d02360a77607b4b55591b12fd583e33d4ed09c1961d7395c98c"
+              }
+            ],
+            "YOROI_YOMI": {
+              "score": "1.00",
+              "detection": "Malicious File"
+            },
+            "CERT-PL_MWDB": {
+              "link": "https://mwdb.cert.pl/sample/aad44a5bb4e134d12330448135683a3e98441e7ae35c9cc4efe37ee06bdaa456/",
+              "detection": null
+            },
+            "Spamhaus_HBL": [
+              {
+                "link": "https://www.spamhaus.org/hbl/",
+                "detection": "suspicious"
+              }
+            ],
+            "ReversingLabs": {
+              "status": "MALICIOUS",
+              "first_seen": "2026-12-05 01:08:10",
+              "threat_name": "Win32.Trojan.RealProtect",
+              "scanner_count": "36",
+              "scanner_match": "20",
+              "scanner_percent": "55.56"
+            }
+          },
+          "sha3_384_hash": "ae21031177f9fec3014ed7d433159bb68f88467dfbacda8b57899f6a2dc2db6688fe7d1d3cc3b17bc5df1fbbc3f37057",
+          "file_type_mime": "application/vnd.microsoft.portable-executable",
+          "origin_country": "US",
+          "delivery_method": "web_download",
+          "ole_information": [],
+          "file_information": null
+        },
+        "url": "https://mb-api.abuse.ch/api/v1/",
+        "format": "bazaar.v1",
+        "status": "complete",
+        "ecosystem": "exe",
+        "source_id": "bazaar"
+      },
+      "fetch": {
+        "at": "2026-12-05T01:12:53.338598442Z",
+        "url": "https://mb-api.abuse.ch/api/v1/",
+        "category": "bad",
+        "collector": "forager"
+      },
+      "artifact": {
+        "sha256": "aad44a5bb4e134d12330448135683a3e98441e7ae35c9cc4efe37ee06bdaa456",
+        "filename": "stage3_snappyclient_unpacked.exe",
+        "size_bytes": 3361420
+      },
+      "schema_version": "1.0"
+    }
+  ]
+}

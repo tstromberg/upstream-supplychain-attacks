@@ -1,0 +1,58 @@
+schema_version: 1
+samples: []
+unresolved:
+  - artifact_id: cpguard-update
+    phase: during
+    status: unavailable
+    hashes: []
+    locations: []
+    attempts:
+      - >-
+        Forager member cpguard-v58812-i91511.sh SHA-256
+        2c2acd988da531d133d0e17f245c49bf15781278f837543d18c95e8410eabd38:
+        time=2026-12-25T10:07:15.318-05:00 level=ERROR msg="command failed" error="hash
+        2c2acd988da531d133d0e17f245c49bf15781278f837543d18c95e8410eabd38 unavailable from configured
+        sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/2c2acd988da531d133d0e17f245c49bf15781278f837543d18c95e8410eabd38;
+        malwarebazaar: MalwareBazaar has no sample for
+        2c2acd988da531d133d0e17f245c49bf15781278f837543d18c95e8410eabd38: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        2c2acd988da531d133d0e17f245c49bf15781278f837543d18c95e8410eabd38; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+      - >-
+        Forager member cpguard-v58812-i91511b.sh SHA-256
+        ffd7a47f65fa1244429baa936ae94be54676b53d2f88bc39564f24e22011de8a:
+        time=2026-12-25T10:07:16.181-05:00 level=ERROR msg="command failed" error="hash
+        ffd7a47f65fa1244429baa936ae94be54676b53d2f88bc39564f24e22011de8a unavailable from configured
+        sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/ffd7a47f65fa1244429baa936ae94be54676b53d2f88bc39564f24e22011de8a;
+        malwarebazaar: MalwareBazaar has no sample for
+        ffd7a47f65fa1244429baa936ae94be54676b53d2f88bc39564f24e22011de8a: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        ffd7a47f65fa1244429baa936ae94be54676b53d2f88bc39564f24e22011de8a; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+      - >-
+        Forager member cpguard-v58812-i91511c.sh SHA-256
+        d73919af84bf46de941db85e27fd1abc65701ef9ce6cf33bb27c5397f4a41c26:
+        time=2026-12-25T10:07:17.026-05:00 level=ERROR msg="command failed" error="hash
+        d73919af84bf46de941db85e27fd1abc65701ef9ce6cf33bb27c5397f4a41c26 unavailable from configured
+        sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/d73919af84bf46de941db85e27fd1abc65701ef9ce6cf33bb27c5397f4a41c26;
+        malwarebazaar: MalwareBazaar has no sample for
+        d73919af84bf46de941db85e27fd1abc65701ef9ce6cf33bb27c5397f4a41c26: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        d73919af84bf46de941db85e27fd1abc65701ef9ce6cf33bb27c5397f4a41c26; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+      - >-
+        Forager member cpguard-v58812-i91511d.sh SHA-256
+        6add0201e9a3d02de772d561d05e0da86eb1c538686753b7adcc3aedf7366f77:
+        time=2026-12-25T10:07:17.852-05:00 level=ERROR msg="command failed" error="hash
+        6add0201e9a3d02de772d561d05e0da86eb1c538686753b7adcc3aedf7366f77 unavailable from configured
+        sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/6add0201e9a3d02de772d561d05e0da86eb1c538686753b7adcc3aedf7366f77;
+        malwarebazaar: MalwareBazaar has no sample for
+        6add0201e9a3d02de772d561d05e0da86eb1c538686753b7adcc3aedf7366f77: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        6add0201e9a3d02de772d561d05e0da86eb1c538686753b7adcc3aedf7366f77; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+    last_attempted_at: '2026-12-25T15:07:17.870Z'

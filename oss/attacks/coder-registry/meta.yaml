@@ -35,6 +35,13 @@
     maintains was affected, and stated plainly that it cannot determine which users were hit: the
     server that took the stolen credentials was not Coder's, so Coder has no logs of it. Users are
     advised to treat any credential reachable by a provisioner as exposed and rotate it.
+  pull_quote:
+    text: >-
+      For fourteen hours, some fraction of requests for Coder's Terraform
+      modules were answered by a server Coder did not own, and the modules it
+      returned were not the ones in the repository.
+    caption: The source code was never touched
+    after: 1
   start_date: 2026-08-31T07:35:00Z
   end_date: 2026-08-31T21:45:00Z
   target:

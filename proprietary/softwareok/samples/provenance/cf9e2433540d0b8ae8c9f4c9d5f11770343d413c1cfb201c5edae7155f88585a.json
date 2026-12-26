@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "cf9e2433540d0b8ae8c9f4c9d5f11770343d413c1cfb201c5edae7155f88585a",
+  "size_bytes": 2281472,
+  "acquisitions": [
+    {
+      "fetch": {
+        "at": "2026-11-27T00:44:44Z",
+        "category": "submitted",
+        "collector": "scan+elrond.local",
+        "url": "http://10.9.8.10:8081/v1/files/cf9e2433540d0b8ae8c9f4c9d5f11770343d413c1cfb201c5edae7155f88585a"
+      },
+      "artifact": {
+        "sha256": "cf9e2433540d0b8ae8c9f4c9d5f11770343d413c1cfb201c5edae7155f88585a",
+        "filename": "cf9e2433540d0b8ae8c9f4c9d5f11770343d413c1cfb201c5edae7155f88585a",
+        "size_bytes": 2281472
+      },
+      "schema_version": "1.0"
+    }
+  ]
+}

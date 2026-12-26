@@ -11,6 +11,13 @@
     Samsung's 2008-11-27 advisory named five frames: SPF-75H, SPF-76H, SPF-85H, SPF-85P, and SPF-105P. Amazon's own notice to customers named only the SPF-85H. The reports do not establish that every unit or every model shipment carried the infected disc, so this record scopes the artifact to the Frame Manager XP 1.08 installer CD and treats the model list as affected-distribution context.
 
     The case is a reminder that boxed hardware can carry software supply-chain risk without any network compromise. The installer media arrived with the product, so the user's first security decision was made before they ever visited a vendor download page.
+  pull_quote:
+    text: >-
+      The installer media arrived with the product, so the user's first
+      security decision was made before they ever visited a vendor download
+      page.
+    caption: The malware was in the box
+    after: 4
   start_date: 2008-11-27
   end_date: 2008-12-29
   target:

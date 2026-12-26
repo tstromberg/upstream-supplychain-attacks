@@ -1,0 +1,83 @@
+{
+  "schema_version": 2,
+  "sha256": "8ac6901a941788ab9675a9ec9bebdbc00074cb76f19a7d84c2e1b0ddbcee4f48",
+  "size_bytes": 2866688,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "8ac6901a941788ab9675a9ec9bebdbc00074cb76f19a7d84c2e1b0ddbcee4f48.fil",
+        "sha256": "8ac6901a941788ab9675a9ec9bebdbc00074cb76f19a7d84c2e1b0ddbcee4f48",
+        "size_bytes": 2866688
+      },
+      "fetch": {
+        "collector": "forager",
+        "category": "bad",
+        "at": "2026-12-25T15:07:27.462883Z",
+        "url": "https://tria.ge/api/v0/samples/261209-qdqdnsz12q/sample"
+      },
+      "feed": {
+        "source_id": "triage",
+        "ecosystem": "fil",
+        "format": "triage.v1",
+        "url": "https://tria.ge/api/v0/samples/261209-qdqdnsz12q/summary",
+        "at": "2026-12-25T15:07:24.262979Z",
+        "status": "complete",
+        "raw": {
+          "search": {
+            "id": "261209-qdqdnsz12q",
+            "status": "reported",
+            "kind": "file",
+            "filename": "8ac6901a941788ab9675a9ec9bebdbc00074cb76f19a7d84c2e1b0ddbcee4f48.fil",
+            "submitted": "2026-12-09T13:08:57Z",
+            "completed": "2026-12-09T13:10:25Z",
+            "sha256": "8ac6901a941788ab9675a9ec9bebdbc00074cb76f19a7d84c2e1b0ddbcee4f48"
+          },
+          "summary": {
+            "sample": "261209-qdqdnsz12q",
+            "status": "reported",
+            "custom": "frontend:aac1075f-ec6f-47d9-b475-d0b069f2a5c0",
+            "owner": "fe-hpt-04168b48dafbce6b7.recfut.net",
+            "org_id": "805fb762-1bc8-4152-895f-2ca487e9f33b",
+            "meta": {
+              "channel": "public"
+            },
+            "target": "8ac6901a941788ab9675a9ec9bebdbc00074cb76f19a7d84c2e1b0ddbcee4f48.fil",
+            "created": "2026-12-09T13:08:57Z",
+            "completed": "2026-12-09T13:10:25Z",
+            "score": 3,
+            "sha256": "8ac6901a941788ab9675a9ec9bebdbc00074cb76f19a7d84c2e1b0ddbcee4f48",
+            "tasks": {
+              "261209-qdqdnsz12q-behavioral1": {
+                "kind": "behavioral",
+                "status": "reported",
+                "score": 1,
+                "target": "8ac6901a941788ab9675a9ec9bebdbc00074cb76f19a7d84c2e1b0ddbcee4f48.exe",
+                "backend": "sbx4m75",
+                "resource": "win10v2004-20260911-en",
+                "os": "windows10-2004-x64",
+                "timeout": 40
+              },
+              "261209-qdqdnsz12q-behavioral2": {
+                "kind": "behavioral",
+                "status": "reported",
+                "score": 1,
+                "target": "8ac6901a941788ab9675a9ec9bebdbc00074cb76f19a7d84c2e1b0ddbcee4f48.exe",
+                "backend": "sbx4m173",
+                "resource": "win11ltsc2024-20260911-en",
+                "os": "windows11-ltsc_2024-x64",
+                "timeout": 40
+              },
+              "261209-qdqdnsz12q-static1": {
+                "kind": "static",
+                "status": "reported",
+                "score": 3,
+                "sigs": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

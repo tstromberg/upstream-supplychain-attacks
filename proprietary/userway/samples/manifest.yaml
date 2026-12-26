@@ -1,0 +1,76 @@
+schema_version: 1
+samples:
+  - artifact_id: widget-js
+    phase: during
+    classification: malicious
+    filename: widget.js
+    path: widget-js/during/widget.js
+    sha256: 29dc89246a8c1037735d668a982816f4ca3524a5d24f73faa187ff5d0c610c5a
+    size: 2036
+    source:
+      url: https://web.archive.org/web/20261217035038id_/https://cdn.userway.org/widget.js
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: web_archive
+    verification:
+      status: exact
+      basis:
+        - web_archive_replay
+        - reported_digest_matched
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - wayback_original_replay
+        - reported_sha256
+        - payload_indicator_data_uw_ext
+        - measured_sha256
+    notes:
+      - >-
+        Archived December 17 at 03:50 UTC with Last-Modified 03:37:21, the recorded start of the
+        incident.
+  - artifact_id: widget-js
+    phase: before
+    classification: clean
+    filename: widget-20261217022136.js
+    path: widget-js/before/widget-20261217022136.js
+    sha256: ebdd9571a31668330b4f31076b297ab6da1eda725eacd634bfb412bc9d00de8d
+    size: 1738
+    source:
+      url: https://web.archive.org/web/20261217030000id_/https://cdn.userway.org/widget.js
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: web_archive
+    verification:
+      status: probable_exact
+      basis:
+        - web_archive_replay
+        - indicator_absent
+        - measured_sha256
+      evidence:
+        - wayback_original_replay
+        - no_uwExtMarker_in_file
+        - measured_sha256
+    notes:
+      - Replayed from the December 17 02:21:36 UTC capture, 76 minutes before the change.
+  - artifact_id: widget-js
+    phase: after
+    classification: clean
+    filename: widget-20261224001424.js
+    path: widget-js/after/widget-20261224001424.js
+    sha256: 4196247dacfb37ce5ffbdc492c12165c1545a73fcd5632eec427c7664c116385
+    size: 1738
+    source:
+      url: https://web.archive.org/web/20261224000000id_/https://cdn.userway.org/widget.js
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: web_archive
+    verification:
+      status: probable_exact
+      basis:
+        - web_archive_replay
+        - indicator_absent
+        - measured_sha256
+      evidence:
+        - wayback_original_replay
+        - no_uwExtMarker_in_file
+        - measured_sha256
+    notes:
+      - Replayed from the December 24 00:14:24 UTC capture; Last-Modified December 22.
+unresolved: []

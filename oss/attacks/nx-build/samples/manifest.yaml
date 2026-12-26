@@ -1171,6 +1171,48 @@ samples:
         checked against anything now that npm's packument carries no dist block for the version. The
         stated digest is left in the record so the disagreement stays visible.
     subject: nx
+  - artifact_id: nx-key
+    phase: during
+    classification: malicious
+    coordinate: pkg:npm/%40nx/key@3.2.0
+    version: 3.2.0
+    filename: nx-key-3.2.0-RECONSTRUCTED.tgz
+    path: nx-key/during/nx-key-3.2.0-RECONSTRUCTED.tgz
+    sha256: 16269829849473f115a9060d9c08e12583996fd4969980fd9d3219135ce6917b
+    size: 558653
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@nx%40key/3.2.0/2025-08-26-@nx_key-v3.2.0.zip
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: reconstructed_distribution
+      reconstruction:
+        method: retained_tree_repack
+        retained_tree:
+          url: >-
+            https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@nx%40key/3.2.0/2025-08-26-@nx_key-v3.2.0.zip
+          kind: datadog_dataset_archive
+          verification: 18 files totalling 1699980 bytes, equal to npm's unpackedSize
+        packaging:
+          format: ustar+gzip
+          path_order: npm-packlist order
+          original_archive_bytes_recovered: false
+    verification:
+      status: tree_equivalent
+      basis:
+        - reconstruction_documented
+        - coordinate_matches
+        - measured_sha256
+      evidence:
+        - reconstruction_from_complete_retained_tree
+        - exact_package_name_and_version
+        - retained_tree_size_equals_npm_unpackedSize
+        - measured_sha256
+    notes:
+      - >-
+        Every file of the release, from Datadog's copy: 18 files and 1699980 bytes, the unpacked
+        size npm recorded. npm counted 20 entries; the difference equals the number of directories,
+        so the original archive probably listed them. The archive itself was rebuilt here and does
+        not match npm's published digest (SHA-1 e67c5705a8a13f7390c75e2ed28b7e04e64b36b7).
 unresolved:
   - artifact_id: nx-console
     phase: during
@@ -1355,23 +1397,6 @@ unresolved:
       - 'Forager PURL: per-target timeout'
       - 'Forager batch: per-target timeout'
     last_attempted_at: '2026-08-12T08:46:18.732Z'
-  - artifact_id: nx-key
-    phase: during
-    coordinate: pkg:npm/%40nx/key@3.2.0
-    status: unavailable
-    attempts:
-      - 'Forager PURL: per-target timeout'
-      - 'Forager batch: per-target timeout'
-      - 'huaweicloud: HTTP 404'
-      - 'npmmirror: HTTP 404'
-      - 'tencent: HTTP 404'
-      - >-
-        npm mirror lane, 2026-09-10: @nx/key is still published and 3.2.0 is not among its versions,
-        so this is a version-level unpublish rather than a package removal -- npm shows no
-        0.0.1-security holder. registry.npmmirror.com, r.cnpmjs.org and the Huawei mirror all omit
-        3.2.0 from their version lists and 404 its tarball path, so no mirror cached the release
-        while it was live.
-    last_attempted_at: '2026-09-10T21:53:20Z'
   - artifact_id: nx-node
     phase: during
     coordinate: pkg:npm/%40nx/node@21.5.0

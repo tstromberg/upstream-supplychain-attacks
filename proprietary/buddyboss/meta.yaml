@@ -12,6 +12,13 @@
     The malicious artifacts were normal-looking BuddyBoss updates. BuddyBoss Platform was published as version 2.20.3, with later reporting showing a malicious 2.20.4 as well. BuddyBoss Theme was published as 2.19.2. Each package changed one core PHP file: `bp-loader.php` in the platform plugin and `functions.php` in the theme.
 
     The backdoors stole WordPress database credentials, secret keys, environment variables, plugin lists, user counts, and server data. They also exposed command execution, file read, reverse shell, and later standalone webshell paths. Ctrl-Alt-Intel recovered C2 logs from 246 or more victim sites; Cybernews reported 309 compromised sites and live Stripe keys among the stolen data.
+  pull_quote:
+    text: >-
+      Cloudflare blocked the large multipart upload, so the attacker found the
+      Heroku origin behind Cloudflare and uploaded directly with the correct
+      Host header.
+    caption: Around Cloudflare, not through it
+    after: 2
   start_date: 2026-03-17
   end_date: 2026-03-24
   target:

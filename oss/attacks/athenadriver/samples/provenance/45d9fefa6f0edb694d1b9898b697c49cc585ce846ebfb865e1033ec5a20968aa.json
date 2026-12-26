@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "45d9fefa6f0edb694d1b9898b697c49cc585ce846ebfb865e1033ec5a20968aa",
+  "size_bytes": 2762154,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "athenadriver-ed473510065ed1101f60270e27f6601eb1f41cea.tar.gz",
+        "sha256": "45d9fefa6f0edb694d1b9898b697c49cc585ce846ebfb865e1033ec5a20968aa",
+        "size_bytes": 2762154
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "official_repository_archive",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://codeload.github.com/uber/athenadriver/tar.gz/ed473510065ed1101f60270e27f6601eb1f41cea"
+      }
+    }
+  ]
+}

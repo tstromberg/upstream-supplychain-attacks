@@ -13,6 +13,13 @@
     That quietness was the core risk. A player could install or update Sky Villages for ordinary gameplay reasons and only discover the problem later, after the loader had used a normal mod startup path.
 
     This record preserves the project-specific distribution surface. The campaign record explains the shared infrastructure; the artifact here names the CurseForge page players and responders had to check.
+  pull_quote:
+    text: >-
+      A player could install or update Sky Villages for ordinary gameplay
+      reasons and only discover the problem later, after the loader had used a
+      normal mod startup path.
+    caption: Nothing looked wrong in the game
+    after: 3
   start_date: 2023-05-01
   end_date: 2023-06-08
   target:

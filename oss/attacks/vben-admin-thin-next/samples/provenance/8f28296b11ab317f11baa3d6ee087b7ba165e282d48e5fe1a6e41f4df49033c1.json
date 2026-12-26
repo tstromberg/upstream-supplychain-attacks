@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "8f28296b11ab317f11baa3d6ee087b7ba165e282d48e5fe1a6e41f4df49033c1",
+  "size_bytes": 883491,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "vben-admin-thin-next-07c2567751c711541a4ff24af00f2cd018c18eab.tar.gz",
+        "sha256": "8f28296b11ab317f11baa3d6ee087b7ba165e282d48e5fe1a6e41f4df49033c1",
+        "size_bytes": 883491
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "official_repository_archive",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://codeload.github.com/vbenjs/vben-admin-thin-next/tar.gz/07c2567751c711541a4ff24af00f2cd018c18eab"
+      }
+    }
+  ]
+}

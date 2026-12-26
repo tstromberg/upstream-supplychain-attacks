@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "83cabf24822d80c8f3c0d162899d5dbf7c9adb460fc2a61d56efd5168aa19d45",
+  "size_bytes": 14909513,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "wot-design-uni-4d48471b205a61b700a9a42c0a8bfc3fd4070228.tar.gz",
+        "sha256": "83cabf24822d80c8f3c0d162899d5dbf7c9adb460fc2a61d56efd5168aa19d45",
+        "size_bytes": 14909513
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "official_repository_archive",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://codeload.github.com/Moonofweisheng/wot-design-uni/tar.gz/4d48471b205a61b700a9a42c0a8bfc3fd4070228"
+      }
+    }
+  ]
+}

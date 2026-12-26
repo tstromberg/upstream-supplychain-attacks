@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "e62495e1e7195c1dbcec684d15e62944d4986fb2d1d05e1523c3f723ec7f3038",
+  "size_bytes": 109114,
+  "acquisitions": [
+    {
+      "fetch": {
+        "at": "2026-12-25T01:34:22Z",
+        "category": "submitted",
+        "collector": "scan+elrond.local",
+        "url": "http://10.9.8.10:8081/v1/files/e62495e1e7195c1dbcec684d15e62944d4986fb2d1d05e1523c3f723ec7f3038"
+      },
+      "artifact": {
+        "sha256": "e62495e1e7195c1dbcec684d15e62944d4986fb2d1d05e1523c3f723ec7f3038",
+        "filename": "rencdn_jquery.min.js",
+        "size_bytes": 109114
+      },
+      "schema_version": "1.0"
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+schema_version: 1
+samples:
+  - artifact_id: kubio
+    phase: before
+    classification: clean
+    coordinate: pkg:wordpress/kubio@2.9.4
+    version: 2.9.4
+    filename: kubio.2.9.4.zip
+    path: kubio/before/kubio.2.9.4.zip
+    sha256: 5021cf67218bae4b4f3394a8c6bb5ea35f4e2f777addbfbad09435fba9a0bdaf
+    size: 15361106
+    source:
+      url: https://downloads.wordpress.org/plugin/kubio.2.9.4.zip
+      retrieved_at: '2026-12-25T15:19:43.330Z'
+      kind: distribution
+    verification:
+      status: probable_exact
+      basis:
+        - official_distribution_endpoint
+        - archive_declares_version
+        - measured_sha256
+      evidence:
+        - official_distribution_endpoint
+        - archive_declares_version
+        - measured_sha256
+    notes:
+      - >-
+        The release preceding the compromised 2.9.5. wordpress.org no longer lists this project
+        through its API, so the version was found by walking the number down from 2.9.5 and keeping
+        the first archive whose readme.txt declares itself to be that release.
+  - artifact_id: iconvert-email-marketer
+    phase: before
+    classification: clean
+    coordinate: pkg:wordpress/iconvert-email-marketer@1.2.0
+    version: 1.2.0
+    filename: iconvert-email-marketer.1.2.0.zip
+    path: iconvert-email-marketer/before/iconvert-email-marketer.1.2.0.zip
+    sha256: 365ee1c4ce6cbb90ad288747ab28892c0864ba1a531edd69ad2f77f435b62d54
+    size: 5291387
+    source:
+      url: https://downloads.wordpress.org/plugin/iconvert-email-marketer.1.2.0.zip
+      retrieved_at: '2026-12-25T15:19:48.708Z'
+      kind: distribution
+    verification:
+      status: probable_exact
+      basis:
+        - official_distribution_endpoint
+        - archive_declares_version
+        - measured_sha256
+      evidence:
+        - official_distribution_endpoint
+        - archive_declares_version
+        - measured_sha256
+    notes:
+      - >-
+        The release preceding the compromised 1.2.1. wordpress.org no longer lists this project
+        through its API, so the version was found by walking the number down from 1.2.1 and keeping
+        the first archive whose iconvert-email-marketer.php declares itself to be that release.
+  - artifact_id: kubio
+    phase: after
+    classification: clean
+    coordinate: pkg:wordpress/kubio@2.9.5.1
+    version: 2.9.5.1
+    filename: kubio.2.9.5.1.zip
+    path: kubio/after/kubio.2.9.5.1.zip
+    sha256: 7a5ef41a92c5e694766e1055d1162a28e8d6f7e00947670eddd8e15d06da65db
+    size: 15367441
+    source:
+      url: https://downloads.wordpress.org/plugin/kubio.2.9.5.1.zip
+      retrieved_at: '2026-12-25T15:19:50.435Z'
+      kind: distribution
+    verification:
+      status: probable_exact
+      basis:
+        - official_distribution_endpoint
+        - archive_declares_version
+        - measured_sha256
+      evidence:
+        - official_distribution_endpoint
+        - archive_declares_version
+        - measured_sha256
+    notes:
+      - >-
+        The remediated release this record names as the fix, served by wordpress.org, whose
+        readme.txt declares version 2.9.5.1.
+  - artifact_id: one-page-express-companion
+    phase: after
+    classification: clean
+    coordinate: pkg:wordpress/one-page-express-companion@1.6.58
+    version: 1.6.58
+    filename: one-page-express-companion.1.6.58.zip
+    path: one-page-express-companion/after/one-page-express-companion.1.6.58.zip
+    sha256: 841fa973e78bbac5701aa4773614b99bfb2778a418ba88b919847bb40272d8d9
+    size: 1416750
+    source:
+      url: https://downloads.wordpress.org/plugin/one-page-express-companion.1.6.58.zip
+      retrieved_at: '2026-12-25T15:19:50.617Z'
+      kind: distribution
+    verification:
+      status: probable_exact
+      basis:
+        - official_distribution_endpoint
+        - archive_declares_version
+        - measured_sha256
+      evidence:
+        - official_distribution_endpoint
+        - archive_declares_version
+        - measured_sha256
+    notes:
+      - >-
+        The remediated release this record names as the fix, served by wordpress.org, whose
+        one-page-express-companion.php declares version 1.6.58.
+  - artifact_id: siteleads
+    phase: after
+    classification: clean
+    coordinate: pkg:wordpress/siteleads@1.3.1
+    version: 1.3.1
+    filename: siteleads.1.3.1.zip
+    path: siteleads/after/siteleads.1.3.1.zip
+    sha256: bc5287329d08dc3f1da072bb286d61f775eb4567b12b66e883157a17cd9fcf93
+    size: 9105375
+    source:
+      url: https://downloads.wordpress.org/plugin/siteleads.1.3.1.zip
+      retrieved_at: '2026-12-25T15:19:51.143Z'
+      kind: distribution
+    verification:
+      status: probable_exact
+      basis:
+        - official_distribution_endpoint
+        - archive_declares_version
+        - measured_sha256
+      evidence:
+        - official_distribution_endpoint
+        - archive_declares_version
+        - measured_sha256
+    notes:
+      - >-
+        The remediated release this record names as the fix, served by wordpress.org, whose
+        readme.txt declares version 1.3.1.
+  - artifact_id: iconvert-email-marketer
+    phase: after
+    classification: clean
+    coordinate: pkg:wordpress/iconvert-email-marketer@1.2.2
+    version: 1.2.2
+    filename: iconvert-email-marketer.1.2.2.zip
+    path: iconvert-email-marketer/after/iconvert-email-marketer.1.2.2.zip
+    sha256: d00a10d699ba7dc1c82ac0acb63a860cfe66bd1d1227c7eb61e4e002762bbe56
+    size: 4879705
+    source:
+      url: https://downloads.wordpress.org/plugin/iconvert-email-marketer.1.2.2.zip
+      retrieved_at: '2026-12-25T15:19:51.359Z'
+      kind: distribution
+    verification:
+      status: probable_exact
+      basis:
+        - official_distribution_endpoint
+        - archive_declares_version
+        - measured_sha256
+      evidence:
+        - official_distribution_endpoint
+        - archive_declares_version
+        - measured_sha256
+    notes:
+      - >-
+        The remediated release this record names as the fix, served by wordpress.org, whose
+        iconvert-email-marketer.php declares version 1.2.2.
+unresolved: []

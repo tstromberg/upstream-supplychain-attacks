@@ -1,22 +1,22 @@
 schema_version: 1
-generated_at: '2026-09-10T15:12:34.392Z'
+generated_at: '2026-12-25T15:34:40.712Z'
 scope: closed-source attacks
 policy:
   layout: proprietary/<incident>/samples/<artifact>/during
-  provenance: Adjacent .forage.json sidecars are mandatory for acquired files.
+  provenance: Every acquired file is recorded in samples/provenance/<sha256>.json.
   safety: Capture-only; recovered artifacts are never executed.
 inventory:
-  artifacts: 166
-  with_sha256: 102
-  with_any_digest: 110
-  with_urls: 68
-  acquired: 81
-  unresolved: 85
-  pending: 0
+  artifacts: 207
+  with_sha256: 120
+  with_any_digest: 127
+  with_urls: 72
+  acquired: 97
+  unresolved: 94
+  pending: 16
   existing: 0
-  recovered_samples: 135
-  exact_samples: 101
-  evidence_records: 87
+  recovered_samples: 180
+  exact_samples: 127
+  evidence_records: 0
 by_attack:
   3cx:
     artifacts: 3
@@ -73,10 +73,20 @@ by_attack:
     acquired: 0
     unresolved: 1
     pending: 0
+  aomei-updates:
+    artifacts: 1
+    acquired: 0
+    unresolved: 1
+    pending: 0
   apifox-cdn:
     artifacts: 2
     acquired: 1
     unresolved: 1
+    pending: 0
+  arrowpos:
+    artifacts: 1
+    acquired: 1
+    unresolved: 0
     pending: 0
   ask-partner-network:
     artifacts: 1
@@ -102,6 +112,11 @@ by_attack:
     artifacts: 1
     acquired: 0
     unresolved: 1
+    pending: 0
+  brevo:
+    artifacts: 2
+    acquired: 0
+    unresolved: 2
     pending: 0
   british-airways-via-modernizr-script:
     artifacts: 1
@@ -140,8 +155,8 @@ by_attack:
     pending: 0
   checkmarx-may-2026:
     artifacts: 1
-    acquired: 0
-    unresolved: 1
+    acquired: 1
+    unresolved: 0
     pending: 0
   chrometana-chrome-extension:
     artifacts: 1
@@ -152,6 +167,11 @@ by_attack:
     artifacts: 1
     acquired: 0
     unresolved: 1
+    pending: 0
+  clarip:
+    artifacts: 2
+    acquired: 0
+    unresolved: 2
     pending: 0
   codecov:
     artifacts: 1
@@ -167,6 +187,11 @@ by_attack:
     artifacts: 6
     acquired: 1
     unresolved: 5
+    pending: 0
+  convertr:
+    artifacts: 1
+    acquired: 0
+    unresolved: 1
     pending: 0
   coolpad:
     artifacts: 1
@@ -193,12 +218,27 @@ by_attack:
     acquired: 2
     unresolved: 0
     pending: 0
+  cursor-claude-code:
+    artifacts: 2
+    acquired: 1
+    unresolved: 1
+    pending: 0
   cyberlink:
     artifacts: 1
     acquired: 1
     unresolved: 0
     pending: 0
   daemon-tools:
+    artifacts: 1
+    acquired: 1
+    unresolved: 0
+    pending: 0
+  debugbear:
+    artifacts: 1
+    acquired: 0
+    unresolved: 1
+    pending: 0
+  deutz-serdia:
     artifacts: 1
     acquired: 1
     unresolved: 0
@@ -225,8 +265,8 @@ by_attack:
     pending: 0
   energizer-duo-usb-charger:
     artifacts: 1
-    acquired: 0
-    unresolved: 1
+    acquired: 1
+    unresolved: 0
     pending: 0
   escan:
     artifacts: 1
@@ -278,6 +318,21 @@ by_attack:
     acquired: 0
     unresolved: 1
     pending: 0
+  gskill:
+    artifacts: 8
+    acquired: 0
+    unresolved: 0
+    pending: 8
+  hola-browser:
+    artifacts: 1
+    acquired: 0
+    unresolved: 0
+    pending: 1
+  hulk-product-options:
+    artifacts: 1
+    acquired: 0
+    unresolved: 0
+    pending: 1
   ibm-aptiva:
     artifacts: 1
     acquired: 0
@@ -286,6 +341,11 @@ by_attack:
   inbenta:
     artifacts: 1
     acquired: 0
+    unresolved: 1
+    pending: 0
+  induc:
+    artifacts: 3
+    acquired: 2
     unresolved: 1
     pending: 0
   infestation-survivor-stories-fka-the-war-z:
@@ -348,6 +408,16 @@ by_attack:
     acquired: 1
     unresolved: 0
     pending: 0
+  lowes:
+    artifacts: 2
+    acquired: 0
+    unresolved: 1
+    pending: 1
+  mailbird:
+    artifacts: 2
+    acquired: 1
+    unresolved: 0
+    pending: 1
   mb-connect-line:
     artifacts: 3
     acquired: 2
@@ -408,7 +478,22 @@ by_attack:
     acquired: 3
     unresolved: 0
     pending: 0
+  opsshield-cpguard:
+    artifacts: 1
+    acquired: 0
+    unresolved: 1
+    pending: 0
+  optimizely:
+    artifacts: 1
+    acquired: 1
+    unresolved: 0
+    pending: 0
   passwordstate:
+    artifacts: 1
+    acquired: 1
+    unresolved: 0
+    pending: 0
+  payway:
     artifacts: 1
     acquired: 1
     unresolved: 0
@@ -438,6 +523,21 @@ by_attack:
     acquired: 3
     unresolved: 3
     pending: 0
+  quickfox:
+    artifacts: 1
+    acquired: 0
+    unresolved: 0
+    pending: 1
+  rank-math-pro:
+    artifacts: 1
+    acquired: 0
+    unresolved: 1
+    pending: 0
+  rencommerce:
+    artifacts: 1
+    acquired: 1
+    unresolved: 0
+    pending: 0
   rvtools:
     artifacts: 1
     acquired: 1
@@ -448,6 +548,11 @@ by_attack:
     acquired: 0
     unresolved: 1
     pending: 0
+  selleasy:
+    artifacts: 1
+    acquired: 0
+    unresolved: 0
+    pending: 1
   shibai-phones:
     artifacts: 2
     acquired: 0
@@ -462,6 +567,11 @@ by_attack:
     artifacts: 1
     acquired: 0
     unresolved: 1
+    pending: 0
+  softwareok:
+    artifacts: 2
+    acquired: 2
+    unresolved: 0
     pending: 0
   solarwinds-orion:
     artifacts: 4
@@ -478,6 +588,11 @@ by_attack:
     acquired: 0
     unresolved: 1
     pending: 0
+  starapps-color-swatch-king:
+    artifacts: 1
+    acquired: 0
+    unresolved: 0
+    pending: 1
   statcounter:
     artifacts: 1
     acquired: 1
@@ -488,6 +603,16 @@ by_attack:
     acquired: 0
     unresolved: 1
     pending: 0
+  superfish:
+    artifacts: 1
+    acquired: 0
+    unresolved: 1
+    pending: 0
+  swym-wishlist-plus:
+    artifacts: 1
+    acquired: 0
+    unresolved: 0
+    pending: 1
   tigren-magento-extensions:
     artifacts: 1
     acquired: 1
@@ -502,6 +627,11 @@ by_attack:
     artifacts: 1
     acquired: 0
     unresolved: 1
+    pending: 0
+  userway:
+    artifacts: 1
+    acquired: 1
+    unresolved: 0
     pending: 0
   vsdc-video-editor-2018:
     artifacts: 1
@@ -520,8 +650,8 @@ by_attack:
     pending: 0
   vgca:
     artifacts: 2
-    acquired: 0
-    unresolved: 2
+    acquired: 2
+    unresolved: 0
     pending: 0
   vipnet-client-infotecs:
     artifacts: 1
@@ -558,5 +688,4 @@ by_attack:
     acquired: 0
     unresolved: 1
     pending: 0
-last_run:
-  failed: 111
+last_run: {}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "89918bef29cd6081ea88488a0259da269bd3d633efb319e98110bf7587d88460",
+  "size_bytes": 1627835,
+  "acquisitions": [
+    {
+      "fetch": {
+        "at": "2026-11-03T21:42:21Z",
+        "category": "submitted",
+        "collector": "scan+elrond.local",
+        "url": "http://10.9.8.10:8081/v1/files/89918bef29cd6081ea88488a0259da269bd3d633efb319e98110bf7587d88460"
+      },
+      "artifact": {
+        "sha256": "89918bef29cd6081ea88488a0259da269bd3d633efb319e98110bf7587d88460",
+        "filename": "install_guard.js",
+        "size_bytes": 1627835
+      },
+      "schema_version": "1.0"
+    }
+  ]
+}

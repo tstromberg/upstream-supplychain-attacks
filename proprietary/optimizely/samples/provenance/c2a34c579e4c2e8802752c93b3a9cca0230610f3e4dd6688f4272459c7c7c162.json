@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "c2a34c579e4c2e8802752c93b3a9cca0230610f3e4dd6688f4272459c7c7c162",
+  "size_bytes": 24392,
+  "acquisitions": [
+    {
+      "fetch": {
+        "at": "2026-12-01T18:14:16Z",
+        "category": "submitted",
+        "collector": "scan+elrond.local",
+        "url": "http://10.9.8.10:8081/v1/files/c2a34c579e4c2e8802752c93b3a9cca0230610f3e4dd6688f4272459c7c7c162"
+      },
+      "artifact": {
+        "sha256": "c2a34c579e4c2e8802752c93b3a9cca0230610f3e4dd6688f4272459c7c7c162",
+        "filename": "optimjack_inline.js",
+        "size_bytes": 24392
+      },
+      "schema_version": "1.0"
+    }
+  ]
+}

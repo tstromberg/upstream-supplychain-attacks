@@ -1,0 +1,34 @@
+{
+  "schema_version": 2,
+  "sha256": "252871bd8748c2ea1cada8ba3624489f683d9a6f6fbc0a2a7e43c88639b7dc39",
+  "size_bytes": 4139496,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "lightning-2.6.3-py3-none-any-RECONSTRUCTED.whl",
+        "sha256": "252871bd8748c2ea1cada8ba3624489f683d9a6f6fbc0a2a7e43c88639b7dc39",
+        "size_bytes": 4139496
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "reconstructed_distribution",
+        "at": "2026-12-25T19:55:51.866Z",
+        "url": "https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/pypi/compromised_lib/lightning/2.6.3/2026-04-30-lightning-v2.6.3.zip"
+      },
+      "reconstruction": {
+        "method": "retained_tree_repack",
+        "retained_tree": {
+          "url": "https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/pypi/compromised_lib/lightning/2.6.3/2026-04-30-lightning-v2.6.3.zip",
+          "kind": "datadog_dataset_archive",
+          "verification": "All 278 files listed with a digest in the wheel RECORD match it; none is missing or extra"
+        },
+        "packaging": {
+          "format": "zip+deflate",
+          "path_order": "wheel RECORD order",
+          "original_archive_bytes_recovered": false
+        }
+      }
+    }
+  ]
+}

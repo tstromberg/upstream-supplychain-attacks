@@ -44,6 +44,12 @@
     was unpublished from npm outright. The shared worm machinery
     across the wave is tracked under the broader TeamPCP campaign,
     while this record holds the SAP-specific artifacts.
+  pull_quote:
+    text: >-
+      Trusted publishing was meant to eliminate long-lived secrets; here the
+      attacker turned the trust relationship itself into the delivery channel.
+    caption: The safeguard became the route
+    after: 3
   start_date: 2026-04-29
   end_date: 2026-04-30
   target:

@@ -6175,7 +6175,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/accesspress-lite@2.92 (SHA-256
+        dcc95e21556b0d5da52d4aba595117b36f78496d5d2d74988c0a8f05e8ea4dca), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: accesspress-basic
     phase: during
     coordinate: pkg:wordpress/accesspress-basic@3.2.1
@@ -6193,7 +6198,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/accesspress-basic@3.2.1 (SHA-256
+        ef4cdf9b446918241858f2c0fac574f25fb9c217e54d5f4642949b69876080bb), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: accessbuddy
     phase: during
     coordinate: pkg:wordpress/accessbuddy@1.0.0
@@ -6229,7 +6239,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/accesspress-mag@2.6.5 (SHA-256
+        e78b88ef7cb38f763753983daf24188e037abcda99eec3e3522847f026547707), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: accesspress-root
     phase: during
     coordinate: pkg:wordpress/accesspress-root@2.5
@@ -6247,7 +6262,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/accesspress-root@2.5 (SHA-256
+        e3dafd6f415e1ae5b18448d688e95ed903146765b25fb18896f003319d25e1b0), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: accesspress-parallax
     phase: during
     coordinate: pkg:wordpress/accesspress-parallax@4.5
@@ -6265,7 +6285,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/accesspress-parallax@4.5 (SHA-256
+        697b8bd0ff44b57890b0ba7315e4f43075631373189b3cc684cad1596ce3c547), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: accesspress-ray
     phase: during
     coordinate: pkg:wordpress/accesspress-ray@1.19.5
@@ -6283,7 +6308,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/accesspress-ray@1.19.5 (SHA-256
+        6b1db41674f4fd3495671f7e9118f0a62f5cfc45b5761f694de02486cfe60806), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: accesspress-staple
     phase: during
     coordinate: pkg:wordpress/accesspress-staple@1.9.1
@@ -6301,7 +6331,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/accesspress-staple@1.9.1 (SHA-256
+        cd0858b7586984ed0f4edbb18c8d7eca09acd8a12959bf4ea8a5e3edd4211237), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: accesspress-store
     phase: during
     coordinate: pkg:wordpress/accesspress-store@2.4.9
@@ -6319,7 +6354,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/accesspress-store@2.4.9 (SHA-256
+        05d71452f6b8c89f83919da6f1a672b0906341825d1b2a7c2fdab7f0c69f91d8), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: agency-lite
     phase: during
     coordinate: pkg:wordpress/agency-lite@1.1.6
@@ -6337,7 +6377,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/agency-lite@1.1.6 (SHA-256
+        877e5168f639c7349ed21b30e61cb7ae72b391e8d390fe1a9ebaa44e6373eb06), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: aplite
     phase: during
     coordinate: pkg:wordpress/aplite@1.0.6
@@ -6355,7 +6400,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/aplite@1.0.6 (SHA-256
+        fa87c67b8e3efd971bcb84dcd7304c226ed94bdcc2ec3eeed43e14d62c79a8da), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: bingle
     phase: during
     coordinate: pkg:wordpress/bingle@1.0.4
@@ -6373,7 +6423,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/bingle@1.0.4 (SHA-256
+        10b274220fc25ed2541fb011835cd3807168276317be402918b2dbcf196af77e), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: bloger
     phase: during
     coordinate: pkg:wordpress/bloger@1.2.6
@@ -6391,7 +6446,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/bloger@1.2.6 (SHA-256
+        058ee490c71851717ee5318f2e3f897c2a79234a1a82840a51c2d8ae28a500a2), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: construction-lite
     phase: during
     coordinate: pkg:wordpress/construction-lite@1.2.5
@@ -6409,7 +6469,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/construction-lite@1.2.5 (SHA-256
+        30fc6576eacc3ca30895a5ead6e6ad911412b437046ab58ad23b06e0c604cee9), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: doko
     phase: during
     coordinate: pkg:wordpress/doko@1.0.27
@@ -6427,7 +6492,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/doko@1.0.27 (SHA-256
+        f14bd68fd79322927fdaac4dcfc19acc24d677e211178c93418f24f68d61452d), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: enlighten
     phase: during
     coordinate: pkg:wordpress/enlighten@1.3.5
@@ -6445,7 +6515,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/enlighten@1.3.5 (SHA-256
+        fb85739dd7b70e990971c4d046584bc71f575702377c728217951faec0099035), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: fotography
     phase: during
     coordinate: pkg:wordpress/fotography@2.4.0
@@ -6463,7 +6538,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/fotography@2.4.0 (SHA-256
+        18c1621239e839e0d2cf7bf09f53fd09be503cd4ee8c58ff631f6afe53761199), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: fashstore
     phase: during
     coordinate: pkg:wordpress/fashstore@1.2.1
@@ -6481,7 +6561,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/fashstore@1.2.1 (SHA-256
+        5fd913549deff3d53cea793a41b1f8b4066070fa54160c820d2199d56fda1604), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: parallax-blog
     phase: during
     coordinate: pkg:wordpress/parallax-blog@3.1.1574941215
@@ -6517,7 +6602,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/punte@1.1.2 (SHA-256
+        d718060f6675609aecbba7cd31d6a1c103b3a3cb8686da0608e1e7a2e43f699e), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: parallaxsome
     phase: during
     coordinate: pkg:wordpress/parallaxsome@1.3.6
@@ -6535,7 +6625,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/parallaxsome@1.3.6 (SHA-256
+        802df0ec1b496ae12ecd65dfcf63b6a076465b3603c72edf1dc8ed41a4f42873), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: gaga-corp
     phase: during
     coordinate: pkg:wordpress/gaga-corp@1.0.8
@@ -6553,7 +6648,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/gaga-corp@1.0.8 (SHA-256
+        1eec648eacf06aaaf004b3b62a6f996cf51a7a84329ad0e237b3f1d1efdfbb3b), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: gaga-lite
     phase: during
     coordinate: pkg:wordpress/gaga-lite@1.4.2
@@ -6571,7 +6671,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/gaga-lite@1.4.2 (SHA-256
+        8b2217aaccaaa4eca7763e981cb8ee478f39348281ff4597d2fbcb7a8a5abfe2), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: one-paze
     phase: during
     coordinate: pkg:wordpress/one-paze@2.2.8
@@ -6589,7 +6694,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/one-paze@2.2.8 (SHA-256
+        f9e7d21decb811f0da5fcfcec539ae87247b6444e55bb5ea72637bd6c167d676), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: ripple
     phase: during
     coordinate: pkg:wordpress/ripple@1.2.0
@@ -6607,7 +6717,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/ripple@1.2.0 (SHA-256
+        52cbd8129652b8630042b37fce0934b11f76c1ce6a73a40680629e68c9304287), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: revolve
     phase: during
     coordinate: pkg:wordpress/revolve@1.3.1
@@ -6625,7 +6740,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/revolve@1.3.1 (SHA-256
+        2c24cf945a8234d8c92b0a9a5698ec551e58064a515ec9c4d6cd1ce4f324ad62), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: scrollme
     phase: during
     coordinate: pkg:wordpress/scrollme@2.1.0
@@ -6643,7 +6763,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/scrollme@2.1.0 (SHA-256
+        d3c170e741b1b5ede8e562a420a6c963046407bde620c1c2042f8ec8846f5d8e), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: storevilla
     phase: during
     coordinate: pkg:wordpress/storevilla@1.4.1
@@ -6661,7 +6786,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/storevilla@1.4.1 (SHA-256
+        74c66ee03365b52681ab62de7048da1685e95ca67fb83b4d565b9ec1c6cbc45f), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: sportsmag
     phase: during
     coordinate: pkg:wordpress/sportsmag@1.2.1
@@ -6679,7 +6809,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/sportsmag@1.2.1 (SHA-256
+        b4439bc2e08299c2b7852273359280d33b8552043a2c7ef1e2b49d4eac0fdb19), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: swing-lite
     phase: during
     coordinate: pkg:wordpress/swing-lite@1.1.9
@@ -6697,7 +6832,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/swing-lite@1.1.9 (SHA-256
+        e528db83a787f5b2d6702066707e87c18b89ae219b17891d6b7afbd2c1f06715), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: the-launcher
     phase: during
     coordinate: pkg:wordpress/the-launcher@1.3.2
@@ -6715,7 +6855,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/the-launcher@1.3.2 (SHA-256
+        db2f6b37c43c6cd780cb300ff9c219fff4d23ee131104bc3cee921a8c9c69b53), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: the-monday
     phase: during
     coordinate: pkg:wordpress/the-monday@1.4.1
@@ -6733,7 +6878,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/the-monday@1.4.1 (SHA-256
+        7f502645358dc30ba169e0e67905068e55ce0fa0a533986acd430d30e56d899d), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: uncode-lite
     phase: during
     coordinate: pkg:wordpress/uncode-lite@1.3.1
@@ -6751,7 +6901,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/uncode-lite@1.3.1 (SHA-256
+        82c6fd77d144437b115d677b2e8e8c9193f36121d11ee451601c5deaf435f231), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: unicon-lite
     phase: during
     coordinate: pkg:wordpress/unicon-lite@1.2.6
@@ -6769,7 +6924,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/unicon-lite@1.2.6 (SHA-256
+        eaa4acbb5b08c1215f4c4cc97da8ee2168f136ff3e983f96ad2b4a1607599102), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: vmag
     phase: during
     coordinate: pkg:wordpress/vmag@1.2.7
@@ -6787,7 +6947,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/vmag@1.2.7 (SHA-256
+        c80435db454e1f5b2115d2d503998786a45fad5bb6596373bfafc2a7ac62f8b8), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: vmagazine-lite
     phase: during
     coordinate: pkg:wordpress/vmagazine-lite@1.3.5
@@ -6805,7 +6970,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/vmagazine-lite@1.3.5 (SHA-256
+        e8c53569d26f469242afb814ce9ad13e70731d4f2b1bc98a70e35a675bbce258), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: vmagazine-news
     phase: during
     coordinate: pkg:wordpress/vmagazine-news@1.0.5
@@ -6823,7 +6993,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/vmagazine-news@1.0.5 (SHA-256
+        01790fa0dd49372ef1e66862f4c9c2639941f41eccd63abdf721fff5044cf0ff), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: zigcy-baby
     phase: during
     coordinate: pkg:wordpress/zigcy-baby@1.0.6
@@ -6841,7 +7016,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/zigcy-baby@1.0.6 (SHA-256
+        a25e7289e54136f23063393202a5c3914c0cbe6a001ed940cea4261cd56eebff), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: zigcy-lite
     phase: during
     coordinate: pkg:wordpress/zigcy-lite@2.0.9
@@ -6859,7 +7039,12 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/zigcy-lite@2.0.9 (SHA-256
+        37f6b1861f546d688d63d149073168acdf973ab56e9bc81ad4e011eba1c7fd55), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
   - artifact_id: zigcy-cosmetics
     phase: during
     coordinate: pkg:wordpress/zigcy-cosmetics@1.0.5
@@ -6877,4 +7062,269 @@ unresolved:
         Wayback CDX, 2026-09-10: no capture of any .zip under accesspressthemes.com, nor under its
         wp-content/uploads or downloads paths, in 2021-2022. The vendor downloads sat behind a form
         and were never archived.
-    last_attempted_at: '2026-09-10T21:55:40Z'
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/zigcy-cosmetics@1.0.5 (SHA-256
+        8ea443f4e5e4cfa8ea20326703493b5333ab7b6e570202bdbfe9a19f726bfa17), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
+  - artifact_id: accesspress-anonymous-post
+    phase: during
+    status: unavailable
+    attempts:
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/accesspress-anonymous-post@2.8.0 (SHA-256
+        385aa03157e777fe4d0ca3cc8a9e2db60cd3b2eda8ba10fe23647e0d52df63ce), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
+  - artifact_id: accesspress-instagram-feed
+    phase: during
+    status: unavailable
+    attempts:
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/accesspress-instagram-feed@4.0.3 (SHA-256
+        7a6ef9892e2351796ffbe34f5e43a264a7ee9b605a542df52bb367556ada80ad), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
+  - artifact_id: accesspress-social-counter
+    phase: during
+    status: unavailable
+    attempts:
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/accesspress-social-counter@1.9.1 (SHA-256
+        9aaa100072b8b938dce1d93771ce4c93313cf221622e610b0589d2850f2ee826), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
+  - artifact_id: accesspress-twitter-auto-post
+    phase: during
+    status: unavailable
+    attempts:
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/accesspress-twitter-auto-post@1.4.5 (SHA-256
+        a278c85835055808270278002e677538afb2d80434aadfb05486798588e21579), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
+  - artifact_id: ak-menu-icons-lite
+    phase: during
+    status: unavailable
+    attempts:
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/ak-menu-icons-lite@1.0.9 (SHA-256
+        e3755a692968568a966c12ae477678374f64b1138170d233d30b00b1b26d66bd), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
+  - artifact_id: ap-companion
+    phase: during
+    status: unavailable
+    attempts:
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/ap-companion@1.0.7 (SHA-256
+        b2a788dc6cbef088028c717ebb7ce8fbc9d50ac4d8af68b2e6d2356b9e8e4c75), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
+  - artifact_id: ap-contact-form
+    phase: during
+    status: unavailable
+    attempts:
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/ap-contact-form@1.0.6 (SHA-256
+        fa309d19611db4e324a29b55d100e32797513ff216d4256a5d60017d8d18961c), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
+  - artifact_id: ap-custom-testimonial
+    phase: during
+    status: unavailable
+    attempts:
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/ap-custom-testimonial@1.4.6 (SHA-256
+        c6606fc05549c64573e9745bafbcae7a0137d757abc116edb9e767d03d958469), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
+  - artifact_id: ap-mega-menu
+    phase: during
+    status: unavailable
+    attempts:
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/ap-mega-menu@3.0.5 (SHA-256
+        ccff734497922852cdf5f2d343929278635bf106bad64226a1e505810bb2650c), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
+  - artifact_id: apex-notification-bar-lite
+    phase: during
+    status: unavailable
+    attempts:
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/apex-notification-bar-lite@2.0.4 (SHA-256
+        df125cd8fe1b5a525dad5f73a851c86087e32518c7f6af8b0129dc3d86059634), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
+  - artifact_id: cf7-store-to-db-lite
+    phase: during
+    status: unavailable
+    attempts:
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/cf7-store-to-db-lite@1.0.9 (SHA-256
+        c5289a1d2adb948fec3d2ce698b9745691a810e06e4830fdba649895b553f768), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
+  - artifact_id: comments-disable-accesspress
+    phase: during
+    status: unavailable
+    attempts:
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/comments-disable-accesspress@1.0.7 (SHA-256
+        617f2f713c0f03917ee59b2a34f8eea1b007b6316ed733c33188f7c93425b006), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
+  - artifact_id: everest-admin-theme-lite
+    phase: during
+    status: unavailable
+    attempts:
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/everest-admin-theme-lite@1.0.7 (SHA-256
+        de9e6ecfa475630f748736bd54d93c1dbf20ea7cadd427d8d74822ce90ec9ce2), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
+  - artifact_id: everest-comment-rating-lite
+    phase: during
+    status: unavailable
+    attempts:
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/everest-comment-rating-lite@2.0.4 (SHA-256
+        9a8c12e87e1c2a4c2281d3a74659329d602a9923b5090eaaacb68a2013ce4fd5), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
+  - artifact_id: everest-counter-lite
+    phase: during
+    status: unavailable
+    attempts:
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/everest-counter-lite@2.0.7 (SHA-256
+        4e7ff6932c400b5b06f967e542fc1635f2dd221e58e51660a66c1503ead0d3c0), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
+  - artifact_id: everest-gallery-lite
+    phase: during
+    status: unavailable
+    attempts:
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/everest-gallery-lite@1.0.8 (SHA-256
+        6b54c7223d30a6730f0c18971c94967024d20e26559d410e5112a644f91c8443), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
+  - artifact_id: inline-call-to-action-builder-lite
+    phase: during
+    status: unavailable
+    attempts:
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/inline-call-to-action-builder-lite@1.1.0
+        (SHA-256 d1df841372cc9edbcaf8d779934453997f535a0155960a360ceade62056b4627), but that copy
+        contains neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build,
+        probably from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
+  - artifact_id: product-slider-for-woocommerce-lite
+    phase: during
+    status: unavailable
+    attempts:
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/product-slider-for-woocommerce-lite@1.1.5
+        (SHA-256 ddff0f1a4b59515b266a8a073f7e20144d9d4a408b196966f0db19c6b53bb066), but that copy
+        contains neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build,
+        probably from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
+  - artifact_id: total-gdpr-compliance-lite
+    phase: during
+    status: unavailable
+    attempts:
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/total-gdpr-compliance-lite@1.0.4 (SHA-256
+        8459107e3504e60a290ac652718c4c0d19141ab4d9c793f6590f76a7f1472f06), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
+  - artifact_id: ultimate-form-builder-lite
+    phase: during
+    status: unavailable
+    attempts:
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/ultimate-form-builder-lite@1.5.0 (SHA-256
+        04a15e67c8640ece0b53906b84d7a50fb74ef9de13940936f8f0a737e6c41368), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
+  - artifact_id: wp-1-slider
+    phase: during
+    status: unavailable
+    attempts:
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/wp-1-slider@1.2.9 (SHA-256
+        5d19e01d7e231722c5f77ff39988db48ce64076c187172e52abfa8ca930ba8b1), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
+  - artifact_id: wp-facebook-review-showcase-lite
+    phase: during
+    status: unavailable
+    attempts:
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/wp-facebook-review-showcase-lite@1.0.9
+        (SHA-256 2ecf2e83138613dfe351f1f17bace0e6cf93c6735a38b0a6e5f345511694874e), but that copy
+        contains neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build,
+        probably from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
+  - artifact_id: wp-fb-messenger-button-lite
+    phase: during
+    status: unavailable
+    attempts:
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/wp-fb-messenger-button-lite@2.0.7 (SHA-256
+        2d6185958418f4197db45ea45eaf0c0edc8430220d20add7ec39282365c714b6), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
+  - artifact_id: wp-floating-menu
+    phase: during
+    status: unavailable
+    attempts:
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/wp-floating-menu@1.4.4 (SHA-256
+        278c59637ea63af12261a3f429c6ccbb261a547a6476775429c4a6b3e45c82da), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
+  - artifact_id: wp-media-manager-lite
+    phase: during
+    status: unavailable
+    attempts:
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/wp-media-manager-lite@1.1.2 (SHA-256
+        503cfbb2e7b0447d2e809926ef2e66ce6acadac85bf84efeaa1173a6d2da6cc0), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'
+  - artifact_id: wp-popup-lite
+    phase: during
+    status: unavailable
+    attempts:
+      - >-
+        Hopper, 2026-12-25: holds pkg:wordpress-plugin/wp-popup-lite@1.0.8 (SHA-256
+        ddec1be4279e66202462e4656c399fc60f7d4e8277739143fd5aa768cce36e11), but that copy contains
+        neither inital.php, wp_is_mobile_fix nor wp-theme-connect. It is a clean build, probably
+        from WordPress.org, and was not filed.
+    last_attempted_at: '2026-12-25T19:55:51.866Z'

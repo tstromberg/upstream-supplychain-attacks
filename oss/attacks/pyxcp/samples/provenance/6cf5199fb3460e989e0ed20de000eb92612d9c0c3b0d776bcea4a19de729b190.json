@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "6cf5199fb3460e989e0ed20de000eb92612d9c0c3b0d776bcea4a19de729b190",
+  "size_bytes": 693717,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "pyxcp-0.31.0.tar.gz",
+        "sha256": "6cf5199fb3460e989e0ed20de000eb92612d9c0c3b0d776bcea4a19de729b190",
+        "size_bytes": 693717
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "distribution",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://files.pythonhosted.org/packages/66/c3/b5439923a1b2d7de125663a013f81be9ead7136888e77b4ac540c3f5ed31/pyxcp-0.31.0.tar.gz"
+      }
+    }
+  ]
+}

@@ -40,4 +40,385 @@ samples:
       evidence:
         - reported_sha256
         - measured_sha256
+  - artifact_id: anacron-debian
+    phase: before
+    classification: clean
+    coordinate: pkg:deb/debian/anacron@2.3-45?arch=source
+    version: 2.3-45
+    filename: anacron_2.3-45.debian.tar.xz
+    path: anacron-debian/before/anacron_2.3-45.debian.tar.xz
+    sha256: c8c229b218f7e0dfe45340b036fc675d201c26aa378bb450b3bc772211f6b5cb
+    size: 27000
+    source:
+      url: https://snapshot.debian.org/file/43ea8e92e7d1c4ebb8689cb2b24fa26488dd47a4
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - measured_sha256
+      evidence:
+        - published_digest_snapshot_debian_org_sha1
+        - no_trigger_marker_in_debian_patches
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 2.3-46
+    notes:
+      - debian/patches does not contain the message_id_header trigger code.
+  - artifact_id: anacron-debian
+    phase: during
+    classification: malicious
+    coordinate: pkg:deb/debian/anacron@2.3-47?arch=source
+    version: 2.3-47
+    filename: anacron_2.3-47.debian.tar.xz
+    path: anacron-debian/during/anacron_2.3-47.debian.tar.xz
+    sha256: a6a5fdf5c31e33ca1b942d03376fa9c91b17a6dc27700fd0393d6918c12e6cfc
+    size: 40168
+    source:
+      url: https://snapshot.debian.org/file/5100ae0db9c8f5e31ea66a6e300be08bdbe7595e
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: mirrored_distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - reported_digest_matched
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - published_digest_snapshot_debian_org_sha1
+        - reported_sha256
+        - payload_indicator_message_id_header
+        - measured_sha256
+    notes:
+      - debian/patches contains the message_id_header trigger code.
+  - artifact_id: anacron-debian
+    phase: during
+    classification: malicious
+    coordinate: pkg:deb/debian/anacron@2.3-48?arch=source
+    version: 2.3-48
+    filename: anacron_2.3-48.debian.tar.xz
+    path: anacron-debian/during/anacron_2.3-48.debian.tar.xz
+    sha256: af0defb7caa78903ffe90de968e667e99200f417202577458288853fc53e5a42
+    size: 40224
+    source:
+      url: https://snapshot.debian.org/file/d520dc50668607c649e4bc671cd67df8b89964dc
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: mirrored_distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - reported_digest_matched
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - published_digest_snapshot_debian_org_sha1
+        - reported_sha256
+        - payload_indicator_message_id_header
+        - measured_sha256
+    notes:
+      - debian/patches contains the message_id_header trigger code.
+  - artifact_id: anacron-debian
+    phase: during
+    classification: malicious
+    coordinate: pkg:deb/debian/anacron@2.3-49?arch=source
+    version: 2.3-49
+    filename: anacron_2.3-49.debian.tar.xz
+    path: anacron-debian/during/anacron_2.3-49.debian.tar.xz
+    sha256: 6b240e7c4bd8a58e19e0ba909841ce21b2fecf955a8ed464b80253e73392a9af
+    size: 40252
+    source:
+      url: https://snapshot.debian.org/file/0533ccef74a59ad2119a9db1ad50fff8d7d61af4
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: mirrored_distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - reported_digest_matched
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - published_digest_snapshot_debian_org_sha1
+        - reported_sha256
+        - payload_indicator_message_id_header
+        - measured_sha256
+    notes:
+      - debian/patches contains the message_id_header trigger code.
+  - artifact_id: anacron-debian
+    phase: during
+    classification: malicious
+    coordinate: pkg:deb/debian/anacron@2.3-50?arch=source
+    version: 2.3-50
+    filename: anacron_2.3-50.debian.tar.xz
+    path: anacron-debian/during/anacron_2.3-50.debian.tar.xz
+    sha256: 186322cf88752942e3483292c3baf3ec8bc05f22f0f675aab8d3f15b9fbc4877
+    size: 40312
+    source:
+      url: https://snapshot.debian.org/file/ae924d4f583e8fd3cef162bf0e58d65d809ac51d
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: mirrored_distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - reported_digest_matched
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - published_digest_snapshot_debian_org_sha1
+        - reported_sha256
+        - payload_indicator_message_id_header
+        - measured_sha256
+    notes:
+      - debian/patches contains the message_id_header trigger code.
+  - artifact_id: anacron-debian
+    phase: during
+    classification: malicious
+    coordinate: pkg:deb/debian/anacron@2.3-51?arch=source
+    version: 2.3-51
+    filename: anacron_2.3-51.debian.tar.xz
+    path: anacron-debian/during/anacron_2.3-51.debian.tar.xz
+    sha256: d20db39e4aba6c2c7d6a1431f4a88806d5cdec02e20c0f9cb1178731818c4a7b
+    size: 40560
+    source:
+      url: https://snapshot.debian.org/file/587e2cdb4e13bdc614e328d773068a7e6273b308
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: mirrored_distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - reported_digest_matched
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - published_digest_snapshot_debian_org_sha1
+        - reported_sha256
+        - payload_indicator_message_id_header
+        - measured_sha256
+    notes:
+      - debian/patches contains the message_id_header trigger code.
+  - artifact_id: anacron-debian
+    phase: during
+    classification: malicious
+    coordinate: pkg:deb/debian/anacron@2.3-52?arch=source
+    version: 2.3-52
+    filename: anacron_2.3-52.debian.tar.xz
+    path: anacron-debian/during/anacron_2.3-52.debian.tar.xz
+    sha256: f1d84fb71929bfa2bcb3185e66733e6f4cb2ac5ffc7947717c6146359daab983
+    size: 40616
+    source:
+      url: https://snapshot.debian.org/file/e22704a3988447612339d561c5ba2adf0bddb90d
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: mirrored_distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - reported_digest_matched
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - published_digest_snapshot_debian_org_sha1
+        - reported_sha256
+        - payload_indicator_message_id_header
+        - measured_sha256
+    notes:
+      - debian/patches contains the message_id_header trigger code.
+  - artifact_id: anacron-debian
+    phase: after
+    classification: remediated
+    coordinate: pkg:deb/debian/anacron@2.3-53.1?arch=source
+    version: 2.3-53.1
+    filename: anacron_2.3-53.1.debian.tar.xz
+    path: anacron-debian/after/anacron_2.3-53.1.debian.tar.xz
+    sha256: deedd5838a4c60f50bdd581bcfaab937b76ae6dde3a560eebbd5ddc4c4e1dcae
+    size: 31248
+    source:
+      url: https://snapshot.debian.org/file/615184be9b1d7c6a9c95e32f3732946f129af9c7
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - remediation_release_identified
+        - measured_sha256
+      evidence:
+        - published_digest_snapshot_debian_org_sha1
+        - no_trigger_marker_in_debian_patches
+        - remediated_debian_security_upload
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 2.3-46
+    notes:
+      - debian/patches does not contain the message_id_header trigger code.
+  - artifact_id: anacron-ubuntu
+    phase: before
+    classification: clean
+    coordinate: pkg:deb/ubuntu/anacron@2.3-45ubuntu1?arch=source
+    version: 2.3-45ubuntu1
+    filename: anacron_2.3-45ubuntu1.debian.tar.xz
+    path: anacron-ubuntu/before/anacron_2.3-45ubuntu1.debian.tar.xz
+    sha256: 4d187ab9340898fa003f65d865f655d6e6a2b93f2dbf5e5fb82775fea9cc90d0
+    size: 27936
+    source:
+      url: >-
+        https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/anacron/2.3-45ubuntu1/anacron_2.3-45ubuntu1.debian.tar.xz
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - published_digest_in_signed_dsc
+        - official_launchpad_archive
+        - no_trigger_marker_in_debian_patches
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 2.3-50ubuntu1
+    notes:
+      - debian/patches does not contain the message_id_header trigger code.
+  - artifact_id: anacron-ubuntu
+    phase: before
+    classification: clean
+    coordinate: pkg:deb/ubuntu/anacron@2.3-45ubuntu1?arch=amd64
+    version: 2.3-45ubuntu1
+    filename: anacron_2.3-45ubuntu1_amd64.deb
+    path: anacron-ubuntu/before/anacron_2.3-45ubuntu1_amd64.deb
+    sha256: 243d09f952b9d9d83f0717e1ad2b41436e99b4352e79eb94d791483740e05189
+    size: 29528
+    source:
+      url: https://launchpad.net/ubuntu/+archive/primary/+files/anacron_2.3-45ubuntu1_amd64.deb
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: probable_exact
+      basis:
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - official_launchpad_archive
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 2.3-50ubuntu1
+    notes:
+      - Binary package Launchpad built from the matching source version; not separately inspected.
+  - artifact_id: anacron-ubuntu
+    phase: during
+    classification: malicious
+    coordinate: pkg:deb/ubuntu/anacron@2.3-50ubuntu1?arch=source
+    version: 2.3-50ubuntu1
+    filename: anacron_2.3-50ubuntu1.debian.tar.xz
+    path: anacron-ubuntu/during/anacron_2.3-50ubuntu1.debian.tar.xz
+    sha256: fe6b6b886f648648d541a3415c212943e9a1438af7c0e0dd6c2a30227d7d3464
+    size: 41280
+    source:
+      url: >-
+        https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/anacron/2.3-50ubuntu1/anacron_2.3-50ubuntu1.debian.tar.xz
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - published_digest_in_signed_dsc
+        - official_launchpad_archive
+        - payload_indicator_message_id_header
+        - measured_sha256
+    notes:
+      - debian/patches contains the message_id_header trigger code.
+  - artifact_id: anacron-ubuntu
+    phase: during
+    classification: affected
+    coordinate: pkg:deb/ubuntu/anacron@2.3-50ubuntu1?arch=amd64
+    version: 2.3-50ubuntu1
+    filename: anacron_2.3-50ubuntu1_amd64.deb
+    path: anacron-ubuntu/during/anacron_2.3-50ubuntu1_amd64.deb
+    sha256: 9c9892bd309f019c9146dfda9fedb0952c26981ddc6df718d1220ef6d6a6cad8
+    size: 35162
+    source:
+      url: https://launchpad.net/ubuntu/+archive/primary/+files/anacron_2.3-50ubuntu1_amd64.deb
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: probable_exact
+      basis:
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - official_launchpad_archive
+        - measured_sha256
+    notes:
+      - Binary package Launchpad built from the matching source version; not separately inspected.
+  - artifact_id: anacron-ubuntu
+    phase: after
+    classification: remediated
+    coordinate: pkg:deb/ubuntu/anacron@2.3-50ubuntu1.1?arch=source
+    version: 2.3-50ubuntu1.1
+    filename: anacron_2.3-50ubuntu1.1.debian.tar.xz
+    path: anacron-ubuntu/after/anacron_2.3-50ubuntu1.1.debian.tar.xz
+    sha256: 54a62292a07405bc94d6a9287a0326162822158a87e6b3213eee8247ffdd1267
+    size: 31700
+    source:
+      url: >-
+        https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/anacron/2.3-50ubuntu1.1/anacron_2.3-50ubuntu1.1.debian.tar.xz
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - published_digest_in_signed_dsc
+        - official_launchpad_archive
+        - no_trigger_marker_in_debian_patches
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 2.3-50ubuntu1
+    notes:
+      - debian/patches does not contain the message_id_header trigger code.
+  - artifact_id: anacron-ubuntu
+    phase: after
+    classification: remediated
+    coordinate: pkg:deb/ubuntu/anacron@2.3-50ubuntu1.1?arch=amd64
+    version: 2.3-50ubuntu1.1
+    filename: anacron_2.3-50ubuntu1.1_amd64.deb
+    path: anacron-ubuntu/after/anacron_2.3-50ubuntu1.1_amd64.deb
+    sha256: 62b5543dc018bcb513c7e25b1104790188916b0b0bdd65a3d1d3359056b45fe9
+    size: 28298
+    source:
+      url: https://launchpad.net/ubuntu/+archive/primary/+files/anacron_2.3-50ubuntu1.1_amd64.deb
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: probable_exact
+      basis:
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - official_launchpad_archive
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 2.3-50ubuntu1
+    notes:
+      - Binary package Launchpad built from the matching source version; not separately inspected.
 unresolved: []

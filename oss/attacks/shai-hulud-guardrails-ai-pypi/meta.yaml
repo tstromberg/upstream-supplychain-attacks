@@ -1,18 +1,26 @@
 ---
 - id: shai-hulud-guardrails-ai-pypi
-  title: guardrails-ai PyPI package carried Shai-Hulud
+  title: "Stolen GitHub token led to malicious guardrails-ai release"
   campaigns:
   - shai-hulud-here-we-go-again
-  synopsis: JFrog listed 1 guardrails-ai PyPI package in the May 2026 Shai-Hulud wave.
-    This record scopes those artifacts to their own official distribution surface.
+  synopsis: >-
+    Attackers used one employee's stolen GitHub token to collect secrets from 30 Guardrails
+    AI repositories, then published a malicious guardrails-ai 0.10.1 to PyPI on May 11,
+    2026.
   story: |-
-    guardrails-ai is the PyPI outlier in a campaign dominated by npm. JFrog listed `guardrails-ai` version 0.10.1 as part of the May 2026 Shai-Hulud wave, showing that TeamPCP's package-publisher focus was not limited to JavaScript.
+    One employee's stolen GitHub token was enough to put malware into Guardrails AI, an open-source Python library that checks the output of AI models. On the evening of May 11, 2026, Pacific time, attackers published a malicious version, 0.10.1, to PyPI, the main repository for Python software. JFrog and Socket tied it to the [[shai-hulud-here-we-go-again|Shai-Hulud campaign]], which was then racing through npm.
 
-    The risk profile was still familiar. A Python package install can run in notebooks, CI jobs, build containers, and developer shells that hold cloud credentials, repository tokens, and package-registry secrets. Shai-Hulud's campaign logic treated those environments as credential sources first and application runtimes second.
+    The company's advisory traces the route. With the employee's personal access token, the attackers ran a GitHub Actions workflow across 30 of the organization's repositories and collected the secrets stored there. Among them were the tokens used to publish releases. Attempts to reach the company's computing cluster and to publish through other package registries failed.
 
-    This record keeps the PyPI package separate from the npm aggregate so Python dependency inventories have a precise indicator. The campaign page explains the shared actor, infrastructure, and propagation behavior; this page pins the package name, version, registry location, and May 11-12 exposure window.
+    The altered library acted as soon as a program imported it. On Linux, Socket found, it downloaded a file named `transformers.pyz` from `git-tanstack.com`, a domain made to look like it belonged to the TanStack project, and ran it without any integrity check.
 
-    For response, the useful question is whether any trusted environment installed `guardrails-ai==0.10.1` during the window. A match should lead to credential rotation and review from a clean machine, especially for systems that also had package-publishing or CI authority.
+    Researchers spotted the release within about two hours, and PyPI quarantined the project. Guardrails AI said it had found no evidence that user data left its systems, but it told anyone who had installed 0.10.1 to treat the machine as compromised and replace its credentials. A clean release, 0.10.2, reached PyPI on June 4.
+  pull_quote:
+    text: >-
+      With the employee's personal access token, the attackers ran a GitHub Actions workflow
+      across 30 of the organization's repositories and collected the secrets stored there.
+    caption: One token, thirty repositories
+    after: 2
   start_date: '2026-05-11'
   end_date: '2026-05-12'
   target:
@@ -34,19 +42,16 @@
     users: 0
   notes:
   - >-
-    The network and payload indicators are the campaign-level set JFrog published for this wave,
-    not observations of this package's own bytes. Indicators read from an acquired sample are
-    marked as such where they appear.
+    The network and payload indicators are the campaign-level set JFrog published for this
+    wave, not observations of this package's own bytes. Indicators read from an acquired
+    sample are marked as such where they appear.
   - >-
-    Minimal campaign-linked record created to keep Shai-Hulud package evidence scoped by vendor,
-    organization, maintainer account, or package distribution surface.
+    Complete synthetic 0.10.1 sdist and wheel trees were reconstructed from
+    registry-verified 0.10.0 distributions plus retained Socket diffs. The sdist matches all
+    185 Socket member hashes; the wheel matches all 186 in its RECORD.
   - >-
-    Complete synthetic 0.10.1 sdist and wheel trees were reconstructed from registry-verified
-    0.10.0 distributions plus retained Socket diffs. The sdist matches all 185 Socket member
-    hashes; the wheel matches all 186 in its RECORD.
-  - >-
-    Both stay named RECONSTRUCTED because their deterministic container hashes do not match the
-    two authoritative original PyPI hashes recorded on the artifact.
+    Both stay named RECONSTRUCTED because their deterministic container hashes do not match
+    the two authoritative original PyPI hashes recorded on the artifact.
   indicators:
   - kind: file_sha256
     value: __init__.py 2a314ea8be337e1ca9ec833ed13ed854d9fd38bce0a519cf288f3bec8d9e6f30
@@ -56,6 +61,8 @@
     value: 83.142.209.194
   - kind: url
     value: http://83.142.209.194/transformers.pyz
+  - kind: url
+    value: https://git-tanstack.com/transformers.pyz
   - kind: url
     value: http://83.142.209.194/v1/models
   - kind: url
@@ -134,3 +141,5 @@
     title: Socket API wheel-list attempt that returned the source-distribution listing
   - url: https://socket.dev/pypi/package/guardrails-ai/diff/0.10.1/py3-none-any-whl
     title: Retained Socket wheel diff from guardrails-ai 0.10.0 to 0.10.1
+  - url: "https://pypi.org/pypi/guardrails-ai/0.10.2/json"
+    title: "PyPI record for guardrails-ai 0.10.2, with upload time"

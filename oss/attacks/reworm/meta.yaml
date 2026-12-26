@@ -28,6 +28,12 @@
     The full Glassworm wave, which crossed GitHub, npm, and the VS Code
     Marketplace, is tracked at [[glassworm-march-2026]]. This record covers
     the reworm artifact specifically.
+  pull_quote:
+    text: >-
+      To anyone reading the diff in a browser or terminal, the new code was a
+      blank string.
+    caption: Hidden in invisible characters
+    after: 2
   start_date: 2026-03-03
   end_date: 2026-03-09
   target:

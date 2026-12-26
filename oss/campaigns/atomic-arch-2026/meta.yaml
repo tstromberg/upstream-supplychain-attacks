@@ -38,6 +38,13 @@
     Tor-backed second stage from the June activity. Arch's official `core`, `extra`,
     and `multilib` repositories, which carry review requirements the AUR does not,
     were unaffected throughout.
+  pull_quote:
+    text: >-
+      Nobody had to steal a credential or forge a commit. The attackers asked
+      for the packages, and the trust attached to a package name with years of
+      history came with them.
+    caption: Trust came with the name
+    after: 2
   start_date: 2026-06-11
   end_date: 2026-08-01
   actor:

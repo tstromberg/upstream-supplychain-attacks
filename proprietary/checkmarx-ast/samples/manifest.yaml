@@ -292,15 +292,23 @@ unresolved:
     status: unavailable
     hashes: []
     locations: []
-    attempts: []
-    last_attempted_at: '2026-09-10T14:59:06.066Z'
+    attempts:
+      - >-
+        Hopper, 2026-12-25: every Checkmarx GitHub archive it holds was searched for checkmarx.zone,
+        audit.checkmarx, setup.sh, tpcp and mcpAddon. None contains any of them, so none is a
+        malicious revision.
+    last_attempted_at: '2026-12-25T20:00:13.971Z'
   - artifact_id: checkmarx-kics-github-action
     phase: during
     status: unavailable
     hashes: []
     locations: []
-    attempts: []
-    last_attempted_at: '2026-09-10T14:59:06.058Z'
+    attempts:
+      - >-
+        Hopper, 2026-12-25: every Checkmarx GitHub archive it holds was searched for checkmarx.zone,
+        audit.checkmarx, setup.sh, tpcp and mcpAddon. None contains any of them, so none is a
+        malicious revision.
+    last_attempted_at: '2026-12-25T20:00:13.971Z'
   - artifact_id: checkmarx-kics
     phase: during
     status: unavailable

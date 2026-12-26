@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "9385b5d72f792924faddfe6100a65254957b1f7059c54efaf1bcdc32a7fe4bb4",
+  "size_bytes": 3871957,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "zotero_mcp_server-0.18.0.tar.gz",
+        "sha256": "9385b5d72f792924faddfe6100a65254957b1f7059c54efaf1bcdc32a7fe4bb4",
+        "size_bytes": 3871957
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "distribution",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://files.pythonhosted.org/packages/5a/01/fa12872d534f76d5ba0c1fbd22262838f92ecfb26ce8cb111f319a853eef/zotero_mcp_server-0.18.0.tar.gz"
+      }
+    }
+  ]
+}

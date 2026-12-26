@@ -13,6 +13,13 @@
     That made the exposure surface broader than production applications that explicitly imported spam. Developer machines, build jobs, and automated dependency refreshes could execute the setup path simply by resolving and installing the package from PyPI.
 
     PyPI removed the malicious releases and advisories were published through GitHub, PyPA, and GitLab. This page keeps the record narrow to the real spam package compromise; the broader JuiceLedger activity also included exotel and a large typosquat cleanup campaign.
+  pull_quote:
+    text: >-
+      The attacker did not have to create a lookalike package or wait for a
+      typo. Stolen maintainer credentials gave them the ability to publish
+      under the real `spam` project name.
+    caption: The real name, the wrong publisher
+    after: 1
   start_date: 2022-08-24
   end_date: 2022-08-24
   target:

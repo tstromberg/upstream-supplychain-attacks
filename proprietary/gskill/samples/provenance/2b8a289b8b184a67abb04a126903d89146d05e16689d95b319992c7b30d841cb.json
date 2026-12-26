@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "2b8a289b8b184a67abb04a126903d89146d05e16689d95b319992c7b30d841cb",
+  "size_bytes": 3360768,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "stage3_snappyclient_unpacked-2b8a289b.exe",
+        "sha256": "2b8a289b8b184a67abb04a126903d89146d05e16689d95b319992c7b30d841cb",
+        "size_bytes": 3360768
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "malware_repository",
+        "at": "2026-12-25T19:55:51.866Z",
+        "url": "https://bazaar.abuse.ch/sample/2b8a289b8b184a67abb04a126903d89146d05e16689d95b319992c7b30d841cb/"
+      }
+    }
+  ]
+}

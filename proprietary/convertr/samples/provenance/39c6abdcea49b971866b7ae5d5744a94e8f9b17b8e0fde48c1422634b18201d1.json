@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "39c6abdcea49b971866b7ae5d5744a94e8f9b17b8e0fde48c1422634b18201d1",
+  "size_bytes": 4536,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "script.pageview-props.tagged-events-20261029230034.js",
+        "sha256": "39c6abdcea49b971866b7ae5d5744a94e8f9b17b8e0fde48c1422634b18201d1",
+        "size_bytes": 4536
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "web_archive",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://web.archive.org/web/20261029230034id_/https://analytics.convertr.app.br/js/script.pageview-props.tagged-events.js"
+      }
+    }
+  ]
+}

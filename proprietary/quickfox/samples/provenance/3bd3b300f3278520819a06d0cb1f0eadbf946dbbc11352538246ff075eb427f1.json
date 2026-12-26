@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "3bd3b300f3278520819a06d0cb1f0eadbf946dbbc11352538246ff075eb427f1",
+  "size_bytes": 2561037,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "update.zip",
+        "sha256": "3bd3b300f3278520819a06d0cb1f0eadbf946dbbc11352538246ff075eb427f1",
+        "size_bytes": 2561037
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "malware_sandbox",
+        "at": "2026-12-25T19:55:51.866Z",
+        "url": "https://tria.ge/api/v0/samples/260805-k8dqgagh63/sample"
+      }
+    }
+  ]
+}

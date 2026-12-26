@@ -136,3 +136,12 @@ references:
     content_type: text/html; charset=utf-8
     visible_text: 13910
     sha256: 8ff5cabb95fe39d4b57248ed036683a04e40a8929e5625cf82fcf266996b4741
+  - record: shai-hulud-cmux-agent-mcp-npm
+    url: https://registry.npmjs.org/cmux-agent-mcp
+    title: npm registry record for cmux-agent-mcp, with publish times
+    attempted_at: '2026-12-25T19:02:13Z'
+    status: 200
+    path: 14-registry-npmjs-org.json
+    bytes: 6486
+    sha256: 3c0a2d0a8334e4e56ec86a4831a3858de13ba05eb8e95ef3586db74b76d9e411
+    content_type: application/json

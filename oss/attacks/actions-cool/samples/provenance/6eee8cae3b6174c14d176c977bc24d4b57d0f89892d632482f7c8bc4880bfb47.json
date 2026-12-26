@@ -1,0 +1,24 @@
+{
+  "schema_version": 2,
+  "sha256": "6eee8cae3b6174c14d176c977bc24d4b57d0f89892d632482f7c8bc4880bfb47",
+  "size_bytes": 175133,
+  "acquisitions": [
+    {
+      "fetch": {
+        "at": "2026-09-17T16:48:30Z",
+        "url": "https://codeload.github.com/actions-cool/maintain-one-comment/tar.gz/v1.1.0",
+        "category": "submitted",
+        "collector": "scan+smaug"
+      },
+      "package": {
+        "purl": "pkg:github/actions-cool/maintain-one-comment@v1.1.0"
+      },
+      "artifact": {
+        "sha256": "6eee8cae3b6174c14d176c977bc24d4b57d0f89892d632482f7c8bc4880bfb47",
+        "filename": "v1.1.0",
+        "size_bytes": 175133
+      },
+      "schema_version": "1.0"
+    }
+  ]
+}

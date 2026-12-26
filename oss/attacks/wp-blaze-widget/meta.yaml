@@ -12,6 +12,13 @@
     The shared payload tried to create an administrator account and send credentials to `94.156.79.8`. It also injected footer JavaScript for SEO spam, turning a plugin update into both an account-takeover path and a search-spam foothold.
 
     This record keeps the Blaze Widget versions separate from the broader campaign because cleanup depends on the exact plugin slug and version range. The campaign page carries the shared WordPress.org compromise pattern and cross-plugin indicators.
+  pull_quote:
+    text: >-
+      Immutable repository evidence extends the observed lower bound to 2.2.4:
+      revision 3105768 still declares 2.2.4 but adds the campaign
+      command-and-control logic to the previously clean file.
+    caption: Infected earlier than the CVE says
+    after: 2
   start_date: 2024-06-21
   end_date: 2024-06-24
   target:

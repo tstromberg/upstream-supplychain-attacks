@@ -24,11 +24,127 @@ samples:
       - >-
         The typescript/package.json names tensorlake 0.5.144 and invokes lib/setup.mjs; setup.mjs
         and Math_Symbol.js are present. This source snapshot is not the original npm tarball.
-unresolved:
+  - artifact_id: tensorlake
+    phase: before
+    classification: clean
+    coordinate: pkg:npm/tensorlake@0.5.143
+    version: 0.5.143
+    filename: tensorlake-0.5.143.tgz
+    path: tensorlake/before/tensorlake-0.5.143.tgz
+    sha256: c2e3dce0df5799c0cc98e9470a280e40e5e4890d2b40a6c5e6fa33a3e5b7c0fc
+    size: 1481943
+    source:
+      url: https://registry.npmjs.org/tensorlake/-/tensorlake-0.5.143.tgz
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - registry_integrity_sha512
+        - official_registry_distribution
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 0.5.144
+    notes:
+      - Published 2026-10-06T21:59:43.693Z. Newest release published before the affected one.
+  - artifact_id: tensorlake
+    phase: after
+    classification: remediated
+    coordinate: pkg:npm/tensorlake@0.5.145
+    version: 0.5.145
+    filename: tensorlake-0.5.145.tgz
+    path: tensorlake/after/tensorlake-0.5.145.tgz
+    sha256: 399a0842e0bfdc729d2254635aa880d447bb5ba04595c109fb35586a95e0e58d
+    size: 1018
+    source:
+      url: https://registry.npmjs.org/tensorlake/-/tensorlake-0.5.145.tgz
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - registry_integrity_sha512
+        - official_registry_distribution
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 0.5.144
+    notes:
+      - Published 2026-10-08T20:24:05.652Z. Named as the fixed release by the incident record.
+      - >-
+        A compatibility shim that re-exports @tensorlakeai/tensorlake, not a rebuild of the 0.5.143
+        code.
+  - artifact_id: tensorlake-source
+    phase: before
+    classification: clean
+    coordinate: pkg:github/tensorlakeai/tensorlake@41b38f09a906fad6cdbbb1e02ec4e1595a7572a0
+    version: 41b38f09a906fad6cdbbb1e02ec4e1595a7572a0
+    filename: tensorlake-source-41b38f09a906fad6cdbbb1e02ec4e1595a7572a0.tar.gz
+    path: tensorlake-source/before/tensorlake-source-41b38f09a906fad6cdbbb1e02ec4e1595a7572a0.tar.gz
+    sha256: 7ab0ebcd8fa27b5ebb95978baf07cfceca06caf3f535be2a2225697e45cb313e
+    size: 29098176
+    source:
+      url: >-
+        https://codeload.github.com/tensorlakeai/tensorlake/tar.gz/41b38f09a906fad6cdbbb1e02ec4e1595a7572a0
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: official_repository_archive
+    verification:
+      status: tree_equivalent
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - immutable_git_revision_41b38f09a906fad6cdbbb1e02ec4e1595a7572a0
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: e65ed94ac9d3443a5cb899fb6631a82bcd31b733
+    notes:
+      - Parent of the malicious commit.
+      - >-
+        GitHub generates source archives on request, so the container digest is not a publisher
+        digest; the archive names its commit id.
   - artifact_id: tensorlake
     phase: during
+    classification: malicious
     coordinate: pkg:npm/tensorlake@0.5.144
-    status: timed_out
-    attempts:
-      - 'Forager batch: per-target timeout'
-    last_attempted_at: '2026-10-30T19:14:42.159Z'
+    version: 0.5.144
+    filename: tensorlake-0.5.144.tgz
+    path: tensorlake/during/tensorlake-0.5.144.tgz
+    sha256: 33108f494dad71369a9aa7cd6daa5402335d1a718b78320b9b687c0b2174fa67
+    size: 1744060
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/33108f494dad71369a9aa7cd6daa5402335d1a718b78320b9b687c0b2174fa67
+      original_url: https://registry.npmjs.org/tensorlake/-/tensorlake-0.5.144.tgz
+      retrieved_at: '2026-10-08T01:16:23.623466588Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - coordinate_matches
+        - reported_digest_matched
+        - payload_indicator_present
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - exact_package_name_and_version
+        - reported_sha1_matches_843a898ab72793568d77c53ff9282e6ce7c66aea
+        - payload_file_identical_to_retained_source
+        - hopper_custody
+        - measured_sha256
+    notes:
+      - >-
+        Fetched from npm on October 8, 2026 at 01:16:23 UTC, before removal. SHA-1 matches the
+        recorded digest, and Math_Symbol.js and setup.mjs are identical to the copies in the
+        retained source.
+unresolved: []

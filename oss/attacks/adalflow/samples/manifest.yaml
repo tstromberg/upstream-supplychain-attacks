@@ -432,4 +432,92 @@ samples:
         - measured_sha256
     notes:
       - Removed from PyPI; retained by the Tencent Cloud PyPI mirror.
+  - artifact_id: adalflow
+    phase: during
+    classification: malicious
+    coordinate: sha256:e422be9818c80b8f69e8688dbde64dad5196017e33a9e42991dad6baedccbb17
+    filename: adalflow_common-0.1798155361.0-py3-none-any.whl
+    path: adalflow/during/adalflow_common-0.1798155361.0-py3-none-any.whl
+    sha256: e422be9818c80b8f69e8688dbde64dad5196017e33a9e42991dad6baedccbb17
+    size: 10536
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/e422be9818c80b8f69e8688dbde64dad5196017e33a9e42991dad6baedccbb17
+      retrieved_at: '2026-12-25T00:34:23.036603778Z'
+      kind: research_corpus
+    verification:
+      status: payload_only
+      basis:
+        - reported_digest_matched
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - hopper_custody
+        - measured_sha256
+    notes:
+      - >-
+        Named by the record's indicators as adalflow_common-0.1798155361.0-py3-none-any.whl. A
+        payload or later stage, not the distributed release.
+    scope: incident
+  - artifact_id: adalflow
+    phase: before
+    classification: clean
+    coordinate: pkg:pypi/adalflow@1.1.4
+    version: 1.1.4
+    filename: adalflow-1.1.4-py3-none-any.whl
+    path: adalflow/before/adalflow-1.1.4-py3-none-any.whl
+    sha256: d14e8c1cfab739c92cc72c7d648bfe25bf34001e6e837be85d694a0d1e7e789e
+    size: 466852
+    source:
+      url: >-
+        https://mirrors.aliyun.com/pypi/packages/04/a6/8d90616dfeb479c3c17c2fefab2937477b3b345815b5c0e992fcb9408ee0/adalflow-1.1.4-py3-none-any.whl
+      retrieved_at: '2026-12-25T15:32:53.201Z'
+      kind: mirrored_distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - measured_sha256
+      evidence:
+        - registry_sha256
+        - no_bootstrap_loader_in_archive
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 1.1.5
+    notes:
+      - >-
+        Last release before the malicious series. PyPI answered 404 for the project on December 25,
+        2026, so the file came from a mirror; the Aliyun and Tencent indexes list the same digest.
+  - artifact_id: adalflow
+    phase: before
+    classification: clean
+    coordinate: pkg:pypi/adalflow@1.1.4
+    version: 1.1.4
+    filename: adalflow-1.1.4.tar.gz
+    path: adalflow/before/adalflow-1.1.4.tar.gz
+    sha256: 5775385f5bb6e7a377484bf8fad47c99f20b7b328bc71de125363b0606f8be55
+    size: 384549
+    source:
+      url: >-
+        https://mirrors.aliyun.com/pypi/packages/d6/99/4209a3316c1f231b474007d1f372ec8f89ce6d2362ba5d132d085bfe31bd/adalflow-1.1.4.tar.gz
+      retrieved_at: '2026-12-25T15:32:53.201Z'
+      kind: mirrored_distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - measured_sha256
+      evidence:
+        - registry_sha256
+        - no_bootstrap_loader_in_archive
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 1.1.5
+    notes:
+      - >-
+        Last release before the malicious series. PyPI answered 404 for the project on December 25,
+        2026, so the file came from a mirror; the Aliyun and Tencent indexes list the same digest.
 unresolved: []

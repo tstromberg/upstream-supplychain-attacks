@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "sha256": "f66b6c7b33b31953eed97c193fb15e1449a31df7821b760121546253e939b766",
+  "size_bytes": 115888,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "mastra-daytona-0.4.2.tgz",
+        "sha256": "f66b6c7b33b31953eed97c193fb15e1449a31df7821b760121546253e939b766",
+        "size_bytes": 115888
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "research_corpus",
+        "at": "2026-12-25T19:55:51.866Z",
+        "url": "https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40daytona/0.4.2/2026-06-17-@mastra_daytona-v0.4.2.zip"
+      },
+      "derivation": {
+        "method": "npm_pack_repack_of_retained_tree",
+        "archive_password": "infected",
+        "steps": [
+          "Extracted the package/ tree from the dataset ZIP.",
+          "Packed it with the tar module bundled with npm, in npm-packlist order, with the npm fixed modification time and file modes.",
+          "Compressed it with the zlib of an official Node.js build.",
+          "Compared the result with dist.shasum and dist.integrity in the npm metadata kept in the same ZIP; both match."
+        ],
+        "npm_dist": {
+          "shasum": "c92fb1c64e46329e307872993876195aac59d3fe",
+          "integrity": "sha512-3Cjic0KDbrxjHX3our210gWq72L9NYCtafhhIKBJ89fDDI3xwqXRdp/0ER6c1xnlKsR2ZsTeskjdAqA1X8coAA=="
+        }
+      }
+    }
+  ]
+}

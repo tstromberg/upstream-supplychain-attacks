@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "sha256": "ab4d4f5b4c456165ef833602e2480967af0dfbe3a9cb0e9a39573c639f109374",
+  "size_bytes": 7790,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "react-native-aria-disclosure-0.2.9.tgz",
+        "sha256": "ab4d4f5b4c456165ef833602e2480967af0dfbe3a9cb0e9a39573c639f109374",
+        "size_bytes": 7790
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "research_corpus",
+        "at": "2026-12-25T19:55:51.866Z",
+        "url": "https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@react-native-aria%40disclosure/0.2.9/2025-06-07-@react-native-aria_disclosure-v0.2.9.zip"
+      },
+      "derivation": {
+        "method": "npm_pack_repack_of_retained_tree",
+        "archive_password": "infected",
+        "steps": [
+          "Extracted the package/ tree from the dataset ZIP.",
+          "Packed it with the tar module bundled with npm, in npm-packlist order, with the npm fixed modification time and file modes.",
+          "Compressed it with the zlib of an official Node.js build.",
+          "Compared the result with dist.shasum and dist.integrity in the npm metadata kept in the same ZIP; both match."
+        ],
+        "npm_dist": {
+          "shasum": "aa6989dc161ad40759faf86db713742ce011a65c",
+          "integrity": "sha512-SsNzN2ZxEMdtWHDIqfdKgCRzPJb+D9ztOMQyk9NCuX5pdwrpO5XjLr7QdIB18Nm7/ntaIrqZKhUpSqGGeVX+9w=="
+        }
+      }
+    }
+  ]
+}

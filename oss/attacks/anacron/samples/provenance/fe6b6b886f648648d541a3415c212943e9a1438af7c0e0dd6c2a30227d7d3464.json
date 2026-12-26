@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "fe6b6b886f648648d541a3415c212943e9a1438af7c0e0dd6c2a30227d7d3464",
+  "size_bytes": 41280,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "anacron_2.3-50ubuntu1.debian.tar.xz",
+        "sha256": "fe6b6b886f648648d541a3415c212943e9a1438af7c0e0dd6c2a30227d7d3464",
+        "size_bytes": 41280
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "distribution",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/anacron/2.3-50ubuntu1/anacron_2.3-50ubuntu1.debian.tar.xz"
+      }
+    }
+  ]
+}

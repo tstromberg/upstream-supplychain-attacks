@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "26166cd87ff07e7a50317a24126d14b262e842c5715585636dee3ab3f227ddca",
+  "size_bytes": 72816,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "brevo-conversations-20260914091551.js",
+        "sha256": "26166cd87ff07e7a50317a24126d14b262e842c5715585636dee3ab3f227ddca",
+        "size_bytes": 72816
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "web_archive",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://web.archive.org/web/20260914091551id_/https://conversations-widget.brevo.com/brevo-conversations.js"
+      }
+    }
+  ]
+}

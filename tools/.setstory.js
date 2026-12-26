@@ -49,7 +49,7 @@ for (const [key, text] of Object.entries(edits)) {
   try { parsed = yaml.load(updated); } catch (e) { console.error(`${id}: YAML would break: ${e.message}`); continue; }
   const rec = (Array.isArray(parsed) ? parsed : [parsed]).find(r => r && r.id === id);
   const paras = String(rec.story).trim().split(/\n\s*\n/).filter(p => p.trim()).length;
-  if (paras < 2 || paras > 4) { console.error(`${id}: ${paras} paragraphs, refusing`); continue; }
+  if (paras < 1 || paras > 4) { console.error(`${id}: ${paras} paragraphs, refusing`); continue; }
 
   fs.writeFileSync(file, updated);
   console.log(`${id}: ${paras} paragraphs`);

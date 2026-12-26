@@ -13,6 +13,12 @@
     The injected PHP attempted to create administrator accounts named `Options` or `PluginAuth`, exfiltrated those details to `94.156.79.8`, and added SEO-spam JavaScript in the site footer.
 
     The risk model is the same as the larger campaign but the exposure is narrower. A site owner did not have to fetch a lookalike ZIP from a random domain; if they installed or updated the affected plugin through the repository while the malicious copy was available, the trusted update path could deliver the backdoor. This page keeps Simply Show Hooks separate because it had an unusual exposure profile. The campaign record carries the shared WordPress.org source-compromise pattern; this record is the inventory handle for the Simply Show Hooks artifact.
+  pull_quote:
+    text: >-
+      Wordfence used the Social Warfare sample to search for the same pattern
+      and found four more affected plugins, including Simply Show Hooks.
+    caption: Found by following another plugin
+    after: 1
   start_date: 2024-06-21
   end_date: 2024-06-24
   target:

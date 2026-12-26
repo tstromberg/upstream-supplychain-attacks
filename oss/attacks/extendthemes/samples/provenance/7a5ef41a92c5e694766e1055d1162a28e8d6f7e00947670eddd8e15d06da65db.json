@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "sha256": "7a5ef41a92c5e694766e1055d1162a28e8d6f7e00947670eddd8e15d06da65db",
+  "size_bytes": 15367441,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "kubio.2.9.5.1.zip",
+        "sha256": "7a5ef41a92c5e694766e1055d1162a28e8d6f7e00947670eddd8e15d06da65db",
+        "size_bytes": 15367441
+      },
+      "package": {
+        "ecosystem": "wordpress",
+        "name": "kubio",
+        "purl": "pkg:wordpress/kubio@2.9.5.1"
+      },
+      "fetch": {
+        "collector": "wordpress-release-recovery",
+        "category": "distribution",
+        "at": "2026-12-25T15:19:50.435Z",
+        "url": "https://downloads.wordpress.org/plugin/kubio.2.9.5.1.zip"
+      }
+    }
+  ]
+}

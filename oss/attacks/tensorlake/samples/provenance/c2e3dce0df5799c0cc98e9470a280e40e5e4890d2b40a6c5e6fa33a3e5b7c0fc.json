@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "c2e3dce0df5799c0cc98e9470a280e40e5e4890d2b40a6c5e6fa33a3e5b7c0fc",
+  "size_bytes": 1481943,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "tensorlake-0.5.143.tgz",
+        "sha256": "c2e3dce0df5799c0cc98e9470a280e40e5e4890d2b40a6c5e6fa33a3e5b7c0fc",
+        "size_bytes": 1481943
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "distribution",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://registry.npmjs.org/tensorlake/-/tensorlake-0.5.143.tgz"
+      }
+    }
+  ]
+}

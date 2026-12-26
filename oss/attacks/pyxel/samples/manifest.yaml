@@ -19,4 +19,66 @@ samples:
     commit: 97670a5524cd72a011cf42baf4b8029d84146949
     version: 97670a5524cd72a011cf42baf4b8029d84146949
     coordinate: pkg:github/kitao/pyxel@97670a5524cd72a011cf42baf4b8029d84146949
+  - artifact_id: pyxel
+    phase: after
+    classification: remediated
+    coordinate: pkg:github/kitao/pyxel@260077e1762343b4f3d1a58a9bb5018ce6850a70
+    version: 260077e1762343b4f3d1a58a9bb5018ce6850a70
+    filename: pyxel-260077e1762343b4f3d1a58a9bb5018ce6850a70.tar.gz
+    path: pyxel/after/pyxel-260077e1762343b4f3d1a58a9bb5018ce6850a70.tar.gz
+    sha256: d3f0e6ee5c9230c5088e68b54f1b7cb7afe7a2b9c1d8878df4247ed66557c9ee
+    size: 18726005
+    source:
+      url: https://codeload.github.com/kitao/pyxel/tar.gz/260077e1762343b4f3d1a58a9bb5018ce6850a70
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: official_repository_archive
+    verification:
+      status: tree_equivalent
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - immutable_git_revision_260077e1762343b4f3d1a58a9bb5018ce6850a70
+        - no_injected_file_in_tree
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 97670a5524cd72a011cf42baf4b8029d84146949
+    notes:
+      - Upstream commit that removed the injected files.
+      - >-
+        GitHub generates source archives on request, so the container digest is not a publisher
+        digest; the archive names its commit id.
+  - artifact_id: pyxel
+    phase: before
+    classification: clean
+    coordinate: pkg:github/kitao/pyxel@5d8e7b4f37c106684c1e91692772569a32a5e3d4
+    version: 5d8e7b4f37c106684c1e91692772569a32a5e3d4
+    filename: pyxel-5d8e7b4f37c106684c1e91692772569a32a5e3d4.tar.gz
+    path: pyxel/before/pyxel-5d8e7b4f37c106684c1e91692772569a32a5e3d4.tar.gz
+    sha256: 25c1c47dcb166a7bac01d458f6dbb37a92f5b936217a79c295054453998ee564
+    size: 18726260
+    source:
+      url: https://codeload.github.com/kitao/pyxel/tar.gz/5d8e7b4f37c106684c1e91692772569a32a5e3d4
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: official_repository_archive
+    verification:
+      status: tree_equivalent
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - immutable_git_revision_5d8e7b4f37c106684c1e91692772569a32a5e3d4
+        - no_injected_file_in_tree
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 97670a5524cd72a011cf42baf4b8029d84146949
+    notes:
+      - >-
+        Parent of 57893a29, the first of three commits that added and edited the malicious workflow
+        on October 8. The recorded commit 97670a55 is the third.
+      - >-
+        GitHub generates source archives on request, so the container digest is not a publisher
+        digest; the archive names its commit id.
 unresolved: []

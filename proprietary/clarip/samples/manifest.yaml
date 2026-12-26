@@ -1,0 +1,104 @@
+schema_version: 1
+samples:
+  - artifact_id: donotsell-bn
+    phase: before
+    classification: clean
+    filename: donotsell.min-20261217102541.js
+    path: donotsell-bn/before/donotsell.min-20261217102541.js
+    sha256: ca3e4c5a40368a41c2dba35fb91169b98ef6901bc5290ef541769f7657e0fe49
+    size: 14661
+    source:
+      url: >-
+        https://web.archive.org/web/20261217102541id_/https://cdn.clarip.com/bn/donotsell/assets/js/donotsell.min.js
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: web_archive
+    verification:
+      status: probable_exact
+      basis:
+        - web_archive_replay
+        - measured_sha256
+      evidence:
+        - wayback_original_replay
+        - no_loader_domain_in_file
+        - measured_sha256
+    notes:
+      - >-
+        The December 19 23:21 UTC capture was not used: it carries two console markers,
+        AR20227_CDN_EXEC_7b2e4d and AR20207_CDN_EXEC_7f3a91, that this copy lacks. Who added them is
+        not known.
+  - artifact_id: donotsell-block-gci
+    phase: before
+    classification: clean
+    filename: donotsell-block.min-20261217095519.js
+    path: donotsell-block-gci/before/donotsell-block.min-20261217095519.js
+    sha256: bf805fa3f4ef65e4e1c1d8d9256f814d9fc5f6ba63925ba3656a02db575cb6eb
+    size: 48933
+    source:
+      url: >-
+        https://web.archive.org/web/20261217095519id_/https://cdn.clarip.com/gci/donotsell/assets/js/donotsell-block.min.js
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: web_archive
+    verification:
+      status: probable_exact
+      basis:
+        - web_archive_replay
+        - measured_sha256
+      evidence:
+        - wayback_original_replay
+        - no_loader_domain_in_file
+        - measured_sha256
+    notes:
+      - Newest capture before the December 21 change.
+unresolved:
+  - artifact_id: donotsell-bn
+    phase: during
+    status: unavailable
+    hashes:
+      - 'sha256: c23a7ec2806b078a12756a63d4dcd3fc3a99b8cfd50644c405b6a709a8372263'
+    locations: []
+    attempts:
+      - >-
+        Forager SHA256 c23a7ec2806b078a12756a63d4dcd3fc3a99b8cfd50644c405b6a709a8372263:
+        time=2026-12-25T10:07:15.300-05:00 level=ERROR msg="command failed" error="hash
+        c23a7ec2806b078a12756a63d4dcd3fc3a99b8cfd50644c405b6a709a8372263 unavailable from configured
+        sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/c23a7ec2806b078a12756a63d4dcd3fc3a99b8cfd50644c405b6a709a8372263;
+        malwarebazaar: MalwareBazaar has no sample for
+        c23a7ec2806b078a12756a63d4dcd3fc3a99b8cfd50644c405b6a709a8372263: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        c23a7ec2806b078a12756a63d4dcd3fc3a99b8cfd50644c405b6a709a8372263; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+      - 'Wayback Machine, 2026-12-25: no capture between December 20 and December 25.'
+    last_attempted_at: '2026-12-25T15:32:53.201Z'
+  - artifact_id: donotsell-block-gci
+    phase: during
+    status: unavailable
+    hashes:
+      - 'sha256: 2c1d6b33e77847df55608a2af32b82829f1692f4c4fc45cbc6f71d0d33d0ddaf'
+    locations: []
+    attempts:
+      - >-
+        Forager SHA256 2c1d6b33e77847df55608a2af32b82829f1692f4c4fc45cbc6f71d0d33d0ddaf:
+        time=2026-12-25T10:07:15.335-05:00 level=ERROR msg="command failed" error="hash
+        2c1d6b33e77847df55608a2af32b82829f1692f4c4fc45cbc6f71d0d33d0ddaf unavailable from configured
+        sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/2c1d6b33e77847df55608a2af32b82829f1692f4c4fc45cbc6f71d0d33d0ddaf;
+        malwarebazaar: MalwareBazaar has no sample for
+        2c1d6b33e77847df55608a2af32b82829f1692f4c4fc45cbc6f71d0d33d0ddaf: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        2c1d6b33e77847df55608a2af32b82829f1692f4c4fc45cbc6f71d0d33d0ddaf; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+      - >-
+        Forager member collaps.js loader SHA-256
+        0a7e932cf5523ea3d8a1e2e0c527e45b3c2a5e7ba92279ad1726b08f754a5b25:
+        time=2026-12-25T10:07:16.145-05:00 level=ERROR msg="command failed" error="hash
+        0a7e932cf5523ea3d8a1e2e0c527e45b3c2a5e7ba92279ad1726b08f754a5b25 unavailable from configured
+        sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/0a7e932cf5523ea3d8a1e2e0c527e45b3c2a5e7ba92279ad1726b08f754a5b25;
+        malwarebazaar: MalwareBazaar has no sample for
+        0a7e932cf5523ea3d8a1e2e0c527e45b3c2a5e7ba92279ad1726b08f754a5b25: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        0a7e932cf5523ea3d8a1e2e0c527e45b3c2a5e7ba92279ad1726b08f754a5b25; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+      - 'Wayback Machine, 2026-12-25: no capture between December 20 and December 25.'
+    last_attempted_at: '2026-12-25T15:32:53.201Z'

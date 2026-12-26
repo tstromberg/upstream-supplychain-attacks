@@ -21,6 +21,31 @@ samples:
         - reported_sha256
         - measured_sha256
     subject: notezillasetup-exe
+  - artifact_id: conceptworld
+    phase: during
+    classification: malicious
+    coordinate: sha256:33e4d5eed3527c269467eec2ac57ae94ae34fd1d0a145505a29c51cf8e83f1b9
+    filename: dllTemp32.exe
+    path: conceptworld/during/dllTemp32.exe
+    sha256: 33e4d5eed3527c269467eec2ac57ae94ae34fd1d0a145505a29c51cf8e83f1b9
+    size: 1304727
+    source:
+      url: https://tria.ge/api/v0/samples/240911-wdaacatemk/sample
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: malware_sandbox
+    verification:
+      status: payload_only
+      basis:
+        - reported_digest_matched
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - triage_custody
+        - measured_sha256
+    notes:
+      - Second-stage file with the digest recorded as dllTemp32.exe.
+    scope: incident
 unresolved:
   - artifact_id: notezillasetup32-exe
     phase: during

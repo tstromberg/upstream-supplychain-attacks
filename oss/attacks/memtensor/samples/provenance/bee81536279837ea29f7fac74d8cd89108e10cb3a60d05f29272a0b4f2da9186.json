@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "bee81536279837ea29f7fac74d8cd89108e10cb3a60d05f29272a0b4f2da9186",
+  "size_bytes": 745909,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "memoryos-2.0.33.tar.gz",
+        "sha256": "bee81536279837ea29f7fac74d8cd89108e10cb3a60d05f29272a0b4f2da9186",
+        "size_bytes": 745909
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "distribution",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://files.pythonhosted.org/packages/e8/eb/98901c255d6355ec1afa463808dc42cff7994a738b8c735302dd3b473803/memoryos-2.0.33.tar.gz"
+      }
+    }
+  ]
+}

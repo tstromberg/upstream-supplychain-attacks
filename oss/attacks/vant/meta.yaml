@@ -14,6 +14,12 @@
     Maintainers released a clean 4.9.15 and deprecated the compromised versions. The 46,000 figure records package reach around the incident, not a confirmed victim count.
 
     This record stays package-specific because Vant had ten affected releases across three major lines. Teams had to search lockfiles and caches for each version, not just look for a single compromised package coordinate.
+  pull_quote:
+    text: >-
+      Rspack's payload pulled a base64 blob from a Vant GitHub object, tying
+      the two records together by infrastructure as well as timing.
+    caption: One victim supplied another's payload
+    after: 2
   start_date: 2024-12-19
   end_date: 2024-12-20
   target:

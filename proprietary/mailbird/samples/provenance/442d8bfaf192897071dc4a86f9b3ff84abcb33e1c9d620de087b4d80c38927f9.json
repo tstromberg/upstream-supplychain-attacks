@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "442d8bfaf192897071dc4a86f9b3ff84abcb33e1c9d620de087b4d80c38927f9",
+  "size_bytes": 313174768,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "Mailbird-x64-4.38.1.exe",
+        "sha256": "442d8bfaf192897071dc4a86f9b3ff84abcb33e1c9d620de087b4d80c38927f9",
+        "size_bytes": 313174768
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "distribution",
+        "at": "2026-12-25T15:32:53.201Z",
+        "url": "https://download.getmailbird.com/installers/mailbird_next/windows/x64/Mailbird-x64-4.38.1.exe"
+      }
+    }
+  ]
+}

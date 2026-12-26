@@ -29,6 +29,12 @@
     following month to publish malicious v0.69.4 artifacts and rewrite action
     tags. That second incident is tracked separately at
     [[trivy-second-compromise]].
+  pull_quote:
+    text: >-
+      Credentials surviving from the February takeover were used the following
+      month to publish malicious v0.69.4 artifacts and rewrite action tags.
+    caption: The cleanup missed something
+    after: 4
   start_date: 2026-02-28T00:00:00.000Z
   end_date: 2026-03-01T00:00:00.000Z
   target:

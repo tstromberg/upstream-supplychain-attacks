@@ -31,6 +31,12 @@
     sequences, and the `tpcp.tar.gz` exfiltration marker. PyPI removed both
     versions, and downstream users were urged to roll back to 4.87.0 and
     rotate any credential the SDK could have touched.
+  pull_quote:
+    text: >-
+      Release 4.87.1 invoked the Windows routine as `Setup()`. The function
+      was defined as `setup()`.
+    caption: A capital letter spared Windows, briefly
+    after: 3
   start_date: 2026-03-27
   end_date: 2026-03-27
   target:

@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "sha256": "652dd8a00ef89d411caa6b676b430d1c8471ccab6f931fa441ceab6c10916524",
+  "size_bytes": 10677,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "mastra-speech-google-0.2.1.tgz",
+        "sha256": "652dd8a00ef89d411caa6b676b430d1c8471ccab6f931fa441ceab6c10916524",
+        "size_bytes": 10677
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "research_corpus",
+        "at": "2026-12-25T19:55:51.866Z",
+        "url": "https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40speech-google/0.2.1/2026-06-17-@mastra_speech-google-v0.2.1.zip"
+      },
+      "derivation": {
+        "method": "npm_pack_repack_of_retained_tree",
+        "archive_password": "infected",
+        "steps": [
+          "Extracted the package/ tree from the dataset ZIP.",
+          "Packed it with the tar module bundled with npm, in npm-packlist order, with the npm fixed modification time and file modes.",
+          "Compressed it with the zlib of an official Node.js build.",
+          "Compared the result with dist.shasum and dist.integrity in the npm metadata kept in the same ZIP; both match."
+        ],
+        "npm_dist": {
+          "shasum": "dd032f98cfaa98548b7798e77dfae0bc234aa47b",
+          "integrity": "sha512-T+TZ0ktnEQ2dRmUVMN1u61vl5ZBpO0IxhB6/d03v5E5/fBEzbR5VHL7a4pcXbQ2huOrpo130A+6pu288c0vEGw=="
+        }
+      }
+    }
+  ]
+}

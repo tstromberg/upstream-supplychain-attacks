@@ -11,6 +11,12 @@
     The project declared all 2.1.1 downloads from the affected window dangerous, even though not every download was necessarily altered. WordPress 2.1.2 followed with verified files, and users were told to overwrite the full tree, especially `wp-includes`.
 
     The lesson was plain: the release archive is production code. The Subversion history was intact and irrelevant, because nothing verified that the published archive matched it; WordPress had no release signing at the time, which is why the response promised external verification of the download package. WordPress responded with server lockdown, password resets, and external checks of release packages.
+  pull_quote:
+    text: >-
+      The Subversion history was intact and irrelevant, because nothing
+      verified that the published archive matched it.
+    caption: Nobody compared the archive with the source
+    after: 4
   start_date: 2007-02-25
   end_date: 2007-03-02
   target:

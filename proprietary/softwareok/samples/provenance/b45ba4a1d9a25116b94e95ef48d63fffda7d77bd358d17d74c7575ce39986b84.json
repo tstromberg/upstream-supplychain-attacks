@@ -1,0 +1,90 @@
+{
+  "schema_version": 2,
+  "sha256": "b45ba4a1d9a25116b94e95ef48d63fffda7d77bd358d17d74c7575ce39986b84",
+  "size_bytes": 2742784,
+  "acquisitions": [
+    {
+      "feed": {
+        "at": "2026-11-27T00:28:53.952301369Z",
+        "raw": {
+          "search": {
+            "id": "261121-y8hlbasx7p",
+            "kind": "file",
+            "sha256": "b45ba4a1d9a25116b94e95ef48d63fffda7d77bd358d17d74c7575ce39986b84",
+            "status": "reported",
+            "filename": "2026-11-19_116ce1fbde482dd2cc128908c296dd5a_glassworm_icedid_njrat_vidar",
+            "completed": "2026-11-21T20:29:51Z",
+            "submitted": "2026-11-21T20:27:14Z"
+          },
+          "summary": {
+            "meta": {
+              "channel": "public"
+            },
+            "owner": "fe-hpt-04168b48dafbce6b7.recfut.net",
+            "score": 7,
+            "tasks": {
+              "261121-y8hlbasx7p-static1": {
+                "kind": "static",
+                "sigs": 1,
+                "score": 3,
+                "status": "reported"
+              },
+              "261121-y8hlbasx7p-behavioral1": {
+                "os": "windows10-2004-x64",
+                "kind": "behavioral",
+                "sigs": 5,
+                "score": 7,
+                "status": "reported",
+                "target": "2026-11-19_116ce1fbde482dd2cc128908c296dd5a_glassworm_icedid_njrat_vidar.exe",
+                "backend": "sbx4m74",
+                "timeout": 150,
+                "resource": "win10v2004-20260911-en"
+              },
+              "261121-y8hlbasx7p-behavioral2": {
+                "os": "windows11-ltsc_2024-x64",
+                "kind": "behavioral",
+                "sigs": 8,
+                "tags": [
+                  "adware",
+                  "defense_evasion",
+                  "spyware"
+                ],
+                "score": 7,
+                "status": "reported",
+                "target": "2026-11-19_116ce1fbde482dd2cc128908c296dd5a_glassworm_icedid_njrat_vidar.exe",
+                "backend": "sbx4m73",
+                "timeout": 150,
+                "resource": "win11ltsc2024-20260911-en"
+              }
+            },
+            "custom": "frontend:09d76f7c-282b-4697-a50f-9569326c535c",
+            "org_id": "f07a4d27-caca-4fcc-8c1d-2979f2f45eaa",
+            "sample": "261121-y8hlbasx7p",
+            "sha256": "b45ba4a1d9a25116b94e95ef48d63fffda7d77bd358d17d74c7575ce39986b84",
+            "status": "reported",
+            "target": "2026-11-19_116ce1fbde482dd2cc128908c296dd5a_glassworm_icedid_njrat_vidar",
+            "created": "2026-11-21T20:27:14Z",
+            "completed": "2026-11-21T20:29:51Z"
+          }
+        },
+        "url": "https://tria.ge/api/v0/samples/261121-y8hlbasx7p/summary",
+        "format": "triage.v1",
+        "status": "complete",
+        "ecosystem": "unknown",
+        "source_id": "triage"
+      },
+      "fetch": {
+        "at": "2026-11-27T00:29:39.994903799Z",
+        "url": "https://tria.ge/api/v0/samples/261121-y8hlbasx7p/sample",
+        "category": "bad",
+        "collector": "forager"
+      },
+      "artifact": {
+        "sha256": "b45ba4a1d9a25116b94e95ef48d63fffda7d77bd358d17d74c7575ce39986b84",
+        "filename": "2026-11-19_116ce1fbde482dd2cc128908c296dd5a_glassworm_icedid_njrat_vidar",
+        "size_bytes": 2742784
+      },
+      "schema_version": "1.0"
+    }
+  ]
+}

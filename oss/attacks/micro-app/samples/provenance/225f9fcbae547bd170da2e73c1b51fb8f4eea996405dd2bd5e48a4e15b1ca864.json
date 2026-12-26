@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "225f9fcbae547bd170da2e73c1b51fb8f4eea996405dd2bd5e48a4e15b1ca864",
+  "size_bytes": 4588149,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "micro-app-dd445c483a7c7b29b1aa37245874e2617a385882.tar.gz",
+        "sha256": "225f9fcbae547bd170da2e73c1b51fb8f4eea996405dd2bd5e48a4e15b1ca864",
+        "size_bytes": 4588149
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "official_repository_archive",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://codeload.github.com/jd-opensource/micro-app/tar.gz/dd445c483a7c7b29b1aa37245874e2617a385882"
+      }
+    }
+  ]
+}

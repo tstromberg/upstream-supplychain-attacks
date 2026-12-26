@@ -35,6 +35,13 @@
     npm install scripts can move into Packagist without a meaningful
     change in technique, simply by riding Composer's plugin
     contract.
+  pull_quote:
+    text: >-
+      Composer plugins are not ordinary libraries: Composer instantiates them
+      during dependency resolution and installation, before any application
+      code calls `require` on the package.
+    caption: The install step became execution
+    after: 2
   start_date: 2026-04-30
   end_date: 2026-04-30
   target:

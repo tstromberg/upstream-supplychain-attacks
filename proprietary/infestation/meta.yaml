@@ -11,6 +11,12 @@
     The backdoor reported host details, including user name, computer name, Windows version, system language, and a MAC-derived bot identifier. Commands were limited but useful: download a file, download and run a file, run a downloaded binary in memory, or disable callbacks through a registry flag.
 
     The Infestation-specific C2 used `nw.infestexe.com`, a domain built to look related to the game. ESET also saw a Winnti second stage delivered from related infrastructure. This record stays scoped to Infestation even though the broader ESET report covered two other compromised game or gaming-platform products.
+  pull_quote:
+    text: >-
+      The Thai developer Electronics Extreme was still distributing a
+      trojanized build when ESET published its research.
+    caption: Still shipping at publication
+    after: 1
   start_date: 2018-06-01
   end_date: 2018-11-30
   target:

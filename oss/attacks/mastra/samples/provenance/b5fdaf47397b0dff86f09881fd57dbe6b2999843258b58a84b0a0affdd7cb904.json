@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "sha256": "b5fdaf47397b0dff86f09881fd57dbe6b2999843258b58a84b0a0affdd7cb904",
+  "size_bytes": 8686,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "mastra-perplexity-0.1.1.tgz",
+        "sha256": "b5fdaf47397b0dff86f09881fd57dbe6b2999843258b58a84b0a0affdd7cb904",
+        "size_bytes": 8686
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "research_corpus",
+        "at": "2026-12-25T19:55:51.866Z",
+        "url": "https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40perplexity/0.1.1/2026-06-17-@mastra_perplexity-v0.1.1.zip"
+      },
+      "derivation": {
+        "method": "npm_pack_repack_of_retained_tree",
+        "archive_password": "infected",
+        "steps": [
+          "Extracted the package/ tree from the dataset ZIP.",
+          "Packed it with the tar module bundled with npm, in npm-packlist order, with the npm fixed modification time and file modes.",
+          "Compressed it with the zlib of an official Node.js build.",
+          "Compared the result with dist.shasum and dist.integrity in the npm metadata kept in the same ZIP; both match."
+        ],
+        "npm_dist": {
+          "shasum": "2f6b0fac8a229e89d8ba8b7fbf0f0bd6cda7e40b",
+          "integrity": "sha512-Aq2TWTdh34bo1KhoScUEJNXFjrPgszKN1q1hZ7+MyR+VBPofJ8UqPU2QzSfsrphCrsanEQjNaP36/B8WB8iOrg=="
+        }
+      }
+    }
+  ]
+}

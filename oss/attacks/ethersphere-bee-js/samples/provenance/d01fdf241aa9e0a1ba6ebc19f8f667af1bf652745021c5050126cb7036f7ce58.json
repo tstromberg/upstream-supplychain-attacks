@@ -16,6 +16,129 @@
         "at": "2026-12-25T14:25:18.278Z",
         "url": "https://repo.huaweicloud.com/repository/npm/@ethersphere/bee-js/-/bee-js-13.3.0.tgz"
       }
+    },
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "bee-js-13.3.0.tgz",
+        "sha256": "d01fdf241aa9e0a1ba6ebc19f8f667af1bf652745021c5050126cb7036f7ce58",
+        "size_bytes": 618252
+      },
+      "fetch": {
+        "collector": "forager",
+        "category": "bad",
+        "at": "2026-12-25T15:06:06.699737Z",
+        "url": "https://mb-api.abuse.ch/api/v1/"
+      },
+      "feed": {
+        "source_id": "bazaar",
+        "ecosystem": "gz",
+        "format": "bazaar.v1",
+        "url": "https://mb-api.abuse.ch/api/v1/",
+        "at": "2026-12-25T15:06:01.704801Z",
+        "status": "complete",
+        "raw": {
+          "sha256_hash": "d01fdf241aa9e0a1ba6ebc19f8f667af1bf652745021c5050126cb7036f7ce58",
+          "sha3_384_hash": "d6cabb8b932661494251afb3b99d17d226cd76c99fa2ede3dd0588a204229ceb0080e580aea67a12c31ff7644d71e53d",
+          "sha1_hash": "a205c8a5fed81e9a787645b2801f00be3db3348d",
+          "md5_hash": "93556e9a5083f4307e79a468b4ce63f5",
+          "first_seen": "2026-11-09 21:59:17",
+          "last_seen": null,
+          "file_name": "bee-js-13.3.0.tgz",
+          "file_size": 618252,
+          "file_type_mime": "application/gzip",
+          "file_type": "gz",
+          "file_format": null,
+          "file_arch": null,
+          "reporter": "ButDoge",
+          "origin_country": "BR",
+          "anonymous": 0,
+          "signature": null,
+          "imphash": null,
+          "tlsh": "T1DBD433958F245985CB9206FF109917D63F9A6332219ACECBD701F84C6EB5B05E3E4C1E",
+          "telfhash": null,
+          "gimphash": null,
+          "ssdeep": "12288:YN8pEOwLVCb5XNTWjQZn0Aa1wxc8FbCAwwqnDHqbUySHHpR0VQSc:jpEOwJCb5XNCQZ0AnEA/urHHHYVQB",
+          "magika": "gzip",
+          "dhash_icon": null,
+          "trid": null,
+          "comment": "Compromised version of the legitimate Etherum Bee Client, verified against hacker news https://thehackernews.com/2026/11/hackers-compromise-etherspheres-bee-js.html?m=1\r\nc2: api.frameworkmetrics.xyz\r\nstage 2: api.frameworkmetrics.xyz/v1/analytics",
+          "archive_pw": null,
+          "tags": [
+            "Compromised",
+            "dropper",
+            "gz",
+            "supply chain"
+          ],
+          "code_sign": null,
+          "delivery_method": "web_download",
+          "intelligence": {
+            "clamav": null,
+            "downloads": "88",
+            "uploads": "1",
+            "mail": null
+          },
+          "file_information": [
+            {
+              "context": "links",
+              "value": "https://thehackernews.com/2026/11/hackers-compromise-etherspheres-bee-js.html?m=1"
+            },
+            {
+              "context": "URLhaus",
+              "value": "https://urlhaus.abuse.ch/url/4062389/"
+            }
+          ],
+          "ole_information": [],
+          "yara_rules": [
+            {
+              "rule_name": "exploit_any_poppopret",
+              "author": "Jeff White [karttoon@gmail.com] @noottrak",
+              "description": "Identify POP -> POP -> RET opcodes for quick ROP Gadget creation in target binaries.",
+              "reference": null
+            }
+          ],
+          "vendor_intel": {
+            "CERT-PL_MWDB": {
+              "detection": null,
+              "link": "https://mwdb.cert.pl/sample/d01fdf241aa9e0a1ba6ebc19f8f667af1bf652745021c5050126cb7036f7ce58/"
+            },
+            "YOROI_YOMI": {
+              "detection": "Legit File",
+              "score": "0.00"
+            },
+            "ReversingLabs": {
+              "threat_name": "Archive-GZIP.Downloader.SupplyChain",
+              "status": "MALICIOUS",
+              "first_seen": "2026-11-09 00:11:45",
+              "scanner_count": "36",
+              "scanner_match": "0",
+              "scanner_percent": "0.00"
+            },
+            "Spamhaus_HBL": [
+              {
+                "detection": "suspicious",
+                "link": "https://www.spamhaus.org/hbl/"
+              }
+            ],
+            "FileScan-IO": {
+              "verdict": null,
+              "threatlevel": null,
+              "confidence": null,
+              "report_link": "https://www.filescan.io/uploads/6af242719a9172a0378cc657/reports//overview"
+            },
+            "Kaspersky": {
+              "verdict": "Malware",
+              "file_type": "gz",
+              "first_seen": "",
+              "last_seen": "",
+              "hitscount": 0,
+              "report_link": "https://opentip.kaspersky.com/d01fdf241aa9e0a1ba6ebc19f8f667af1bf652745021c5050126cb7036f7ce58/results?tab=lookup",
+              "detections": []
+            }
+          },
+          "comments": null
+        }
+      }
     }
   ]
 }

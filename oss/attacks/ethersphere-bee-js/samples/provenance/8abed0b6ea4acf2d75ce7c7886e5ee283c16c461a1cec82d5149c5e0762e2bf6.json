@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "8abed0b6ea4acf2d75ce7c7886e5ee283c16c461a1cec82d5149c5e0762e2bf6",
+  "size_bytes": 440719,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "swarm-desktop-d1a81533432077b7626486ba2e312cb02db335d6.tar.gz",
+        "sha256": "8abed0b6ea4acf2d75ce7c7886e5ee283c16c461a1cec82d5149c5e0762e2bf6",
+        "size_bytes": 440719
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "official_repository_archive",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://codeload.github.com/ethersphere/swarm-desktop/tar.gz/d1a81533432077b7626486ba2e312cb02db335d6"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "416c3538ea78b08d637ec45564a919232aa2093e73adb9dd7752f7cff2ec585e",
+  "size_bytes": 36850695,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "litellm-1.104.2-cp310-abi3-manylinux_2_28_x86_64.whl",
+        "sha256": "416c3538ea78b08d637ec45564a919232aa2093e73adb9dd7752f7cff2ec585e",
+        "size_bytes": 36850695
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "distribution",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://files.pythonhosted.org/packages/28/45/0e11648a403763c7346d41def733784aee8c1d9d39386ababf72f5ad93b0/litellm-1.104.2-cp310-abi3-manylinux_2_28_x86_64.whl"
+      }
+    }
+  ]
+}

@@ -11,6 +11,12 @@
     Once installed, Havex opened remote access, collected host data and credentials, and could run an OPC-focused discovery module to identify industrial control systems. The DOJ indictment says the broader Dragonfly/Havex operation infected more than 17,000 unique devices worldwide, including equipment connected to power and energy organizations.
 
     MB Connect Line later said three files were replaced on its website from April 16 to April 23, 2014: mbCHECK for Europe, VCOM_LAN2, and mbCONFTOOL. This record is intentionally vendor-scoped. It belongs to the same Dragonfly/Havex campaign as eWON and MESA Imaging, but the artifact group and distribution location are distinct.
+  pull_quote:
+    text: >-
+      A poisoned vendor download did not have to cross the plant boundary by
+      force; the customer carried it in as part of normal administration.
+    caption: The customer carried it inside
+    after: 2
   start_date: 2014-04-16
   end_date: 2014-04-23
   target:

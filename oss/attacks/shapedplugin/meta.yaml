@@ -49,6 +49,13 @@
     rebuilds. A related backdoor in Product Slider Pro had already been assigned
     CVE-2026-49777 and patched in 3.5.4, but Wordfence found compromised packages
     still being served for other Pro products at the time of writing.
+  pull_quote:
+    text: >-
+      Site owners who followed every piece of standard advice, buying a
+      license and updating through the official vendor channel, were the ones
+      who got the backdoor.
+    caption: Paying customers got the backdoor
+    after: 2
   start_date: 2026-05-18T00:00:00.000Z
   end_date: 2026-06-16T00:00:00.000Z
   target:

@@ -12,6 +12,11 @@
     RiskIQ and later coverage treated the two compromises as linked Magecart activity. The skimmer was injected into supplier-hosted JavaScript, then downloaded by customer sites that trusted those suppliers. One supplier compromise became many storefront compromises.
 
     Picreel said no company or client data was compromised, but the browser risk sat downstream: card details entered on customer sites could be skimmed in the visitor's session. This record treats the 4,600-site figure as exposed site scope, not confirmed stolen-card count.
+  pull_quote:
+    text: >-
+      One supplier compromise became many storefront compromises.
+    caption: Two suppliers, thousands of sites
+    after: 3
   start_date: 2019-05-10
   end_date: 2019-05-12
   target:

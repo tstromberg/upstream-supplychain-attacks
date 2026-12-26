@@ -20,4 +20,66 @@ samples:
     commit: c610739cc5d2493704509ae7f755d4f79229c68b
     version: c610739cc5d2493704509ae7f755d4f79229c68b
     coordinate: pkg:github/jd-opensource/micro-app@c610739cc5d2493704509ae7f755d4f79229c68b
+  - artifact_id: micro-app
+    phase: before
+    classification: clean
+    coordinate: pkg:github/jd-opensource/micro-app@dd445c483a7c7b29b1aa37245874e2617a385882
+    version: dd445c483a7c7b29b1aa37245874e2617a385882
+    filename: micro-app-dd445c483a7c7b29b1aa37245874e2617a385882.tar.gz
+    path: micro-app/before/micro-app-dd445c483a7c7b29b1aa37245874e2617a385882.tar.gz
+    sha256: 225f9fcbae547bd170da2e73c1b51fb8f4eea996405dd2bd5e48a4e15b1ca864
+    size: 4588149
+    source:
+      url: >-
+        https://codeload.github.com/jd-opensource/micro-app/tar.gz/dd445c483a7c7b29b1aa37245874e2617a385882
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: official_repository_archive
+    verification:
+      status: tree_equivalent
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - immutable_git_revision_dd445c483a7c7b29b1aa37245874e2617a385882
+        - no_injected_file_in_tree
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: c610739cc5d2493704509ae7f755d4f79229c68b
+    notes:
+      - Parent of the malicious commit.
+      - >-
+        GitHub generates source archives on request, so the container digest is not a publisher
+        digest; the archive names its commit id.
+  - artifact_id: micro-app
+    phase: after
+    classification: remediated
+    coordinate: pkg:github/jd-opensource/micro-app@f5b5cd0ff444dc04a4d18c4a946300bd28997bad
+    version: f5b5cd0ff444dc04a4d18c4a946300bd28997bad
+    filename: micro-app-f5b5cd0ff444dc04a4d18c4a946300bd28997bad.tar.gz
+    path: micro-app/after/micro-app-f5b5cd0ff444dc04a4d18c4a946300bd28997bad.tar.gz
+    sha256: e7f5b65932fd35c0c38bcb5f0d04f61689fc64449ec66723489a3d3b8db8e7ff
+    size: 4587994
+    source:
+      url: >-
+        https://codeload.github.com/jd-opensource/micro-app/tar.gz/f5b5cd0ff444dc04a4d18c4a946300bd28997bad
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: official_repository_archive
+    verification:
+      status: tree_equivalent
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - immutable_git_revision_f5b5cd0ff444dc04a4d18c4a946300bd28997bad
+        - no_injected_file_in_tree
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: c610739cc5d2493704509ae7f755d4f79229c68b
+    notes:
+      - Upstream commit that removed the injected files.
+      - >-
+        GitHub generates source archives on request, so the container digest is not a publisher
+        digest; the archive names its commit id.
 unresolved: []

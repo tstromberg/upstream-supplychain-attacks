@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "af0defb7caa78903ffe90de968e667e99200f417202577458288853fc53e5a42",
+  "size_bytes": 40224,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "anacron_2.3-48.debian.tar.xz",
+        "sha256": "af0defb7caa78903ffe90de968e667e99200f417202577458288853fc53e5a42",
+        "size_bytes": 40224
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "mirrored_distribution",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://snapshot.debian.org/file/d520dc50668607c649e4bc671cd67df8b89964dc"
+      }
+    }
+  ]
+}

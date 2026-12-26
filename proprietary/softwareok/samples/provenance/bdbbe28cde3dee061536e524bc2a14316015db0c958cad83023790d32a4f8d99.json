@@ -1,0 +1,91 @@
+{
+  "schema_version": 2,
+  "sha256": "bdbbe28cde3dee061536e524bc2a14316015db0c958cad83023790d32a4f8d99",
+  "size_bytes": 1348608,
+  "acquisitions": [
+    {
+      "feed": {
+        "at": "2026-11-27T00:30:38.953965978Z",
+        "raw": {
+          "search": {
+            "id": "261115-pgqyyavs9l",
+            "kind": "file",
+            "sha256": "bdbbe28cde3dee061536e524bc2a14316015db0c958cad83023790d32a4f8d99",
+            "status": "reported",
+            "filename": "2026-11-14_8d58b169e8326315ebf23552068a8857_glassworm_icedid_njrat_vidar",
+            "completed": "2026-11-15T12:20:55Z",
+            "submitted": "2026-11-15T12:18:18Z"
+          },
+          "summary": {
+            "meta": {
+              "channel": "public"
+            },
+            "owner": "fe-hpt-04168b48dafbce6b7.recfut.net",
+            "score": 7,
+            "tasks": {
+              "261115-pgqyyavs9l-static1": {
+                "kind": "static",
+                "sigs": 1,
+                "score": 3,
+                "status": "reported"
+              },
+              "261115-pgqyyavs9l-behavioral1": {
+                "os": "windows10-2004-x64",
+                "kind": "behavioral",
+                "sigs": 8,
+                "tags": [
+                  "defense_evasion"
+                ],
+                "score": 7,
+                "status": "reported",
+                "target": "2026-11-14_8d58b169e8326315ebf23552068a8857_glassworm_icedid_njrat_vidar.exe",
+                "backend": "sbx4m63",
+                "timeout": 150,
+                "resource": "win10v2004-20260911-en"
+              },
+              "261115-pgqyyavs9l-behavioral2": {
+                "os": "windows11-ltsc_2024-x64",
+                "kind": "behavioral",
+                "sigs": 7,
+                "tags": [
+                  "defense_evasion"
+                ],
+                "score": 7,
+                "status": "reported",
+                "target": "2026-11-14_8d58b169e8326315ebf23552068a8857_glassworm_icedid_njrat_vidar.exe",
+                "backend": "sbx4m175",
+                "timeout": 150,
+                "resource": "win11ltsc2024-20260911-en"
+              }
+            },
+            "custom": "frontend:33a95687-659d-4ee6-9dce-ce1af0c029d1",
+            "org_id": "f07a4d27-caca-4fcc-8c1d-2979f2f45eaa",
+            "sample": "261115-pgqyyavs9l",
+            "sha256": "bdbbe28cde3dee061536e524bc2a14316015db0c958cad83023790d32a4f8d99",
+            "status": "reported",
+            "target": "2026-11-14_8d58b169e8326315ebf23552068a8857_glassworm_icedid_njrat_vidar",
+            "created": "2026-11-15T12:18:18Z",
+            "completed": "2026-11-15T12:20:55Z"
+          }
+        },
+        "url": "https://tria.ge/api/v0/samples/261115-pgqyyavs9l/summary",
+        "format": "triage.v1",
+        "status": "complete",
+        "ecosystem": "unknown",
+        "source_id": "triage"
+      },
+      "fetch": {
+        "at": "2026-11-27T00:33:24.747446095Z",
+        "url": "https://tria.ge/api/v0/samples/261115-pgqyyavs9l/sample",
+        "category": "bad",
+        "collector": "forager"
+      },
+      "artifact": {
+        "sha256": "bdbbe28cde3dee061536e524bc2a14316015db0c958cad83023790d32a4f8d99",
+        "filename": "2026-11-14_8d58b169e8326315ebf23552068a8857_glassworm_icedid_njrat_vidar",
+        "size_bytes": 1348608
+      },
+      "schema_version": "1.0"
+    }
+  ]
+}

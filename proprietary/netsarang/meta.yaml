@@ -12,6 +12,13 @@
     ShadowPad stayed quiet until activated. The first layer sent host, domain, and user details every eight hours, then waited for a specially crafted DNS TXT record for a month-derived domain such as `nylalobghyhirgh.com`. A returned key decrypted the next stage. The packet marker decoded to `DOOR`.
 
     Once active, the backdoor could upload files, create processes, download and execute attacker code, and keep an encrypted virtual file system in the registry. NetSarang removed the affected packages after notification and issued clean builds. The lesson was direct: a signed admin tool can become a patient access broker.
+  pull_quote:
+    text: >-
+      ShadowPad stayed quiet until activated. The first layer sent host,
+      domain, and user details every eight hours, then waited for a specially
+      crafted DNS TXT record.
+    caption: Waiting on one DNS reply
+    after: 3
   start_date: 2017-07-18
   end_date: 2017-08-04
   target:

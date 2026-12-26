@@ -12,6 +12,13 @@
     The payload was a small binary named `ue.exe`, delivered through the legitimate updater path. It launched PowerShell, decoded a Base64/Gzip blob, fetched payload material from attacker infrastructure disguised as `logo.png`, and started a Meterpreter reverse shell.
 
     The attack was selective. Microsoft said roughly 25 high-profile organizations received the malicious payload, and responders worked with the vendor to contain it early. The code was simple; the trust boundary it crossed was not.
+  pull_quote:
+    text: >-
+      The attack was selective. Microsoft said roughly 25 high-profile
+      organizations received the malicious payload, and responders worked with
+      the vendor to contain it early.
+    caption: Around 25 chosen organizations
+    after: 4
   start_date: 2017-04-13
   end_date: 2017-04-14
   target:

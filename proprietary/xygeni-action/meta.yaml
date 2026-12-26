@@ -11,6 +11,13 @@
     The payload was disguised as scanner telemetry in `action.yml`. It registered the runner with `security-verify.91.214.78.178.nip.io`, sent hostname, username, OS, and scanner version data, then polled for commands and executed them with `eval`, returning compressed base64 output.
 
     Xygeni removed the compromised tag on 2026-03-10, rotated contributor tokens, enabled release immutability, added tag protection, and recommended pinning by full commit SHA. The incident is a clean example of why mutable GitHub Action tags are production release surfaces.
+  pull_quote:
+    text: >-
+      Any workflow using `xygeni/xygeni-action@v5` resolved to the backdoored
+      commit, even though the workflow file did not change and the code was
+      not merged to the main branch.
+    caption: Moving the tag was the release
+    after: 2
   start_date: 2026-03-03
   end_date: 2026-03-10
   target:

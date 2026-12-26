@@ -12,6 +12,14 @@
     The payload used a second channel. It fetched bitmap files from attacker infrastructure such as `download.google-images.ml:8880`, extracted hidden bytes from image data, decoded hexadecimal text, and XOR-decrypted the result with `miat_mg`. The recovered payload was a Cobalt Strike beacon.
 
     Avast's server review found multiple webshells and backdoors on the MonPass public server, showing repeated control rather than a one-file accident. MonPass later told Avast it had resolved the issues and notified affected customers. The core failure was simple: a CA's trusted client download became a loader for remote access.
+  pull_quote:
+    text: >-
+      The loader fetched bitmap files from attacker infrastructure, extracted
+      hidden bytes from image data, decoded hexadecimal text, and
+      XOR-decrypted the result. The recovered payload was a Cobalt Strike
+      beacon.
+    caption: The payload was in the pictures
+    after: 3
   start_date: 2021-02-08
   end_date: 2021-03-03
   target:

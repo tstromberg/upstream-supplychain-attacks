@@ -1,0 +1,137 @@
+schema_version: 1
+samples:
+  - artifact_id: app-js
+    phase: before
+    classification: clean
+    filename: app-20261104231815.js
+    path: app-js/before/app-20261104231815.js
+    sha256: 618c366cdb15caced34218b76971c58a573988d23c79d859d02e008045e4f970
+    size: 2114177
+    source:
+      url: >-
+        https://web.archive.org/web/20261104231815id_/https://d1a1ru1oi5ki3f.cloudfront.net/js/app.js
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: web_archive
+    verification:
+      status: probable_exact
+      basis:
+        - web_archive_replay
+        - measured_sha256
+      evidence:
+        - wayback_original_replay
+        - no_infoca_loader_in_file
+        - measured_sha256
+    notes:
+      - Archived November 4, before the earliest reported infection. No infoca.js loader.
+  - artifact_id: app-js
+    phase: during
+    classification: malicious
+    filename: app-20261115000507.js
+    path: app-js/during/app-20261115000507.js
+    sha256: 08589bcdf82bb5de64ae261c21102651d861a6c79554748b0020f7064750b421
+    size: 2114458
+    source:
+      url: >-
+        https://web.archive.org/web/20261115000507id_/https://d1a1ru1oi5ki3f.cloudfront.net/js/app.js
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: web_archive
+    verification:
+      status: probable_exact
+      basis:
+        - web_archive_replay
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - wayback_original_replay
+        - payload_indicator_infoca_loader
+        - measured_sha256
+    notes:
+      - >-
+        Archived November 15 at 00:05 UTC. Ends with an appended line that loads
+        https://arrosna-static.s3.amazonaws.com/infoca.js, a loader address the incident record did
+        not list.
+  - artifact_id: app-js
+    phase: during
+    classification: malicious
+    filename: app-20261207071201.js
+    path: app-js/during/app-20261207071201.js
+    sha256: 1ba5b0ecd68107f0f82a99b6682e4ff20a2a39977111c587988395b618288860
+    size: 2114883
+    source:
+      url: >-
+        https://web.archive.org/web/20261207071201id_/https://d1a1ru1oi5ki3f.cloudfront.net/js/app.js
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: web_archive
+    verification:
+      status: probable_exact
+      basis:
+        - web_archive_replay
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - wayback_original_replay
+        - payload_indicator_infoca_loader
+        - measured_sha256
+    notes:
+      - >-
+        Archived December 7 at 07:12 UTC. Ends with an appended line that loads
+        https://www.cuxjib.com/v1/infoca.js. This is the every-page build; the reported digest
+        d7fc718c is a different build and remains missing.
+  - artifact_id: app-js
+    phase: after
+    classification: remediated
+    filename: app-20261211223156.js
+    path: app-js/after/app-20261211223156.js
+    sha256: 910ceedc26c47ca1955e58d0fa4601b9d3c5a9b4001064862cafc1d3bb44bc92
+    size: 2117216
+    source:
+      url: >-
+        https://web.archive.org/web/20261211223156id_/https://d1a1ru1oi5ki3f.cloudfront.net/js/app.js
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: web_archive
+    verification:
+      status: probable_exact
+      basis:
+        - web_archive_replay
+        - measured_sha256
+      evidence:
+        - wayback_original_replay
+        - no_infoca_loader_in_file
+        - measured_sha256
+    notes:
+      - >-
+        The clean build ArrowPOS shipped on December 11. A December 22 capture decodes to the same
+        bytes, although reports say the injected line was live again from December 16 to at least
+        December 20.
+unresolved:
+  - artifact_id: app-js
+    phase: during
+    status: unavailable
+    hashes:
+      - 'sha256: d7fc718c4a578552b70dbf7b11e356a8a53d9eced3e47e272ea61404ffc00f26'
+    locations: []
+    attempts:
+      - >-
+        Forager SHA256 d7fc718c4a578552b70dbf7b11e356a8a53d9eced3e47e272ea61404ffc00f26:
+        time=2026-12-25T10:07:15.328-05:00 level=ERROR msg="command failed" error="hash
+        d7fc718c4a578552b70dbf7b11e356a8a53d9eced3e47e272ea61404ffc00f26 unavailable from configured
+        sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/d7fc718c4a578552b70dbf7b11e356a8a53d9eced3e47e272ea61404ffc00f26;
+        malwarebazaar: MalwareBazaar has no sample for
+        d7fc718c4a578552b70dbf7b11e356a8a53d9eced3e47e272ea61404ffc00f26: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        d7fc718c4a578552b70dbf7b11e356a8a53d9eced3e47e272ea61404ffc00f26; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+      - >-
+        Forager member infoca.js loader SHA-256
+        cbf83a358bbeb72422dc1ea6ef99a32447228db6264cc4701f53d72be18e072d:
+        time=2026-12-25T10:07:16.185-05:00 level=ERROR msg="command failed" error="hash
+        cbf83a358bbeb72422dc1ea6ef99a32447228db6264cc4701f53d72be18e072d unavailable from configured
+        sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/cbf83a358bbeb72422dc1ea6ef99a32447228db6264cc4701f53d72be18e072d;
+        malwarebazaar: MalwareBazaar has no sample for
+        cbf83a358bbeb72422dc1ea6ef99a32447228db6264cc4701f53d72be18e072d: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        cbf83a358bbeb72422dc1ea6ef99a32447228db6264cc4701f53d72be18e072d; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+    last_attempted_at: '2026-12-25T15:07:16.201Z'

@@ -37,6 +37,12 @@
     but anyone whose CI installed `@bitwarden/cli` during it should
     treat the host as having had its environment read by an attacker
     operating against the broader Checkmarx campaign infrastructure.
+  pull_quote:
+    text: >-
+      Because npm packages can run install-time scripts, the malware did not
+      need a developer to launch the CLI to act.
+    caption: Installing it was enough
+    after: 3
   start_date: 2026-04-22
   end_date: 2026-04-23
   target:

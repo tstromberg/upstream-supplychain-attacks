@@ -12,6 +12,13 @@
     The skimmer copied payment-form data, encoded it with base64 plus a serialization and shift step to defeat casual deobfuscation, stashed it in browser `sessionStorage` under the innocuous key `___utmz_opt_in_out`, and posted it to `volusion-cdn.com/analytics/beacon` as what looked like analytics traffic. The exfiltration domain mimicked Volusion's own CDN naming closely enough to blend into a noisy checkout page; it sat on Vultr at 66.42.76.145 behind WhoisGuard registration privacy. Trend Micro assessed the activity as likely Magecart Group 6, also known as FIN6, based on victim selection, exfiltration-domain style, and similarities to the earlier British Airways and Newegg skimmers. Volusion said it resolved the issue within hours of notification and that a limited portion of customer information from a subset of merchants was compromised.
 
     The later fraud story is related but should not be confused with the store count. Gemini Advisory found 239,000 compromised card-not-present records offered for sale after the incident, and estimated that potential exposure could reach nearly 20 million records if the average small-merchant breach scale held across the confirmed Volusion merchant set.
+  pull_quote:
+    text: >-
+      Researcher Marcel Afrahim was shopping on the Sesame Street Live Store,
+      a Volusion-hosted merchant, and noticed the checkout loading an odd
+      JavaScript file from `storage.googleapis.com/volusionapi/resources.js`.
+    caption: Caught while shopping for Sesame Street
+    after: 1
   start_date: 2019-09-07
   end_date: 2019-10-10
   target:

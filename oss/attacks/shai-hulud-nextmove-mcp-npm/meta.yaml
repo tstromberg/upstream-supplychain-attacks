@@ -3,16 +3,11 @@
   title: nextmove-mcp npm package carried Shai-Hulud
   campaigns:
   - shai-hulud-here-we-go-again
-  synopsis: JFrog listed 1 nextmove-mcp npm package in the May 2026 Shai-Hulud wave.
-    This record scopes those artifacts to their own official distribution surface.
+  synopsis: >-
+    The Shai-Hulud worm published five malicious versions of nextmove-mcp, which suggests
+    tasks to AI coding agents, on May 11, 2026.
   story: |-
-    nextmove-mcp was one of the MCP-related package names caught in the May 2026 Shai-Hulud wave. JFrog listed five affected npm releases under the `nextmove-mcp` name during the May 11-12 TeamPCP window.
-
-    MCP and agent packages often run close to developer automation, local credentials, and service integrations. That made them useful distribution surfaces for Shai-Hulud: the malware did not need to compromise an application server if it could execute during package installation on a machine that already held tokens.
-
-    This page keeps `nextmove-mcp` separate from the campaign rollup so responders have a concrete inventory indicator. The campaign record explains the shared loader, infrastructure, credential theft, and propagation behavior; this record preserves the package name, affected releases, dates, and npm URLs.
-
-    Any matching install should be treated as host exposure. Build caches, local npm caches, lockfiles, and CI logs are all relevant evidence because the payload's opportunity was the install event itself, not long-term use of the package.
+    The [[shai-hulud-here-we-go-again|Shai-Hulud worm]] published five malicious versions of `nextmove-mcp`, which tells AI coding agents which task in a repository to tackle next, on May 11, 2026. A reconstruction of the last one, 0.1.7, shows how it ran: an install script downloaded Bun, a JavaScript runtime, and used it to launch the worm. Three other packages on the same npm account, including [[shai-hulud-git-git-git-npm|`git-git-git`]], were poisoned within a second of it.
   start_date: '2026-05-11'
   end_date: '2026-05-12'
   target:
@@ -34,21 +29,21 @@
     users: 0
   notes:
   - >-
-    The network and payload indicators are the campaign-level set JFrog published for this wave,
-    not observations of this package's own bytes. Indicators read from an acquired sample are
-    marked as such where they appear.
+    The network and payload indicators are the campaign-level set JFrog published for this
+    wave, not observations of this package's own bytes. Indicators read from an acquired
+    sample are marked as such where they appear.
   - >-
     These indicators were read from the acquired sample. The reconstruction of nextmove-mcp
-    0.1.7 holds setup.mjs as the preinstall script: it picks a Bun build per platform, downloads
-    it from oven-sh/bun, and runs router_init.js.
+    0.1.7 holds setup.mjs as the preinstall script: it picks a Bun build per platform,
+    downloads it from oven-sh/bun, and runs router_init.js.
   - >-
-    No command-and-control host appears in setup.mjs. The address lives in router_init.js, the
-    one member socket.dev could no longer serve, so the capture is payload_only and the C2 for
-    this wave stays unrecovered.
+    No command-and-control host appears in setup.mjs. The address lives in router_init.js,
+    the one member socket.dev could no longer serve, so the capture is payload_only and the
+    C2 for this wave stays unrecovered.
   - >-
     The payload is not the one recorded for [[antv-npm]], although both carry the
-    shai-hulud-here-we-go-again campaign: the antv wave beacons to t.m-kosche.com and none of
-    its markers appear here. Indicators are kept per attack.
+    shai-hulud-here-we-go-again campaign: the antv wave beacons to t.m-kosche.com and none
+    of its markers appear here. Indicators are kept per attack.
   indicators:
   - kind: file_sha256
     value: npm payload 29c729852fce5a53e30a1541d9fec79c915b2e13f1eda94a5978cf0aae0d88d9
@@ -136,3 +131,5 @@
     title: Software Heritage origin record for the deleted zblgg/configuration fork
   - url: https://www.hybrid-analysis.com/sample/ab4fcadaec49c03278063dd269ea5eef82d24f2124a8e15d7b90f2fa8601266c/6a0303182bc7c2ed35074c59
     title: Hybrid Analysis report for router_init.js SHA-256 ab4fcada
+  - url: "https://registry.npmjs.org/nextmove-mcp"
+    title: "npm registry record for nextmove-mcp, with publish times"

@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "f42bbdabb65fadfb2cbb29560861e27de317df0e8b17a63a47fc04347385b677",
+  "size_bytes": 94310,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "antd-img-crop-987da3c533b76b6790e55639885d2cd03ce06584.tar.gz",
+        "sha256": "f42bbdabb65fadfb2cbb29560861e27de317df0e8b17a63a47fc04347385b677",
+        "size_bytes": 94310
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "official_repository_archive",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://codeload.github.com/nanxiaobei/antd-img-crop/tar.gz/987da3c533b76b6790e55639885d2cd03ce06584"
+      }
+    }
+  ]
+}

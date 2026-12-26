@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "sha256": "365ee1c4ce6cbb90ad288747ab28892c0864ba1a531edd69ad2f77f435b62d54",
+  "size_bytes": 5291387,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "iconvert-email-marketer.1.2.0.zip",
+        "sha256": "365ee1c4ce6cbb90ad288747ab28892c0864ba1a531edd69ad2f77f435b62d54",
+        "size_bytes": 5291387
+      },
+      "package": {
+        "ecosystem": "wordpress",
+        "name": "iconvert-email-marketer",
+        "purl": "pkg:wordpress/iconvert-email-marketer@1.2.0"
+      },
+      "fetch": {
+        "collector": "wordpress-release-recovery",
+        "category": "distribution",
+        "at": "2026-12-25T15:19:48.708Z",
+        "url": "https://downloads.wordpress.org/plugin/iconvert-email-marketer.1.2.0.zip"
+      }
+    }
+  ]
+}

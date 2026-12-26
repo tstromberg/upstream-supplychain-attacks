@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "bea71e248fc90b54bbd4db74570d1497a519b9323bbe6020332f533238f22e2d",
+  "size_bytes": 11997,
+  "acquisitions": [
+    {
+      "fetch": {
+        "at": "2026-11-26T02:23:00Z",
+        "category": "submitted",
+        "collector": "scan+elrond.local",
+        "url": "http://10.9.8.10:8081/v1/files/bea71e248fc90b54bbd4db74570d1497a519b9323bbe6020332f533238f22e2d"
+      },
+      "artifact": {
+        "sha256": "bea71e248fc90b54bbd4db74570d1497a519b9323bbe6020332f533238f22e2d",
+        "filename": "modalcomerco.js",
+        "size_bytes": 11997
+      },
+      "schema_version": "1.0"
+    }
+  ]
+}

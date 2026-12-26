@@ -3,16 +3,11 @@
   title: BeProduct npm package carried Shai-Hulud
   campaigns:
   - shai-hulud-here-we-go-again
-  synopsis: JFrog listed 1 BeProduct npm package in the May 2026 Shai-Hulud wave.
-    This record scopes those artifacts to their own official distribution surface.
+  synopsis: >-
+    The Shai-Hulud worm published 18 malicious versions of BeProduct's NestJS sign-in module
+    on May 11, 2026, the most of any package on JFrog's list.
   story: |-
-    BeProduct entered the May 2026 Shai-Hulud wave through one package with a long version trail. JFrog listed eighteen affected releases of `@beproduct/nestjs-auth`, all under the BeProduct npm namespace, making the package a compact but high-friction cleanup problem for teams that pinned older 0.1.x builds.
-
-    The value of the compromise was proximity. Authentication helper packages run in projects that already handle secrets, identity flows, and deployment credentials. In the Shai-Hulud model, an install on a developer machine or CI runner gave the payload a chance to harvest tokens and use any available publishing authority to seed more packages.
-
-    This record keeps the BeProduct artifact separate from the campaign rollup because exposure is package-specific. The campaign page carries TeamPCP's shared loader, credential-theft behavior, and propagation logic; this page preserves the exact package name, release list, registry paths, and May 11-12 window.
-
-    The practical response is to look for every affected `@beproduct/nestjs-auth` version in lockfiles, package caches, CI images, and artifact mirrors. Any environment that installed one of those releases should be treated as a credential-exposure point, even if the application using the package never reached production.
+    The [[shai-hulud-here-we-go-again|Shai-Hulud worm]] published 18 malicious versions of `@beproduct/nestjs-auth`, which handles sign-in for NestJS applications that use BeProduct's identity service. No other package on JFrog's list of the campaign had more than six. Fifteen went out in 15 minutes on May 11, 2026, and three more followed two hours later.
   start_date: '2026-05-11'
   end_date: '2026-05-12'
   target:
@@ -34,12 +29,9 @@
     users: 0
   notes:
   - >-
-    The network and payload indicators are the campaign-level set JFrog published for this wave,
-    not observations of this package's own bytes. Indicators read from an acquired sample are
-    marked as such where they appear.
-  - >-
-    Minimal campaign-linked record created to keep Shai-Hulud package evidence scoped by vendor,
-    organization, maintainer account, or package distribution surface.
+    The network and payload indicators are the campaign-level set JFrog published for this
+    wave, not observations of this package's own bytes. Indicators read from an acquired
+    sample are marked as such where they appear.
   indicators:
   - kind: file_sha256
     value: npm payload 29c729852fce5a53e30a1541d9fec79c915b2e13f1eda94a5978cf0aae0d88d9
@@ -179,3 +171,5 @@
   - url: >-
       https://socket.dev/api/ecosystems/artifact/file-list?type=npm&namespace=%40beproduct&name=nestjs-auth&version=0.1.19
     title: Socket API file listing for @beproduct/nestjs-auth 0.1.19
+  - url: "https://registry.npmjs.org/@beproduct/nestjs-auth"
+    title: "npm registry record for @beproduct/nestjs-auth, with publish times"

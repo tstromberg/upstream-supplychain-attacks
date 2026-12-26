@@ -15,6 +15,12 @@
     The payload tracked the rest of the cluster: a Windows-only loader that ran `node-gyp.dll` through `rundll32` on install, dropping the Scavenger infostealer onto any developer workstation or CI runner that resolved the bad version. Because `synckit` is rarely installed directly, most affected hosts pulled it in as a deep transitive dependency of other tools.
 
     JounQin revoked the leaked token, deprecated 0.11.9, and coordinated with npm support to remove it. Operators who installed during the window were advised to treat browser data, SSH keys, and registry tokens reachable from the affected machine as compromised.
+  pull_quote:
+    text: >-
+      Because `synckit` is rarely installed directly, most affected hosts
+      pulled it in as a deep transitive dependency of other tools.
+    caption: Installed by way of something else
+    after: 3
   start_date: 2025-07-18
   end_date: 2025-07-19
   target:

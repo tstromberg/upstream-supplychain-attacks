@@ -1,0 +1,143 @@
+{
+  "schema_version": 2,
+  "sha256": "9ee40187db95128483518fb102b432e15ee9383c404342733c666a8d11d3d281",
+  "size_bytes": 12503,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "main.js",
+        "sha256": "9ee40187db95128483518fb102b432e15ee9383c404342733c666a8d11d3d281",
+        "size_bytes": 12503
+      },
+      "fetch": {
+        "collector": "forager",
+        "category": "bad",
+        "at": "2026-12-25T15:03:51.066082Z",
+        "url": "https://mb-api.abuse.ch/api/v1/"
+      },
+      "feed": {
+        "source_id": "bazaar",
+        "ecosystem": "js",
+        "format": "bazaar.v1",
+        "url": "https://mb-api.abuse.ch/api/v1/",
+        "at": "2026-12-25T15:03:46.232847Z",
+        "status": "complete",
+        "raw": {
+          "sha256_hash": "9ee40187db95128483518fb102b432e15ee9383c404342733c666a8d11d3d281",
+          "sha3_384_hash": "50e5b35ec0a671f64452f61eff6e7cbe5a6acdccb6c70b3265ea469211087399ba34be058c2e8acb6cd80acceefc2a90",
+          "sha1_hash": "34e05e06a7d2cd6462726e2a6840dad6e750ed96",
+          "md5_hash": "9b426aa090eafd69570e9048843da507",
+          "first_seen": "2026-12-05 02:33:20",
+          "last_seen": null,
+          "file_name": "main.js",
+          "file_size": 12503,
+          "file_type_mime": "application/javascript",
+          "file_type": "js",
+          "file_format": null,
+          "file_arch": null,
+          "reporter": "rc4",
+          "origin_country": "US",
+          "anonymous": 0,
+          "signature": "HijackLoader",
+          "imphash": null,
+          "tlsh": "T1CD422AA756BA1E3D29C037F8F49B18036E99DE317214E160B21C98C7024D5D27B3BF26",
+          "telfhash": null,
+          "gimphash": null,
+          "ssdeep": "384:GWzYgySNYDUqc3grQwOF4uymFqcOUtSOIoMNYRsnLMoDHSht:GIYgyeqUn3grQwOFamFqcOUt0GWnLMoc",
+          "magika": "javascript",
+          "dhash_icon": null,
+          "trid": null,
+          "comment": null,
+          "archive_pw": null,
+          "tags": [
+            "gskill",
+            "gskill compromise",
+            "HijackLoader",
+            "js"
+          ],
+          "code_sign": null,
+          "delivery_method": null,
+          "intelligence": {
+            "clamav": null,
+            "downloads": "164",
+            "uploads": "1",
+            "mail": null
+          },
+          "file_information": null,
+          "ole_information": [],
+          "yara_rules": null,
+          "vendor_intel": {
+            "CERT-PL_MWDB": {
+              "detection": null,
+              "link": "https://mwdb.cert.pl/sample/9ee40187db95128483518fb102b432e15ee9383c404342733c666a8d11d3d281/"
+            },
+            "YOROI_YOMI": {
+              "detection": "Legit File",
+              "score": "0.00"
+            },
+            "vxCube": {
+              "verdict": "clean1",
+              "maliciousness": "0",
+              "behaviour": [
+                {
+                  "threat_level": "neutral",
+                  "rule": "Creating a window"
+                },
+                {
+                  "threat_level": "neutral",
+                  "rule": "Sending a custom TCP request"
+                }
+              ]
+            },
+            "Triage": {
+              "malware_family": null,
+              "score": "3",
+              "link": "https://tria.ge/reports/261205-c2kw7saw4m/",
+              "tags": [
+                "execution"
+              ],
+              "signatures": [
+                {
+                  "signature": "Command and Scripting Interpreter: JavaScript",
+                  "score": "3"
+                }
+              ],
+              "malware_config": []
+            },
+            "ReversingLabs": {
+              "threat_name": "Script-JS.Downloader.Eoctoz",
+              "status": "MALICIOUS",
+              "first_seen": "2026-12-02 02:50:49",
+              "scanner_count": "24",
+              "scanner_match": "9",
+              "scanner_percent": "37.50"
+            },
+            "Spamhaus_HBL": [
+              {
+                "detection": "suspicious",
+                "link": "https://www.spamhaus.org/hbl/"
+              }
+            ],
+            "FileScan-IO": {
+              "verdict": null,
+              "threatlevel": null,
+              "confidence": null,
+              "report_link": "https://www.filescan.io/uploads/6b137874bafaa9bcf88d44a6/reports//overview"
+            },
+            "Kaspersky": {
+              "verdict": "NotCategorized",
+              "file_type": null,
+              "first_seen": "",
+              "last_seen": "",
+              "hitscount": 0,
+              "report_link": "https://opentip.kaspersky.com/9ee40187db95128483518fb102b432e15ee9383c404342733c666a8d11d3d281/results?tab=lookup",
+              "detections": []
+            }
+          },
+          "comments": null
+        }
+      }
+    }
+  ]
+}

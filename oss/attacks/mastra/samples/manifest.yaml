@@ -11,20 +11,14 @@ interpretation:
     121-member archive layout were measured locally after download from the surviving Actions
     artifact.
   - >-
-    npm removed @mastra/core 1.42.1 and its original tarball. Socket retains a complete 2,639-file
-    manifest and 2,554 Q-addressed member bodies; Forager d4c2240e2dc9 recovered and verified all of
-    those bodies by path, size, and decoded SHA-256.
+    npm removed @mastra/core 1.42.1, but a registry mirror kept the original tarball. Its SHA-1 and
+    SHA-512 match the npm metadata. Socket's file lists show that only package.json differs from the
+    clean 1.42.0.
   - >-
-    Socket's independently retained manifests for malicious 1.42.1 and clean 1.42.0 contain the same
-    2,639 paths. Their content IDs and sizes are identical for 2,638 members; package.json is the
-    only difference. The live npm 1.42.0 archive matches npm's authoritative SHA-1 and SHA-512, and
-    every one of the 85 opaque S-addressed 1.42.1 members is therefore recovered byte-for-byte from
-    the corresponding member in that verified archive.
-  - >-
-    The malicious package.json was recovered directly from Socket and declares version 1.42.1 and
-    easy-day-js ^1.11.21. Combining it with the 2,638 proven-identical base members reconstructs the
-    complete malicious file tree. The gzip/tar stream is synthetic and no authoritative checksum for
-    the removed publication is available, so the archive remains explicitly RECONSTRUCTED.
+    The other packages come from Datadog's dataset of malicious packages, which keeps each one
+    unpacked beside the npm metadata of that day. Repacking the files the way npm does reproduced
+    the published SHA-1 and SHA-512 of all of them, so they are filed under their ordinary names as
+    exact copies.
 samples:
   - artifact_id: mastra-schema-compat
     phase: before
@@ -69,7 +63,7 @@ samples:
     subject: mastra-schema-compat
   - artifact_id: mastra-schema-compat
     phase: during
-    classification: affected
+    classification: carrier
     coordinate: pkg:npm/%40mastra/schema-compat@1.2.12
     version: 1.2.12
     filename: mastra-schema-compat-1.2.12.tgz
@@ -141,7 +135,7 @@ samples:
     subject: mastra-core
   - artifact_id: mastra-core
     phase: during
-    classification: affected
+    classification: carrier
     coordinate: pkg:npm/%40mastra/core@1.42.1
     version: 1.42.1
     filename: mastra-core-1.42.1.tgz
@@ -187,10 +181,6 @@ samples:
         Replaced the reconstruction held until 2026-09-10: a registry mirror still serves the
         published tarball, and these are those bytes. The rebuilt archive it supersedes was removed
         rather than kept beside it, so a synthetic copy cannot be mistaken for the distribution.
-      - >-
-        Complete-tree reconstruction, not the removed npm tarball. The RECONSTRUCTED name and
-        tree_equivalent status are required because no authoritative whole-archive checksum is
-        available for a byte-identity comparison.
     subject: mastra-core
   - artifact_id: mastra-schema-compat
     phase: after
@@ -244,39 +234,3901 @@ samples:
     notes:
       - The remediated release published after the compromise.
     subject: mastra-core
-unresolved:
-  - artifact_id: mastra-core
+  - artifact_id: mastra-acp
     phase: during
-    coordinate: pkg:npm/%40mastra/core@1.42.1
-    status: original_distribution_unavailable_tree_reconstructed
-    attempts:
-      - npm removed the 1.42.1 metadata record and canonical tarball.
-      - Forager partial mode recovered 2554 of 2639 members directly from Socket.
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/acp@0.2.2
+    version: 0.2.2
+    filename: mastra-acp-0.2.2.tgz
+    path: mastra-acp/during/mastra-acp-0.2.2.tgz
+    sha256: fbb53d2f94ca87f32a64c11b0421b0f479e60e52589a12a1c11dfe29e4204f07
+    size: 40554
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40acp/0.2.2/2026-06-17-@mastra_acp-v0.2.2.zip
+      original_url: https://registry.npmjs.org/@mastra/acp/-/acp-0.2.2.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
       - >-
-        Socket rejected 85 opaque S-addressed bodies, but its 1.42.0 and 1.42.1 manifests map every
-        one to the same path, size, and content ID; the exact bytes were recovered from npm's
-        checksum-verified 1.42.0 archive.
-      - >-
-        No authoritative checksum for the original 1.42.1 tarball or gzip stream was found, so only
-        complete member-tree equivalence is claimed.
-    last_attempted_at: '2026-08-13T13:51:57Z'
-  - artifact_id: mastra-schema-compat
+        Published 2026-06-17T01:55:31Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-agent-browser
     phase: during
-    coordinate: sha1:69dbb8c9c4e988e60c2b4d8d320fbb46acb82fb3
-    status: unavailable
-    attempts:
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/agent-browser@0.3.2
+    version: 0.3.2
+    filename: mastra-agent-browser-0.3.2.tgz
+    path: mastra-agent-browser/during/mastra-agent-browser-0.3.2.tgz
+    sha256: 038b8cbb20deca11d0b03a011c8a69da01947ba5167b5616c725015d3b818665
+    size: 102806
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40agent-browser/0.3.2/2026-06-17-@mastra_agent-browser-v0.3.2.zip
+      original_url: https://registry.npmjs.org/@mastra/agent-browser/-/agent-browser-0.3.2.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
       - >-
-        Forager PURL/SHA-256: time=2026-09-02T11:51:01.934-04:00 level=ERROR msg="command failed"
-        error="hash 69dbb8c9c4e988e60c2b4d8d320fbb46acb82fb3 unavailable from configured sources:
-        hopper: content-addressed Hopper lookup requires SHA-256; malwarebazaar: MalwareBazaar has
-        no sample for 69dbb8c9c4e988e60c2b4d8d320fbb46acb82fb3: hash_not_found; triage: triage has
-        no file analysis for SHA1 69dbb8c9c4e988e60c2b4d8d320fbb46acb82fb3; malshare: download
-        returned status 404"
+        Published 2026-06-17T01:42:27Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-agentcore
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/agentcore@0.2.2
+    version: 0.2.2
+    filename: mastra-agentcore-0.2.2.tgz
+    path: mastra-agentcore/during/mastra-agentcore-0.2.2.tgz
+    sha256: 26c5dc2bdc564dd6dcbb4bcc022077f141eb0e5314fd8e8f24adc1d640eb16d6
+    size: 17109
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40agentcore/0.2.2/2026-06-17-@mastra_agentcore-v0.2.2.zip
+      original_url: https://registry.npmjs.org/@mastra/agentcore/-/agentcore-0.2.2.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
       - >-
-        Forager PURL/SHA-256: time=2026-09-03T06:14:41.384-04:00 level=ERROR msg="command failed"
-        error="hash 69dbb8c9c4e988e60c2b4d8d320fbb46acb82fb3 unavailable from configured sources:
-        hopper: content-addressed Hopper lookup requires SHA-256; malwarebazaar: MalwareBazaar has
-        no sample for 69dbb8c9c4e988e60c2b4d8d320fbb46acb82fb3: hash_not_found; triage: triage has
-        no file analysis for SHA1 69dbb8c9c4e988e60c2b4d8d320fbb46acb82fb3; malshare: download
-        returned status 404"
-    last_attempted_at: '2026-09-03T10:14:41.414Z'
+        Published 2026-06-17T02:23:27Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-agentfs
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/agentfs@0.1.1
+    version: 0.1.1
+    filename: mastra-agentfs-0.1.1.tgz
+    path: mastra-agentfs/during/mastra-agentfs-0.1.1.tgz
+    sha256: 5b5c78c87afccc8627a36aa5472345966a7b0c8d4434330f1d3ddbbdb8bd08d6
+    size: 24837
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40agentfs/0.1.1/2026-06-17-@mastra_agentfs-v0.1.1.zip
+      original_url: https://registry.npmjs.org/@mastra/agentfs/-/agentfs-0.1.1.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:17:14Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-ai-sdk
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/ai-sdk@1.4.6
+    version: 1.4.6
+    filename: mastra-ai-sdk-1.4.6.tgz
+    path: mastra-ai-sdk/during/mastra-ai-sdk-1.4.6.tgz
+    sha256: 60990afb9dbcde2ab7b1a20e27e6b6bae90ec07a495014c09d4c710c81ddeeec
+    size: 1047621
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40ai-sdk/1.4.6/2026-06-17-@mastra_ai-sdk-v1.4.6.zip
+      original_url: https://registry.npmjs.org/@mastra/ai-sdk/-/ai-sdk-1.4.6.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:27:27Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-arize
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/arize@1.2.3
+    version: 1.2.3
+    filename: mastra-arize-1.2.3.tgz
+    path: mastra-arize/during/mastra-arize-1.2.3.tgz
+    sha256: c3f5e7ddb0acec6bd086ca01c01586469918ebfc45f7c49d43d8d7f7f725be7e
+    size: 59108
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40arize/1.2.3/2026-06-17-@mastra_arize-v1.2.3.zip
+      original_url: https://registry.npmjs.org/@mastra/arize/-/arize-1.2.3.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:44:36Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-arthur
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/arthur@0.3.3
+    version: 0.3.3
+    filename: mastra-arthur-0.3.3.tgz
+    path: mastra-arthur/during/mastra-arthur-0.3.3.tgz
+    sha256: cae9ecbbebbad23ee1a5e246f1badf6c23dea52a9417d86ee73eaef5bdb1fec0
+    size: 26505
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40arthur/0.3.3/2026-06-17-@mastra_arthur-v0.3.3.zip
+      original_url: https://registry.npmjs.org/@mastra/arthur/-/arthur-0.3.3.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:22:03Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-auth-auth0
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/auth-auth0@1.0.2
+    version: 1.0.2
+    filename: mastra-auth-auth0-1.0.2.tgz
+    path: mastra-auth-auth0/during/mastra-auth-auth0-1.0.2.tgz
+    sha256: 9f2431748a0f8814c6c4a9ff705389d9fcbe2f6e622243fb16bc8f30e80bb13a
+    size: 8760
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40auth-auth0/1.0.2/2026-06-17-@mastra_auth-auth0-v1.0.2.zip
+      original_url: https://registry.npmjs.org/@mastra/auth-auth0/-/auth-auth0-1.0.2.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:54:11Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-auth-better-auth
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/auth-better-auth@1.0.4
+    version: 1.0.4
+    filename: mastra-auth-better-auth-1.0.4.tgz
+    path: mastra-auth-better-auth/during/mastra-auth-better-auth-1.0.4.tgz
+    sha256: b7e77a6b4addb5b2c2898b9d74dca1c00d5db80fab24c15d6d678fc8827e5032
+    size: 12980
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40auth-better-auth/1.0.4/2026-06-17-@mastra_auth-better-auth-v1.0.4.zip
+      original_url: https://registry.npmjs.org/@mastra/auth-better-auth/-/auth-better-auth-1.0.4.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:45:48Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-auth-clerk
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/auth-clerk@1.0.3
+    version: 1.0.3
+    filename: mastra-auth-clerk-1.0.3.tgz
+    path: mastra-auth-clerk/during/mastra-auth-clerk-1.0.3.tgz
+    sha256: e5102ad50545284b1952d352e5bd7cc27f771cc3d4244c0494241fb1d7ac982a
+    size: 8854
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40auth-clerk/1.0.3/2026-06-17-@mastra_auth-clerk-v1.0.3.zip
+      original_url: https://registry.npmjs.org/@mastra/auth-clerk/-/auth-clerk-1.0.3.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:46:33Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-auth-cloud
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/auth-cloud@1.1.4
+    version: 1.1.4
+    filename: mastra-auth-cloud-1.1.4.tgz
+    path: mastra-auth-cloud/during/mastra-auth-cloud-1.1.4.tgz
+    sha256: ae39fc18d6cc6b56038d6a99649baca6e4f53fe7928c7f981ba5611252159b06
+    size: 52932
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40auth-cloud/1.1.4/2026-06-17-@mastra_auth-cloud-v1.1.4.zip
+      original_url: https://registry.npmjs.org/@mastra/auth-cloud/-/auth-cloud-1.1.4.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:08:45Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-auth-firebase
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/auth-firebase@1.0.1
+    version: 1.0.1
+    filename: mastra-auth-firebase-1.0.1.tgz
+    path: mastra-auth-firebase/during/mastra-auth-firebase-1.0.1.tgz
+    sha256: 7e76a32cb72567a06dd5d65fc110ac3ab1827e845bf45a47c26485abb4e740c0
+    size: 8036
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40auth-firebase/1.0.1/2026-06-17-@mastra_auth-firebase-v1.0.1.zip
+      original_url: https://registry.npmjs.org/@mastra/auth-firebase/-/auth-firebase-1.0.1.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:20:13Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-auth-okta
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/auth-okta@0.0.5
+    version: 0.0.5
+    filename: mastra-auth-okta-0.0.5.tgz
+    path: mastra-auth-okta/during/mastra-auth-okta-0.0.5.tgz
+    sha256: c3eb4296a943230d3e3f2c2f3a495df6429956242fba86ade2c1acb3b5c9a2f1
+    size: 41470
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40auth-okta/0.0.5/2026-06-17-@mastra_auth-okta-v0.0.5.zip
+      original_url: https://registry.npmjs.org/@mastra/auth-okta/-/auth-okta-0.0.5.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:18:44Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-auth-studio
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/auth-studio@1.2.4
+    version: 1.2.4
+    filename: mastra-auth-studio-1.2.4.tgz
+    path: mastra-auth-studio/during/mastra-auth-studio-1.2.4.tgz
+    sha256: 8795e037e92d7c03235a6ef25e6a8a9cafa59b85d46edc6e7f6ca826a61da256
+    size: 26374
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40auth-studio/1.2.4/2026-06-17-@mastra_auth-studio-v1.2.4.zip
+      original_url: https://registry.npmjs.org/@mastra/auth-studio/-/auth-studio-1.2.4.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:16:48Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-auth-supabase
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/auth-supabase@1.0.2
+    version: 1.0.2
+    filename: mastra-auth-supabase-1.0.2.tgz
+    path: mastra-auth-supabase/during/mastra-auth-supabase-1.0.2.tgz
+    sha256: b5656eab203ef0a367acb75276f0fe28f3b4abccd0d513035dc2c89b366637d2
+    size: 5826
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40auth-supabase/1.0.2/2026-06-17-@mastra_auth-supabase-v1.0.2.zip
+      original_url: https://registry.npmjs.org/@mastra/auth-supabase/-/auth-supabase-1.0.2.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:47:16Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-auth
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/auth@1.0.3
+    version: 1.0.3
+    filename: mastra-auth-1.0.3.tgz
+    path: mastra-auth/during/mastra-auth-1.0.3.tgz
+    sha256: 76676f7d684ec1bec0e4ad6d5ce06a723a2b3d4eb442d7e29f7b88c02b2ff92a
+    size: 16216
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40auth/1.0.3/2026-06-17-@mastra_auth-v1.0.3.zip
+      original_url: https://registry.npmjs.org/@mastra/auth/-/auth-1.0.3.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:38:36Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-auth-workos
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/auth-workos@1.5.3
+    version: 1.5.3
+    filename: mastra-auth-workos-1.5.3.tgz
+    path: mastra-auth-workos/during/mastra-auth-workos-1.5.3.tgz
+    sha256: 7381be42477c69539316ab8238c521ed40e1823dc3374245d9f45f2a4b77aafb
+    size: 102775
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40auth-workos/1.5.3/2026-06-17-@mastra_auth-workos-v1.5.3.zip
+      original_url: https://registry.npmjs.org/@mastra/auth-workos/-/auth-workos-1.5.3.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:55:53Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-azure
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/azure@0.2.3
+    version: 0.2.3
+    filename: mastra-azure-0.2.3.tgz
+    path: mastra-azure/during/mastra-azure-0.2.3.tgz
+    sha256: 785b9d1539442c0c0bc88d255075f12a20a4ab5fe077a6cedf2cbbd52299be66
+    size: 40616
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40azure/0.2.3/2026-06-17-@mastra_azure-v0.2.3.zip
+      original_url: https://registry.npmjs.org/@mastra/azure/-/azure-0.2.3.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:18:10Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-braintrust
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/braintrust@1.1.4
+    version: 1.1.4
+    filename: mastra-braintrust-1.1.4.tgz
+    path: mastra-braintrust/during/mastra-braintrust-1.1.4.tgz
+    sha256: 50f5302e408f0d455e14a8677b031c57af1ebf6749a09d5de90b2b176a1371ce
+    size: 94226
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40braintrust/1.1.4/2026-06-17-@mastra_braintrust-v1.1.4.zip
+      original_url: https://registry.npmjs.org/@mastra/braintrust/-/braintrust-1.1.4.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:33:06Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-brightdata
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/brightdata@0.2.2
+    version: 0.2.2
+    filename: mastra-brightdata-0.2.2.tgz
+    path: mastra-brightdata/during/mastra-brightdata-0.2.2.tgz
+    sha256: 8899e44438392268d404068b85b28665cd5967f55730d2dc196af38a4a5d6b55
+    size: 15394
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40brightdata/0.2.2/2026-06-17-@mastra_brightdata-v0.2.2.zip
+      original_url: https://registry.npmjs.org/@mastra/brightdata/-/brightdata-0.2.2.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:19:15Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-browser-viewer
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/browser-viewer@0.1.3
+    version: 0.1.3
+    filename: mastra-browser-viewer-0.1.3.tgz
+    path: mastra-browser-viewer/during/mastra-browser-viewer-0.1.3.tgz
+    sha256: 017d8c337b784217080e7131cdd1f35b4a928777841bd21c4cac0439b8c018a9
+    size: 44018
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40browser-viewer/0.1.3/2026-06-17-@mastra_browser-viewer-v0.1.3.zip
+      original_url: https://registry.npmjs.org/@mastra/browser-viewer/-/browser-viewer-0.1.3.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:15:40Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-chroma
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/chroma@1.0.2
+    version: 1.0.2
+    filename: mastra-chroma-1.0.2.tgz
+    path: mastra-chroma/during/mastra-chroma-1.0.2.tgz
+    sha256: 911ad8c97be1041fe6d1772538527b57e614e5a0761568a16624c0b2ad4af0bf
+    size: 70866
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40chroma/1.0.2/2026-06-17-@mastra_chroma-v1.0.2.zip
+      original_url: https://registry.npmjs.org/@mastra/chroma/-/chroma-1.0.2.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:45:05Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-claude
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/claude@1.0.3
+    version: 1.0.3
+    filename: mastra-claude-1.0.3.tgz
+    path: mastra-claude/during/mastra-claude-1.0.3.tgz
+    sha256: fcd7568ee2541db266cb739c003a558826544a3049179aaf1dcc58e5cc029655
+    size: 52219
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40claude/1.0.3/2026-06-17-@mastra_claude-v1.0.3.zip
+      original_url: https://registry.npmjs.org/@mastra/claude/-/claude-1.0.3.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:02:09Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-clickhouse
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/clickhouse@1.10.1
+    version: 1.10.1
+    filename: mastra-clickhouse-1.10.1.tgz
+    path: mastra-clickhouse/during/mastra-clickhouse-1.10.1.tgz
+    sha256: 25de75d8ee22e86a0aa1361971af2b1a52f33bb203042d301aeedb6fc73ad49d
+    size: 437285
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40clickhouse/1.10.1/2026-06-17-@mastra_clickhouse-v1.10.1.zip
+      original_url: https://registry.npmjs.org/@mastra/clickhouse/-/clickhouse-1.10.1.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:37:42Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-client-js
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/client-js@1.24.1
+    version: 1.24.1
+    filename: mastra-client-js-1.24.1.tgz
+    path: mastra-client-js/during/mastra-client-js-1.24.1.tgz
+    sha256: be8a3db2892e0c0e2fcd861ad38ee0e2c8b6fad73cba937a208534c15a4ff7f9
+    size: 792996
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40client-js/1.24.1/2026-06-17-@mastra_client-js-v1.24.1.zip
+      original_url: https://registry.npmjs.org/@mastra/client-js/-/client-js-1.24.1.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:26:24Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-cloud
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/cloud@0.1.24
+    version: 0.1.24
+    filename: mastra-cloud-0.1.24.tgz
+    path: mastra-cloud/during/mastra-cloud-0.1.24.tgz
+    sha256: 38e108d85167edb1d21dc6ee50d44e846d7293d62a69960f37fc5109e49e6b6b
+    size: 18440
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40cloud/0.1.24/2026-06-17-@mastra_cloud-v0.1.24.zip
+      original_url: https://registry.npmjs.org/@mastra/cloud/-/cloud-0.1.24.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:30:20Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-cloudflare-d1
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/cloudflare-d1@1.0.7
+    version: 1.0.7
+    filename: mastra-cloudflare-d1-1.0.7.tgz
+    path: mastra-cloudflare-d1/during/mastra-cloudflare-d1-1.0.7.tgz
+    sha256: a0440a0184754c68909e83aed475b743791dc74ada044ad283284757da8ddc06
+    size: 175367
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40cloudflare-d1/1.0.7/2026-06-17-@mastra_cloudflare-d1-v1.0.7.zip
+      original_url: https://registry.npmjs.org/@mastra/cloudflare-d1/-/cloudflare-d1-1.0.7.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:50:38Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-cloudflare
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/cloudflare@1.4.2
+    version: 1.4.2
+    filename: mastra-cloudflare-1.4.2.tgz
+    path: mastra-cloudflare/during/mastra-cloudflare-1.4.2.tgz
+    sha256: ea4015edd8fe31265fab801105ab8f5a713862a52e5cdfe7653c476d34acc095
+    size: 285950
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40cloudflare/1.4.2/2026-06-17-@mastra_cloudflare-v1.4.2.zip
+      original_url: https://registry.npmjs.org/@mastra/cloudflare/-/cloudflare-1.4.2.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:55:07Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-codemod
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/codemod@1.0.4
+    version: 1.0.4
+    filename: mastra-codemod-1.0.4.tgz
+    path: mastra-codemod/during/mastra-codemod-1.0.4.tgz
+    sha256: 91d25a832f52a2171057c82e5e110872fd1d865aaff37e87126d553f0b5edbc4
+    size: 54720
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40codemod/1.0.4/2026-06-17-@mastra_codemod-v1.0.4.zip
+      original_url: https://registry.npmjs.org/@mastra/codemod/-/codemod-1.0.4.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:23:58Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-convex
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/convex@1.2.2
+    version: 1.2.2
+    filename: mastra-convex-1.2.2.tgz
+    path: mastra-convex/during/mastra-convex-1.2.2.tgz
+    sha256: 7792d55042e7bc82d2cbbb8df2f0ad296efcfb4e8c1f86c46828ac1770a6a6a7
+    size: 265520
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40convex/1.2.2/2026-06-17-@mastra_convex-v1.2.2.zip
+      original_url: https://registry.npmjs.org/@mastra/convex/-/convex-1.2.2.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:46:13Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-couchbase
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/couchbase@1.0.4
+    version: 1.0.4
+    filename: mastra-couchbase-1.0.4.tgz
+    path: mastra-couchbase/during/mastra-couchbase-1.0.4.tgz
+    sha256: 1601b9a1d6c9fa7497564b5e0c0cf38e63ad18a7091b32ae2ddf7cf46f4e6c2c
+    size: 55826
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40couchbase/1.0.4/2026-06-17-@mastra_couchbase-v1.0.4.zip
+      original_url: https://registry.npmjs.org/@mastra/couchbase/-/couchbase-1.0.4.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:58:13Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-cursor
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/cursor@0.2.1
+    version: 0.2.1
+    filename: mastra-cursor-0.2.1.tgz
+    path: mastra-cursor/during/mastra-cursor-0.2.1.tgz
+    sha256: a40da5aab34d259df8202ccc95471080db2a5a72172569944323a635d577ea3d
+    size: 48989
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40cursor/0.2.1/2026-06-17-@mastra_cursor-v0.2.1.zip
+      original_url: https://registry.npmjs.org/@mastra/cursor/-/cursor-0.2.1.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:04:01Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-dane
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/dane@1.0.2
+    version: 1.0.2
+    filename: mastra-dane-1.0.2.tgz
+    path: mastra-dane/during/mastra-dane-1.0.2.tgz
+    sha256: a65ca2f5ea555fb0c565649ea10101d78008508a7d53186c556e14166e370215
+    size: 1686023
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40dane/1.0.2/2026-06-17-@mastra_dane-v1.0.2.zip
+      original_url: https://registry.npmjs.org/@mastra/dane/-/dane-1.0.2.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:34:52Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-daytona
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/daytona@0.4.2
+    version: 0.4.2
+    filename: mastra-daytona-0.4.2.tgz
+    path: mastra-daytona/during/mastra-daytona-0.4.2.tgz
+    sha256: f66b6c7b33b31953eed97c193fb15e1449a31df7821b760121546253e939b766
+    size: 115888
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40daytona/0.4.2/2026-06-17-@mastra_daytona-v0.4.2.zip
+      original_url: https://registry.npmjs.org/@mastra/daytona/-/daytona-0.4.2.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:41:19Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-deployer-cloud
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/deployer-cloud@1.42.1
+    version: 1.42.1
+    filename: mastra-deployer-cloud-1.42.1.tgz
+    path: mastra-deployer-cloud/during/mastra-deployer-cloud-1.42.1.tgz
+    sha256: d1350fca44679268786109436cc5c05b7219644d1d98efaf9e634d33c20beaa0
+    size: 2774551
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40deployer-cloud/1.42.1/2026-06-17-@mastra_deployer-cloud-v1.42.1.zip
+      original_url: https://registry.npmjs.org/@mastra/deployer-cloud/-/deployer-cloud-1.42.1.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:05:28Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-deployer-cloudflare
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/deployer-cloudflare@1.1.44
+    version: 1.1.44
+    filename: mastra-deployer-cloudflare-1.1.44.tgz
+    path: mastra-deployer-cloudflare/during/mastra-deployer-cloudflare-1.1.44.tgz
+    sha256: 066fd533a8d2a2f1ab7df91ff4e50857a9f2d40844dcca0cd220b7ca9bc6cd5e
+    size: 93599
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40deployer-cloudflare/1.1.44/2026-06-17-@mastra_deployer-cloudflare-v1.1.44.zip
+      original_url: https://registry.npmjs.org/@mastra/deployer-cloudflare/-/deployer-cloudflare-1.1.44.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:47:44Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-deployer-netlify
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/deployer-netlify@1.1.20
+    version: 1.1.20
+    filename: mastra-deployer-netlify-1.1.20.tgz
+    path: mastra-deployer-netlify/during/mastra-deployer-netlify-1.1.20.tgz
+    sha256: 34a14588723831e124df62430c40516c8f3e9053d8703e367bd87d30c1776dc0
+    size: 83602
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40deployer-netlify/1.1.20/2026-06-17-@mastra_deployer-netlify-v1.1.20.zip
+      original_url: https://registry.npmjs.org/@mastra/deployer-netlify/-/deployer-netlify-1.1.20.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:02:40Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-deployer
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/deployer@1.42.1
+    version: 1.42.1
+    filename: mastra-deployer-1.42.1.tgz
+    path: mastra-deployer/during/mastra-deployer-1.42.1.tgz
+    sha256: f140feeac3c1112ce28c7cf5517dd9c81a699f228882d01b43835a512a496cd6
+    size: 1089571
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40deployer/1.42.1/2026-06-17-@mastra_deployer-v1.42.1.zip
+      original_url: https://registry.npmjs.org/@mastra/deployer/-/deployer-1.42.1.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:19:51Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-deployer-vercel
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/deployer-vercel@1.1.38
+    version: 1.1.38
+    filename: mastra-deployer-vercel-1.1.38.tgz
+    path: mastra-deployer-vercel/during/mastra-deployer-vercel-1.1.38.tgz
+    sha256: f010f64360181f83bbfdc1d3dec2c3d492d0d742a1007332dd11e1df0638e96d
+    size: 2748168
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40deployer-vercel/1.1.38/2026-06-17-@mastra_deployer-vercel-v1.1.38.zip
+      original_url: https://registry.npmjs.org/@mastra/deployer-vercel/-/deployer-vercel-1.1.38.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:41:44Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-docker
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/docker@0.3.1
+    version: 0.3.1
+    filename: mastra-docker-0.3.1.tgz
+    path: mastra-docker/during/mastra-docker-0.3.1.tgz
+    sha256: b6ebc25ac4f6da31440d73941c493716fadc4debe386a264b163fdf085d19dd6
+    size: 53266
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40docker/0.3.1/2026-06-17-@mastra_docker-v0.3.1.zip
+      original_url: https://registry.npmjs.org/@mastra/docker/-/docker-0.3.1.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:53:44Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-duckdb
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/duckdb@1.4.3
+    version: 1.4.3
+    filename: mastra-duckdb-1.4.3.tgz
+    path: mastra-duckdb/during/mastra-duckdb-1.4.3.tgz
+    sha256: 179aee51d519212cb4c8490704413d86fffe927807233a1246daf1d2f385be88
+    size: 234652
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40duckdb/1.4.3/2026-06-17-@mastra_duckdb-v1.4.3.zip
+      original_url: https://registry.npmjs.org/@mastra/duckdb/-/duckdb-1.4.3.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:32:07Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-dynamodb
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/dynamodb@1.0.9
+    version: 1.0.9
+    filename: mastra-dynamodb-1.0.9.tgz
+    path: mastra-dynamodb/during/mastra-dynamodb-1.0.9.tgz
+    sha256: 7dbb6c93a62db7932af742c8aef31d44bc3fbd3d81ede18cab7f93ff331fc092
+    size: 183887
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40dynamodb/1.0.9/2026-06-17-@mastra_dynamodb-v1.0.9.zip
+      original_url: https://registry.npmjs.org/@mastra/dynamodb/-/dynamodb-1.0.9.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:31:43Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-e2b
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/e2b@0.3.4
+    version: 0.3.4
+    filename: mastra-e2b-0.3.4.tgz
+    path: mastra-e2b/during/mastra-e2b-0.3.4.tgz
+    sha256: 0984394605779eafa510d1674e60f824df59f89b6bec702846bdbc2471b9042c
+    size: 107151
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40e2b/0.3.4/2026-06-17-@mastra_e2b-v0.3.4.zip
+      original_url: https://registry.npmjs.org/@mastra/e2b/-/e2b-0.3.4.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:44:12Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-editor
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/editor@0.11.3
+    version: 0.11.3
+    filename: mastra-editor-0.11.3.tgz
+    path: mastra-editor/during/mastra-editor-0.11.3.tgz
+    sha256: 97c68d8a2f2b3f2149fc8dbe579f9e4c89b2dc96a391a9a1e8c33aafce0d4c2d
+    size: 281907
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40editor/0.11.3/2026-06-17-@mastra_editor-v0.11.3.zip
+      original_url: https://registry.npmjs.org/@mastra/editor/-/editor-0.11.3.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:34:13Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-elasticsearch
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/elasticsearch@1.2.1
+    version: 1.2.1
+    filename: mastra-elasticsearch-1.2.1.tgz
+    path: mastra-elasticsearch/during/mastra-elasticsearch-1.2.1.tgz
+    sha256: 4d719ecc011d7a267421a637a7a9cb95ddf6ace217f698a69fb8101cae17153b
+    size: 74693
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40elasticsearch/1.2.1/2026-06-17-@mastra_elasticsearch-v1.2.1.zip
+      original_url: https://registry.npmjs.org/@mastra/elasticsearch/-/elasticsearch-1.2.1.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:20:39Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-engine
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/engine@0.1.1
+    version: 0.1.1
+    filename: mastra-engine-0.1.1.tgz
+    path: mastra-engine/during/mastra-engine-0.1.1.tgz
+    sha256: 46b0f1511acb500b258a292b7dededb3298329e9e728b1b0849120ea53098a3b
+    size: 6063
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40engine/0.1.1/2026-06-17-@mastra_engine-v0.1.1.zip
+      original_url: https://registry.npmjs.org/@mastra/engine/-/engine-0.1.1.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:26:27Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-express
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/express@1.3.31
+    version: 1.3.31
+    filename: mastra-express-1.3.31.tgz
+    path: mastra-express/during/mastra-express-1.3.31.tgz
+    sha256: c95762dbee2d08fe079fc4f3665f712a3125ba782752a669327855b5b014219f
+    size: 98579
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40express/1.3.31/2026-06-17-@mastra_express-v1.3.31.zip
+      original_url: https://registry.npmjs.org/@mastra/express/-/express-1.3.31.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:31:19Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-files-sdk
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/files-sdk@0.2.1
+    version: 0.2.1
+    filename: mastra-files-sdk-0.2.1.tgz
+    path: mastra-files-sdk/during/mastra-files-sdk-0.2.1.tgz
+    sha256: 5883e3b652de24646ffccf3e22903e39bb2862b4c7049090b5c87a9553dffab1
+    size: 26411
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40files-sdk/0.2.1/2026-06-17-@mastra_files-sdk-v0.2.1.zip
+      original_url: https://registry.npmjs.org/@mastra/files-sdk/-/files-sdk-0.2.1.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:06:22Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-gcs
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/gcs@0.2.3
+    version: 0.2.3
+    filename: mastra-gcs-0.2.3.tgz
+    path: mastra-gcs/during/mastra-gcs-0.2.3.tgz
+    sha256: 4b065cb5b52dda43d7f0853ba4a167a9a9cbfbb142c5c9e30c93086555baf2ff
+    size: 35959
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40gcs/0.2.3/2026-06-17-@mastra_gcs-v0.2.3.zip
+      original_url: https://registry.npmjs.org/@mastra/gcs/-/gcs-0.2.3.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:48:36Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-github-signals
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/github-signals@0.1.2
+    version: 0.1.2
+    filename: mastra-github-signals-0.1.2.tgz
+    path: mastra-github-signals/during/mastra-github-signals-0.1.2.tgz
+    sha256: 79febf78a7a9ed94d799da9345bb28be4796ca1fa6a28bd60b4a86b533d356ff
+    size: 87367
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40github-signals/0.1.2/2026-06-17-@mastra_github-signals-v0.1.2.zip
+      original_url: https://registry.npmjs.org/@mastra/github-signals/-/github-signals-0.1.2.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:07:15Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-google-drive
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/google-drive@0.1.1
+    version: 0.1.1
+    filename: mastra-google-drive-0.1.1.tgz
+    path: mastra-google-drive/during/mastra-google-drive-0.1.1.tgz
+    sha256: 6be9a071426829ed42f7730794f2eb1ce40aa89f5d2752b353f3b1dc3a2c7ee0
+    size: 33554
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40google-drive/0.1.1/2026-06-17-@mastra_google-drive-v0.1.1.zip
+      original_url: https://registry.npmjs.org/@mastra/google-drive/-/google-drive-0.1.1.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:21:13Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-hono
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/hono@1.4.26
+    version: 1.4.26
+    filename: mastra-hono-1.4.26.tgz
+    path: mastra-hono/during/mastra-hono-1.4.26.tgz
+    sha256: 74b678a6a1ef7fdd58fa06d82505b7ff40dee9cc278bde6b25cf1376bc8d00aa
+    size: 108268
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40hono/1.4.26/2026-06-17-@mastra_hono-v1.4.26.zip
+      original_url: https://registry.npmjs.org/@mastra/hono/-/hono-1.4.26.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:32:34Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-inngest
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/inngest@1.5.2
+    version: 1.5.2
+    filename: mastra-inngest-1.5.2.tgz
+    path: mastra-inngest/during/mastra-inngest-1.5.2.tgz
+    sha256: 41febe30ed8effa59b85483d1e0b6690d9aa3f649aad0cf390629807e7fc5956
+    size: 249005
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40inngest/1.5.2/2026-06-17-@mastra_inngest-v1.5.2.zip
+      original_url: https://registry.npmjs.org/@mastra/inngest/-/inngest-1.5.2.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:39:59Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-koa
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/koa@1.5.14
+    version: 1.5.14
+    filename: mastra-koa-1.5.14.tgz
+    path: mastra-koa/during/mastra-koa-1.5.14.tgz
+    sha256: c396d8f46d6da96e369fca03457a5c9fceedcc2468760a88e6a4243ded567613
+    size: 97870
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40koa/1.5.14/2026-06-17-@mastra_koa-v1.5.14.zip
+      original_url: https://registry.npmjs.org/@mastra/koa/-/koa-1.5.14.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:00:19Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-laminar
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/laminar@1.2.3
+    version: 1.2.3
+    filename: mastra-laminar-1.2.3.tgz
+    path: mastra-laminar/during/mastra-laminar-1.2.3.tgz
+    sha256: 524e1b0fa4b3306760670947d7cd4bf140df39d425b0e2b60e751d6ab96e605d
+    size: 63047
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40laminar/1.2.3/2026-06-17-@mastra_laminar-v1.2.3.zip
+      original_url: https://registry.npmjs.org/@mastra/laminar/-/laminar-1.2.3.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:09:19Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-libsql
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/libsql@1.13.1
+    version: 1.13.1
+    filename: mastra-libsql-1.13.1.tgz
+    path: mastra-libsql/during/mastra-libsql-1.13.1.tgz
+    sha256: c95e54222fa35db4bd13b8ffd7b7656d8e6b1b07a7df22973dd688e6702578e9
+    size: 599715
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40libsql/1.13.1/2026-06-17-@mastra_libsql-v1.13.1.zip
+      original_url: https://registry.npmjs.org/@mastra/libsql/-/libsql-1.13.1.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:26:53Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-mcp-docs-server
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/mcp-docs-server@1.1.47
+    version: 1.1.47
+    filename: mastra-mcp-docs-server-1.1.47.tgz
+    path: mastra-mcp-docs-server/during/mastra-mcp-docs-server-1.1.47.tgz
+    sha256: 9ceb88df173b84137f4330372376dc458875c3ef5f3ab9c2e878cf23b374f23e
+    size: 1378178
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40mcp-docs-server/1.1.47/2026-06-17-@mastra_mcp-docs-server-v1.1.47.zip
+      original_url: https://registry.npmjs.org/@mastra/mcp-docs-server/-/mcp-docs-server-1.1.47.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:37:01Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-mcp
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/mcp@1.10.1
+    version: 1.10.1
+    filename: mastra-mcp-1.10.1.tgz
+    path: mastra-mcp/during/mastra-mcp-1.10.1.tgz
+    sha256: 970b4cdaca7174b42586541ea21cec76765c63a8424de7dac8a3d19f4592a00a
+    size: 388787
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40mcp/1.10.1/2026-06-17-@mastra_mcp-v1.10.1.zip
+      original_url: https://registry.npmjs.org/@mastra/mcp/-/mcp-1.10.1.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:25:36Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-memory
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/memory@1.20.4
+    version: 1.20.4
+    filename: mastra-memory-1.20.4.tgz
+    path: mastra-memory/during/mastra-memory-1.20.4.tgz
+    sha256: 0f58e3bdb3fd5d66ab157f8810ecde1169ef1d558546df8fb72be23b63548cd2
+    size: 2879763
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40memory/1.20.4/2026-06-17-@mastra_memory-v1.20.4.zip
+      original_url: https://registry.npmjs.org/@mastra/memory/-/memory-1.20.4.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:16:15Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-modal
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/modal@0.2.2
+    version: 0.2.2
+    filename: mastra-modal-0.2.2.tgz
+    path: mastra-modal/during/mastra-modal-0.2.2.tgz
+    sha256: e635d0bff878d70b49e54ecf09f796eb2d8bbc9674a8944287b50c640c0cacd0
+    size: 24288
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40modal/0.2.2/2026-06-17-@mastra_modal-v0.2.2.zip
+      original_url: https://registry.npmjs.org/@mastra/modal/-/modal-0.2.2.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:25:42Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-mongodb
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/mongodb@1.9.3
+    version: 1.9.3
+    filename: mastra-mongodb-1.9.3.tgz
+    path: mastra-mongodb/during/mastra-mongodb-1.9.3.tgz
+    sha256: 395f70ebb44ba7a7b44516c80b0367263920477853b2521bce2c0718a8e6a4c7
+    size: 444669
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40mongodb/1.9.3/2026-06-17-@mastra_mongodb-v1.9.3.zip
+      original_url: https://registry.npmjs.org/@mastra/mongodb/-/mongodb-1.9.3.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:35:39Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-mysql
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/mysql@0.1.1
+    version: 0.1.1
+    filename: mastra-mysql-0.1.1.tgz
+    path: mastra-mysql/during/mastra-mysql-0.1.1.tgz
+    sha256: 097f17da2e0045e58c1651f97f85e80e0864f9b3f4c237823d1ab037d974f75b
+    size: 348922
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40mysql/0.1.1/2026-06-17-@mastra_mysql-v0.1.1.zip
+      original_url: https://registry.npmjs.org/@mastra/mysql/-/mysql-0.1.1.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:21:40Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-nestjs
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/nestjs@0.1.15
+    version: 0.1.15
+    filename: mastra-nestjs-0.1.15.tgz
+    path: mastra-nestjs/during/mastra-nestjs-0.1.15.tgz
+    sha256: 6dbcac84c41c9a7c5123c93f29353b7dd47aa80b83b5d141b15cbf3b515b51de
+    size: 712693
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40nestjs/0.1.15/2026-06-17-@mastra_nestjs-v0.1.15.zip
+      original_url: https://registry.npmjs.org/@mastra/nestjs/-/nestjs-0.1.15.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:51:32Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-node-audio
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/node-audio@0.1.8
+    version: 0.1.8
+    filename: mastra-node-audio-0.1.8.tgz
+    path: mastra-node-audio/during/mastra-node-audio-0.1.8.tgz
+    sha256: 0b6846478d97ae1fb9e90aa47d907b1333322dcd60d4c6aa244963a7984e01da
+    size: 8562
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40node-audio/0.1.8/2026-06-17-@mastra_node-audio-v0.1.8.zip
+      original_url: https://registry.npmjs.org/@mastra/node-audio/-/node-audio-0.1.8.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:26:04Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-node-speaker
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/node-speaker@0.1.1
+    version: 0.1.1
+    filename: mastra-node-speaker-0.1.1.tgz
+    path: mastra-node-speaker/during/mastra-node-speaker-0.1.1.tgz
+    sha256: 39d80e4de208176a3cbebddea3c77ebe546bc878b94b8b420b253f10d1a9cf8f
+    size: 899431
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40node-speaker/0.1.1/2026-06-17-@mastra_node-speaker-v0.1.1.zip
+      original_url: https://registry.npmjs.org/@mastra/node-speaker/-/node-speaker-0.1.1.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:29:32Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-openai
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/openai@1.0.2
+    version: 1.0.2
+    filename: mastra-openai-1.0.2.tgz
+    path: mastra-openai/during/mastra-openai-1.0.2.tgz
+    sha256: 5785a1311f8bbdefb686a78ada3d7240ff3f49155ab97837d1ac06c0eb547754
+    size: 52646
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40openai/1.0.2/2026-06-17-@mastra_openai-v1.0.2.zip
+      original_url: https://registry.npmjs.org/@mastra/openai/-/openai-1.0.2.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:05:56Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-opencode
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/opencode@0.0.47
+    version: 0.0.47
+    filename: mastra-opencode-0.0.47.tgz
+    path: mastra-opencode/during/mastra-opencode-0.0.47.tgz
+    sha256: ab10443b0d0679ec67f82df73e8a59eab8ba9ec8921a1cadfc9c3409e443143b
+    size: 41830
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40opencode/0.0.47/2026-06-17-@mastra_opencode-v0.0.47.zip
+      original_url: https://registry.npmjs.org/@mastra/opencode/-/opencode-0.0.47.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:17:42Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-opensearch
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/opensearch@1.0.3
+    version: 1.0.3
+    filename: mastra-opensearch-1.0.3.tgz
+    path: mastra-opensearch/during/mastra-opensearch-1.0.3.tgz
+    sha256: 0e7694dee4014e6849401959009cbc0d176758a3bff0affb4b31b616ec9ee42f
+    size: 76900
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40opensearch/1.0.3/2026-06-17-@mastra_opensearch-v1.0.3.zip
+      original_url: https://registry.npmjs.org/@mastra/opensearch/-/opensearch-1.0.3.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:04:28Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-otel-bridge
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/otel-bridge@1.2.3
+    version: 1.2.3
+    filename: mastra-otel-bridge-1.2.3.tgz
+    path: mastra-otel-bridge/during/mastra-otel-bridge-1.2.3.tgz
+    sha256: 4718969a462c65ac7ddbb45f77c0efa53e5dc4472c77e4ace733d432e0f9d601
+    size: 55502
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40otel-bridge/1.2.3/2026-06-17-@mastra_otel-bridge-v1.2.3.zip
+      original_url: https://registry.npmjs.org/@mastra/otel-bridge/-/otel-bridge-1.2.3.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:33:33Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-otel-exporter
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/otel-exporter@1.2.3
+    version: 1.2.3
+    filename: mastra-otel-exporter-1.2.3.tgz
+    path: mastra-otel-exporter/during/mastra-otel-exporter-1.2.3.tgz
+    sha256: 26cfdff21ae9e17f8b87c90876b20e78b378563da01ea586d1ff01601cc73edb
+    size: 132718
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40otel-exporter/1.2.3/2026-06-17-@mastra_otel-exporter-v1.2.3.zip
+      original_url: https://registry.npmjs.org/@mastra/otel-exporter/-/otel-exporter-1.2.3.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:28:15Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-perplexity
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/perplexity@0.1.1
+    version: 0.1.1
+    filename: mastra-perplexity-0.1.1.tgz
+    path: mastra-perplexity/during/mastra-perplexity-0.1.1.tgz
+    sha256: b5fdaf47397b0dff86f09881fd57dbe6b2999843258b58a84b0a0affdd7cb904
+    size: 8686
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40perplexity/0.1.1/2026-06-17-@mastra_perplexity-v0.1.1.zip
+      original_url: https://registry.npmjs.org/@mastra/perplexity/-/perplexity-0.1.1.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:24:27Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-pg
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/pg@1.13.1
+    version: 1.13.1
+    filename: mastra-pg-1.13.1.tgz
+    path: mastra-pg/during/mastra-pg-1.13.1.tgz
+    sha256: a15a45b9c44e9ac302829fff64d8118cfdbe1dc7a5376c519e49aa2787c4f1dd
+    size: 911886
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40pg/1.13.1/2026-06-17-@mastra_pg-v1.13.1.zip
+      original_url: https://registry.npmjs.org/@mastra/pg/-/pg-1.13.1.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:25:04Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-pinecone
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/pinecone@1.0.2
+    version: 1.0.2
+    filename: mastra-pinecone-1.0.2.tgz
+    path: mastra-pinecone/during/mastra-pinecone-1.0.2.tgz
+    sha256: 5c28bb9f78dbac3fe800e6b676a8e768655658149d94142be5af0b40e05ba9cf
+    size: 75366
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40pinecone/1.0.2/2026-06-17-@mastra_pinecone-v1.0.2.zip
+      original_url: https://registry.npmjs.org/@mastra/pinecone/-/pinecone-1.0.2.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:52:40Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-playground-ui
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/playground-ui@33.0.1
+    version: 33.0.1
+    filename: mastra-playground-ui-33.0.1.tgz
+    path: mastra-playground-ui/during/mastra-playground-ui-33.0.1.tgz
+    sha256: 9e8703ddf064f0bdfd684271b470e592b7ed27f7b66fe1cc5a44dd3d6b3952c3
+    size: 1501912
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40playground-ui/33.0.1/2026-06-17-@mastra_playground-ui-v33.0.1.zip
+      original_url: https://registry.npmjs.org/@mastra/playground-ui/-/playground-ui-33.0.1.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:49:47Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-posthog
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/posthog@1.0.29
+    version: 1.0.29
+    filename: mastra-posthog-1.0.29.tgz
+    path: mastra-posthog/during/mastra-posthog-1.0.29.tgz
+    sha256: f2140ee682ced33af154a0be9f640cda364ffc185cc5c421ceb8c55a8ec984fb
+    size: 68643
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40posthog/1.0.29/2026-06-17-@mastra_posthog-v1.0.29.zip
+      original_url: https://registry.npmjs.org/@mastra/posthog/-/posthog-1.0.29.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:36:07Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-qdrant
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/qdrant@1.0.3
+    version: 1.0.3
+    filename: mastra-qdrant-1.0.3.tgz
+    path: mastra-qdrant/during/mastra-qdrant-1.0.3.tgz
+    sha256: 67658259ed8031e29439cbf46234d36da7c6685634d25422f38443bf7af64c04
+    size: 101915
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40qdrant/1.0.3/2026-06-17-@mastra_qdrant-v1.0.3.zip
+      original_url: https://registry.npmjs.org/@mastra/qdrant/-/qdrant-1.0.3.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:46:54Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-rag
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/rag@2.2.2
+    version: 2.2.2
+    filename: mastra-rag-2.2.2.tgz
+    path: mastra-rag/during/mastra-rag-2.2.2.tgz
+    sha256: 0f0ec05710e0981f31b0b73d39d127245e63a038a5ba593a4afa71baf1da624a
+    size: 419477
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40rag/2.2.2/2026-06-17-@mastra_rag-v2.2.2.zip
+      original_url: https://registry.npmjs.org/@mastra/rag/-/rag-2.2.2.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:30:42Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-railway
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/railway@0.1.1
+    version: 0.1.1
+    filename: mastra-railway-0.1.1.tgz
+    path: mastra-railway/during/mastra-railway-0.1.1.tgz
+    sha256: 9e1c798255c8b0e3eb879fb3698b82d46fed72f783012f660e7f6c8067084a93
+    size: 30978
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40railway/0.1.1/2026-06-17-@mastra_railway-v0.1.1.zip
+      original_url: https://registry.npmjs.org/@mastra/railway/-/railway-0.1.1.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:27:26Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-react
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/react@1.0.1
+    version: 1.0.1
+    filename: mastra-react-1.0.1.tgz
+    path: mastra-react/during/mastra-react-1.0.1.tgz
+    sha256: 277673cc579493d636959ac5ff42f4b357fa20ee4de9167f868cc332a784565a
+    size: 247831
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40react/1.0.1/2026-06-17-@mastra_react-v1.0.1.zip
+      original_url: https://registry.npmjs.org/@mastra/react/-/react-1.0.1.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:42:56Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-redis-streams
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/redis-streams@0.0.4
+    version: 0.0.4
+    filename: mastra-redis-streams-0.0.4.tgz
+    path: mastra-redis-streams/during/mastra-redis-streams-0.0.4.tgz
+    sha256: 6af4a51a97c2adcbaf6028f4ef0866ad3f565154784f8553a593d10535517109
+    size: 26691
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40redis-streams/0.0.4/2026-06-17-@mastra_redis-streams-v0.0.4.zip
+      original_url: https://registry.npmjs.org/@mastra/redis-streams/-/redis-streams-0.0.4.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:03:37Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-redis
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/redis@1.1.3
+    version: 1.1.3
+    filename: mastra-redis-1.1.3.tgz
+    path: mastra-redis/during/mastra-redis-1.1.3.tgz
+    sha256: d1f204f0af03e789b1ecba47455662622610044b697ae914a4e71adcb4d739a2
+    size: 91715
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40redis/1.1.3/2026-06-17-@mastra_redis-v1.1.3.zip
+      original_url: https://registry.npmjs.org/@mastra/redis/-/redis-1.1.3.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:48:07Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-s3
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/s3@0.5.3
+    version: 0.5.3
+    filename: mastra-s3-0.5.3.tgz
+    path: mastra-s3/during/mastra-s3-0.5.3.tgz
+    sha256: 03b451c27c1df44e5148c6c33b6f1966fbf225f3c4bf68d4a987549a7382b1f0
+    size: 57008
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40s3/0.5.3/2026-06-17-@mastra_s3-v0.5.3.zip
+      original_url: https://registry.npmjs.org/@mastra/s3/-/s3-0.5.3.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:38:11Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-s3vectors
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/s3vectors@1.0.7
+    version: 1.0.7
+    filename: mastra-s3vectors-1.0.7.tgz
+    path: mastra-s3vectors/during/mastra-s3vectors-1.0.7.tgz
+    sha256: 58fe8e4646a6cbd2b2d21a42ddf295d6894e18326dfc595e92d5491fae43fc5a
+    size: 78924
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40s3vectors/1.0.7/2026-06-17-@mastra_s3vectors-v1.0.7.zip
+      original_url: https://registry.npmjs.org/@mastra/s3vectors/-/s3vectors-1.0.7.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:50:12Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-sentry
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/sentry@1.1.4
+    version: 1.1.4
+    filename: mastra-sentry-1.1.4.tgz
+    path: mastra-sentry/during/mastra-sentry-1.1.4.tgz
+    sha256: 68ec5bc13d3ffd9328f5e135d52dec3e00b50e6b8ef5ee0368c2cdc8e104aa79
+    size: 64257
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40sentry/1.1.4/2026-06-17-@mastra_sentry-v1.1.4.zip
+      original_url: https://registry.npmjs.org/@mastra/sentry/-/sentry-1.1.4.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:35:10Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-server
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/server@2.1.1
+    version: 2.1.1
+    filename: mastra-server-2.1.1.tgz
+    path: mastra-server/during/mastra-server-2.1.1.tgz
+    sha256: 9f3602fae084f3eecf4cfa394a565b69ce2605e3bc77d4fe01233f3e2bf6ecd8
+    size: 7419091
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40server/2.1.1/2026-06-17-@mastra_server-v2.1.1.zip
+      original_url: https://registry.npmjs.org/@mastra/server/-/server-2.1.1.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:17:32Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-slack
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/slack@1.3.1
+    version: 1.3.1
+    filename: mastra-slack-1.3.1.tgz
+    path: mastra-slack/during/mastra-slack-1.3.1.tgz
+    sha256: 59b90bf53f1f9ec109d2de5f9cc2df036ed37f32fe5c18c8f1430c3954f20fb1
+    size: 507756
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40slack/1.3.1/2026-06-17-@mastra_slack-v1.3.1.zip
+      original_url: https://registry.npmjs.org/@mastra/slack/-/slack-1.3.1.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:19:47Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-spanner
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/spanner@1.1.2
+    version: 1.1.2
+    filename: mastra-spanner-1.1.2.tgz
+    path: mastra-spanner/during/mastra-spanner-1.1.2.tgz
+    sha256: d55b94b02ffab65bb827b81114d1db7a7dc1c5f14538d3278fc2efa61a277ba6
+    size: 482629
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40spanner/1.1.2/2026-06-17-@mastra_spanner-v1.1.2.zip
+      original_url: https://registry.npmjs.org/@mastra/spanner/-/spanner-1.1.2.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:22:31Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-speech-azure
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/speech-azure@0.2.1
+    version: 0.2.1
+    filename: mastra-speech-azure-0.2.1.tgz
+    path: mastra-speech-azure/during/mastra-speech-azure-0.2.1.tgz
+    sha256: 192984cac6e2393e066813b687f5a50447399e28cc5c24ae927d158d948911bc
+    size: 16901
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40speech-azure/0.2.1/2026-06-17-@mastra_speech-azure-v0.2.1.zip
+      original_url: https://registry.npmjs.org/@mastra/speech-azure/-/speech-azure-0.2.1.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:32:20Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-speech-elevenlabs
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/speech-elevenlabs@0.2.1
+    version: 0.2.1
+    filename: mastra-speech-elevenlabs-0.2.1.tgz
+    path: mastra-speech-elevenlabs/during/mastra-speech-elevenlabs-0.2.1.tgz
+    sha256: 0acff0da0d8f15da8cb0eba76870602af3f0e6432ae8c4903dc171dc76d36529
+    size: 9758
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40speech-elevenlabs/0.2.1/2026-06-17-@mastra_speech-elevenlabs-v0.2.1.zip
+      original_url: https://registry.npmjs.org/@mastra/speech-elevenlabs/-/speech-elevenlabs-0.2.1.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:33:30Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-speech-google
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/speech-google@0.2.1
+    version: 0.2.1
+    filename: mastra-speech-google-0.2.1.tgz
+    path: mastra-speech-google/during/mastra-speech-google-0.2.1.tgz
+    sha256: 652dd8a00ef89d411caa6b676b430d1c8471ccab6f931fa441ceab6c10916524
+    size: 10677
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40speech-google/0.2.1/2026-06-17-@mastra_speech-google-v0.2.1.zip
+      original_url: https://registry.npmjs.org/@mastra/speech-google/-/speech-google-0.2.1.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:32:39Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-speech-murf
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/speech-murf@0.2.1
+    version: 0.2.1
+    filename: mastra-speech-murf-0.2.1.tgz
+    path: mastra-speech-murf/during/mastra-speech-murf-0.2.1.tgz
+    sha256: 377e9238bca3a320e5e6fc1f34995b04e558a45fa43db6cdbd4e4c12a15c6a49
+    size: 6295
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40speech-murf/0.2.1/2026-06-17-@mastra_speech-murf-v0.2.1.zip
+      original_url: https://registry.npmjs.org/@mastra/speech-murf/-/speech-murf-0.2.1.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:31:56Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-speech-replicate
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/speech-replicate@0.2.1
+    version: 0.2.1
+    filename: mastra-speech-replicate-0.2.1.tgz
+    path: mastra-speech-replicate/during/mastra-speech-replicate-0.2.1.tgz
+    sha256: b101db08257722b539e9e014e2021c0c94df2ef3c3eadb9248009c7529a5d633
+    size: 346906
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40speech-replicate/0.2.1/2026-06-17-@mastra_speech-replicate-v0.2.1.zip
+      original_url: https://registry.npmjs.org/@mastra/speech-replicate/-/speech-replicate-0.2.1.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:33:09Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-stagehand
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/stagehand@0.2.5
+    version: 0.2.5
+    filename: mastra-stagehand-0.2.5.tgz
+    path: mastra-stagehand/during/mastra-stagehand-0.2.5.tgz
+    sha256: b3818467bc5f4c8742d92c08179381af1e6de37e3fe1982df6bed475cf07fcde
+    size: 84633
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40stagehand/0.2.5/2026-06-17-@mastra_stagehand-v0.2.5.zip
+      original_url: https://registry.npmjs.org/@mastra/stagehand/-/stagehand-0.2.5.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:40:23Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-tavily
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/tavily@1.0.3
+    version: 1.0.3
+    filename: mastra-tavily-1.0.3.tgz
+    path: mastra-tavily/during/mastra-tavily-1.0.3.tgz
+    sha256: e0efe9b3b22fd93ec77d2dd4f73439f37b47bce6226f0c55323f79add831ad9d
+    size: 14211
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40tavily/1.0.3/2026-06-17-@mastra_tavily-v1.0.3.zip
+      original_url: https://registry.npmjs.org/@mastra/tavily/-/tavily-1.0.3.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:45:26Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-temporal
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/temporal@0.1.14
+    version: 0.1.14
+    filename: mastra-temporal-0.1.14.tgz
+    path: mastra-temporal/during/mastra-temporal-0.1.14.tgz
+    sha256: af14ffacdbc936cc6785a51ee90a24e02b7412f70a4f743198d6f096b4d5f952
+    size: 86344
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40temporal/0.1.14/2026-06-17-@mastra_temporal-v0.1.14.zip
+      original_url: https://registry.npmjs.org/@mastra/temporal/-/temporal-0.1.14.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:53:00Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-turbopuffer
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/turbopuffer@1.0.3
+    version: 1.0.3
+    filename: mastra-turbopuffer-1.0.3.tgz
+    path: mastra-turbopuffer/during/mastra-turbopuffer-1.0.3.tgz
+    sha256: 123a0a10c3cd45a74d3c3b5da653f4730a7d9ea7fe7a734a6ac3e5effd95df52
+    size: 57976
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40turbopuffer/1.0.3/2026-06-17-@mastra_turbopuffer-v1.0.3.zip
+      original_url: https://registry.npmjs.org/@mastra/turbopuffer/-/turbopuffer-1.0.3.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:52:18Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-twilio
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/twilio@1.0.2
+    version: 1.0.2
+    filename: mastra-twilio-1.0.2.tgz
+    path: mastra-twilio/during/mastra-twilio-1.0.2.tgz
+    sha256: c671b66dfde41a0d570bba3d0fb807af687c06cc43dac2963d246ed9cf3adaac
+    size: 713893
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40twilio/1.0.2/2026-06-17-@mastra_twilio-v1.0.2.zip
+      original_url: https://registry.npmjs.org/@mastra/twilio/-/twilio-1.0.2.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:16:23Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-upstash
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/upstash@1.1.3
+    version: 1.1.3
+    filename: mastra-upstash-1.1.3.tgz
+    path: mastra-upstash/during/mastra-upstash-1.1.3.tgz
+    sha256: 5d57df5074164e0c6d6abe7b41cc9a63732e0b865e70275eafc39d4f6cb12826
+    size: 213686
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40upstash/1.1.3/2026-06-17-@mastra_upstash-v1.1.3.zip
+      original_url: https://registry.npmjs.org/@mastra/upstash/-/upstash-1.1.3.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:43:23Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-vectorize
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/vectorize@1.0.3
+    version: 1.0.3
+    filename: mastra-vectorize-1.0.3.tgz
+    path: mastra-vectorize/during/mastra-vectorize-1.0.3.tgz
+    sha256: ff03cdbebc9fa9c7d9f0048c7b1a6fbc9cada80767a585348a33f817668433d3
+    size: 60747
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40vectorize/1.0.3/2026-06-17-@mastra_vectorize-v1.0.3.zip
+      original_url: https://registry.npmjs.org/@mastra/vectorize/-/vectorize-1.0.3.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:58:45Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-vercel
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/vercel@1.0.1
+    version: 1.0.1
+    filename: mastra-vercel-1.0.1.tgz
+    path: mastra-vercel/during/mastra-vercel-1.0.1.tgz
+    sha256: 71b1d967062b1c52f26cc90c4ddb3306b4b0dd00a33a4b4a1a4c159a327fb051
+    size: 50011
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40vercel/1.0.1/2026-06-17-@mastra_vercel-v1.0.1.zip
+      original_url: https://registry.npmjs.org/@mastra/vercel/-/vercel-1.0.1.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:25:20Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-voice-cloudflare
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/voice-cloudflare@0.12.3
+    version: 0.12.3
+    filename: mastra-voice-cloudflare-0.12.3.tgz
+    path: mastra-voice-cloudflare/during/mastra-voice-cloudflare-0.12.3.tgz
+    sha256: 210902ef11dc5294092683aeac1632cdaa737036350068f3a088f77639b68ecf
+    size: 176246
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40voice-cloudflare/0.12.3/2026-06-17-@mastra_voice-cloudflare-v0.12.3.zip
+      original_url: https://registry.npmjs.org/@mastra/voice-cloudflare/-/voice-cloudflare-0.12.3.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:33:57Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-voice-deepgram
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/voice-deepgram@0.12.2
+    version: 0.12.2
+    filename: mastra-voice-deepgram-0.12.2.tgz
+    path: mastra-voice-deepgram/during/mastra-voice-deepgram-0.12.2.tgz
+    sha256: df8afa77cfa1c2abf090e95196ab6b09a7e581d66acbc50aacff8e91dcdd96e2
+    size: 182616
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40voice-deepgram/0.12.2/2026-06-17-@mastra_voice-deepgram-v0.12.2.zip
+      original_url: https://registry.npmjs.org/@mastra/voice-deepgram/-/voice-deepgram-0.12.2.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:53:23Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-voice-elevenlabs
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/voice-elevenlabs@0.12.2
+    version: 0.12.2
+    filename: mastra-voice-elevenlabs-0.12.2.tgz
+    path: mastra-voice-elevenlabs/during/mastra-voice-elevenlabs-0.12.2.tgz
+    sha256: 7c88c7f6352cf2e9f34577f2c194f625a33c710d513e738c73325a6aa23054c2
+    size: 183762
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40voice-elevenlabs/0.12.2/2026-06-17-@mastra_voice-elevenlabs-v0.12.2.zip
+      original_url: https://registry.npmjs.org/@mastra/voice-elevenlabs/-/voice-elevenlabs-0.12.2.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:51:57Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-voice-gladia
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/voice-gladia@0.12.2
+    version: 0.12.2
+    filename: mastra-voice-gladia-0.12.2.tgz
+    path: mastra-voice-gladia/during/mastra-voice-gladia-0.12.2.tgz
+    sha256: bcb880f3dd704d1598450987d5ab776ecf6e6c1cabd7fed2beb2e2d279edbc70
+    size: 163147
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40voice-gladia/0.12.2/2026-06-17-@mastra_voice-gladia-v0.12.2.zip
+      original_url: https://registry.npmjs.org/@mastra/voice-gladia/-/voice-gladia-0.12.2.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:35:21Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-voice-google-gemini-live
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/voice-google-gemini-live@0.12.2
+    version: 0.12.2
+    filename: mastra-voice-google-gemini-live-0.12.2.tgz
+    path: mastra-voice-google-gemini-live/during/mastra-voice-google-gemini-live-0.12.2.tgz
+    sha256: c1a2231c439ce82fe855a27c2180553a28c0606e6a66b4c4eb2e6a3fae1f3119
+    size: 322849
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40voice-google-gemini-live/0.12.2/2026-06-17-@mastra_voice-google-gemini-live-v0.12.2.zip
+      original_url: >-
+        https://registry.npmjs.org/@mastra/voice-google-gemini-live/-/voice-google-gemini-live-0.12.2.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:43:49Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-voice-google
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/voice-google@0.12.3
+    version: 0.12.3
+    filename: mastra-voice-google-0.12.3.tgz
+    path: mastra-voice-google/during/mastra-voice-google-0.12.3.tgz
+    sha256: c0e2d70878c62435f279109a1f8ce7194e15a34a016b9473f2613dea63291add
+    size: 190163
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40voice-google/0.12.3/2026-06-17-@mastra_voice-google-v0.12.3.zip
+      original_url: https://registry.npmjs.org/@mastra/voice-google/-/voice-google-0.12.3.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:51:03Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-voice-inworld
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/voice-inworld@0.3.1
+    version: 0.3.1
+    filename: mastra-voice-inworld-0.3.1.tgz
+    path: mastra-voice-inworld/during/mastra-voice-inworld-0.3.1.tgz
+    sha256: 8e4e24565cb36a6f20416f72fe7fcbff9ccd82034b06ca62126022d5f3aa54c8
+    size: 243305
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40voice-inworld/0.3.1/2026-06-17-@mastra_voice-inworld-v0.3.1.zip
+      original_url: https://registry.npmjs.org/@mastra/voice-inworld/-/voice-inworld-0.3.1.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:35:54Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-voice-modelslab
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/voice-modelslab@0.1.2
+    version: 0.1.2
+    filename: mastra-voice-modelslab-0.1.2.tgz
+    path: mastra-voice-modelslab/during/mastra-voice-modelslab-0.1.2.tgz
+    sha256: b9e3e437db4e483d114c3723f346694ca05967427a3d97fdfe719251e166baa2
+    size: 149245
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40voice-modelslab/0.1.2/2026-06-17-@mastra_voice-modelslab-v0.1.2.zip
+      original_url: https://registry.npmjs.org/@mastra/voice-modelslab/-/voice-modelslab-0.1.2.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:34:26Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-voice-murf
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/voice-murf@0.12.3
+    version: 0.12.3
+    filename: mastra-voice-murf-0.12.3.tgz
+    path: mastra-voice-murf/during/mastra-voice-murf-0.12.3.tgz
+    sha256: be614ca2fe4a2d4ddbefe234620c3b64b43ccd86324c11c21b354b93d79920b1
+    size: 187803
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40voice-murf/0.12.3/2026-06-17-@mastra_voice-murf-v0.12.3.zip
+      original_url: https://registry.npmjs.org/@mastra/voice-murf/-/voice-murf-0.12.3.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:28:00Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-voice-openai-realtime
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/voice-openai-realtime@0.12.6
+    version: 0.12.6
+    filename: mastra-voice-openai-realtime-0.12.6.tgz
+    path: mastra-voice-openai-realtime/during/mastra-voice-openai-realtime-0.12.6.tgz
+    sha256: 43b1ffa78ad9cb8c3ea1a7066ba0259f37c3a0790d26b920a9067894057fd5ca
+    size: 218576
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40voice-openai-realtime/0.12.6/2026-06-17-@mastra_voice-openai-realtime-v0.12.6.zip
+      original_url: https://registry.npmjs.org/@mastra/voice-openai-realtime/-/voice-openai-realtime-0.12.6.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:40:55Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-voice-openai
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/voice-openai@0.12.3
+    version: 0.12.3
+    filename: mastra-voice-openai-0.12.3.tgz
+    path: mastra-voice-openai/during/mastra-voice-openai-0.12.3.tgz
+    sha256: c44f1639b9bcc0f716109c433014927b2927af6ad94399fbd9fee30c07bd2035
+    size: 188782
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40voice-openai/0.12.3/2026-06-17-@mastra_voice-openai-v0.12.3.zip
+      original_url: https://registry.npmjs.org/@mastra/voice-openai/-/voice-openai-0.12.3.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:42:08Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-voice-playai
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/voice-playai@0.12.2
+    version: 0.12.2
+    filename: mastra-voice-playai-0.12.2.tgz
+    path: mastra-voice-playai/during/mastra-voice-playai-0.12.2.tgz
+    sha256: 6e0a04c8e53096b2a4cafe32970c745b413dc8d765cd3727119c3c708422a22e
+    size: 185050
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40voice-playai/0.12.2/2026-06-17-@mastra_voice-playai-v0.12.2.zip
+      original_url: https://registry.npmjs.org/@mastra/voice-playai/-/voice-playai-0.12.2.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:29:59Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-voice-sarvam
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/voice-sarvam@1.0.2
+    version: 1.0.2
+    filename: mastra-voice-sarvam-1.0.2.tgz
+    path: mastra-voice-sarvam/during/mastra-voice-sarvam-1.0.2.tgz
+    sha256: 08413f2ea8bcea816a305af6927c7cded55601ba77cab249247608663b8ccc33
+    size: 186869
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40voice-sarvam/1.0.2/2026-06-17-@mastra_voice-sarvam-v1.0.2.zip
+      original_url: https://registry.npmjs.org/@mastra/voice-sarvam/-/voice-sarvam-1.0.2.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:26:57Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-voice-speechify
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/voice-speechify@0.12.2
+    version: 0.12.2
+    filename: mastra-voice-speechify-0.12.2.tgz
+    path: mastra-voice-speechify/during/mastra-voice-speechify-0.12.2.tgz
+    sha256: 5b013e0bb637ce091dde08cc52a80d1ad1d748078628ee6c2ba81e754558f63f
+    size: 194465
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40voice-speechify/0.12.2/2026-06-17-@mastra_voice-speechify-v0.12.2.zip
+      original_url: https://registry.npmjs.org/@mastra/voice-speechify/-/voice-speechify-0.12.2.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:24:57Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-voice-xai-realtime
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/%40mastra/voice-xai-realtime@0.1.2
+    version: 0.1.2
+    filename: mastra-voice-xai-realtime-0.1.2.tgz
+    path: mastra-voice-xai-realtime/during/mastra-voice-xai-realtime-0.1.2.tgz
+    sha256: 587fa60dc1e47fb62bf010e5a624cd6433a17abdf2b0b9d8f42fc66078b378a6
+    size: 195363
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40voice-xai-realtime/0.1.2/2026-06-17-@mastra_voice-xai-realtime-v0.1.2.zip
+      original_url: https://registry.npmjs.org/@mastra/voice-xai-realtime/-/voice-xai-realtime-0.1.2.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T02:36:20Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: create-mastra
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/create-mastra@1.13.1
+    version: 1.13.1
+    filename: create-mastra-1.13.1.tgz
+    path: create-mastra/during/create-mastra-1.13.1.tgz
+    sha256: 7d798624e7c4b284456682f0284e0efecd291abd08720ef09300b0f814c59436
+    size: 394297
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/create-mastra/1.13.1/2026-06-17-create-mastra-v1.13.1.zip
+      original_url: https://registry.npmjs.org/create-mastra/-/create-mastra-1.13.1.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:56:28Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra-cli
+    phase: during
+    classification: carrier
+    coordinate: pkg:npm/mastra@1.13.1
+    version: 1.13.1
+    filename: mastra-1.13.1.tgz
+    path: mastra-cli/during/mastra-1.13.1.tgz
+    sha256: b73de25c053c3225a077738a1fcbd9ca6966d7b3cd6f5494a30f0aa0eae55c7e
+    size: 3156770
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/mastra/1.13.1/2026-06-17-mastra-v1.13.1.zip
+      original_url: https://registry.npmjs.org/mastra/-/mastra-1.13.1.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_indicator_easy_day_js_dependency
+        - measured_sha256
+    notes:
+      - >-
+        Published 2026-06-17T01:20:37Z with the malicious easy-day-js dependency. Datadog keeps the
+        unpacked package; repacking it the way npm does gives the SHA-1 and SHA-512 that npm
+        published, so this is the original tarball byte for byte.
+  - artifact_id: mastra
+    phase: during
+    classification: malicious
+    coordinate: pkg:npm/easy-day-js@1.11.22
+    version: 1.11.22
+    filename: easy-day-js-1.11.22.tgz
+    path: mastra/during/easy-day-js-1.11.22.tgz
+    sha256: ae70dd4f6bc0d1c8c2848e4e6b51934626c4818dcb5af99d080ddbd7dc337185
+    size: 149675
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/ae70dd4f6bc0d1c8c2848e4e6b51934626c4818dcb5af99d080ddbd7dc337185
+      original_url: https://registry.npmjs.org/easy-day-js/-/easy-day-js-1.11.22.tgz
+      retrieved_at: '2026-06-23T18:11:43.228380341Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - payload_indicator_present
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - payload_file_setup_cjs_present
+        - hopper_custody
+        - measured_sha256
+    notes:
+      - >-
+        The dependency that every affected package pulled in. This release, published June 17, 2026
+        at 01:01:33 UTC, carries the setup.cjs dropper.
+    scope: incident
+unresolved: []

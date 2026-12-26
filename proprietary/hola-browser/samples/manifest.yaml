@@ -1,0 +1,28 @@
+schema_version: 1
+samples:
+  - artifact_id: hola-browser
+    phase: during
+    classification: malicious
+    coordinate: sha256:e3541caf708c075f0bb22fc68b03acd8457fea7cf0732ea935b1eb016d1c7721
+    filename: me.exe
+    path: hola-browser/during/me.exe
+    sha256: e3541caf708c075f0bb22fc68b03acd8457fea7cf0732ea935b1eb016d1c7721
+    size: 9772544
+    source:
+      url: https://tria.ge/api/v0/samples/260401-g1s9eagz9r/sample
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: malware_sandbox
+    verification:
+      status: payload_only
+      basis:
+        - reported_digest_matched
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - triage_custody
+        - measured_sha256
+    notes:
+      - The miner that Sophos listed. The browser installer that dropped it has not been found.
+    scope: incident
+unresolved: []

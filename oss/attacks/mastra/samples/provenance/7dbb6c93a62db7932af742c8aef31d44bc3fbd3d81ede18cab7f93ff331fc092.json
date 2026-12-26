@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "sha256": "7dbb6c93a62db7932af742c8aef31d44bc3fbd3d81ede18cab7f93ff331fc092",
+  "size_bytes": 183887,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "mastra-dynamodb-1.0.9.tgz",
+        "sha256": "7dbb6c93a62db7932af742c8aef31d44bc3fbd3d81ede18cab7f93ff331fc092",
+        "size_bytes": 183887
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "research_corpus",
+        "at": "2026-12-25T19:55:51.866Z",
+        "url": "https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40dynamodb/1.0.9/2026-06-17-@mastra_dynamodb-v1.0.9.zip"
+      },
+      "derivation": {
+        "method": "npm_pack_repack_of_retained_tree",
+        "archive_password": "infected",
+        "steps": [
+          "Extracted the package/ tree from the dataset ZIP.",
+          "Packed it with the tar module bundled with npm, in npm-packlist order, with the npm fixed modification time and file modes.",
+          "Compressed it with the zlib of an official Node.js build.",
+          "Compared the result with dist.shasum and dist.integrity in the npm metadata kept in the same ZIP; both match."
+        ],
+        "npm_dist": {
+          "shasum": "bfe8df93cac61bb80ee0d5800f3da5a22f1a53a3",
+          "integrity": "sha512-tZMtsCxf45WmeFF2aWPLTvHileeSLKgBK5VURmlmMjF5q5o6GpLRdI/YNX81C+sY7vKg9BZhnZiTm/6RnVsq+g=="
+        }
+      }
+    }
+  ]
+}

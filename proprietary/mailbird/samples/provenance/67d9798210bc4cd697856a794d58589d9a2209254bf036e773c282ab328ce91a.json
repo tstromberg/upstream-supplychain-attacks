@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "67d9798210bc4cd697856a794d58589d9a2209254bf036e773c282ab328ce91a",
+  "size_bytes": 313198000,
+  "acquisitions": [
+    {
+      "fetch": {
+        "at": "2026-12-14T11:50:00Z",
+        "category": "submitted",
+        "collector": "scan+elrond.local",
+        "url": "http://10.9.8.10:8081/v1/files/67d9798210bc4cd697856a794d58589d9a2209254bf036e773c282ab328ce91a"
+      },
+      "artifact": {
+        "sha256": "67d9798210bc4cd697856a794d58589d9a2209254bf036e773c282ab328ce91a",
+        "filename": "Mailbird-x64-4.38.2.exe",
+        "size_bytes": 313198000
+      },
+      "schema_version": "1.0"
+    }
+  ]
+}

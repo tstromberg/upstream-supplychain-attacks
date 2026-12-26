@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "3a93b68b22e1d696298091b0cf663a285b05f80a4666623c3e058b97a7074238",
+  "size_bytes": 294214,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "universal_file_viewer-0.1.7.tar.gz",
+        "sha256": "3a93b68b22e1d696298091b0cf663a285b05f80a4666623c3e058b97a7074238",
+        "size_bytes": 294214
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "distribution",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://pub.dev/api/archives/universal_file_viewer-0.1.7.tar.gz"
+      }
+    }
+  ]
+}

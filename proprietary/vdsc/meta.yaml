@@ -12,6 +12,13 @@
     The payload chain included AZORult Stealer, X-Key Keylogger, and DarkVNC. 360 described stolen data going to `system-check.xyz`; BleepingComputer also reported Telegram, Steam, Skype, Electrum, screenshots, keystrokes, and remote-control capability.
 
     VSDC confirmed that attackers reached the administrative side of the website and tried to replace distribution-file links, while the distributives themselves were not damaged. The company said it restored site files, removed fake files, changed passwords, added two-factor access controls, and installed server-side file validation.
+  pull_quote:
+    text: >-
+      VSDC confirmed that attackers reached the administrative side of the
+      website and tried to replace distribution-file links, while the
+      distributives themselves were not damaged.
+    caption: The links changed, not the software
+    after: 4
   start_date: 2018-06-18
   end_date: 2018-07-06
   target:
@@ -93,6 +100,12 @@
     The first payload was Win32.Bolik.2, a polymorphic banking trojan with web injection, traffic interception, keylogging, and bank-client theft features. On 2019-03-22, attackers switched the payload to KPOT Stealer, which targeted browsers, Microsoft accounts, messengers, and other stored credentials.
 
     Doctor Web reported at least 565 Bolik infections and 83 KPOT downloads through the VSDC site. VSDC confirmed the site was briefly affected, said the administrative side and program files were not affected, and stated that the vulnerability had been detected and patched.
+  pull_quote:
+    text: >-
+      The script checked visitor geolocation and replaced download links for
+      users in the United Kingdom, United States, Canada, and Australia.
+    caption: Four countries got other downloads
+    after: 2
   start_date: 2019-02-21
   end_date: 2019-03-23
   target:

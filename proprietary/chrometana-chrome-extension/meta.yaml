@@ -12,6 +12,13 @@
     Proofpoint grouped Chrometana with the broader campaign that loaded attacker JavaScript from shared infrastructure, injected ads, redirected traffic, and in some paths collected credentials. The extension name was different, but the delivery shape matched the other hijacked listings.
 
     This leaf record preserves the extension-specific version and Chrome Web Store boundary. The campaign record carries the shared phishing domains, redirect infrastructure, and cross-extension behavior.
+  pull_quote:
+    text: >-
+      Users did not install a fake extension; Chrome's automatic update path
+      delivered a new build from the real listing after the developer account
+      had been taken over.
+    caption: The browser delivered it automatically
+    after: 2
   start_date: 2017-07-28
   end_date: 2017-08-15
   target:

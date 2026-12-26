@@ -3,16 +3,11 @@
   title: Dirigible AI npm package carried Shai-Hulud
   campaigns:
   - shai-hulud-here-we-go-again
-  synopsis: JFrog listed 1 Dirigible AI npm package in the May 2026 Shai-Hulud wave.
-    This record scopes those artifacts to their own official distribution surface.
+  synopsis: >-
+    The Shai-Hulud worm published two malicious versions of Dirigible AI's npm SDK in May
+    2026. The package has since been withdrawn from npm.
   story: |-
-    Dirigible AI appeared in the May 2026 Shai-Hulud list through `@dirigible-ai/sdk`. JFrog listed two affected npm releases, 0.6.2 and 0.6.3, placing the compromise inside an SDK distribution channel rather than a throwaway package name.
-
-    SDKs are useful supply-chain targets because they are installed by developers who are connecting services, credentials, and automation together. In the Shai-Hulud wave, TeamPCP used that install-time position to run credential-stealing code and look for tokens that could publish the next infected package.
-
-    This record scopes the Dirigible AI package as one compromised trust boundary. The campaign page carries the common malware behavior, infrastructure, and propagation model. This page keeps the artifact list precise enough for lockfile searches, package-cache review, and dependency-management alerts.
-
-    The key exposure question is whether any trusted environment resolved `@dirigible-ai/sdk` to the affected releases during May 11-12. If it did, the package install itself is the incident, regardless of whether the SDK was later imported by application code.
+    The [[shai-hulud-here-we-go-again|Shai-Hulud worm]] published two malicious versions of Dirigible AI's npm SDK, a tool for monitoring AI workflows, in May 2026. The package has since been withdrawn from npm.
   start_date: '2026-05-11'
   end_date: '2026-05-12'
   target:
@@ -34,12 +29,9 @@
     users: 0
   notes:
   - >-
-    The network and payload indicators are the campaign-level set JFrog published for this wave,
-    not observations of this package's own bytes. Indicators read from an acquired sample are
-    marked as such where they appear.
-  - >-
-    Minimal campaign-linked record created to keep Shai-Hulud package evidence scoped by vendor,
-    organization, maintainer account, or package distribution surface.
+    The network and payload indicators are the campaign-level set JFrog published for this
+    wave, not observations of this package's own bytes. Indicators read from an acquired
+    sample are marked as such where they appear.
   indicators:
   - kind: file_sha256
     value: npm payload 29c729852fce5a53e30a1541d9fec79c915b2e13f1eda94a5978cf0aae0d88d9

@@ -60,21 +60,222 @@ samples:
       - >-
         Archive package.json matches the recorded name and version; lib/sckit.js and
         platform-specific .sckit executables are present.
-unresolved:
+  - artifact_id: memos-cloud-openclaw-plugin
+    phase: before
+    classification: clean
+    coordinate: pkg:npm/%40memtensor/memos-cloud-openclaw-plugin@0.1.20
+    version: 0.1.20
+    filename: memos-cloud-openclaw-plugin-0.1.20.tgz
+    path: memos-cloud-openclaw-plugin/before/memos-cloud-openclaw-plugin-0.1.20.tgz
+    sha256: bff18faeaf4b4a91900d3613c8b1c7452aec603cdbadda62f6e0bb9600f63383
+    size: 68564
+    source:
+      url: >-
+        https://registry.npmjs.org/@memtensor/memos-cloud-openclaw-plugin/-/memos-cloud-openclaw-plugin-0.1.20.tgz
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - registry_integrity_sha512
+        - official_registry_distribution
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 0.1.21
+    notes:
+      - >-
+        Published 2026-08-03. Newest stable release before 0.1.21; the later prerelease
+        0.1.21-beta.0 was not collected.
+      - Carries none of the .sckit binaries or lib/sckit.js found in 0.1.23 and 0.1.25.
+  - artifact_id: memos-cloud-openclaw-plugin
+    phase: before
+    classification: clean
+    coordinate: pkg:npm/%40memtensor/memos-cloud-openclaw-plugin@0.1.22
+    version: 0.1.22
+    filename: memos-cloud-openclaw-plugin-0.1.22.tgz
+    path: memos-cloud-openclaw-plugin/before/memos-cloud-openclaw-plugin-0.1.22.tgz
+    sha256: 6fa6ccdde5e9eb12d21aab04f1e52ce261c070a48429c4a65abda30aac069286
+    size: 68564
+    source:
+      url: >-
+        https://registry.npmjs.org/@memtensor/memos-cloud-openclaw-plugin/-/memos-cloud-openclaw-plugin-0.1.22.tgz
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - registry_integrity_sha512
+        - official_registry_distribution
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 0.1.23
+    notes:
+      - Published 2026-09-23T03:45:44.312Z. Newest release published before the affected one.
+      - Carries none of the .sckit binaries or lib/sckit.js found in 0.1.23 and 0.1.25.
+  - artifact_id: memos-cloud-openclaw-plugin
+    phase: before
+    classification: clean
+    coordinate: pkg:npm/%40memtensor/memos-cloud-openclaw-plugin@0.1.24
+    version: 0.1.24
+    filename: memos-cloud-openclaw-plugin-0.1.24.tgz
+    path: memos-cloud-openclaw-plugin/before/memos-cloud-openclaw-plugin-0.1.24.tgz
+    sha256: fdb4ad648efcf5f83d8b86f8f309ef853c1535b1cf3d3371bd500dc221f57b26
+    size: 68564
+    source:
+      url: >-
+        https://registry.npmjs.org/@memtensor/memos-cloud-openclaw-plugin/-/memos-cloud-openclaw-plugin-0.1.24.tgz
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - registry_integrity_sha512
+        - official_registry_distribution
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 0.1.25
+    notes:
+      - Published 2026-09-23T04:33:30.861Z. Newest release published before the affected one.
+      - Carries none of the .sckit binaries or lib/sckit.js found in 0.1.23 and 0.1.25.
+  - artifact_id: memos-cloud-openclaw-plugin
+    phase: after
+    classification: clean
+    coordinate: pkg:npm/%40memtensor/memos-cloud-openclaw-plugin@0.2.0
+    version: 0.2.0
+    filename: memos-cloud-openclaw-plugin-0.2.0.tgz
+    path: memos-cloud-openclaw-plugin/after/memos-cloud-openclaw-plugin-0.2.0.tgz
+    sha256: 00c79cbc76d61afca0d97f0816d0e738148b245e4910dea357d3ba6259ce1130
+    size: 92523
+    source:
+      url: >-
+        https://registry.npmjs.org/@memtensor/memos-cloud-openclaw-plugin/-/memos-cloud-openclaw-plugin-0.2.0.tgz
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - registry_integrity_sha512
+        - official_registry_distribution
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 0.1.21
+      - phase: during
+        version: 0.1.23
+      - phase: during
+        version: 0.1.25
+    notes:
+      - >-
+        Published 2026-10-29T08:44:19.259Z. First release still served after the incident window;
+        the record names no fixed version.
+  - artifact_id: memoryos
+    phase: before
+    classification: clean
+    coordinate: pkg:pypi/memoryos@2.0.33
+    version: 2.0.33
+    filename: memoryos-2.0.33-py3-none-any.whl
+    path: memoryos/before/memoryos-2.0.33-py3-none-any.whl
+    sha256: afba86729b86fca23010c6f1b467ed28c02948268d37373349baa514654a261a
+    size: 951210
+    source:
+      url: >-
+        https://files.pythonhosted.org/packages/3e/99/132e7479839b216150bcf45de463045bc2246079b573a09363e0fd58db58/memoryos-2.0.33-py3-none-any.whl
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - registry_sha256
+        - official_registry_distribution
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 2.0.34
+    notes:
+      - Published 2026-09-03T11:30:01.114524Z. Newest release published before the affected one.
+  - artifact_id: memoryos
+    phase: before
+    classification: clean
+    coordinate: pkg:pypi/memoryos@2.0.33
+    version: 2.0.33
+    filename: memoryos-2.0.33.tar.gz
+    path: memoryos/before/memoryos-2.0.33.tar.gz
+    sha256: bee81536279837ea29f7fac74d8cd89108e10cb3a60d05f29272a0b4f2da9186
+    size: 745909
+    source:
+      url: >-
+        https://files.pythonhosted.org/packages/e8/eb/98901c255d6355ec1afa463808dc42cff7994a738b8c735302dd3b473803/memoryos-2.0.33.tar.gz
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - registry_sha256
+        - official_registry_distribution
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 2.0.34
+    notes:
+      - Published 2026-09-03T11:30:02.726811Z. Newest release published before the affected one.
   - artifact_id: memoryos
     phase: during
-    coordinate: pkg:pypi/MemoryOS@2.0.34
-    status: unavailable
-    attempts:
+    classification: malicious
+    coordinate: pkg:pypi/memoryos@2.0.34
+    version: 2.0.34
+    filename: memoryos-2.0.34-py3-none-any.whl
+    path: memoryos/during/memoryos-2.0.34-py3-none-any.whl
+    sha256: 7de764408e504d2d37d65ddd3941a552e79d77e3b93abf40fe326caa50c0e091
+    size: 19619211
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/7de764408e504d2d37d65ddd3941a552e79d77e3b93abf40fe326caa50c0e091
+      retrieved_at: '2026-09-23T13:49:14Z'
+      kind: research_corpus
+    verification:
+      status: probable_exact
+      basis:
+        - coordinate_matches
+        - reported_digest_matched
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - exact_package_name_and_version
+        - reported_sha256_of_all_six_sckit_binaries_match
+        - hopper_custody
+        - measured_sha256
+    notes:
       - >-
-        Forager batch: time=2026-10-30T14:09:51.281-04:00 level=ERROR msg="download failed"
-        target=pkg:pypi/MemoryOS@2.0.34 error="no source holds memoryos 2.0.34: index lists no file
-        for memoryos 2.0.34"
-      - >-
-        Forager batch: time=2026-10-30T15:13:58.159-04:00 level=ERROR msg="download failed"
-        target=pkg:pypi/MemoryOS@2.0.34 error="no source holds memoryos 2.0.34: fetch index: Get
-        \"https://mirror.nju.edu.cn/pypi/web/simple/memoryos/\": HTTP 502"
-    last_attempted_at: '2026-10-30T19:13:58.174Z'
+        Wheel captured on September 23, 2026. Its six .sckit binaries match the digests published by
+        Socket and StepSecurity. No digest of the whole wheel was published.
+unresolved:
   - artifact_id: memos-cloud-openclaw-plugin
     phase: during
     coordinate: pkg:npm/%40memtensor/memos-cloud-openclaw-plugin@0.1.21
@@ -85,4 +286,8 @@ unresolved:
         Forager batch: time=2026-10-30T15:15:18.642-04:00 level=ERROR msg="download failed"
         target=pkg:npm/%40memtensor/memos-cloud-openclaw-plugin@0.1.21 error="socket.dev byte-source
         unavailable: anubis-fetch not found (install it or set FORAGER_ANUBIS_BIN)"
-    last_attempted_at: '2026-10-30T19:15:18.651Z'
+      - 'huaweicloud: HTTP 404'
+      - 'npmmirror: HTTP 404'
+      - 'tencent: HTTP 451'
+      - 'tools/acquire-npm-mirror.js, 2026-12-25: not held by any npm mirror it asks.'
+    last_attempted_at: '2026-12-25T15:19:07.063Z'

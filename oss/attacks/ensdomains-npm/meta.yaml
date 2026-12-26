@@ -6,14 +6,15 @@
     The Sha1-Hulud "Second Coming" npm worm compromised many Ethereum Name Service packages,
     including @ensdomains/ensjs, @ensdomains/ens-contracts, @ensdomains/ens-validation, ethereum-ens,
     and supporting ENS libraries.
-  story: |
-    ENS was one of the largest package groups in the Sha1-Hulud "Second Coming" npm wave. The compromised scope included core ENS packages, support libraries, CCIP-read components, DNSSEC tooling, and the legacy `ethereum-ens` package.
-
-    The attack used the same basic shape as the broader Shai-Hulud family: compromised npm publishing access, malicious package releases, credential theft, and self-propagation through stolen tokens. ENS is modeled separately because the affected package set is large enough to matter on its own.
+  story: |-
+    The Ethereum Name Service, which gives blockchain addresses readable names, was one of the largest package groups caught in the "Second Coming" wave of the Sha1-Hulud npm worm in November 2025. The compromised releases included core ENS packages, support libraries, CCIP-read components, DNSSEC tooling, and the legacy `ethereum-ens` package.
 
     The impact was developer-side, not a direct compromise of ENS smart contracts. Affected packages could run during installation or use in build environments, putting npm tokens, GitHub tokens, and other developer credentials at risk.
-
-    This record keeps the package list explicit so downstream analysis can answer which ENS artifacts were affected. The campaign record holds the cross-package story; this attack records the ENS trust boundary and artifact scope.
+  pull_quote:
+    text: >-
+      The impact was developer-side, not a direct compromise of ENS smart contracts.
+    caption: The target was the developer
+    after: 2
   start_date: 2025-11-23
   end_date: 2025-11-24
   target:

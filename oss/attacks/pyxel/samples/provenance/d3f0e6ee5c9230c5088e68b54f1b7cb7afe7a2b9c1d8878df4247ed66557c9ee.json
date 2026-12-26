@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "d3f0e6ee5c9230c5088e68b54f1b7cb7afe7a2b9c1d8878df4247ed66557c9ee",
+  "size_bytes": 18726005,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "pyxel-260077e1762343b4f3d1a58a9bb5018ce6850a70.tar.gz",
+        "sha256": "d3f0e6ee5c9230c5088e68b54f1b7cb7afe7a2b9c1d8878df4247ed66557c9ee",
+        "size_bytes": 18726005
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "official_repository_archive",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://codeload.github.com/kitao/pyxel/tar.gz/260077e1762343b4f3d1a58a9bb5018ce6850a70"
+      }
+    }
+  ]
+}

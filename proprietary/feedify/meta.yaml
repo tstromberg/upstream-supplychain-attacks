@@ -11,6 +11,12 @@
     RiskIQ said it had observed the compromise beginning on August 17, 2018, and that attackers may have had access for nearly a month. Public reporting later tied the incident to Feedify's advertised base of more than 4,000 customers, but that number is treated as exposed customer scope, not confirmed victim count.
 
     This record is scoped to the Feedify script distribution path. Individual ecommerce stores may have separate incidents, but the supply-chain event was the shared script: one compromised service, many dependent checkout pages.
+  pull_quote:
+    text: >-
+      The code executed in shoppers' browsers, inside the same page context
+      where names, addresses, and card data were typed.
+    caption: Alongside the card details
+    after: 2
   start_date: 2018-08-17
   end_date: 2018-11-09
   target:

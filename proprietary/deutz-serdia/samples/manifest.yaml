@@ -1,0 +1,29 @@
+schema_version: 1
+samples:
+  - artifact_id: deutz-update-tool
+    phase: during
+    classification: malicious
+    coordinate: sha256:2ef8fead7ea21cd22005c4f952f633c6cc54eac2c972420c8cf89190fc675606
+    filename: 2ef8fead7ea21cd22005c4f952f633c6cc54eac2c972420c8cf89190fc675606.vbs
+    path: deutz-update-tool/during/2ef8fead7ea21cd22005c4f952f633c6cc54eac2c972420c8cf89190fc675606.vbs
+    sha256: 2ef8fead7ea21cd22005c4f952f633c6cc54eac2c972420c8cf89190fc675606
+    size: 9690
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/2ef8fead7ea21cd22005c4f952f633c6cc54eac2c972420c8cf89190fc675606
+      retrieved_at: '2026-12-21T18:51:19Z'
+      kind: research_corpus
+    notes:
+      - >-
+        A file from inside the distributed artifact, named by a reported file_sha256 indicator as
+        zz9911v10.vbs. It is not the distribution itself; the container remains unresolved unless a
+        separate entry holds it.
+    verification:
+      status: payload_only
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+unresolved: []

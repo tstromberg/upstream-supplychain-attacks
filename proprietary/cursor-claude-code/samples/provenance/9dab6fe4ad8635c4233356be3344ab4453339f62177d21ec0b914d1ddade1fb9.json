@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "9dab6fe4ad8635c4233356be3344ab4453339f62177d21ec0b914d1ddade1fb9",
+  "size_bytes": 127474048,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "Anthropic.claude-code-2.1.311@darwin-arm64.vsix",
+        "sha256": "9dab6fe4ad8635c4233356be3344ab4453339f62177d21ec0b914d1ddade1fb9",
+        "size_bytes": 127474048
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "distribution",
+        "at": "2026-12-25T15:32:53.201Z",
+        "url": "https://open-vsx.org/api/Anthropic/claude-code/darwin-arm64/2.1.311/file/Anthropic.claude-code-2.1.311@darwin-arm64.vsix"
+      }
+    }
+  ]
+}

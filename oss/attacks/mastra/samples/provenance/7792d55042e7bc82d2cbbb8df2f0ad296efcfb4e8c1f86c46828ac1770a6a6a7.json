@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "sha256": "7792d55042e7bc82d2cbbb8df2f0ad296efcfb4e8c1f86c46828ac1770a6a6a7",
+  "size_bytes": 265520,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "mastra-convex-1.2.2.tgz",
+        "sha256": "7792d55042e7bc82d2cbbb8df2f0ad296efcfb4e8c1f86c46828ac1770a6a6a7",
+        "size_bytes": 265520
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "research_corpus",
+        "at": "2026-12-25T19:55:51.866Z",
+        "url": "https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40convex/1.2.2/2026-06-17-@mastra_convex-v1.2.2.zip"
+      },
+      "derivation": {
+        "method": "npm_pack_repack_of_retained_tree",
+        "archive_password": "infected",
+        "steps": [
+          "Extracted the package/ tree from the dataset ZIP.",
+          "Packed it with the tar module bundled with npm, in npm-packlist order, with the npm fixed modification time and file modes.",
+          "Compressed it with the zlib of an official Node.js build.",
+          "Compared the result with dist.shasum and dist.integrity in the npm metadata kept in the same ZIP; both match."
+        ],
+        "npm_dist": {
+          "shasum": "7edab0e7116ce2b0c499af7c1ab025f4fce80b2f",
+          "integrity": "sha512-WD8kQ5JAlW70Z1pyI3vV9fWhDJrlgF3rd9kZsuG2uU3oENK9b2uJtl0TA8E1XTf31KvGImspSh0gWsWp8Pj/Rw=="
+        }
+      }
+    }
+  ]
+}

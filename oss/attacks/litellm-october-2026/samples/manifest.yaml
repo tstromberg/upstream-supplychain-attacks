@@ -49,11 +49,47 @@ samples:
       - >-
         Archive METADATA confirms litellm 1.107.0; cook.pth, cook.py, and sitecustomize.py are
         present in the wheel purelib directory.
+  - artifact_id: litellm
+    phase: before
+    classification: clean
+    coordinate: pkg:pypi/litellm@1.104.2
+    version: 1.104.2
+    filename: litellm-1.104.2-cp310-abi3-manylinux_2_28_x86_64.whl
+    path: litellm/before/litellm-1.104.2-cp310-abi3-manylinux_2_28_x86_64.whl
+    sha256: 416c3538ea78b08d637ec45564a919232aa2093e73adb9dd7752f7cff2ec585e
+    size: 36850695
+    source:
+      url: >-
+        https://files.pythonhosted.org/packages/28/45/0e11648a403763c7346d41def733784aee8c1d9d39386ababf72f5ad93b0/litellm-1.104.2-cp310-abi3-manylinux_2_28_x86_64.whl
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - registry_sha256
+        - official_registry_distribution
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 1.107.0
+    notes:
+      - >-
+        Published 2026-10-08T08:34:55.255251Z. Newest release still served that predates 1.107.0 by
+        publication time.
 unresolved:
   - artifact_id: litellm-container
     phase: during
-    status: not_attempted
+    status: unavailable
     notes:
       - >-
         Acquisition pending; the incident report does not establish that these bytes are held
         locally.
+    attempts:
+      - >-
+        2026-12-25: ghcr.io/berriai/litellm and docker.io/litellm/litellm answer 404 for tags
+        v1.107.0 and 1.107.0.
+    last_attempted_at: '2026-12-25T15:19:07.063Z'

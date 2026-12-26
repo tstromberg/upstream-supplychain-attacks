@@ -73,8 +73,8 @@ type Campaign struct {
 
 // PullQuote lifts the turn of a story out of the prose: the mechanism that
 // broke an assumption, the step earlier attacks had not reached. It is
-// required for each article. After is the story paragraph it follows,
-// counting from 1.
+// required for each article except a campaign brief. After is the story
+// paragraph it follows, counting from 1.
 type PullQuote struct {
 	Text    string `yaml:"text"`
 	Caption string `yaml:"caption"`
@@ -588,8 +588,15 @@ func validateEntry(entry Entry, campaignIDs map[string]bool) []issue {
 	}
 	issues = append(issues, validateTitle(entry.SourcePath, entry.ID, "title", entry.Title)...)
 	issues = append(issues, validateSynopsis(entry.SourcePath, entry.ID, "synopsis", entry.Synopsis)...)
-	issues = append(issues, validateStory(entry.SourcePath, entry.ID, "story", entry.Story)...)
-	issues = append(issues, validatePullQuote(entry.SourcePath, entry.ID, "pull_quote", entry.PullQuote, entry.Story)...)
+	// A package swept up in a larger campaign may have little of its own to
+	// tell. One paragraph is then enough, and it needs no pull quote.
+	brief := len(entry.Campaigns) == 1 && countParagraphs(entry.Story) == 1
+	if !brief {
+		issues = append(issues, validateStory(entry.SourcePath, entry.ID, "story", entry.Story)...)
+	}
+	if !brief || entry.PullQuote != nil {
+		issues = append(issues, validatePullQuote(entry.SourcePath, entry.ID, "pull_quote", entry.PullQuote, entry.Story)...)
+	}
 	issues = append(issues, validateNotes(entry.SourcePath, entry.ID, "notes", entry.Notes)...)
 	issues = append(issues, validateDate(entry.SourcePath, entry.ID, "start_date", entry.StartDate)...)
 	issues = append(issues, validateDate(entry.SourcePath, entry.ID, "end_date", entry.EndDate)...)

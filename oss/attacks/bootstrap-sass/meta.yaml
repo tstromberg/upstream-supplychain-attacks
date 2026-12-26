@@ -11,6 +11,12 @@
     That made any affected Rails production app an execution surface if it accepted a crafted request. The attacker did not need a new application bug. The dependency supplied the bug, loaded inside normal Rails middleware.
 
     Maintainers confirmed the malicious code, removed 3.2.0.3, reset credentials, and later published 3.2.0.4 as the clean replacement for the 3.2 line. The event showed how a quiet registry-only release can outrun source repository review.
+  pull_quote:
+    text: >-
+      The attacker did not need a new application bug. The dependency supplied
+      the bug, loaded inside normal Rails middleware.
+    caption: The dependency supplied the bug
+    after: 3
   start_date: 2019-03-26
   end_date: 2019-03-26
   target:

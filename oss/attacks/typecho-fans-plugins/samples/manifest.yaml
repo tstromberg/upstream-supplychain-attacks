@@ -21,4 +21,36 @@ samples:
     commit: c604ac42c496b0dd9699c7004dbd921e50f88ed1
     version: c604ac42c496b0dd9699c7004dbd921e50f88ed1
     coordinate: pkg:github/typecho-fans/plugins@c604ac42c496b0dd9699c7004dbd921e50f88ed1
+  - artifact_id: typecho-fans-plugins
+    phase: before
+    classification: clean
+    coordinate: pkg:github/typecho-fans/plugins@82d64909040094bc7fa50816793144cf476489fe
+    version: 82d64909040094bc7fa50816793144cf476489fe
+    filename: typecho-fans-plugins-82d64909040094bc7fa50816793144cf476489fe.tar.gz
+    path: >-
+      typecho-fans-plugins/before/typecho-fans-plugins-82d64909040094bc7fa50816793144cf476489fe.tar.gz
+    sha256: 0333b4cd92d2157c485435c99427a76e606d6d0098ef769229f2dd34120e81df
+    size: 220723375
+    source:
+      url: >-
+        https://codeload.github.com/typecho-fans/plugins/tar.gz/82d64909040094bc7fa50816793144cf476489fe
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: official_repository_archive
+    verification:
+      status: tree_equivalent
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - immutable_git_revision_82d64909040094bc7fa50816793144cf476489fe
+        - no_injected_file_in_tree
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: c604ac42c496b0dd9699c7004dbd921e50f88ed1
+    notes:
+      - Parent of the malicious commit.
+      - >-
+        GitHub generates source archives on request, so the container digest is not a publisher
+        digest; the archive names its commit id.
 unresolved: []

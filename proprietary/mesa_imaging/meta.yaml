@@ -11,6 +11,12 @@
     The malware installed a backdoor, reached command-and-control infrastructure, gathered credentials and system details, and could use an OPC scanning module to enumerate industrial control devices. According to the DOJ indictment, the wider Dragonfly/Havex operation infected more than 17,000 unique devices in the United States and abroad, including systems used around power and energy operations.
 
     The MESA Imaging entry stays separate from eWON and MB Connect Line because the affected artifacts and vendor distribution paths differ. The campaign attribution is shared, but the package scope is not. The dates here track the public trojanized-download window reported for this artifact group, while the indictment describes earlier supplier-level access in the same broader operation.
+  pull_quote:
+    text: >-
+      The poisoned download looked like product support; the payload made it
+      reconnaissance.
+    caption: An installer for industrial cameras
+    after: 2
   start_date: 2013-06-01
   end_date: 2013-07-31
   target:

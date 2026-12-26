@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "5cca039f7a1e815992f83c3918229faa1cffc8ccb417d65449b9b9786ab96d7f",
+  "size_bytes": 7965357,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "ovhcloud-cli-v0.10.0_Linux_x86_64.tar.gz",
+        "sha256": "5cca039f7a1e815992f83c3918229faa1cffc8ccb417d65449b9b9786ab96d7f",
+        "size_bytes": 7965357
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "distribution",
+        "at": "2026-12-25T15:32:53.201Z",
+        "url": "https://github.com/ovh/ovhcloud-cli/releases/download/v0.10.0/ovhcloud-cli_Linux_x86_64.tar.gz"
+      }
+    }
+  ]
+}

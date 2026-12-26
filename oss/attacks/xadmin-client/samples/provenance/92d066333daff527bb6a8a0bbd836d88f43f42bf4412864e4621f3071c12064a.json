@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "92d066333daff527bb6a8a0bbd836d88f43f42bf4412864e4621f3071c12064a",
+  "size_bytes": 582246,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "xadmin-client-25edd2d3c8146f09d8fdc863a55774b0a83c7335.tar.gz",
+        "sha256": "92d066333daff527bb6a8a0bbd836d88f43f42bf4412864e4621f3071c12064a",
+        "size_bytes": 582246
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "official_repository_archive",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://codeload.github.com/nineaiyu/xadmin-client/tar.gz/25edd2d3c8146f09d8fdc863a55774b0a83c7335"
+      }
+    }
+  ]
+}

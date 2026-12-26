@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "sha256": "ff03cdbebc9fa9c7d9f0048c7b1a6fbc9cada80767a585348a33f817668433d3",
+  "size_bytes": 60747,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "mastra-vectorize-1.0.3.tgz",
+        "sha256": "ff03cdbebc9fa9c7d9f0048c7b1a6fbc9cada80767a585348a33f817668433d3",
+        "size_bytes": 60747
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "research_corpus",
+        "at": "2026-12-25T19:55:51.866Z",
+        "url": "https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40vectorize/1.0.3/2026-06-17-@mastra_vectorize-v1.0.3.zip"
+      },
+      "derivation": {
+        "method": "npm_pack_repack_of_retained_tree",
+        "archive_password": "infected",
+        "steps": [
+          "Extracted the package/ tree from the dataset ZIP.",
+          "Packed it with the tar module bundled with npm, in npm-packlist order, with the npm fixed modification time and file modes.",
+          "Compressed it with the zlib of an official Node.js build.",
+          "Compared the result with dist.shasum and dist.integrity in the npm metadata kept in the same ZIP; both match."
+        ],
+        "npm_dist": {
+          "shasum": "661f07a958648d527c6be88d8c27eb15ece7384a",
+          "integrity": "sha512-QXJCtvN/GVhIoaqBoc2T5y66sKKLVf61TIqwhJu03sM4AdEeSYxMU11ih0Po4BUdJNSwgzx4u0OlmU3i04z6wg=="
+        }
+      }
+    }
+  ]
+}

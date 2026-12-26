@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "sha256": "465cd1a445782c72cbb30e82e57ebbae38f1535f248bf821b11bc4897d90180e",
+  "size_bytes": 52108,
+  "acquisitions": [
+    {
+      "feed": {
+        "at": "2026-11-03T11:04:38.513035Z",
+        "raw": {
+          "note": "antd-img-crop and hugo-paper GitHub Repositories Hijacked to Deliver OverLord Stealer",
+          "basis": "predicted",
+          "claim": "malicious",
+          "source": "cyclotron:https://safedep.io/rss.xml",
+          "subject": "465cd1a445782c72cbb30e82e57ebbae38f1535f248bf821b11bc4897d90180e",
+          "operator": "cyclotron:https://safedep.io/rss.xml"
+        },
+        "url": "https://safedep.io/blog/antd-img-crop-forged-commit-overlord-stealer",
+        "format": "hopper.sighting.v1",
+        "status": "complete",
+        "source_id": "cyclotron:https://safedep.io/rss.xml"
+      },
+      "fetch": {
+        "at": "2026-11-03T11:14:49.401497261Z",
+        "url": "https://tria.ge/api/v0/samples/261102-gzepma1tht/sample",
+        "category": "sighted",
+        "collector": "forager"
+      },
+      "package": {
+        "feed": "cyclotron:https://safedep.io/rss.xml",
+        "name": "465cd1a445782c72cbb30e82e57ebbae38f1535f248bf821b11bc4897d90180e"
+      },
+      "artifact": {
+        "sha256": "465cd1a445782c72cbb30e82e57ebbae38f1535f248bf821b11bc4897d90180e",
+        "filename": "v.cmd",
+        "size_bytes": 52108
+      },
+      "schema_version": "1.0"
+    }
+  ]
+}

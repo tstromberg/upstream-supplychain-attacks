@@ -362,3 +362,12 @@ references:
     via: anubis-fetch
     visible_text: 1434
     sha256: 8b256ba97e1b2ae338bcddca55522e4f603a4be4e42721eb90c0c66b062df474
+  - record: shai-hulud-tallyui-npm
+    url: https://registry.npmjs.org/@tallyui/core
+    title: npm registry record for @tallyui/core, with publish times
+    attempted_at: '2026-12-25T19:02:15Z'
+    status: 200
+    path: 34-registry-npmjs-org.json
+    bytes: 291397
+    sha256: df4dfd96f4f0aa6e9a5cd55f4dcd5125041cce20cca660f598bf09e6356d73c5
+    content_type: application/json

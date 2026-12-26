@@ -11,6 +11,12 @@
     KeRanger slept for three days, contacted Tor-routed command servers, retrieved an RSA key, and prepared a ransom note. Its encryption routine targeted documents, media, archives, source code, databases, mail, certificates, and other user data under `/Users` and selected volumes.
 
     Apple revoked the abused certificate and shipped XProtect signatures. Transmission users were told to delete infected 2.90 copies, check for `General.rtf`, `kernel_service`, and `.kernel_*` files, and upgrade to a clean release. The incident became the first widely reported functional ransomware delivery through a signed macOS open-source installer.
+  pull_quote:
+    text: >-
+      KeRanger slept for three days, contacted Tor-routed command servers,
+      retrieved an RSA key, and prepared a ransom note.
+    caption: Three days before the ransom note
+    after: 3
   start_date: 2016-03-04
   end_date: 2016-03-06
   target:

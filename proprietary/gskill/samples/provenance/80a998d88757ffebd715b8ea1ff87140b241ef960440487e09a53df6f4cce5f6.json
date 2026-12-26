@@ -1,0 +1,243 @@
+{
+  "schema_version": 2,
+  "sha256": "80a998d88757ffebd715b8ea1ff87140b241ef960440487e09a53df6f4cce5f6",
+  "size_bytes": 1004544,
+  "acquisitions": [
+    {
+      "feed": {
+        "at": "2026-12-04T19:32:44.234576095Z",
+        "raw": {
+          "tags": [
+            "dll",
+            "gskill",
+            "gskill compromise",
+            "HijackLoader"
+          ],
+          "tlsh": "T136257C20F8C1C135DEEA11F64AFC7B15019DE4A00B3595DB598C1BEAEA607D2BA339D3",
+          "trid": [
+            "29.5% (.EXE) Win64 Executable (generic) (6522/11/2)",
+            "22.8% (.EXE) Win16 NE executable (generic) (5038/12/1)",
+            "20.3% (.EXE) Win32 Executable (generic) (4504/4/1)",
+            "9.1% (.EXE) OS/2 Executable (generic) (2029/13)",
+            "9.0% (.EXE) Generic Win/DOS Executable (2002/3)"
+          ],
+          "magika": "pebin",
+          "ssdeep": "24576:QW2LDqQNwdZ3A9zf4n4BkLtPiRO4LExpuMnHHFc:QW2LDlNwd2974n4BkLtswgM",
+          "comment": null,
+          "imphash": "24299024a554ea017d195807552db126",
+          "comments": null,
+          "gimphash": null,
+          "md5_hash": "34588d7464d38661bb4538e1d586088d",
+          "reporter": "rifteyy",
+          "telfhash": null,
+          "anonymous": 0,
+          "code_sign": null,
+          "file_arch": "I386",
+          "file_name": "nvimage.dll",
+          "file_size": 1004544,
+          "file_type": "dll",
+          "last_seen": null,
+          "sha1_hash": "d9c2c0ff1bd4e170b5bf8ae6f7684a8ac857a67d",
+          "signature": null,
+          "archive_pw": null,
+          "dhash_icon": null,
+          "first_seen": "2026-12-04 18:44:15",
+          "yara_rules": [
+            {
+              "author": null,
+              "reference": null,
+              "rule_name": "Check_OutputDebugStringA_iat",
+              "description": null
+            },
+            {
+              "author": "The DFIR Report",
+              "reference": "https://thedfirreport.com",
+              "rule_name": "cobalt_strike_tmp01925d3f",
+              "description": "files - file ~tmp01925d3f.exe"
+            },
+            {
+              "author": null,
+              "reference": "https://github.com/naxonez/yaraRules/blob/master/AntiDebugging.yara",
+              "rule_name": "DebuggerCheck__API",
+              "description": null
+            },
+            {
+              "author": null,
+              "reference": "https://github.com/naxonez/yaraRules/blob/master/AntiDebugging.yara",
+              "rule_name": "DebuggerException__SetConsoleCtrl",
+              "description": null
+            },
+            {
+              "author": "Jeff White [karttoon@gmail.com] @noottrak",
+              "reference": null,
+              "rule_name": "exploit_any_poppopret",
+              "description": "Identify POP -> POP -> RET opcodes for quick ROP Gadget creation in target binaries."
+            },
+            {
+              "author": "Justin Cornwell",
+              "reference": null,
+              "rule_name": "golang_bin_JCorn_CSC846",
+              "description": "CSC-846 Golang detection ruleset"
+            },
+            {
+              "author": null,
+              "reference": null,
+              "rule_name": "pe_detect_tls_callbacks",
+              "description": null
+            },
+            {
+              "author": "Mustafa Bakhit",
+              "reference": null,
+              "rule_name": "VECT_Ransomware",
+              "description": "Detects activity associated with VECT ransomware. This includes registry modifications and deletions, execution of system and defense-evasion commands, suspicious API usage, mutex creation, file and memory manipulation, ransomware note generation, anti-debugging and anti-analysis techniques, and embedded cryptographic constants (SHA256) characteristic of this malware family. Designed for threat intelligence and malware detection environments."
+            },
+            {
+              "author": "Marjoriefort",
+              "reference": null,
+              "rule_name": "WIN_Malware_PythonStealer_ForgeAuto_b24cb5bd",
+              "description": "Detects PythonStealer (pe, etat binaire)"
+            },
+            {
+              "author": "Marjoriefort",
+              "reference": null,
+              "rule_name": "WIN_Malware_Unknown_ForgeAuto_43faefd2",
+              "description": "Detects Unknown (pe, etat binaire)"
+            },
+            {
+              "author": "Marjoriefort",
+              "reference": null,
+              "rule_name": "WIN_Malware_Unknown_ForgeAuto_5001c94c",
+              "description": "Detects Unknown (pe, etat binaire)"
+            },
+            {
+              "author": "Marjoriefort",
+              "reference": null,
+              "rule_name": "WIN_Malware_Unknown_ForgeAuto_f1079127",
+              "description": "Detects Unknown (pe, etat binaire)"
+            }
+          ],
+          "file_format": "PE",
+          "sha256_hash": "80a998d88757ffebd715b8ea1ff87140b241ef960440487e09a53df6f4cce5f6",
+          "intelligence": {
+            "mail": null,
+            "clamav": null,
+            "uploads": "1",
+            "downloads": "100"
+          },
+          "vendor_intel": {
+            "Triage": {
+              "link": "https://tria.ge/reports/261204-xd7fhsdg79/",
+              "tags": [
+                "discovery"
+              ],
+              "score": "3",
+              "signatures": [
+                {
+                  "score": "3",
+                  "signature": "System Location Discovery: System Language Discovery"
+                },
+                {
+                  "score": null,
+                  "signature": "Suspicious use of WriteProcessMemory"
+                }
+              ],
+              "malware_config": [],
+              "malware_family": null
+            },
+            "vxCube": {
+              "verdict": null,
+              "behaviour": [],
+              "maliciousness": null
+            },
+            "UnpacMe": [
+              {
+                "link": "https://www.unpac.me/results/1a2407c4-e2f8-4173-a35c-f4c2d4d86f5d/",
+                "md5_hash": "34588d7464d38661bb4538e1d586088d",
+                "sha1_hash": "d9c2c0ff1bd4e170b5bf8ae6f7684a8ac857a67d",
+                "detections": [],
+                "sha256_hash": "80a998d88757ffebd715b8ea1ff87140b241ef960440487e09a53df6f4cce5f6"
+              }
+            ],
+            "Kaspersky": {
+              "verdict": "NoThreats",
+              "file_type": "dll x32",
+              "hitscount": 0,
+              "last_seen": "",
+              "detections": [],
+              "first_seen": "",
+              "report_link": "https://opentip.kaspersky.com/80a998d88757ffebd715b8ea1ff87140b241ef960440487e09a53df6f4cce5f6/results?tab=lookup"
+            },
+            "YOROI_YOMI": {
+              "score": "1.00",
+              "detection": "Malicious File"
+            },
+            "FileScan-IO": {
+              "verdict": "NO_THREAT",
+              "confidence": "1.0",
+              "report_link": "https://www.filescan.io/uploads/6b130a253c3df21f33a9730f/reports/70a5b3c9-f8b4-428f-8038-cf6c937d2663/overview",
+              "threatlevel": "0.25"
+            },
+            "CERT-PL_MWDB": {
+              "link": "https://mwdb.cert.pl/sample/80a998d88757ffebd715b8ea1ff87140b241ef960440487e09a53df6f4cce5f6/",
+              "detection": null
+            },
+            "Spamhaus_HBL": [
+              {
+                "link": "https://www.spamhaus.org/hbl/",
+                "detection": "suspicious"
+              }
+            ],
+            "ReversingLabs": {
+              "status": "KNOWN",
+              "first_seen": "2026-12-03 23:17:47",
+              "threat_name": null,
+              "scanner_count": "36",
+              "scanner_match": "4",
+              "scanner_percent": "11.11"
+            }
+          },
+          "sha3_384_hash": "11ecd829ed7945f281f2aa5a312932c6bc7a451e4b736a9cee347620f73abc0eda17bcac1359ebb6ffd17939e3ed9707",
+          "file_type_mime": "application/vnd.microsoft.portable-executable",
+          "origin_country": "CZ",
+          "delivery_method": "web_download",
+          "ole_information": [],
+          "file_information": [
+            {
+              "value": "https://app.any.run/tasks/4e95c54a-e772-43fa-b327-83e5b7062c33",
+              "context": "any_run"
+            },
+            {
+              "value": "https://www.hybrid-analysis.com/sample/80a998d88757ffebd715b8ea1ff87140b241ef960440487e09a53df6f4cce5f6",
+              "context": "links"
+            },
+            {
+              "value": "https://tria.ge/261204-xacrqszy6m",
+              "context": "links"
+            },
+            {
+              "value": "https://www.unpac.me/results/393b1d75-b8c8-4263-bb4a-3b300fed4325",
+              "context": "links"
+            }
+          ]
+        },
+        "url": "https://mb-api.abuse.ch/api/v1/",
+        "format": "bazaar.v1",
+        "status": "complete",
+        "ecosystem": "dll",
+        "source_id": "bazaar"
+      },
+      "fetch": {
+        "at": "2026-12-04T19:34:04.368033416Z",
+        "url": "https://mb-api.abuse.ch/api/v1/",
+        "category": "bad",
+        "collector": "forager"
+      },
+      "artifact": {
+        "sha256": "80a998d88757ffebd715b8ea1ff87140b241ef960440487e09a53df6f4cce5f6",
+        "filename": "nvimage.dll",
+        "size_bytes": 1004544
+      },
+      "schema_version": "1.0"
+    }
+  ]
+}

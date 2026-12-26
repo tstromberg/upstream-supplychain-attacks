@@ -1358,3 +1358,33 @@ references:
     bytes: 2254
     sha256: 40d907efc764462d4a3dc31a491622cb37004674ebc932670ea3c584f2811148
     content_type: application/json
+  - record: shai-hulud-squawk-npm
+    url: https://github.com/neilcochran/squawk/discussions/251
+    title: Squawk maintainer's incident report on the Mini Shai-Hulud compromise
+    attempted_at: '2026-12-25T19:02:15Z'
+    status: 200
+    path: 126-github-com.html
+    bytes: 223990
+    sha256: fc8ddb9556e8b1dcf84ccff7b60e7d41bb10e8816332278d888c3b7cfa987483
+    content_type: text/html; charset=utf-8
+    visible_text: 11529
+  - record: shai-hulud-squawk-npm
+    url: https://github.com/neilcochran/squawk/pull/246
+    title: Dependabot pull request that installed the compromised TanStack tools
+    attempted_at: '2026-12-25T19:02:17Z'
+    status: 200
+    path: 127-github-com.html
+    bytes: 424964
+    sha256: 9eeaaead682ad455a18ea9ec045eb7b804eb8ad28d2e108bc7015e28525116e4
+    content_type: text/html; charset=utf-8
+    visible_text: 38648
+  - record: shai-hulud-squawk-npm
+    url: https://github.com/neilcochran/squawk/pull/309
+    title: Block dependency install scripts via .npmrc ignore-scripts - neilcochran/squawk
+    attempted_at: '2026-12-25T19:02:18Z'
+    status: 200
+    path: 128-github-com.html
+    bytes: 238833
+    sha256: 215bb3094752f56b06dedf0e2d495be66c81c8d41ad5567ca77956393f4c99b5
+    content_type: text/html; charset=utf-8
+    visible_text: 6736

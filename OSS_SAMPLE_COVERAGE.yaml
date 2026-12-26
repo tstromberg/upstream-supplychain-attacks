@@ -1,9 +1,9 @@
 schema_version: 1
-generated_at: '2026-09-10T23:05:55.481Z'
+generated_at: '2026-12-25T20:01:10.127Z'
 scope: open-source attacks
 policy:
   layout: oss/attacks/<incident>/samples/<artifact>/{before,during,after}
-  provenance: Adjacent .forage.json files are mandatory for acquired files.
+  provenance: Every acquired file is recorded in samples/provenance/<sha256>.json.
   safety: Archives are stored only; this workflow never imports, installs, or executes them.
   fidelity:
     exact: >-
@@ -14,98 +14,106 @@ policy:
       Complete reconstructed file tree whose members are verified; original archive bytes are not
       established.
 inventory:
-  attacks: 189
-  version_targets: 2459
-  remediation_targets: 174
+  attacks: 220
+  version_targets: 2656
+  remediation_targets: 197
   by_ecosystem:
     aur: 3
     binary release: 1
     chrome web store: 1
     crates.io: 5
     curseforge: 3
+    debian: 8
     docker hub: 4
-    ghcr: 1
+    docker: 3
+    ghcr: 3
     github actions: 1
-    github releases: 3
-    github: 7
+    github releases: 4
+    github: 14
     go: 1
-    npm: 1456
-    packagist: 714
-    pypi: 36
+    npm: 1595
+    packagist: 718
+    pub: 1
+    pypi: 54
     rpm: 4
     rubygems: 3
     tcpdump.org source release: 3
+    ubuntu: 1
     unknown: 45
     vs code marketplace: 7
     windows: 2
-    wordpress: 159
+    wordpress: 172
   reported_digests:
-    observations: 484
-    acquired: 179
-    unresolved: 290
-    pending: 15
-    unique_digests: 477
+    observations: 801
+    acquired: 342
+    unresolved: 316
+    pending: 143
+    unique_digests: 794
     by_algorithm:
       md5: 31
-      sha1: 154
-      sha256: 299
+      sha1: 278
+      sha256: 492
 corpus:
-  manifests: 189
-  acquired_files: 13801
-  unresolved_records: 805
-  total_bytes: 6651607944
+  manifests: 220
+  acquired_files: 14342
+  unresolved_records: 858
+  total_bytes: 8320868397
   by_phase:
-    before: 1650
-    during: 11696
-    after: 455
+    before: 1735
+    during: 12083
+    after: 524
   by_classification:
-    clean: 1610
-    malicious: 9872
-    remediated: 436
+    clean: 1751
+    malicious: 10139
+    remediated: 449
     baseline_candidate: 58
     detection_evidence: 24
     affected: 1778
-    carrier: 17
+    carrier: 137
     payload_only: 2
     unaffected: 1
     verification_material: 3
   by_verification:
-    probable_exact: 1207
-    verification_material: 28
-    payload_only: 904
-    exact: 11039
-    tree_equivalent: 601
+    probable_exact: 1397
+    verification_material: 32
+    exact: 11291
+    payload_only: 953
+    source_snapshot: 21
+    tree_equivalent: 627
     substitute: 1
-    exact_reported_fragment: 5
-    source_snapshot: 3
+    exact_reported_fragment: 6
     diff_only: 2
-    disputed: 1
+    disputed: 2
     checksum_verified: 10
   by_source_kind:
     clean_comparator_distribution: 57
     web_archive: 33
-    distribution: 1984
+    distribution: 2143
     extracted_research_evidence: 41
-    research_corpus: 303
+    research_corpus: 560
+    mirrored_distribution: 23
     historical_archive: 11
-    distribution_mirror: 561
-    reconstructed_distribution: 1262
+    source_snapshot: 21
+    official_repository_archive: 30
+    immutable_source_revision: 53
+    distribution_mirror: 564
+    reconstructed_distribution: 1267
     removed_git_history: 9096
     malware_exchange: 1
-    mirror: 4
+    mirror: 7
     wayback: 10
     original_incident_report_fragment: 6
     original_incident_report_payload: 2
-    official_repository_archive: 9
-    malware_sandbox: 74
+    malware_sandbox: 77
     contemporary_research_archive: 7
     official_distribution: 15
     source_archive: 6
     immutable_source_file: 35
     official_release_archive: 4
     contemporary_project_issue: 3
-    official_registry: 67
+    official_registry: 68
     official_cdn_archive: 3
+    official_distribution_endpoint: 4
     git_snapshot: 2
     contemporary_mailing_list_archive: 6
     reproducible_build: 1
@@ -118,17 +126,16 @@ corpus:
     extension_archive_record: 1
     contemporary_sample_lead: 2
     archived_contemporary_research_sample: 1
-    source_snapshot: 3
     historical_distribution_mirror: 1
     contemporary_incident_report: 3
-    mirrored_distribution: 15
     contemporary_advisory_archive: 1
     official_distribution_member: 9
     registry_distribution: 1
     local_case_corpus_comparator: 1
-    local_case_corpus_extracted_member: 3
+    local_case_corpus_extracted_member: 5
     official_source_repository: 2
     contemporaneous_payload_source: 1
+    research_collection: 1
     public_incident_analysis_fixture: 2
     contemporaneous_incident_copy: 1
     local_case_corpus_clean_comparator: 3
@@ -143,6 +150,7 @@ corpus:
     archived_official_incident_report: 1
     project_archive: 2
     project_checksum: 1
+    local_case_corpus_analyst_excerpt: 2
     archived_report_behavior_excerpt: 2
     official_vendor_archive: 5
     signed_vendor_artifact_via_wayback: 1
@@ -157,6 +165,7 @@ corpus:
     wayback_original_incident_evidence: 2
     local_case_commit_diff: 1
     local_case_payload_extract: 2
+    local_case_commit_message: 1
     malware_collection: 1
     extracted_official_distribution_member: 1
     distribution_snapshot: 1
@@ -168,34 +177,41 @@ corpus:
     preserved_distribution: 1
     distribution_archive_mirror: 3
 version_target_coverage:
-  targets: 2350
-  acquired: 1517
+  targets: 2531
+  acquired: 1679
   comparator_only: 0
-  unresolved: 101
-  timed_out: 5
-  pending: 727
+  unresolved: 86
+  timed_out: 4
+  pending: 762
   by_ecosystem:
     wordpress:
-      targets: 119
+      targets: 132
       acquired: 90
       comparator_only: 0
       unresolved: 7
       timed_out: 0
-      pending: 22
+      pending: 35
+    pypi:
+      targets: 54
+      acquired: 34
+      comparator_only: 0
+      unresolved: 10
+      timed_out: 4
+      pending: 6
     github:
-      targets: 7
+      targets: 14
       acquired: 0
       comparator_only: 0
       unresolved: 5
       timed_out: 0
-      pending: 2
+      pending: 9
     npm:
-      targets: 1456
-      acquired: 1392
+      targets: 1595
+      acquired: 1539
       comparator_only: 0
-      unresolved: 64
+      unresolved: 50
       timed_out: 0
-      pending: 0
+      pending: 6
     aur:
       targets: 3
       acquired: 3
@@ -218,19 +234,12 @@ version_target_coverage:
       timed_out: 0
       pending: 2
     packagist:
-      targets: 714
+      targets: 718
       acquired: 7
       comparator_only: 0
       unresolved: 11
       timed_out: 0
-      pending: 696
-    pypi:
-      targets: 36
-      acquired: 19
-      comparator_only: 0
-      unresolved: 11
-      timed_out: 5
-      pending: 1
+      pending: 700
     rubygems:
       targets: 3
       acquired: 0
@@ -242,30 +251,30 @@ selected:
   ecosystems:
     - npm
     - pypi
-  during_targets: 1492
-  discovered_predecessors: 12
-  acquired: 1411
+  during_targets: 1649
+  discovered_predecessors: 0
+  acquired: 1573
   comparator_only: 0
-  unresolved: 75
-  timed_out: 5
-  pending: 1
+  unresolved: 60
+  timed_out: 4
+  pending: 12
   by_ecosystem:
-    npm:
-      targets: 1456
-      acquired: 1392
-      comparator_only: 0
-      unresolved: 64
-      timed_out: 0
-      pending: 0
     pypi:
-      targets: 36
-      acquired: 19
+      targets: 54
+      acquired: 34
       comparator_only: 0
-      unresolved: 11
-      timed_out: 5
-      pending: 1
+      unresolved: 10
+      timed_out: 4
+      pending: 6
+    npm:
+      targets: 1595
+      acquired: 1539
+      comparator_only: 0
+      unresolved: 50
+      timed_out: 0
+      pending: 6
   remediation:
-    targets: 45
-    acquired: 44
-    unresolved: 1
-    pending: 0
+    targets: 60
+    acquired: 48
+    unresolved: 0
+    pending: 12

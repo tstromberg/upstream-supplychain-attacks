@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "14267ec8e6929c139015f8ec918adc638a71c7656901413426bb30ab199b6d71",
+  "size_bytes": 6681,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "agent_framework-1.26.0-py3-none-any.whl",
+        "sha256": "14267ec8e6929c139015f8ec918adc638a71c7656901413426bb30ab199b6d71",
+        "size_bytes": 6681
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "distribution",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://files.pythonhosted.org/packages/16/37/cfcd19bfb8db9c5e6bc7836284e61a55d77895a7aa7ddd9047b9b3db94b3/agent_framework-1.26.0-py3-none-any.whl"
+      }
+    }
+  ]
+}

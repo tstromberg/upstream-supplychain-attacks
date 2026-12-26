@@ -1,15 +1,66 @@
 schema_version: 1
-samples: []
+samples:
+  - artifact_id: sdk-loader
+    phase: before
+    classification: clean
+    filename: sdk-loader-20260914144451.js
+    path: sdk-loader/before/sdk-loader-20260914144451.js
+    sha256: fe8447fd1ec4dca652b71db2c749fcc24a5bec3875f3654042169fb2418aed09
+    size: 3442
+    source:
+      url: https://web.archive.org/web/20260914144451id_/https://cdn.brevo.com/js/sdk-loader.js
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: web_archive
+    verification:
+      status: probable_exact
+      basis:
+        - web_archive_replay
+        - measured_sha256
+      evidence:
+        - wayback_original_replay
+        - measured_sha256
+    notes:
+      - >-
+        Archived on September 14 before the 16:05 UTC start of the incident; the same content had
+        been served since at least September 1.
+  - artifact_id: brevo-conversations
+    phase: before
+    classification: clean
+    filename: brevo-conversations-20260914091551.js
+    path: brevo-conversations/before/brevo-conversations-20260914091551.js
+    sha256: 26166cd87ff07e7a50317a24126d14b262e842c5715585636dee3ab3f227ddca
+    size: 72816
+    source:
+      url: >-
+        https://web.archive.org/web/20260914091551id_/https://conversations-widget.brevo.com/brevo-conversations.js
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: web_archive
+    verification:
+      status: probable_exact
+      basis:
+        - web_archive_replay
+        - measured_sha256
+      evidence:
+        - wayback_original_replay
+        - measured_sha256
+    notes:
+      - >-
+        Archived on September 14 before the 16:05 UTC start of the incident; the same content had
+        been served since at least September 1.
 unresolved:
   - artifact_id: sdk-loader
     phase: during
     status: access_denied
-    last_attempted_at: '2026-10-30T19:40:22Z'
+    last_attempted_at: '2026-12-25T15:32:53.201Z'
     attempts:
       - >-
         Forager queried Hopper, MalwareBazaar, Triage, and MalShare for SHA-256
         58a5c601c9df7ca2120435588fc39f97712d9b878795f6ee500590099a432308 without a match.
       - Forager requested the urlscan response for that digest; urlscan returned HTTP 403.
+      - >-
+        Wayback Machine, 2026-12-25: the captures inside the window (16:07:18 and 18:08:27 UTC)
+        carry the same content digests as captures from before 16:05 UTC, so no modified copy was
+        archived.
   - artifact_id: brevo-conversations
     phase: during
     status: access_denied

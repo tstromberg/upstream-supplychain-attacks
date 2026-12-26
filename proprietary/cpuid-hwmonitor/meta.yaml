@@ -11,6 +11,12 @@
     The HWMonitor package carried a rogue `cryptbase.dll` beside the legitimate 64-bit executable. When `HWMonitor_x64.exe` started, Windows DLL search order loaded the malicious DLL. The loader then unpacked several in-memory stages using reflective PE loading, XOR decryption, and bitwise transforms.
 
     The final payload matched STX RAT, a remote access trojan with infostealer capability. Cyderes reported campaign tags and referrer values that separated HWMonitor from CPU-Z traffic, suggesting a maintained operation aimed at high-value technical users rather than a random drive-by download.
+  pull_quote:
+    text: >-
+      The signed original files were not reported compromised. Instead, the
+      download selection path randomly sent some users to malicious packages.
+    caption: Some visitors got the wrong file
+    after: 2
   start_date: 2026-04-09
   end_date: 2026-04-09
   target:

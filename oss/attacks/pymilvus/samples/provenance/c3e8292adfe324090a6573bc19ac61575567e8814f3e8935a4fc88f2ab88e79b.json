@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "c3e8292adfe324090a6573bc19ac61575567e8814f3e8935a4fc88f2ab88e79b",
+  "size_bytes": 442225,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "pymilvus-3.0.5-py3-none-any.whl",
+        "sha256": "c3e8292adfe324090a6573bc19ac61575567e8814f3e8935a4fc88f2ab88e79b",
+        "size_bytes": 442225
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "distribution",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://files.pythonhosted.org/packages/57/0d/9a519b22357081bd91834a17dd2519ec18aa1e86a722473d97e2c7d52864/pymilvus-3.0.5-py3-none-any.whl"
+      }
+    }
+  ]
+}

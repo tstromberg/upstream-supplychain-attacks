@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "5775385f5bb6e7a377484bf8fad47c99f20b7b328bc71de125363b0606f8be55",
+  "size_bytes": 384549,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "adalflow-1.1.4.tar.gz",
+        "sha256": "5775385f5bb6e7a377484bf8fad47c99f20b7b328bc71de125363b0606f8be55",
+        "size_bytes": 384549
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "mirrored_distribution",
+        "at": "2026-12-25T15:32:53.201Z",
+        "url": "https://mirrors.aliyun.com/pypi/packages/d6/99/4209a3316c1f231b474007d1f372ec8f89ce6d2362ba5d132d085bfe31bd/adalflow-1.1.4.tar.gz"
+      }
+    }
+  ]
+}

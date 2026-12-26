@@ -1,0 +1,90 @@
+{
+  "schema_version": 2,
+  "sha256": "33108f494dad71369a9aa7cd6daa5402335d1a718b78320b9b687c0b2174fa67",
+  "size_bytes": 1744060,
+  "acquisitions": [
+    {
+      "feed": {
+        "at": "2026-10-08T01:16:20.862186Z",
+        "raw": {
+          "note": "blocked by LPM Firewall",
+          "basis": "predicted",
+          "claim": "malicious",
+          "source": "lpm",
+          "subject": "pkg:npm/tensorlake",
+          "affected": "0.5.144",
+          "operator": "lpm"
+        },
+        "url": "https://firewall.lpm.dev/npm/tensorlake/v/0.5.144",
+        "format": "hopper.sighting.v1",
+        "status": "complete",
+        "ecosystem": "npm",
+        "source_id": "lpm"
+      },
+      "fetch": {
+        "at": "2026-10-08T01:16:23.623466588Z",
+        "url": "https://registry.npmjs.org/tensorlake/-/tensorlake-0.5.144.tgz",
+        "category": "sighted",
+        "collector": "forager"
+      },
+      "package": {
+        "feed": "lpm",
+        "name": "tensorlake",
+        "purl": "pkg:npm/tensorlake@0.5.144",
+        "version": "0.5.144",
+        "ecosystem": "javascript"
+      },
+      "artifact": {
+        "sha256": "33108f494dad71369a9aa7cd6daa5402335d1a718b78320b9b687c0b2174fa67",
+        "filename": "tensorlake-0.5.144.tgz",
+        "size_bytes": 1744060
+      },
+      "registry": {
+        "at": "2026-10-08T02:03:23Z",
+        "url": "",
+        "format": "fletch.registry",
+        "record": {
+          "name": "tensorlake",
+          "title": null,
+          "author": null,
+          "rating": null,
+          "license": "Apache-2.0",
+          "version": "0.5.144",
+          "age_days": 0,
+          "homepage": "https://github.com/tensorlakeai/tensorlake#readme",
+          "ecosystem": "npm",
+          "publisher": "GitHub Actions",
+          "deprecated": null,
+          "file_count": 71,
+          "repository": "git+https://github.com/tensorlakeai/tensorlake.git",
+          "description": "TensorLake SDK for applications, sandboxes, and cloud services",
+          "maintainers": 4,
+          "published_at": 1791421927,
+          "rating_count": null,
+          "releases_24h": 1,
+          "releases_48h": 4,
+          "release_count": 101,
+          "security_hold": false,
+          "unpacked_size": 7724195,
+          "latest_version": "0.5.144",
+          "downloads_total": null,
+          "version_removed": false,
+          "downloads_recent": 106142,
+          "package_age_days": 185,
+          "repository_commit": null,
+          "first_published_at": 1775414645,
+          "has_install_script": false,
+          "publisher_verified": null,
+          "vulnerability_count": null,
+          "previous_published_at": 1791323983,
+          "publisher_email_domain": "github.com",
+          "publisher_in_maintainers": false
+        },
+        "status": "partial",
+        "ecosystem": "npm",
+        "source_id": "npm"
+      },
+      "schema_version": "1.0"
+    }
+  ]
+}

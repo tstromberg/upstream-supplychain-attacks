@@ -3,16 +3,11 @@
   title: safe-action npm package carried Shai-Hulud
   campaigns:
   - shai-hulud-here-we-go-again
-  synopsis: JFrog listed 1 safe-action npm package in the May 2026 Shai-Hulud wave.
-    This record scopes those artifacts to their own official distribution surface.
+  synopsis: >-
+    The Shai-Hulud worm published two malicious versions of safe-action, a small TypeScript
+    library, on May 11, 2026.
   story: |-
-    safe-action was a small npm entry in the May 2026 Shai-Hulud campaign, with JFrog listing two affected releases: 1.0.3 and 1.0.4. The name is easy to overlook, but the package still represented an official registry surface that could execute attacker code during install.
-
-    Shai-Hulud's power came from where package managers run. A developer workstation or CI runner installing `safe-action` could expose npm tokens, GitHub credentials, cloud material, and other secrets before any application code imported the package. TeamPCP could then use those credentials to publish more compromised artifacts.
-
-    This record keeps the `safe-action` evidence package-scoped. The broader campaign page carries the shared tooling and infrastructure; this page preserves the package name, versions, dates, and npm distribution URLs needed for inventory checks.
-
-    Response should follow the install trail. A match in a lockfile, cache, build image, or CI log is enough to justify credential review, especially if the environment had package-publishing authority during the May 11-12 window.
+    The [[shai-hulud-here-we-go-again|Shai-Hulud worm]] published two malicious versions of `safe-action`, a small TypeScript library, at 19:58 and 20:01 UTC on May 11, 2026. Each time it also hit two packages from [[shai-hulud-draftlab-npm|DraftLab]], which shares its npm account, within about a second. [[shai-hulud-draftauth-npm|DraftAuth]], a third project by the same developer, was compromised too.
   start_date: '2026-05-11'
   end_date: '2026-05-12'
   target:
@@ -34,12 +29,9 @@
     users: 0
   notes:
   - >-
-    The network and payload indicators are the campaign-level set JFrog published for this wave,
-    not observations of this package's own bytes. Indicators read from an acquired sample are
-    marked as such where they appear.
-  - >-
-    Minimal campaign-linked record created to keep Shai-Hulud package evidence scoped by vendor,
-    organization, maintainer account, or package distribution surface.
+    The network and payload indicators are the campaign-level set JFrog published for this
+    wave, not observations of this package's own bytes. Indicators read from an acquired
+    sample are marked as such where they appear.
   indicators:
   - kind: file_sha256
     value: npm payload 29c729852fce5a53e30a1541d9fec79c915b2e13f1eda94a5978cf0aae0d88d9
@@ -110,3 +102,5 @@
     title: Socket retained file tree for safe-action 0.8.3
   - url: https://socket.dev/npm/package/safe-action/files/0.8.4
     title: Socket retained file tree for safe-action 0.8.4
+  - url: "https://registry.npmjs.org/safe-action"
+    title: "npm registry record for safe-action, with publish times"

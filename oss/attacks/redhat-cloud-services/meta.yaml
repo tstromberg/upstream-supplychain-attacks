@@ -34,6 +34,13 @@
     not usually modeled as part of a vendor's release pipeline, and in this case it
     was the shortest path to a namespace trusted by everyone who builds against the
     console.
+  pull_quote:
+    text: >-
+      A developer's editor extension is not usually modeled as part of a
+      vendor's release pipeline, and in this case it was the shortest path to
+      a trusted namespace.
+    caption: The shortest path ran through an editor
+    after: 4
   start_date: 2026-05-29
   end_date: 2026-06-02
   target:

@@ -12,6 +12,13 @@
     The persistence came from the supply chain position. Because the updater lived in the system image, ordinary uninstall attempts removed only the visible payloads. The same trusted maintenance component could restore them, which made the compromise feel to users like a phone that kept reinfecting itself.
 
     Gigaset later said older GS100, GS160, GS170, GS180, GS270, GS270 plus, GS370, and GS370 plus lines were potentially affected, while newer listed models were not. The company attributed the malware installation to a compromised server belonging to an external update service provider and said the infection path was stopped on April 7, 2021.
+  pull_quote:
+    text: >-
+      Because the updater lived in the system image, ordinary uninstall
+      attempts removed only the visible payloads. The same trusted maintenance
+      component could restore them.
+    caption: Delete it and it returned
+    after: 3
   start_date: 2021-03-27
   end_date: 2021-04-07
   target:

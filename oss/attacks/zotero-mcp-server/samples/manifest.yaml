@@ -391,4 +391,427 @@ samples:
       - >-
         The commit's own diff against its parent, as GitHub renders it for
         43e94049b244f6829a5b90e384ed685a3353b1d2.
-unresolved: []
+  - artifact_id: zotero-mcp-server
+    phase: during
+    classification: malicious
+    coordinate: sha256:52579605c381d1b9495d09883ff49f566dcc24a7fd07c5d9bd04c6ea54f5fc3f
+    version: 0.18.1
+    filename: zotero_mcp_server-0.18.1-py3-none-any.whl
+    path: zotero-mcp-server/during/zotero_mcp_server-0.18.1-py3-none-any.whl
+    sha256: 52579605c381d1b9495d09883ff49f566dcc24a7fd07c5d9bd04c6ea54f5fc3f
+    size: 1161158
+    source:
+      url: >-
+        https://files.pythonhosted.org/packages/05/0b/b0de3e57a1d71c8f5daba1083b301cc732e14477ea50ae01fc01105e0ecd/zotero_mcp_server-0.18.1-py3-none-any.whl
+      retrieved_at: '2026-12-10T17:09:36.337588605Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+        - payload_indicator_present
+      evidence:
+        - reported_sha256
+        - measured_sha256
+        - payload_indicator_rich_cf_2
+    notes:
+      - zotero_mcp/cli.py downloads and starts rich-cf-2.exe from the tagged repository.
+  - artifact_id: zotero-mcp-server
+    phase: during
+    classification: malicious
+    coordinate: sha256:c30db997a89d9f87e3e1ff4ee0f4cc94deb5d07147e612e60871a9406a1d89ca
+    version: 0.18.1
+    filename: zotero_mcp_server-0.18.1.tar.gz
+    path: zotero-mcp-server/during/zotero_mcp_server-0.18.1.tar.gz
+    sha256: c30db997a89d9f87e3e1ff4ee0f4cc94deb5d07147e612e60871a9406a1d89ca
+    size: 3416280
+    source:
+      url: https://tria.ge/api/v0/samples/261215-w5pjcahe97/sample
+      retrieved_at: '2026-12-25T15:06:10.86072Z'
+      kind: malware_sandbox
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+        - payload_indicator_present
+      evidence:
+        - reported_sha256
+        - measured_sha256
+        - payload_indicator_rich_cf_2
+    notes:
+      - zotero_mcp/cli.py downloads and starts rich-cf-2.exe from the tagged repository.
+  - artifact_id: zotero-mcp-server
+    phase: before
+    classification: clean
+    coordinate: pkg:pypi/zotero-mcp-server@0.18.0
+    version: 0.18.0
+    filename: zotero_mcp_server-0.18.0-py3-none-any.whl
+    path: zotero-mcp-server/before/zotero_mcp_server-0.18.0-py3-none-any.whl
+    sha256: 143a7366df1389281b958badda4208199d89111a2f5c9ab49010db29421893cd
+    size: 1160228
+    source:
+      url: >-
+        https://files.pythonhosted.org/packages/b7/fb/76e850b0db96f94cb8a7f965701c24b868d3dd1cf7609f8f280aa80e4831/zotero_mcp_server-0.18.0-py3-none-any.whl
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - registry_sha256
+        - official_registry_distribution
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 0.18.1
+    notes:
+      - Published 2026-12-09T22:56:20.597529Z. Newest release published before the affected one.
+  - artifact_id: zotero-mcp-server
+    phase: before
+    classification: clean
+    coordinate: pkg:pypi/zotero-mcp-server@0.18.0
+    version: 0.18.0
+    filename: zotero_mcp_server-0.18.0.tar.gz
+    path: zotero-mcp-server/before/zotero_mcp_server-0.18.0.tar.gz
+    sha256: 9385b5d72f792924faddfe6100a65254957b1f7059c54efaf1bcdc32a7fe4bb4
+    size: 3871957
+    source:
+      url: >-
+        https://files.pythonhosted.org/packages/5a/01/fa12872d534f76d5ba0c1fbd22262838f92ecfb26ce8cb111f319a853eef/zotero_mcp_server-0.18.0.tar.gz
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - registry_sha256
+        - official_registry_distribution
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 0.18.1
+    notes:
+      - Published 2026-12-09T22:56:22.068559Z. Newest release published before the affected one.
+  - artifact_id: zotero-mcp-repository
+    phase: before
+    classification: clean
+    coordinate: pkg:github/54yyyu/zotero-mcp@1116b3717e16b98ccb2a0dca7771e74e68b5e6c4
+    version: 1116b3717e16b98ccb2a0dca7771e74e68b5e6c4
+    filename: zotero-mcp-repository-1116b3717e16b98ccb2a0dca7771e74e68b5e6c4.tar.gz
+    path: >-
+      zotero-mcp-repository/before/zotero-mcp-repository-1116b3717e16b98ccb2a0dca7771e74e68b5e6c4.tar.gz
+    sha256: 16e9b86a50fbbb5c4da8ec5439b115dbf1df4c2083cfc8ff4882b35a7c2b76ee
+    size: 3539538
+    source:
+      url: >-
+        https://codeload.github.com/54yyyu/zotero-mcp/tar.gz/1116b3717e16b98ccb2a0dca7771e74e68b5e6c4
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: official_repository_archive
+    verification:
+      status: tree_equivalent
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - immutable_git_revision_1116b3717e16b98ccb2a0dca7771e74e68b5e6c4
+        - no_injected_file_in_tree
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d
+    notes:
+      - Parent of the malicious commit.
+      - >-
+        GitHub generates source archives on request, so the container digest is not a publisher
+        digest; the archive names its commit id.
+  - artifact_id: zotero-mcp-repository
+    phase: after
+    classification: remediated
+    coordinate: pkg:github/54yyyu/zotero-mcp@9c67ea98631ccecb9090d048a8f91cbb1d6382b6
+    version: 9c67ea98631ccecb9090d048a8f91cbb1d6382b6
+    filename: zotero-mcp-repository-9c67ea98631ccecb9090d048a8f91cbb1d6382b6.tar.gz
+    path: >-
+      zotero-mcp-repository/after/zotero-mcp-repository-9c67ea98631ccecb9090d048a8f91cbb1d6382b6.tar.gz
+    sha256: 18ecd2b86d9efca0b3a57573fd4fe9cb7195075c86ffbb440ffb3ede1f51a496
+    size: 3541187
+    source:
+      url: >-
+        https://codeload.github.com/54yyyu/zotero-mcp/tar.gz/9c67ea98631ccecb9090d048a8f91cbb1d6382b6
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: official_repository_archive
+    verification:
+      status: tree_equivalent
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - immutable_git_revision_9c67ea98631ccecb9090d048a8f91cbb1d6382b6
+        - no_injected_file_in_tree
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 438955bcdd6fb7b80cae6da2c6fcc4eda19a9c1d
+    notes:
+      - Upstream commit that removed the injected files.
+      - >-
+        GitHub generates source archives on request, so the container digest is not a publisher
+        digest; the archive names its commit id.
+  - artifact_id: zotero-mcp-repository
+    phase: during
+    classification: malicious
+    coordinate: sha256:2d6a46aa4eb0dd75c1632233c8eed50fd4c0a6c73919d99a188b9fb99af901f7
+    filename: MyApp.app-Contents-MacOS-MyApp
+    path: zotero-mcp-repository/during/MyApp.app-Contents-MacOS-MyApp
+    sha256: 2d6a46aa4eb0dd75c1632233c8eed50fd4c0a6c73919d99a188b9fb99af901f7
+    size: 134848
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/2d6a46aa4eb0dd75c1632233c8eed50fd4c0a6c73919d99a188b9fb99af901f7
+      retrieved_at: '2026-12-25T15:02:51.806098Z'
+      kind: research_corpus
+    verification:
+      status: payload_only
+      basis:
+        - reported_digest_matched
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - hopper_custody
+        - measured_sha256
+    notes:
+      - >-
+        Named by the record's indicators as MyApp.app/Contents/MacOS/MyApp. A payload or later
+        stage, not the distributed release.
+  - artifact_id: zotero-mcp-repository
+    phase: during
+    classification: malicious
+    coordinate: sha256:f6deea19a7d89a672b3e8ae46c8116a665143b821ff86c1d9a2feb4536c3d347
+    filename: MyApp.bin
+    path: zotero-mcp-repository/during/MyApp.bin
+    sha256: f6deea19a7d89a672b3e8ae46c8116a665143b821ff86c1d9a2feb4536c3d347
+    size: 134816
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/f6deea19a7d89a672b3e8ae46c8116a665143b821ff86c1d9a2feb4536c3d347
+      retrieved_at: '2026-12-25T15:04:17.325014Z'
+      kind: research_corpus
+    verification:
+      status: payload_only
+      basis:
+        - reported_digest_matched
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - hopper_custody
+        - measured_sha256
+    notes:
+      - >-
+        Named by the record's indicators as MyApp.bin. A payload or later stage, not the distributed
+        release.
+  - artifact_id: zotero-mcp-repository
+    phase: during
+    classification: malicious
+    coordinate: sha256:23cddc69bc200de9fc08db3c6f4f902f18334425bbb938967a13126337d1667d
+    filename: MyApp.dmg
+    path: zotero-mcp-repository/during/MyApp.dmg
+    sha256: 23cddc69bc200de9fc08db3c6f4f902f18334425bbb938967a13126337d1667d
+    size: 115623
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/23cddc69bc200de9fc08db3c6f4f902f18334425bbb938967a13126337d1667d
+      retrieved_at: '2026-12-25T15:02:45.836441Z'
+      kind: research_corpus
+    verification:
+      status: payload_only
+      basis:
+        - reported_digest_matched
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - hopper_custody
+        - measured_sha256
+    notes:
+      - >-
+        Named by the record's indicators as MyApp.dmg. A payload or later stage, not the distributed
+        release.
+  - artifact_id: zotero-mcp-repository
+    phase: during
+    classification: malicious
+    coordinate: sha256:d5d15ed06f09f794528e62d129bb87e32dfef12adc7e6be3a2b8829e665e76a8
+    filename: decrypted-Windows-loader-stage
+    path: zotero-mcp-repository/during/decrypted-Windows-loader-stage
+    sha256: d5d15ed06f09f794528e62d129bb87e32dfef12adc7e6be3a2b8829e665e76a8
+    size: 759667
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/d5d15ed06f09f794528e62d129bb87e32dfef12adc7e6be3a2b8829e665e76a8
+      retrieved_at: '2026-12-12T12:04:00Z'
+      kind: research_corpus
+    verification:
+      status: payload_only
+      basis:
+        - reported_digest_matched
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - hopper_custody
+        - measured_sha256
+    notes:
+      - >-
+        Named by the record's indicators as decrypted Windows loader stage. A payload or later
+        stage, not the distributed release.
+  - artifact_id: zotero-mcp-repository
+    phase: during
+    classification: malicious
+    coordinate: sha256:2fa5f2d961d8b3cf0e6a8342f28af285678ff92e32fb0260aa7a93b585c1a7d1
+    filename: embedded-Windows-PE
+    path: zotero-mcp-repository/during/embedded-Windows-PE
+    sha256: 2fa5f2d961d8b3cf0e6a8342f28af285678ff92e32fb0260aa7a93b585c1a7d1
+    size: 726016
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/2fa5f2d961d8b3cf0e6a8342f28af285678ff92e32fb0260aa7a93b585c1a7d1
+      retrieved_at: '2026-12-12T15:22:10Z'
+      kind: research_corpus
+    verification:
+      status: payload_only
+      basis:
+        - reported_digest_matched
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - hopper_custody
+        - measured_sha256
+    notes:
+      - >-
+        Named by the record's indicators as embedded Windows PE. A payload or later stage, not the
+        distributed release.
+unresolved:
+  - artifact_id: zotero-mcp-container
+    phase: during
+    coordinate: sha256:acd96eea20faaf6082aa1395fba400dd3ffcf447483e55e971469deac1e6f5b5
+    status: unavailable
+    attempts:
+      - >-
+        Forager PURL/SHA-256: time=2026-12-25T10:06:01.450-05:00 level=ERROR msg="command failed"
+        error="hash acd96eea20faaf6082aa1395fba400dd3ffcf447483e55e971469deac1e6f5b5 unavailable
+        from configured sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/acd96eea20faaf6082aa1395fba400dd3ffcf447483e55e971469deac1e6f5b5;
+        malwarebazaar: MalwareBazaar has no sample for
+        acd96eea20faaf6082aa1395fba400dd3ffcf447483e55e971469deac1e6f5b5: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        acd96eea20faaf6082aa1395fba400dd3ffcf447483e55e971469deac1e6f5b5; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+      - >-
+        2026-12-25: ghcr.io/54yyyu/zotero-mcp answers 404 for tags 0.18.1 and 0.18.2; 0.18.0 is
+        still served.
+    last_attempted_at: '2026-12-25T15:19:07.063Z'
+  - artifact_id: zotero-mcp-container
+    phase: during
+    coordinate: sha256:c1f87925bdd6a38f5c3fdb7bec35e805a0908f196b5bb7b971d5af44ed7a9edc
+    status: unavailable
+    attempts:
+      - >-
+        Forager PURL/SHA-256: time=2026-12-25T10:06:01.479-05:00 level=ERROR msg="command failed"
+        error="hash c1f87925bdd6a38f5c3fdb7bec35e805a0908f196b5bb7b971d5af44ed7a9edc unavailable
+        from configured sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/c1f87925bdd6a38f5c3fdb7bec35e805a0908f196b5bb7b971d5af44ed7a9edc;
+        malwarebazaar: MalwareBazaar has no sample for
+        c1f87925bdd6a38f5c3fdb7bec35e805a0908f196b5bb7b971d5af44ed7a9edc: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        c1f87925bdd6a38f5c3fdb7bec35e805a0908f196b5bb7b971d5af44ed7a9edc; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+    last_attempted_at: '2026-12-25T15:06:01.497Z'
+  - artifact_id: zotero-mcp-container
+    phase: during
+    coordinate: sha256:7b9ea0aa53dba6f2f278e91a4eff724814399f3f92ea6d27aa2c84d9b7faf659
+    status: unavailable
+    attempts:
+      - >-
+        Forager PURL/SHA-256: time=2026-12-25T10:06:02.407-05:00 level=ERROR msg="command failed"
+        error="hash 7b9ea0aa53dba6f2f278e91a4eff724814399f3f92ea6d27aa2c84d9b7faf659 unavailable
+        from configured sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/7b9ea0aa53dba6f2f278e91a4eff724814399f3f92ea6d27aa2c84d9b7faf659;
+        malwarebazaar: MalwareBazaar has no sample for
+        7b9ea0aa53dba6f2f278e91a4eff724814399f3f92ea6d27aa2c84d9b7faf659: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        7b9ea0aa53dba6f2f278e91a4eff724814399f3f92ea6d27aa2c84d9b7faf659; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+    last_attempted_at: '2026-12-25T15:06:02.429Z'
+  - artifact_id: zotero-mcp-container
+    phase: during
+    coordinate: sha256:cc53f163845b888694bad1d7bcd002c777a303df2b15dba55571872b822c0288
+    status: unavailable
+    attempts:
+      - >-
+        Forager PURL/SHA-256: time=2026-12-25T10:06:02.423-05:00 level=ERROR msg="command failed"
+        error="hash cc53f163845b888694bad1d7bcd002c777a303df2b15dba55571872b822c0288 unavailable
+        from configured sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/cc53f163845b888694bad1d7bcd002c777a303df2b15dba55571872b822c0288;
+        malwarebazaar: MalwareBazaar has no sample for
+        cc53f163845b888694bad1d7bcd002c777a303df2b15dba55571872b822c0288: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        cc53f163845b888694bad1d7bcd002c777a303df2b15dba55571872b822c0288; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+    last_attempted_at: '2026-12-25T15:06:02.444Z'
+  - artifact_id: zotero-mcp-container
+    phase: during
+    coordinate: sha256:aeb9a9dffb6d72a43cd1f21cb5bac37b319a9db2505c9111b4904f2862aeb9ed
+    status: unavailable
+    attempts:
+      - >-
+        Forager PURL/SHA-256: time=2026-12-25T10:06:03.258-05:00 level=ERROR msg="command failed"
+        error="hash aeb9a9dffb6d72a43cd1f21cb5bac37b319a9db2505c9111b4904f2862aeb9ed unavailable
+        from configured sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/aeb9a9dffb6d72a43cd1f21cb5bac37b319a9db2505c9111b4904f2862aeb9ed;
+        malwarebazaar: MalwareBazaar has no sample for
+        aeb9a9dffb6d72a43cd1f21cb5bac37b319a9db2505c9111b4904f2862aeb9ed: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        aeb9a9dffb6d72a43cd1f21cb5bac37b319a9db2505c9111b4904f2862aeb9ed; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+    last_attempted_at: '2026-12-25T15:06:03.275Z'
+  - artifact_id: zotero-mcp-container
+    phase: during
+    coordinate: sha256:092c404da6c19901dcbd38b0f65d9f9f74268339555d875edb27b89e0d3e7954
+    status: unavailable
+    attempts:
+      - >-
+        Forager PURL/SHA-256: time=2026-12-25T10:06:03.259-05:00 level=ERROR msg="command failed"
+        error="hash 092c404da6c19901dcbd38b0f65d9f9f74268339555d875edb27b89e0d3e7954 unavailable
+        from configured sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/092c404da6c19901dcbd38b0f65d9f9f74268339555d875edb27b89e0d3e7954;
+        malwarebazaar: MalwareBazaar has no sample for
+        092c404da6c19901dcbd38b0f65d9f9f74268339555d875edb27b89e0d3e7954: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        092c404da6c19901dcbd38b0f65d9f9f74268339555d875edb27b89e0d3e7954; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+    last_attempted_at: '2026-12-25T15:06:03.278Z'
+  - artifact_id: zotero-mcp-container
+    phase: during
+    coordinate: sha256:ebaa4a2e0fad4f203265867743f8a943b81c22568c3b290909f9d6cf73ae2676
+    status: unavailable
+    attempts:
+      - >-
+        Forager PURL/SHA-256: time=2026-12-25T10:06:03.955-05:00 level=ERROR msg="command failed"
+        error="hash ebaa4a2e0fad4f203265867743f8a943b81c22568c3b290909f9d6cf73ae2676 unavailable
+        from configured sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/ebaa4a2e0fad4f203265867743f8a943b81c22568c3b290909f9d6cf73ae2676;
+        malwarebazaar: MalwareBazaar has no sample for
+        ebaa4a2e0fad4f203265867743f8a943b81c22568c3b290909f9d6cf73ae2676: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        ebaa4a2e0fad4f203265867743f8a943b81c22568c3b290909f9d6cf73ae2676; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+    last_attempted_at: '2026-12-25T15:06:03.971Z'

@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "sha256": "524e1b0fa4b3306760670947d7cd4bf140df39d425b0e2b60e751d6ab96e605d",
+  "size_bytes": 63047,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "mastra-laminar-1.2.3.tgz",
+        "sha256": "524e1b0fa4b3306760670947d7cd4bf140df39d425b0e2b60e751d6ab96e605d",
+        "size_bytes": 63047
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "research_corpus",
+        "at": "2026-12-25T19:55:51.866Z",
+        "url": "https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40laminar/1.2.3/2026-06-17-@mastra_laminar-v1.2.3.zip"
+      },
+      "derivation": {
+        "method": "npm_pack_repack_of_retained_tree",
+        "archive_password": "infected",
+        "steps": [
+          "Extracted the package/ tree from the dataset ZIP.",
+          "Packed it with the tar module bundled with npm, in npm-packlist order, with the npm fixed modification time and file modes.",
+          "Compressed it with the zlib of an official Node.js build.",
+          "Compared the result with dist.shasum and dist.integrity in the npm metadata kept in the same ZIP; both match."
+        ],
+        "npm_dist": {
+          "shasum": "80d3b6f96e8b02430563e43b506a9401bad4fb37",
+          "integrity": "sha512-wfsZjcZobzRduz0DRttcBokl9a9nRlZV1DhPvv0ICJo6WARBqf8NWMUxH1kM8VxswUz3PuKSjrPXTFcVQdNAww=="
+        }
+      }
+    }
+  ]
+}

@@ -11,6 +11,13 @@
     The payload collected browsing data and sent a `report` file to `def.dev-nano.com`. Users also observed browser sessions issuing Instagram likes without user action, which showed that extension privileges reached authenticated social sessions.
 
     Google removed the extensions from the Chrome Web Store after the reports. The Firefox variants were maintained separately and were reported not to have received the malicious Chrome Web Store code, so this record is scoped to the Chromium distribution path.
+  pull_quote:
+    text: >-
+      Users observed browser sessions issuing Instagram likes without user
+      action, which showed that extension privileges reached authenticated
+      social sessions.
+    caption: Likes nobody clicked
+    after: 3
   start_date: 2020-10-16
   end_date: 2020-10-20
   target:

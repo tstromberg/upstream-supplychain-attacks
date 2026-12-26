@@ -140,4 +140,32 @@ samples:
         - measured_sha256
     notes:
       - Removed from npm; retained by the Huawei Cloud npm mirror.
+  - artifact_id: itsa-utils
+    phase: during
+    classification: malicious
+    coordinate: sha256:c7c221ae9920b9b2e8f248b1aba4d801d91e5da934d5af77afa63f9bfc22fe54
+    filename: python-stealer-unpacked.py
+    path: itsa-utils/during/python-stealer-unpacked.py
+    sha256: c7c221ae9920b9b2e8f248b1aba4d801d91e5da934d5af77afa63f9bfc22fe54
+    size: 65500
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/c7c221ae9920b9b2e8f248b1aba4d801d91e5da934d5af77afa63f9bfc22fe54
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: payload_only
+      basis:
+        - reported_digest_matched
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - hopper_custody
+        - measured_sha256
+    notes:
+      - >-
+        The unpacked Python stealer that the campaign delivered. It was fetched after installation
+        and is not inside any of the npm packages.
+    scope: incident
 unresolved: []

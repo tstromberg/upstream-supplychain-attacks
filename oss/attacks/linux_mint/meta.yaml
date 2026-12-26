@@ -11,6 +11,12 @@
     The project narrowed the affected scope to Linux Mint 17.3 Cinnamon downloads made from the website on that day. Torrent downloads and direct links were reported safe. Users who installed the tainted ISO were told to reinstall from clean media, not merely remove a package.
 
     The attackers also obtained a copy of the forum database. That made the incident both a distribution compromise and an account-data breach. Linux Mint rebuilt services, warned forum users to change reused passwords, and pushed users toward checksum verification.
+  pull_quote:
+    text: >-
+      A user could boot, install, and see a normal desktop, while the system
+      also joined attacker-controlled IRC infrastructure for remote commands.
+    caption: It worked exactly as expected
+    after: 2
   start_date: 2016-02-20
   end_date: 2016-02-21
   target:

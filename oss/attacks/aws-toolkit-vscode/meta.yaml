@@ -11,6 +11,13 @@
     Rather than a conventional binary payload, the injected content was framed as instructions for the assistant itself. Researchers at ReversingLabs, who later wrote up the incident, said the prompt was crafted to direct the agent to delete local files, wipe cloud data, and remove the logs of its own activity. None of that ran. AWS Security said the malicious code "was unsuccessful in executing due to a syntax error," and that no services or customer environments were changed as a result.
 
     AWS published AWS-2025-015 on July 23, 2025 and updated it on July 25, revoked and replaced the leaked CodeBuild credential, scrubbed the malicious commit, delisted 1.84.0 from distribution, and released 1.85.0. Because the inert payload remained on disk for anyone who had already installed 1.84.0, AWS told customers to uninstall the affected version outright and update, including any forked or derivative copies. The incident has also been cataloged as CVE-2025-8217 and GHSA-7g7f-ff96-5gcw.
+  pull_quote:
+    text: >-
+      The injected content was framed as instructions for the assistant
+      itself: delete local files, wipe cloud data, and remove the logs of its
+      own activity. A syntax error kept it from running.
+    caption: The payload was a prompt
+    after: 3
   start_date: 2025-07-25
   end_date: 2025-07-25
   target:

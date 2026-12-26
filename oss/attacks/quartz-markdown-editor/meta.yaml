@@ -28,6 +28,13 @@
     receive the compromised version through the normal Marketplace update path,
     then run the hidden JavaScript inside an editor session that already had
     workspace files, shell state, and project credentials nearby.
+  pull_quote:
+    text: >-
+      A developer could receive the compromised version through the normal
+      Marketplace update path, then run the hidden JavaScript inside an editor
+      session that already had workspace files and project credentials nearby.
+    caption: Inside the editor, beside the credentials
+    after: 4
   start_date: 2026-03-12
   end_date: 2026-03-13
   target:

@@ -3,18 +3,22 @@
   campaigns:
   - shai-hulud-npm-2025
   synopsis: >-
-    The Shai-Hulud self-propagating worm compromised several official @crowdstrike/ scoped
-    npm packages as part of a broader 526-package wave. This record tracks the CrowdStrike
-    package scope specifically.
+    The first Shai-Hulud worm poisoned official CrowdStrike packages on npm in September
+    2025. CrowdStrike removed them, rotated its keys and said its Falcon sensor did not use
+    them.
   story: |-
-    CrowdStrike's npm scope was one branch of the first Shai-Hulud campaign. The affected packages were legitimate `@crowdstrike/` packages on npm, not look-alikes, and they were published during the September 16 burst.
+    The first Shai-Hulud worm reached a security company in September 2025. Security firm Socket reported that at least 25 npm packages managed by CrowdStrike had been briefly compromised. The releases came from CrowdStrike's own `crowdstrike-publisher` account and carried the names of genuine packages, not look-alikes.
 
-    The payload was the same worm family seen across the campaign. Install-time JavaScript looked for developer secrets, GitHub tokens, npm tokens, and cloud credentials, then used GitHub as both a leak surface and a propagation surface.
+    Socket said the malware was identical to the strain that had already hit [[ctrl-tinycolor|`tinycolor`]] and more than 40 other packages. It downloaded TruffleHog, a legitimate secret-scanning tool, and used it to search the infected machine for tokens and cloud credentials.
 
-    The CrowdStrike set matters because it shows how the worm crossed organizational boundaries. A token with publish rights gave the attacker the registry path; npm then distributed the compromised archives under trusted package names.
+    CrowdStrike told KrebsOnSecurity that it had swiftly removed the packages and rotated its keys in public registries. The packages were not used in the Falcon sensor, its endpoint security product, the company said, and customers remained protected.
 
-    This record keeps the CrowdStrike scope separate from the campaign because package ownership, versions, and remediation are specific. The campaign record carries the larger worm behavior and cross-package spread.
-
+  pull_quote:
+    text: >-
+      The releases came from CrowdStrike's own `crowdstrike-publisher` account and carried
+      the names of genuine packages, not look-alikes.
+    caption: A security vendor's own namespace
+    after: 1
   start_date: 2025-09-14
   end_date: 2025-09-16
   target:

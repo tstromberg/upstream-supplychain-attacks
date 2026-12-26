@@ -103,7 +103,8 @@
       notes:
         - >-
           BleepingComputer analyzed the installer served in place of this utility. No digest of the
-          ZIP or MSI was published; the component digests are recorded as indicators.
+          ZIP or MSI was published. The copies held here were matched by the published digest of
+          the app.asar inside them.
     - id: wigidash-software
       name: WigiDash Software
       ecosystem: windows installer

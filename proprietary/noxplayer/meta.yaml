@@ -11,6 +11,13 @@
     The campaign stayed narrow. ESET saw more than 100,000 protected machines with NoxPlayer installed, but only five received malicious updates, in Taiwan, Hong Kong, and Sri Lanka. The malware families included a custom monitor, Gh0st RAT, and PoisonIvy, all consistent with surveillance.
 
     BigNox first denied compromise, then told ESET it would use HTTPS for updates, add MD5 and signature checks, and scan installed application files at startup. Later ESET research linked victims from the supply-chain attack to Gelsemium tooling, but the original NightScout report left attribution cautious.
+  pull_quote:
+    text: >-
+      ESET saw more than 100,000 protected machines with NoxPlayer installed,
+      but only five received malicious updates, in Taiwan, Hong Kong, and Sri
+      Lanka.
+    caption: Five out of 100,000
+    after: 3
   start_date: 2020-09-01
   end_date: 2021-01-25
   target:

@@ -27,6 +27,13 @@
     package cache, or CI install that resolved to 1.3.0 through 1.3.4 needed
     review for hidden Unicode payloads and credential exposure, even if the
     visible JavaScript looked empty.
+  pull_quote:
+    text: >-
+      The unwieldy package name was the kind of thing a casual reviewer would
+      skim past; the malicious code was, by design, the kind a careful
+      reviewer could not see at all.
+    caption: Careful review would not have helped
+    after: 1
   start_date: 2026-03-12
   end_date: 2026-03-13
   target:

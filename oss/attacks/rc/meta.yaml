@@ -11,6 +11,13 @@
     The release pattern was conspicuous. `rc` had not shipped a new release since December 2015, so a sudden new version in a package with more than ten million weekly downloads drew attention quickly. npm removed the affected versions.
 
     GitHub's advisory treated any machine that installed or ran the affected versions as fully compromised and recommended downgrading to 1.2.8, rotating secrets from a separate system, and investigating for persistence.
+  pull_quote:
+    text: >-
+      `rc` had not shipped a new release since December 2015, so a sudden new
+      version in a package with more than ten million weekly downloads drew
+      attention quickly.
+    caption: A release after six silent years
+    after: 3
   start_date: 2021-11-04
   end_date: 2021-11-05
   target:

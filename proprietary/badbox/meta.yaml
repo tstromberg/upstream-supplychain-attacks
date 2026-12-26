@@ -11,6 +11,13 @@
     The monetization was industrial. The devices were used for ad fraud, click fraud, proxyjacking, and botnet services. HUMAN also found parallel delivery through infected apps from unofficial stores, so this record tracks only the preinfected device path and leaves app-only infections out of scope.
 
     Vo1d is related in shape but weaker as a supply-chain record. Dr.Web found it in system storage on many Android TV boxes, but public reporting leaves the infection vector open: exploitation, unofficial firmware, or another path. BADBOX has clearer preinfection evidence and is the canonical record here.
+  pull_quote:
+    text: >-
+      HUMAN described off-brand, uncertified Android Open Source Project
+      devices that arrived backdoored and joined fraud infrastructure once
+      powered on.
+    caption: Compromised before the box was opened
+    after: 1
   start_date: 2023-10-01
   end_date: 2025-06-06
   target:

@@ -11,6 +11,12 @@
     The window was short: 12:02 to 15:03 UTC, or 181 minutes. phpBB removed the links, told users to verify SHA256 hashes against the official download page, and asked anyone who installed or updated from the malicious packages to file an incident report.
 
     phpBB estimated fewer than 500 downloads during the exposure window, with fewer likely used in production. The record is scoped to the official download-link compromise and the two package artifacts served through it.
+  pull_quote:
+    text: >-
+      An attacker used phpBB's unique Cloudflare API key to create a page rule
+      for the two download URLs. phpBB said it had never used that API.
+    caption: A key phpBB said it never used
+    after: 2
   start_date: 2018-01-26
   end_date: 2018-01-26
   target:

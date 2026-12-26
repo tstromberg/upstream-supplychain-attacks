@@ -12,6 +12,12 @@
     That mirror detail is the center of the incident. The phpMyAdmin project did not have to be replaced wholesale, and every mirror did not have to be bad. A single compromised mirror in a trusted distribution network was enough to put remote-code-execution code in front of users who believed they were fetching an official release.
 
     phpMyAdmin's advisory, issued September 25 and updated September 26, identified `server_sync.php` as the backdoor and `js/cross_framing_protection.js` as another modified file. The backdoor allowed remote PHP code execution under the web server account. SourceForge removed the mirror from rotation on September 25 and said the mirror provider had confirmed the attack vector was limited to that mirror, while adding that it believed only one file had been modified and was still validating. It reported roughly 400 downloads of the corrupted file. The advisory carries CVE-2012-5159, and phpMyAdmin credited the Tencent Security Response Center with the discovery.
+  pull_quote:
+    text: >-
+      The delivery path was the mirror rotation, so the same download URL
+      could be safe or unsafe depending on which mirror served it.
+    caption: Safety depended on the mirror
+    after: 2
   start_date: 2012-09-22
   end_date: 2012-09-25
   target:

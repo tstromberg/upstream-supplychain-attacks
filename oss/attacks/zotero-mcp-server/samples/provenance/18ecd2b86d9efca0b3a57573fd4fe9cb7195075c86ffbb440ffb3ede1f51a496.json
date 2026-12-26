@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "18ecd2b86d9efca0b3a57573fd4fe9cb7195075c86ffbb440ffb3ede1f51a496",
+  "size_bytes": 3541187,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "zotero-mcp-repository-9c67ea98631ccecb9090d048a8f91cbb1d6382b6.tar.gz",
+        "sha256": "18ecd2b86d9efca0b3a57573fd4fe9cb7195075c86ffbb440ffb3ede1f51a496",
+        "size_bytes": 3541187
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "official_repository_archive",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://codeload.github.com/54yyyu/zotero-mcp/tar.gz/9c67ea98631ccecb9090d048a8f91cbb1d6382b6"
+      }
+    }
+  ]
+}

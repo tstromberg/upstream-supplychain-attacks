@@ -3,16 +3,11 @@
   title: UiPath npm packages carried Shai-Hulud
   campaigns:
   - shai-hulud-here-we-go-again
-  synopsis: JFrog listed 66 UiPath npm packages in the May 2026 Shai-Hulud wave. This
-    record scopes those artifacts to their own official distribution surface.
+  synopsis: >-
+    The Shai-Hulud worm published malicious releases of 66 official UiPath npm packages in
+    just over seven seconds on May 11, 2026.
   story: |-
-    UiPath was one of the largest namespace entries in the May 2026 Shai-Hulud wave. JFrog listed 66 affected `@uipath/*` npm packages, spanning access-policy tools, admin tooling, agent packages, chat components, and other automation-adjacent modules.
-
-    That breadth matters because UiPath packages are likely to be used by teams building automation and integration workflows. Those environments often contain service credentials, repository tokens, cloud configuration, and deployment authority. Shai-Hulud's install-time payload was designed to harvest exactly that context and use any publishing access it found.
-
-    This record keeps the UiPath namespace as a separate trust boundary rather than burying it inside the campaign total. The campaign page carries TeamPCP's shared loader, infrastructure, credential theft, and self-propagation behavior; this page preserves the exact package list, versions, registry paths, and May 11-12 exposure window.
-
-    Response should start with a namespace-wide inventory sweep. Lockfiles, package caches, private mirrors, build images, and CI logs should be checked for the listed `@uipath/*` packages, and any installing environment with package-publishing or deployment authority should be treated as a possible source of further compromise.
+    Sixty-six official UiPath packages were poisoned in just over seven seconds. At 21:00 UTC on May 11, 2026, npm's records show, the [[shai-hulud-here-we-go-again|Shai-Hulud worm]] published one malicious release of each. They included the command-line tools, agent kits and interface components that developers use with UiPath's automation platform. The sources cited here do not explain how the attackers gained the right to publish them.
   start_date: '2026-05-11'
   end_date: '2026-05-12'
   target:
@@ -34,12 +29,12 @@
     users: 0
   notes:
   - >-
-    The network and payload indicators are the campaign-level set JFrog published for this wave,
-    not observations of this package's own bytes. Indicators read from an acquired sample are
-    marked as such where they appear.
+    The network and payload indicators are the campaign-level set JFrog published for this
+    wave, not observations of this package's own bytes. Indicators read from an acquired
+    sample are marked as such where they appear.
   - >-
-    Minimal campaign-linked record created to keep Shai-Hulud package evidence scoped by vendor,
-    organization, maintainer account, or package distribution surface.
+    The seven-second figure comes from npm registry publish times for all 66 packages,
+    21:00:19 to 21:00:26 UTC, read on 2026-12-25.
   indicators:
   - kind: file_sha256
     value: npm payload 29c729852fce5a53e30a1541d9fec79c915b2e13f1eda94a5978cf0aae0d88d9
@@ -1571,3 +1566,5 @@
     title: Socket API file listing for clean predecessor @uipath/vss 0.1.5
   - url: https://registry.npmjs.org/%40uipath%2Fvss/0.1.5
     title: npm registry metadata for clean predecessor @uipath/vss 0.1.5
+  - url: "https://registry.npmjs.org/@uipath/access-policy-sdk"
+    title: "npm registry record for @uipath/access-policy-sdk, with publish times"

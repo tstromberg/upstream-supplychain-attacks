@@ -81,3 +81,22 @@ references:
     via: anubis-fetch
     visible_text: 1621
     sha256: 5bc7021f994eb12dffbc726edfb98ee160767ad7a040fcd181b305216e686526
+  - record: shai-hulud-ts-dna-npm
+    url: https://github.com/neilcochran/squawk/discussions/251
+    title: Squawk maintainer's incident report on the Mini Shai-Hulud compromise
+    attempted_at: '2026-12-25T19:02:16Z'
+    status: 200
+    path: 09-github-com.html
+    bytes: 223990
+    sha256: a98b09ca63bb0b043aa8fc1dee105adcbe10e19a1e0501f4c0c96ed6e0cae8f2
+    content_type: text/html; charset=utf-8
+    visible_text: 11529
+  - record: shai-hulud-ts-dna-npm
+    url: https://registry.npmjs.org/ts-dna
+    title: npm registry record for ts-dna, with publish times
+    attempted_at: '2026-12-25T19:02:16Z'
+    status: 200
+    path: 10-registry-npmjs-org.json
+    bytes: 2020
+    sha256: 835138909872323acf8e04745a3be18838e3a1348576b08f2494d7404ae1d646
+    content_type: application/json

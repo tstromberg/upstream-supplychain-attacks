@@ -88,3 +88,12 @@ references:
     content_type: text/html; charset=utf-8
     visible_text: 3531
     sha256: 8bfff0d670ed9cdefe9adca4d63e71f0414911b565a14991da7fbc75a6771412
+  - record: shai-hulud-git-branch-selector-npm
+    url: https://registry.npmjs.org/git-branch-selector
+    title: npm registry record for git-branch-selector, with publish times
+    attempted_at: '2026-12-25T19:02:13Z'
+    status: 200
+    path: 10-registry-npmjs-org.json
+    bytes: 31624
+    sha256: baaf4831808ad32f54bfc05ff02fd28ed0a1c76784d950b6fb175d0dbba9a05d
+    content_type: application/json

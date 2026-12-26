@@ -32,3 +32,12 @@ references:
     content_type: text/html; charset=utf-8
     visible_text: 22809
     sha256: 017d8258b6c70edeefedd551c1b485fc7edbb69db134ce18db4c885df22476e0
+  - record: shai-hulud-agentwork-cli-npm
+    url: https://registry.npmjs.org/agentwork-cli
+    title: npm registry record for agentwork-cli, with publish times
+    attempted_at: '2026-12-25T19:02:14Z'
+    status: 200
+    path: 04-registry-npmjs-org.json
+    bytes: 495
+    sha256: 12fff00ba9f67ac7d515f19b51e3a2b669f1033db30ccf2d83086d441ee658b3
+    content_type: application/json

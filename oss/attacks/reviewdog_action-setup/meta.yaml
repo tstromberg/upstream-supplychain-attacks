@@ -32,6 +32,13 @@
     described the two incidents as a single chain: reviewdog supplied the
     pivot, and tj-actions (tracked separately as [[tj-actions-changed-files]])
     delivered the broad blast radius.
+  pull_quote:
+    text: >-
+      The exposure that mattered most was not the credentials of reviewdog
+      users directly, but a token reachable from the workflow logs that
+      carried write access to `tj-actions/changed-files`.
+    caption: One leaked token opened the next door
+    after: 4
   start_date: 2025-03-11
   end_date: 2025-03-17
   target:

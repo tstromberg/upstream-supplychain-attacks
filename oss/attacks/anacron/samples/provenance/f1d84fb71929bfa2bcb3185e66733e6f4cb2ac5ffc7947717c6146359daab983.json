@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "sha256": "f1d84fb71929bfa2bcb3185e66733e6f4cb2ac5ffc7947717c6146359daab983",
+  "size_bytes": 40616,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "f1d84fb71929bfa2bcb3185e66733e6f4cb2ac5ffc7947717c6146359daab983.sample",
+        "sha256": "f1d84fb71929bfa2bcb3185e66733e6f4cb2ac5ffc7947717c6146359daab983",
+        "size_bytes": 40616
+      },
+      "package": {
+        "feed": "hopper"
+      },
+      "fetch": {
+        "collector": "forager",
+        "category": "submitted",
+        "at": "2026-12-25T15:06:02.225227Z",
+        "url": "http://10.9.8.10:8081/v1/files/f1d84fb71929bfa2bcb3185e66733e6f4cb2ac5ffc7947717c6146359daab983"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "anacron_2.3-52.debian.tar.xz",
+        "sha256": "f1d84fb71929bfa2bcb3185e66733e6f4cb2ac5ffc7947717c6146359daab983",
+        "size_bytes": 40616
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "mirrored_distribution",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://snapshot.debian.org/file/e22704a3988447612339d561c5ba2adf0bddb90d"
+      }
+    }
+  ]
+}

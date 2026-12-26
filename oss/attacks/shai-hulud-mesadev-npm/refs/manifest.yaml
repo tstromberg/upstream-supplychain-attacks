@@ -102,3 +102,30 @@ references:
     via: anubis-fetch
     visible_text: 1832
     sha256: 91de8790c5e0b837ce08f97aabf3b09e75fe82e746ed3349ec05975f8fe23b96
+  - record: shai-hulud-mesadev-npm
+    url: https://registry.npmjs.org/@mesadev/sdk
+    title: npm registry record for @mesadev/sdk, with publish times
+    attempted_at: '2026-12-25T19:02:14Z'
+    status: 200
+    path: 11-registry-npmjs-org.json
+    bytes: 214782
+    sha256: 85128bf12054e750d0fa553df7a8f54a81b2435e999bfa3403e4148cf2862c1f
+    content_type: application/json
+  - record: shai-hulud-mesadev-npm
+    url: https://registry.npmjs.org/@mesadev/rest
+    title: npm registry record for @mesadev/rest, with publish times
+    attempted_at: '2026-12-25T19:02:16Z'
+    status: 200
+    path: 12-registry-npmjs-org.json
+    bytes: 136430
+    sha256: 3cf51a331b05e2adea596d9e6fbb4d401131d5e7f15db852cf604b4115f00b31
+    content_type: application/json
+  - record: shai-hulud-mesadev-npm
+    url: https://registry.npmjs.org/@mesadev/saguaro
+    title: npm registry record for @mesadev/saguaro, with publish times
+    attempted_at: '2026-12-25T19:02:17Z'
+    status: 200
+    path: 13-registry-npmjs-org.json
+    bytes: 27203
+    sha256: febddca920a20d76ad1fc09638766f6d9bc45796c79c640228abb919409b35bc
+    content_type: application/json

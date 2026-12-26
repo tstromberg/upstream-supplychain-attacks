@@ -11,6 +11,13 @@
     npm privately notified Komodo on June 4, 2019. Komodo found that the attacker had already begun draining wallets, then used the same exposed seeds to sweep about 8 million KMD and 96 BTC into safe custody before the attacker could take them.
 
     The response was unusual because it looked like theft until the context was known. The blockchain was not broken. The failure was dependency trust, pulled through a wallet build and converted into control over user funds.
+  pull_quote:
+    text: >-
+      Komodo found that the attacker had already begun draining wallets, then
+      used the same exposed seeds to sweep about 8 million KMD and 96 BTC into
+      safe custody.
+    caption: A race to the exposed wallets
+    after: 3
   start_date: 2019-04-13
   end_date: 2019-06-05
   target:

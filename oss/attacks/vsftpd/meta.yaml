@@ -11,6 +11,13 @@
     The payload was blunt and memorable. The diff showed `str.c` checking for the byte sequence `0x3a 0x29`, the ASCII smiley `:)`, and calling `vsf_sysutil_extra()`. The added function in `sysdeputil.c` created a TCP listener on port 6200, accepted a connection, duplicated it onto standard input, output, and error, then executed `/bin/sh`.
 
     There was no installation beacon, and Evans wrote that it was unclear how victims would be identified. With no obfuscation in the change, he judged it "pretty much guaranteed that any major redistributor would notice the badness." Evans moved the project download to a more trusted host and published the warning with a diff reference so administrators could verify both source integrity and runtime exposure.
+  pull_quote:
+    text: >-
+      The diff showed `str.c` checking for the byte sequence `0x3a 0x29`, the
+      ASCII smiley `:)`. The added function created a TCP listener on port
+      6200 and executed `/bin/sh`.
+    caption: A smiley opened the shell
+    after: 3
   start_date: 2011-06-30
   end_date: 2011-07-03
   target:

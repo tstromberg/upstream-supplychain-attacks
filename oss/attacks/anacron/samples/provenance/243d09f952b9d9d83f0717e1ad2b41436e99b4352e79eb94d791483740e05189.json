@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "243d09f952b9d9d83f0717e1ad2b41436e99b4352e79eb94d791483740e05189",
+  "size_bytes": 29528,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "anacron_2.3-45ubuntu1_amd64.deb",
+        "sha256": "243d09f952b9d9d83f0717e1ad2b41436e99b4352e79eb94d791483740e05189",
+        "size_bytes": 29528
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "distribution",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://launchpad.net/ubuntu/+archive/primary/+files/anacron_2.3-45ubuntu1_amd64.deb"
+      }
+    }
+  ]
+}

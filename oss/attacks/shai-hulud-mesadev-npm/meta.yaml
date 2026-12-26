@@ -3,16 +3,11 @@
   title: MesaDev npm packages carried Shai-Hulud
   campaigns:
   - shai-hulud-here-we-go-again
-  synopsis: JFrog listed 3 MesaDev npm packages in the May 2026 Shai-Hulud wave. This
-    record scopes those artifacts to their own official distribution surface.
+  synopsis: >-
+    The Shai-Hulud worm published one malicious version of each of three Mesa npm packages
+    within four seconds on May 11, 2026.
   story: |-
-    MesaDev entered the May 2026 Shai-Hulud wave through three related npm packages: `@mesadev/rest`, `@mesadev/saguaro`, and `@mesadev/sdk`. JFrog listed one affected release for each package, putting the compromise across an API, SDK, and service-integration surface at the same time.
-
-    That pattern fits TeamPCP's goal. Packages used for service access and SDK integration tend to be installed in projects and CI jobs with tokens, cloud configuration, GitHub credentials, and package-publishing access nearby. Shai-Hulud used install-time execution to collect that material and look for the next package it could republish.
-
-    This page keeps the MesaDev namespace separate from the campaign aggregate. The broader [[shai-hulud-here-we-go-again]] record carries the shared loader and propagation behavior; this record preserves the exact package names, releases, registry paths, and May 11-12 exposure window.
-
-    For defenders, the package list is the starting point. A hit in a lockfile, package cache, build log, or local npm cache should be handled as a potential credential-exposure event, even if the application using MesaDev never shipped.
+    The [[shai-hulud-here-we-go-again|Shai-Hulud worm]] needed four seconds to poison three npm packages from Mesa on May 11, 2026: the company's main SDK, its REST client and Saguaro, an AI code-review tool. Each received one malicious version.
   start_date: '2026-05-11'
   end_date: '2026-05-12'
   target:
@@ -34,12 +29,9 @@
     users: 0
   notes:
   - >-
-    The network and payload indicators are the campaign-level set JFrog published for this wave,
-    not observations of this package's own bytes. Indicators read from an acquired sample are
-    marked as such where they appear.
-  - >-
-    Minimal campaign-linked record created to keep Shai-Hulud package evidence scoped by vendor,
-    organization, maintainer account, or package distribution surface.
+    The network and payload indicators are the campaign-level set JFrog published for this
+    wave, not observations of this package's own bytes. Indicators read from an acquired
+    sample are marked as such where they appear.
   indicators:
   - kind: file_sha256
     value: npm payload 29c729852fce5a53e30a1541d9fec79c915b2e13f1eda94a5978cf0aae0d88d9
@@ -135,3 +127,9 @@
     title: Socket retained file tree for @mesadev/saguaro 0.4.22
   - url: https://socket.dev/npm/package/@mesadev/sdk/files/0.28.3
     title: Socket retained file tree for @mesadev/sdk 0.28.3
+  - url: "https://registry.npmjs.org/@mesadev/sdk"
+    title: "npm registry record for @mesadev/sdk, with publish times"
+  - url: "https://registry.npmjs.org/@mesadev/rest"
+    title: "npm registry record for @mesadev/rest, with publish times"
+  - url: "https://registry.npmjs.org/@mesadev/saguaro"
+    title: "npm registry record for @mesadev/saguaro, with publish times"

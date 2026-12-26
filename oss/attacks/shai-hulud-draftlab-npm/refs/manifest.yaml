@@ -98,3 +98,21 @@ references:
     via: anubis-fetch
     visible_text: 2139
     sha256: 6407778e9e5abe95aa9b132f7ba4b1b5a0ca7d9870cd267f47b07bf79799c49b
+  - record: shai-hulud-draftlab-npm
+    url: https://registry.npmjs.org/@draftlab/auth
+    title: npm registry record for @draftlab/auth, with publish times
+    attempted_at: '2026-12-25T19:02:13Z'
+    status: 200
+    path: 10-registry-npmjs-org.json
+    bytes: 112604
+    sha256: e8ca282bc8ddfd432b972e5d7594c44b99a223777296bbd7ab46ca1fe2906aca
+    content_type: application/json
+  - record: shai-hulud-draftlab-npm
+    url: https://registry.npmjs.org/@draftlab/db
+    title: npm registry record for @draftlab/db, with publish times
+    attempted_at: '2026-12-25T19:02:15Z'
+    status: 200
+    path: 11-registry-npmjs-org.json
+    bytes: 123318
+    sha256: d3edfedc27049cb4150804e3d757e7f2a95f2351fba1addd16507a8fd90680ee
+    content_type: application/json

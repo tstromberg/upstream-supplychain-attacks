@@ -29,6 +29,13 @@
     because the user's exposure is identical: something hostile to their interests arrived
     through the legitimate channel, signed and endorsed by the vendor, and no check available to
     them would have caught it.
+  pull_quote:
+    text: >-
+      The root certificate's private key shipped inside the software,
+      identical on every affected machine, so anyone who extracted it once
+      could impersonate any website to every Lenovo owner.
+    caption: One key for every affected laptop
+    after: 2
   start_date: 2014-08-01
   end_date: 2015-02-20
   target:

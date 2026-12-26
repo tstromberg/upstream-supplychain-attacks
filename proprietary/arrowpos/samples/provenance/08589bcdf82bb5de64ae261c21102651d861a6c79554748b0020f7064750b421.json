@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "08589bcdf82bb5de64ae261c21102651d861a6c79554748b0020f7064750b421",
+  "size_bytes": 2114458,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "app-20261115000507.js",
+        "sha256": "08589bcdf82bb5de64ae261c21102651d861a6c79554748b0020f7064750b421",
+        "size_bytes": 2114458
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "web_archive",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://web.archive.org/web/20261115000507id_/https://d1a1ru1oi5ki3f.cloudfront.net/js/app.js"
+      }
+    }
+  ]
+}

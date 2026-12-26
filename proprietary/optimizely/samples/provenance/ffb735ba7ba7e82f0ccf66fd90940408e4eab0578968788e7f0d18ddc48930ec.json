@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "ffb735ba7ba7e82f0ccf66fd90940408e4eab0578968788e7f0d18ddc48930ec",
+  "size_bytes": 354293,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "5113954737848320-20261116232458.js",
+        "sha256": "ffb735ba7ba7e82f0ccf66fd90940408e4eab0578968788e7f0d18ddc48930ec",
+        "size_bytes": 354293
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "web_archive",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://web.archive.org/web/20261116232458id_/https://cdn.optimizely.com/js/5113954737848320.js"
+      }
+    }
+  ]
+}

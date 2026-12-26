@@ -2,6 +2,7 @@ package main
 
 import (
 	"reflect"
+	"slices"
 	"strings"
 	"testing"
 
@@ -102,6 +103,36 @@ func TestArticleRequirementsApplyToAttacksAndCampaigns(t *testing.T) {
 				t.Errorf("%s missing %s should be a validation error", name, field)
 			}
 		}
+	}
+}
+
+func TestCampaignBrief(t *testing.T) {
+	known := map[string]bool{"worm": true}
+	quote := &PullQuote{Text: "One paragraph.", After: 1}
+	for _, tt := range []struct {
+		name  string
+		entry Entry
+		want  []string
+	}{
+		{"brief", Entry{Campaigns: []string{"worm"}, Story: "One paragraph."}, nil},
+		{"brief with quote", Entry{Campaigns: []string{"worm"}, Story: "One paragraph.", PullQuote: quote}, nil},
+		{"brief with misplaced quote", Entry{Campaigns: []string{"worm"}, Story: "One paragraph.", PullQuote: &PullQuote{Text: "One.", After: 2}}, []string{"pull_quote.after"}},
+		{"no campaign", Entry{Story: "One paragraph."}, []string{"story", "pull_quote"}},
+		{"unknown campaign", Entry{Campaigns: []string{"missing"}, Story: "One paragraph."}, []string{"campaigns"}},
+		{"no story", Entry{Campaigns: []string{"worm"}}, []string{"story", "pull_quote"}},
+		{"article without quote", Entry{Campaigns: []string{"worm"}, Story: "First.\n\nSecond."}, []string{"pull_quote"}},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			var got []string
+			for _, item := range validateEntry(tt.entry, known) {
+				if strings.HasPrefix(item.Field, "story") || strings.HasPrefix(item.Field, "pull_quote") || item.Field == "campaigns" {
+					got = append(got, item.Field)
+				}
+			}
+			if !slices.Equal(got, tt.want) {
+				t.Errorf("issues on %q, want %q", got, tt.want)
+			}
+		})
 	}
 }
 

@@ -53,4 +53,202 @@ samples:
       - >-
         The commit's own diff against its parent, as GitHub renders it for
         89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be.
+  - artifact_id: pymilvus
+    phase: during
+    classification: malicious
+    coordinate: sha256:cb09b05151f251c0daa552122b8e9a61922ff305102dc9ffdd46d9973daaed8d
+    version: 3.0.6
+    filename: pymilvus-3.0.6-py3-none-any.whl
+    path: pymilvus/during/pymilvus-3.0.6-py3-none-any.whl
+    sha256: cb09b05151f251c0daa552122b8e9a61922ff305102dc9ffdd46d9973daaed8d
+    size: 469558
+    source:
+      url: >-
+        https://files.pythonhosted.org/packages/94/81/9b2169be3fa051f337db106400f926ecd90c6a0c09e52886b270f7eda131/pymilvus-3.0.6-py3-none-any.whl
+      retrieved_at: '2026-12-22T07:25:09.651155218Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+        - payload_indicator_present
+      evidence:
+        - reported_sha256
+        - measured_sha256
+        - payload_indicator_131_162_125_176
+    notes:
+      - pymilvus/__init__.py contains the 131.162.125.176 collector address.
+  - artifact_id: pymilvus
+    phase: during
+    classification: malicious
+    coordinate: sha256:c85afda291f2f942f4d6972b7085cfd04837abcb6c377c01f8c2f8b5096d98ab
+    version: 3.0.6
+    filename: pymilvus-3.0.6.tar.gz
+    path: pymilvus/during/pymilvus-3.0.6.tar.gz
+    sha256: c85afda291f2f942f4d6972b7085cfd04837abcb6c377c01f8c2f8b5096d98ab
+    size: 425995
+    source:
+      url: >-
+        https://files.pythonhosted.org/packages/14/c2/6ab5afa53fae2745f5d22efea6852637c39575d996cd275a18595a5ddf8a/pymilvus-3.0.6.tar.gz
+      retrieved_at: '2026-12-22T07:25:09.694936142Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+        - payload_indicator_present
+      evidence:
+        - reported_sha256
+        - measured_sha256
+        - payload_indicator_131_162_125_176
+    notes:
+      - pymilvus/__init__.py contains the 131.162.125.176 collector address.
+  - artifact_id: pymilvus
+    phase: before
+    classification: clean
+    coordinate: pkg:pypi/pymilvus@3.0.5
+    version: 3.0.5
+    filename: pymilvus-3.0.5-py3-none-any.whl
+    path: pymilvus/before/pymilvus-3.0.5-py3-none-any.whl
+    sha256: c3e8292adfe324090a6573bc19ac61575567e8814f3e8935a4fc88f2ab88e79b
+    size: 442225
+    source:
+      url: >-
+        https://files.pythonhosted.org/packages/57/0d/9a519b22357081bd91834a17dd2519ec18aa1e86a722473d97e2c7d52864/pymilvus-3.0.5-py3-none-any.whl
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - registry_sha256
+        - official_registry_distribution
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 3.0.6
+    notes:
+      - Published 2026-12-15T10:31:19.467893Z. Newest release published before the affected one.
+  - artifact_id: pymilvus
+    phase: before
+    classification: clean
+    coordinate: pkg:pypi/pymilvus@3.0.5
+    version: 3.0.5
+    filename: pymilvus-3.0.5.tar.gz
+    path: pymilvus/before/pymilvus-3.0.5.tar.gz
+    sha256: a2ee3f5e4a2e75728f4abb4f4af4568782b3dfd9bc26598f63059129a775eda9
+    size: 400803
+    source:
+      url: >-
+        https://files.pythonhosted.org/packages/35/3f/9daae4b3be2d3b971416150dff4d124a13e674d6b9f111281b3cbb0940e3/pymilvus-3.0.5.tar.gz
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - registry_sha256
+        - official_registry_distribution
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 3.0.6
+    notes:
+      - Published 2026-12-15T10:31:21.121774Z. Newest release published before the affected one.
+  - artifact_id: pymilvus
+    phase: after
+    classification: remediated
+    coordinate: pkg:pypi/pymilvus@3.0.7
+    version: 3.0.7
+    filename: pymilvus-3.0.7-py3-none-any.whl
+    path: pymilvus/after/pymilvus-3.0.7-py3-none-any.whl
+    sha256: af3a7a6e87738c5565307c6570288629425b60e854f7f69069bd710ab42483ea
+    size: 458222
+    source:
+      url: >-
+        https://files.pythonhosted.org/packages/90/11/47c126d24baf5ded9d759779f6fc0b67839d22d78341c5082ab6448ebac3/pymilvus-3.0.7-py3-none-any.whl
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - registry_sha256
+        - official_registry_distribution
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 3.0.6
+    notes:
+      - Published 2026-12-23T04:18:26.606593Z. Named as the fixed release by the incident record.
+  - artifact_id: pymilvus
+    phase: after
+    classification: remediated
+    coordinate: pkg:pypi/pymilvus@3.0.7
+    version: 3.0.7
+    filename: pymilvus-3.0.7.tar.gz
+    path: pymilvus/after/pymilvus-3.0.7.tar.gz
+    sha256: 94012ef42a6b6ddb8fcb03e3d9a7a33d3a2aea0ac66e0480456e7e5c0f280f1e
+    size: 414437
+    source:
+      url: >-
+        https://files.pythonhosted.org/packages/0e/1e/3e2bc9707ff9e09e5f366549af6f3382b9ec34662199d142d0d913f101d6/pymilvus-3.0.7.tar.gz
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - registry_sha256
+        - official_registry_distribution
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 3.0.6
+    notes:
+      - Published 2026-12-23T04:18:27.632820Z. Named as the fixed release by the incident record.
+  - artifact_id: pymilvus-source
+    phase: before
+    classification: clean
+    coordinate: pkg:github/milvus-io/pymilvus@2889bd83095e36e88fc457a0d373d53b21662650
+    version: 2889bd83095e36e88fc457a0d373d53b21662650
+    filename: pymilvus-source-2889bd83095e36e88fc457a0d373d53b21662650.tar.gz
+    path: pymilvus-source/before/pymilvus-source-2889bd83095e36e88fc457a0d373d53b21662650.tar.gz
+    sha256: 2028e24bd090cd375a813d4cf46cbfc1d8fd6dc287b930b64e59f81ba36b2e97
+    size: 2728979
+    source:
+      url: >-
+        https://codeload.github.com/milvus-io/pymilvus/tar.gz/2889bd83095e36e88fc457a0d373d53b21662650
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: official_repository_archive
+    verification:
+      status: tree_equivalent
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - immutable_git_revision_2889bd83095e36e88fc457a0d373d53b21662650
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be
+    notes:
+      - Parent of the malicious commit.
+      - >-
+        GitHub generates source archives on request, so the container digest is not a publisher
+        digest; the archive names its commit id.
 unresolved: []

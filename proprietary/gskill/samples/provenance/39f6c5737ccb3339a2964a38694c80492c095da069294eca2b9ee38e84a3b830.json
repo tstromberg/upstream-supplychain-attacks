@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "sha256": "39f6c5737ccb3339a2964a38694c80492c095da069294eca2b9ee38e84a3b830",
+  "size_bytes": 110444544,
+  "acquisitions": [
+    {
+      "feed": {
+        "at": "2026-12-04T18:39:08.344141Z",
+        "raw": {
+          "note": "sandbox score 8 or higher, of 10",
+          "basis": "predicted",
+          "claim": "malicious",
+          "source": "triage",
+          "subject": "39f6c5737ccb3339a2964a38694c80492c095da069294eca2b9ee38e84a3b830",
+          "operator": "hatching-triage"
+        },
+        "url": "https://tria.ge/261204-w39rhaew5m",
+        "format": "hopper.sighting.v1",
+        "status": "complete",
+        "source_id": "triage"
+      },
+      "fetch": {
+        "at": "2026-12-04T18:40:04.259915124Z",
+        "url": "https://tria.ge/api/v0/samples/261204-w39rhaew5m/sample",
+        "category": "bad",
+        "collector": "forager"
+      },
+      "artifact": {
+        "sha256": "39f6c5737ccb3339a2964a38694c80492c095da069294eca2b9ee38e84a3b830",
+        "filename": "G.SKILL-Trident-Z-Lighting-Control-v1.00.38.msi",
+        "size_bytes": 110444544
+      },
+      "schema_version": "1.0"
+    }
+  ]
+}

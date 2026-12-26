@@ -11,6 +11,12 @@
     The payload tried to capture private keys and send them to attacker-controlled infrastructure. That made the downstream impact different from the broad npm ecosystem impact: most event-stream consumers carried malicious code, but Copay users carried the value the attacker wanted.
 
     BitPay fixed Copay in 5.2.0, told users not to open affected apps, and advised moving funds to a new wallet created with the clean version rather than reusing twelve-word backup phrases from potentially compromised wallets. Later 5.3.1 work locked dependency updates and restricted wallet network connections.
+  pull_quote:
+    text: >-
+      Most event-stream consumers carried malicious code, but Copay users
+      carried the value the attacker wanted.
+    caption: Many carried it, one was wanted
+    after: 3
   start_date: 2018-09-09
   end_date: 2018-11-26
   target:

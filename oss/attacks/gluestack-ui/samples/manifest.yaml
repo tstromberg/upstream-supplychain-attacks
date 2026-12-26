@@ -878,41 +878,69 @@ samples:
         - exact_package_name_and_version
         - measured_sha256
     subject: gluestack-ui-utils
-unresolved:
   - artifact_id: react-native-aria-disclosure
     phase: during
+    classification: malicious
     coordinate: pkg:npm/%40react-native-aria/disclosure@0.2.9
-    status: unavailable
-    attempts:
-      - 'Forager PURL: per-target timeout'
-      - 'Forager batch: per-target timeout'
-      - 'huaweicloud: HTTP 404'
-      - 'npmmirror: HTTP 404'
-      - 'tencent: HTTP 404'
+    version: 0.2.9
+    filename: react-native-aria-disclosure-0.2.9.tgz
+    path: react-native-aria-disclosure/during/react-native-aria-disclosure-0.2.9.tgz
+    sha256: ab4d4f5b4c456165ef833602e2480967af0dfbe3a9cb0e9a39573c639f109374
+    size: 7790
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@react-native-aria%40disclosure/0.2.9/2025-06-07-@react-native-aria_disclosure-v0.2.9.zip
+      original_url: https://registry.npmjs.org/@react-native-aria/disclosure/-/disclosure-0.2.9.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - datadog_compromised_library_capture
+        - measured_sha256
+    notes:
       - >-
-        npm mirror lane, 2026-09-10: @react-native-aria/disclosure is still published and 0.2.9 is
-        not among its versions, so this is a version-level unpublish rather than a package removal
-        -- npm shows no 0.0.1-security holder. registry.npmmirror.com, r.cnpmjs.org and the Huawei
-        mirror all omit 0.2.9 from their version lists and 404 its tarball path, so no mirror cached
-        the release while it was live.
-    last_attempted_at: '2026-09-10T21:53:20Z'
+        Datadog keeps the unpacked package; repacking it the way npm does gives the SHA-1 and
+        SHA-512 that npm published, so this is the original tarball byte for byte.
   - artifact_id: react-native-aria-separator
     phase: during
+    classification: malicious
     coordinate: pkg:npm/%40react-native-aria/separator@0.2.7
-    status: unavailable
-    attempts:
-      - 'Forager PURL: per-target timeout'
-      - 'Forager batch: per-target timeout'
-      - 'huaweicloud: HTTP 404'
-      - 'npmmirror: HTTP 404'
-      - 'tencent: HTTP 404'
+    version: 0.2.7
+    filename: react-native-aria-separator-0.2.7.tgz
+    path: react-native-aria-separator/during/react-native-aria-separator-0.2.7.tgz
+    sha256: 82559928e3ceeb5483809bba1309ff860d5fd96fae66062001e30b00453c82c2
+    size: 5476
+    source:
+      url: >-
+        https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@react-native-aria%40separator/0.2.7/2025-06-07-@react-native-aria_separator-v0.2.7.zip
+      original_url: https://registry.npmjs.org/@react-native-aria/separator/-/separator-0.2.7.tgz
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - coordinate_matches
+        - measured_sha256
+      evidence:
+        - registry_shasum
+        - registry_sha512_integrity
+        - exact_package_name_and_version
+        - datadog_compromised_library_capture
+        - measured_sha256
+    notes:
       - >-
-        npm mirror lane, 2026-09-10: @react-native-aria/separator is still published and 0.2.7 is
-        not among its versions, so this is a version-level unpublish rather than a package removal
-        -- npm shows no 0.0.1-security holder. registry.npmmirror.com, r.cnpmjs.org and the Huawei
-        mirror all omit 0.2.7 from their version lists and 404 its tarball path, so no mirror cached
-        the release while it was live.
-    last_attempted_at: '2026-09-10T21:53:20Z'
+        Datadog keeps the unpacked package; repacking it the way npm does gives the SHA-1 and
+        SHA-512 that npm published, so this is the original tarball byte for byte.
+unresolved:
   - artifact_id: react-native-aria-button
     phase: during
     status: no_payload_bytes_recovered

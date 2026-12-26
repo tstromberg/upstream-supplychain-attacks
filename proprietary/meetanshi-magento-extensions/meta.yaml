@@ -14,6 +14,12 @@
     Meetanshi is modeled separately from Tigren and MGS because its download site, package portfolio, and response were a distinct distribution boundary. Sansec reported that Meetanshi confirmed its server had been hacked while disputing that its software packages had been tampered with.
 
     The operational risk was long dwell time. The campaign record carries the cross-vendor pattern and Sansec's estimate that hundreds to a thousand stores were running affected software; this page preserves the Meetanshi package names, download evidence, file indicators, and vendor-specific cleanup surface.
+  pull_quote:
+    text: >-
+      Sansec reported that Meetanshi confirmed its server had been hacked
+      while disputing that its software packages had been tampered with.
+    caption: A partial admission
+    after: 3
   start_date: 2019-01-01
   end_date: 2025-05-01
   target:

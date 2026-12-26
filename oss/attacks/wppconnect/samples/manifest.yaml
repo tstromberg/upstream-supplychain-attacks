@@ -263,4 +263,164 @@ samples:
         - measured_sha256
     notes:
       - Removed from npm; retained by the Huawei Cloud npm mirror.
-unresolved: []
+  - artifact_id: wppconnect
+    phase: before
+    classification: clean
+    coordinate: pkg:npm/%40wppconnect-team/wppconnect@2.4.0
+    version: 2.4.0
+    filename: wppconnect-2.4.0.tgz
+    path: wppconnect/before/wppconnect-2.4.0.tgz
+    sha256: a0b77fc8fe4c904e88d8644e212581beafd7c3e07e59e074c94b871ecefdb2ba
+    size: 1531617
+    source:
+      url: https://registry.npmjs.org/@wppconnect-team/wppconnect/-/wppconnect-2.4.0.tgz
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - registry_integrity_sha512
+        - official_registry_distribution
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 2.4.1
+    notes:
+      - Published 2026-11-13T21:24:32.294Z. Newest release published before the affected one.
+  - artifact_id: wppconnect
+    phase: after
+    classification: remediated
+    coordinate: pkg:npm/%40wppconnect-team/wppconnect@2.4.6
+    version: 2.4.6
+    filename: wppconnect-2.4.6.tgz
+    path: wppconnect/after/wppconnect-2.4.6.tgz
+    sha256: b4384597bec490aba02d2a95a897aba3b0a2b77b051e0b57c38d676e119ab0da
+    size: 142270
+    source:
+      url: https://registry.npmjs.org/@wppconnect-team/wppconnect/-/wppconnect-2.4.6.tgz
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - registry_integrity_sha512
+        - official_registry_distribution
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 2.4.1
+    notes:
+      - Published 2026-11-18T13:37:14.932Z. Named as the fixed release by the incident record.
+  - artifact_id: wppconnect-server
+    phase: before
+    classification: clean
+    coordinate: pkg:npm/%40wppconnect/server@2.10.81
+    version: 2.10.81
+    filename: server-2.10.81.tgz
+    path: wppconnect-server/before/server-2.10.81.tgz
+    sha256: aa6a2acd45537e97e7dadd501f91f9f6b4ee89de4211a4044906abbf780ac3e1
+    size: 732623
+    source:
+      url: https://registry.npmjs.org/@wppconnect/server/-/server-2.10.81.tgz
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - registry_integrity_sha512
+        - official_registry_distribution
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 2.10.82
+    notes:
+      - Published 2026-11-13T03:06:40.772Z. Newest release published before the affected one.
+  - artifact_id: wppconnect-server
+    phase: after
+    classification: clean
+    coordinate: pkg:npm/%40wppconnect/server@2.10.93
+    version: 2.10.93
+    filename: server-2.10.93.tgz
+    path: wppconnect-server/after/server-2.10.93.tgz
+    sha256: 0c2bdadd2a52d8cc1f716ae25ee26f22be5f4cd36a66c371a1fd6dd38c912e28
+    size: 554982
+    source:
+      url: https://registry.npmjs.org/@wppconnect/server/-/server-2.10.93.tgz
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - registry_integrity_sha512
+        - official_registry_distribution
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 2.10.82
+    notes:
+      - >-
+        Published 2026-11-24T16:17:34.541Z. First release still served after the incident window;
+        the record names no fixed version.
+unresolved:
+  - artifact_id: wppconnect-server-docker
+    phase: during
+    coordinate: sha256:56a546a38f6e59509f627168c8d67f9c87fd487babf3ad91f375fe99a235c4c7
+    status: unavailable
+    attempts:
+      - >-
+        Forager PURL/SHA-256: time=2026-12-25T10:06:01.542-05:00 level=ERROR msg="command failed"
+        error="hash 56a546a38f6e59509f627168c8d67f9c87fd487babf3ad91f375fe99a235c4c7 unavailable
+        from configured sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/56a546a38f6e59509f627168c8d67f9c87fd487babf3ad91f375fe99a235c4c7;
+        malwarebazaar: MalwareBazaar has no sample for
+        56a546a38f6e59509f627168c8d67f9c87fd487babf3ad91f375fe99a235c4c7: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        56a546a38f6e59509f627168c8d67f9c87fd487babf3ad91f375fe99a235c4c7; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+      - '2026-12-25: docker.io/wppconnect/wppconnect-server answers 404 for tags 2.10.82 and 2.10.83.'
+    last_attempted_at: '2026-12-25T15:19:07.063Z'
+  - artifact_id: wppconnect-server-docker
+    phase: during
+    coordinate: sha256:cc01ce839afeaf865cfeff2e020288f721c46941e14a4e42b0f88e554c7f6aeb
+    status: unavailable
+    attempts:
+      - >-
+        Forager PURL/SHA-256: time=2026-12-25T10:06:02.483-05:00 level=ERROR msg="command failed"
+        error="hash cc01ce839afeaf865cfeff2e020288f721c46941e14a4e42b0f88e554c7f6aeb unavailable
+        from configured sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/cc01ce839afeaf865cfeff2e020288f721c46941e14a4e42b0f88e554c7f6aeb;
+        malwarebazaar: MalwareBazaar has no sample for
+        cc01ce839afeaf865cfeff2e020288f721c46941e14a4e42b0f88e554c7f6aeb: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        cc01ce839afeaf865cfeff2e020288f721c46941e14a4e42b0f88e554c7f6aeb; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+    last_attempted_at: '2026-12-25T15:06:02.499Z'
+  - artifact_id: wppconnect
+    phase: during
+    coordinate: sha1:755274304012c7489e85c23da3c2423d184d113b
+    status: unavailable
+    attempts:
+      - >-
+        Forager PURL/SHA-256: time=2026-12-25T10:06:05.551-05:00 level=ERROR msg="command failed"
+        error="hash 755274304012c7489e85c23da3c2423d184d113b unavailable from configured sources:
+        hopper: content-addressed Hopper lookup requires SHA-256; malwarebazaar: MalwareBazaar has
+        no sample for 755274304012c7489e85c23da3c2423d184d113b: hash_not_found; triage: triage has
+        no file analysis for SHA1 755274304012c7489e85c23da3c2423d184d113b; malshare: download
+        returned status 404"
+    last_attempted_at: '2026-12-25T15:06:05.566Z'

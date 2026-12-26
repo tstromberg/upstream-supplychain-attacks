@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "91f9fdce2f4256d80cb087475e271b3fbddec42a6a9d7e9ae5c615153b8fa03d",
+  "size_bytes": 60967,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "C7xcKKrjUnXK-20261103195553.js",
+        "sha256": "91f9fdce2f4256d80cb087475e271b3fbddec42a6a9d7e9ae5c615153b8fa03d",
+        "size_bytes": 60967
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "web_archive",
+        "at": "2026-12-25T15:32:53.201Z",
+        "url": "https://web.archive.org/web/20261103195553id_/https://cdn.debugbear.com/C7xcKKrjUnXK.js"
+      }
+    }
+  ]
+}

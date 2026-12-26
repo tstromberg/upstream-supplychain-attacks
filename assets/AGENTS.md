@@ -30,7 +30,18 @@ Write **3-4 substantive paragraphs**, normally four when the reporting supports
 them. A synopsis, a sequence of one-sentence fragments, or a list of indicators
 does not substitute for a story. Do not pad thin evidence to reach a paragraph
 count; identify what remains unknown and seek additional reporting when needed.
-Every article must also include a `pull_quote` with nonempty `text` and an `after`
+
+**Use a campaign brief when the campaign is the story.** Many packages swept up
+in a worm have nothing to tell beyond their name and versions. For an attack
+linked to a campaign, one short paragraph is then the whole story, with no pull
+quote. Say what the package is for, what happened to it, and any detail that is
+its own, such as timing, a shared maintainer, or an unusual cleanup. Link the
+campaign and any sibling records in the sentence that mentions them. Leave out
+the campaign's mechanics, generic cleanup advice, and remarks about how the
+catalog is organized. Look for a maintainer's incident report and the registry's
+publish times first; if either has a real story, write the full article.
+
+Every other article must also include a `pull_quote` with nonempty `text` and an `after`
 position naming a story paragraph (counting from 1). Select a useful passage from
 the story; a pull quote is not an excuse to invent a quotation from a source.
 
@@ -125,15 +136,15 @@ These are the current mechanical checks, not a substitute for editorial review:
 | --- | --- |
 | Title | At most 90 Unicode characters; no final `.`, `!`, or `?` |
 | Synopsis | At most 280 Unicode characters; 1–2 sentences |
-| Story | Required; 2–4 paragraphs separated by blank lines; no word or character limit |
+| Story | Required; 2–4 paragraphs separated by blank lines, or 1 for an attack linked to a campaign; no word or character limit |
 | Notes | At most 4 notes per validated list; at most 240 Unicode characters per note |
-| Pull quote | Required; nonempty text; at most 40 words and 2 sentences |
+| Pull quote | Required, except with a one-paragraph campaign brief; nonempty text; at most 40 words and 2 sentences |
 | Pull-quote caption | At most 8 words |
 | Pull-quote position | From 1 through the story paragraph count |
 
 The editorial target for new articles is **3–4 substantive story paragraphs**.
 The validator enforces a minimum of two paragraphs and a pull quote for both
-attacks and campaigns. It does not check reporting depth, attribution, or
+attacks and campaigns, except for campaign briefs. It does not check reporting depth, attribution, or
 narrative flow. Run `make validate` for a strict check of the complete dataset
 without overwriting CSVs. Ordinary CSV generation logs validation issues;
 `YAML2CSV_STRICT=1` makes validation errors fail the command.
@@ -147,7 +158,7 @@ without overwriting CSVs. Ordinary CSV generation logs validation issues;
 - `artifact.name` and `artifact.package` identify concrete affected things: packages, plugins, actions, images, releases, installers, archives, update channels, or source trees. Use package names and official product names here, not prose
 - `title` is the human headline. It should make sense as a timeline label and detail-page heading. Include the target and the compromise path, payload, or downstream impact. Keep it short, usually 5-9 words, with a hard cap of 90 characters and no sentence-ending punctuation. Do not put a full synopsis, date range, month, year, or every affected package in the title unless the date is needed to distinguish otherwise identical records.
 - `synopsis` is the compact factual summary. Use 2 sentences normally, or 1 sentence when the event is simple, with a hard cap of 280 characters. State what happened and why it mattered; do not merely repeat the title. Prefer scope, delivery path, payload, or impact over color
-- `story` is the article, distinct from the compact synopsis. Newly researched entries should include 3-4 substantive paragraphs following the storytelling guidance above. All records must satisfy the two-paragraph minimum and include a pull quote.
+- `story` is the article, distinct from the compact synopsis. Newly researched entries should include 3-4 substantive paragraphs following the storytelling guidance above. All records must satisfy the two-paragraph minimum and include a pull quote, except a one-paragraph campaign brief. Link other records as `[[record-id]]` or `[[record-id|label]]`.
 - `method.phase` is the lifecycle point where the malicious change entered the trusted path, such as `source`, `dependency`, `ci_cd`, or `distribution`. It is not the name or type of the service. A package registry, vendor download site, update server, CDN, GitHub Release, FTP server, app store, or physical media can all be `phase: distribution`
 - `target.name` and `artifact.name` are proper names: the project, vendor, product, package, plugin, installer, source archive, update channel, or service that was attacked or served to users
 - `target.kind` and `artifact.kind` are type labels: what sort of thing the name refers to, such as `library`, `application`, `firmware`, `package_registry`, `distribution_site`, `update_service`, `source_archive`, `binary_archive`, `installer`, or `ci_cd_action`

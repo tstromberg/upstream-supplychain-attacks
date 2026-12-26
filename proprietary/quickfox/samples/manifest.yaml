@@ -1,0 +1,31 @@
+schema_version: 1
+samples:
+  - artifact_id: quickfox
+    phase: during
+    classification: malicious
+    coordinate: sha256:3bd3b300f3278520819a06d0cb1f0eadbf946dbbc11352538246ff075eb427f1
+    filename: update.zip
+    path: quickfox/during/update.zip
+    sha256: 3bd3b300f3278520819a06d0cb1f0eadbf946dbbc11352538246ff075eb427f1
+    size: 2561037
+    source:
+      url: https://tria.ge/api/v0/samples/260805-k8dqgagh63/sample
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: malware_sandbox
+    verification:
+      status: payload_only
+      basis:
+        - reported_digest_matched
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - triage_custody
+        - measured_sha256
+    notes:
+      - >-
+        Second-stage archive that Fortinet listed. It holds csmonitor.exe and the listed
+        Microsoft.ServiceHosting.Tools.dll (795594ad…) and update.bin (5cbb6437…). The trojanized
+        installer has not been found.
+    scope: incident
+unresolved: []

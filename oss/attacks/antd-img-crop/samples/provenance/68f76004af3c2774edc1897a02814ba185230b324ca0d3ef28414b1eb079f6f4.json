@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "sha256": "68f76004af3c2774edc1897a02814ba185230b324ca0d3ef28414b1eb079f6f4",
+  "size_bytes": 15835298,
+  "acquisitions": [
+    {
+      "feed": {
+        "at": "2026-10-31T01:50:04.724726Z",
+        "raw": {
+          "note": "sandbox score 8 or higher, of 10",
+          "basis": "predicted",
+          "claim": "malicious",
+          "source": "triage",
+          "subject": "68f76004af3c2774edc1897a02814ba185230b324ca0d3ef28414b1eb079f6f4",
+          "operator": "hatching-triage"
+        },
+        "url": "https://tria.ge/261031-bvzakstz4m",
+        "format": "hopper.sighting.v1",
+        "status": "complete",
+        "source_id": "triage"
+      },
+      "fetch": {
+        "at": "2026-10-31T02:10:44.538649354Z",
+        "url": "https://tria.ge/api/v0/samples/261031-bvzakstz4m/sample",
+        "category": "sighted",
+        "collector": "forager"
+      },
+      "package": {
+        "feed": "triage",
+        "name": "68f76004af3c2774edc1897a02814ba185230b324ca0d3ef28414b1eb079f6f4"
+      },
+      "artifact": {
+        "sha256": "68f76004af3c2774edc1897a02814ba185230b324ca0d3ef28414b1eb079f6f4",
+        "filename": "2026-10-30_6c886e9a5f8bb00525f13b33c1ee0b53_dosia_glassworm_poet-rat_qnapcrypt",
+        "size_bytes": 15835298
+      },
+      "schema_version": "1.0"
+    }
+  ]
+}

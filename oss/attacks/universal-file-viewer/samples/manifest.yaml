@@ -16,4 +16,60 @@ samples:
       basis:
         - publisher_digest_reproduced
         - official_distribution_endpoint
+  - artifact_id: universal-file-viewer
+    phase: before
+    classification: clean
+    coordinate: pkg:pub/universal_file_viewer@0.1.4
+    version: 0.1.4
+    filename: universal_file_viewer-0.1.4.tar.gz
+    path: universal-file-viewer/before/universal_file_viewer-0.1.4.tar.gz
+    sha256: e14e63432ce99f230c9fbe537fd007b22bf7fcfc383365789294767bab11d1e0
+    size: 292881
+    source:
+      url: https://pub.dev/api/archives/universal_file_viewer-0.1.4.tar.gz
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - registry_published_archive_sha256
+        - official_registry_distribution
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 0.1.5
+    notes:
+      - Published 2026-05-18, the last version pub.dev serves before 0.1.5.
+  - artifact_id: universal-file-viewer
+    phase: after
+    classification: clean
+    coordinate: pkg:pub/universal_file_viewer@0.1.7
+    version: 0.1.7
+    filename: universal_file_viewer-0.1.7.tar.gz
+    path: universal-file-viewer/after/universal_file_viewer-0.1.7.tar.gz
+    sha256: 3a93b68b22e1d696298091b0cf663a285b05f80a4666623c3e058b97a7074238
+    size: 294214
+    source:
+      url: https://pub.dev/api/archives/universal_file_viewer-0.1.7.tar.gz
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - registry_published_archive_sha256
+        - official_registry_distribution
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 0.1.5
+    notes:
+      - Published 2026-09-08, the first version pub.dev serves after 0.1.5.
 unresolved: []

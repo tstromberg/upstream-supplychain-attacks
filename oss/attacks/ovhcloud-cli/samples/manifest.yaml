@@ -1,5 +1,83 @@
 schema_version: 1
-samples: []
+samples:
+  - artifact_id: ovhcloud-cli
+    phase: before
+    classification: clean
+    coordinate: pkg:github/ovh/ovhcloud-cli@v0.10.0
+    version: v0.10.0
+    filename: ovhcloud-cli-v0.10.0_Linux_x86_64.tar.gz
+    path: ovhcloud-cli/before/ovhcloud-cli-v0.10.0_Linux_x86_64.tar.gz
+    sha256: 5cca039f7a1e815992f83c3918229faa1cffc8ccb417d65449b9b9786ab96d7f
+    size: 7965357
+    source:
+      url: >-
+        https://github.com/ovh/ovhcloud-cli/releases/download/v0.10.0/ovhcloud-cli_Linux_x86_64.tar.gz
+      retrieved_at: '2026-12-25T15:32:53.201Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - published_digest_release_checksums
+        - official_github_release_asset
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: v0.11.0
+      - phase: during
+        version: v0.12.0
+      - phase: during
+        version: v0.13.0
+      - phase: during
+        version: v0.14.0
+      - phase: during
+        version: v0.15.0
+    notes:
+      - >-
+        Linux x86_64 build of v0.10.0, published March 2, 2026: the newest release before the
+        affected set. Digest matches the checksums file of the release.
+  - artifact_id: ovhcloud-cli
+    phase: after
+    classification: remediated
+    coordinate: pkg:github/ovh/ovhcloud-cli@v0.16.0
+    version: v0.16.0
+    filename: ovhcloud-cli-v0.16.0_Linux_x86_64.tar.gz
+    path: ovhcloud-cli/after/ovhcloud-cli-v0.16.0_Linux_x86_64.tar.gz
+    sha256: 527fb1c9bde0680837601e08bc064783b57eb301ab5a81fb9c1fc17f466f2898
+    size: 10021622
+    source:
+      url: >-
+        https://github.com/ovh/ovhcloud-cli/releases/download/v0.16.0/ovhcloud-cli_Linux_x86_64.tar.gz
+      retrieved_at: '2026-12-25T15:32:53.201Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - published_digest_release_checksums
+        - official_github_release_asset
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: v0.11.0
+      - phase: during
+        version: v0.12.0
+      - phase: during
+        version: v0.13.0
+      - phase: during
+        version: v0.14.0
+      - phase: during
+        version: v0.15.0
+    notes:
+      - >-
+        Linux x86_64 build of v0.16.0, the fixed release named by the incident record. Digest
+        matches the checksums file of the release.
 unresolved:
   - artifact_id: ovhcloud-cli
     phase: during

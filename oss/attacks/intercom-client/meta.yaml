@@ -35,6 +35,13 @@
     that already allowed outbound traffic to GitHub, the exfiltration
     looked indistinguishable from ordinary developer activity, and
     network-egress filtering offered little defense.
+  pull_quote:
+    text: >-
+      The payload authenticated against `api.github.com`, created a private
+      repository under the victim's own GitHub account, and committed the
+      encrypted loot there.
+    caption: The loot stayed on GitHub
+    after: 4
   start_date: 2026-04-30
   end_date: 2026-04-30
   target:

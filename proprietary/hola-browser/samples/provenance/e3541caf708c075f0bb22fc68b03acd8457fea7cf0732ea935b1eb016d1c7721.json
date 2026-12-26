@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "e3541caf708c075f0bb22fc68b03acd8457fea7cf0732ea935b1eb016d1c7721",
+  "size_bytes": 9772544,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "me.exe",
+        "sha256": "e3541caf708c075f0bb22fc68b03acd8457fea7cf0732ea935b1eb016d1c7721",
+        "size_bytes": 9772544
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "malware_sandbox",
+        "at": "2026-12-25T19:55:51.866Z",
+        "url": "https://tria.ge/api/v0/samples/260401-g1s9eagz9r/sample"
+      }
+    }
+  ]
+}

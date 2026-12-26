@@ -12,6 +12,13 @@
     Proofpoint grouped the extension with the broader Chrome Web Store hijacking spree. The common mechanics were maintainer phishing, a legitimate extension listing, and remote JavaScript tied to shared ad-fraud and redirection infrastructure.
 
     This leaf record preserves the Infinity New Tab version and store boundary. The campaign record carries the shared phishing domains, redirect infrastructure, and cross-extension behavior.
+  pull_quote:
+    text: >-
+      Because the extension controlled the browser's new-tab experience, a
+      compromised update had a natural place to influence searches, redirects,
+      and advertising.
+    caption: It already owned the new tab
+    after: 2
   start_date: 2017-07-28
   end_date: 2017-08-15
   target:

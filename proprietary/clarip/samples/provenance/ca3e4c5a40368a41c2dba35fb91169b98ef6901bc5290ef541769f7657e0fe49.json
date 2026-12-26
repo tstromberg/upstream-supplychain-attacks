@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "ca3e4c5a40368a41c2dba35fb91169b98ef6901bc5290ef541769f7657e0fe49",
+  "size_bytes": 14661,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "donotsell.min-20261217102541.js",
+        "sha256": "ca3e4c5a40368a41c2dba35fb91169b98ef6901bc5290ef541769f7657e0fe49",
+        "size_bytes": 14661
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "web_archive",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://web.archive.org/web/20261217102541id_/https://cdn.clarip.com/bn/donotsell/assets/js/donotsell.min.js"
+      }
+    }
+  ]
+}

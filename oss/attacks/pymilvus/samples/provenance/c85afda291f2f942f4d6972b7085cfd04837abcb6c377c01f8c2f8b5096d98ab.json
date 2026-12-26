@@ -1,0 +1,74 @@
+{
+  "schema_version": 2,
+  "sha256": "c85afda291f2f942f4d6972b7085cfd04837abcb6c377c01f8c2f8b5096d98ab",
+  "size_bytes": 425995,
+  "acquisitions": [
+    {
+      "fetch": {
+        "at": "2026-12-22T07:25:09.694936142Z",
+        "url": "https://files.pythonhosted.org/packages/14/c2/6ab5afa53fae2745f5d22efea6852637c39575d996cd275a18595a5ddf8a/pymilvus-3.0.6.tar.gz",
+        "category": "new",
+        "collector": "forager"
+      },
+      "package": {
+        "feed": "pypi.org",
+        "name": "pymilvus",
+        "purl": "pkg:pypi/pymilvus@3.0.6",
+        "version": "3.0.6",
+        "ecosystem": "python"
+      },
+      "artifact": {
+        "sha256": "c85afda291f2f942f4d6972b7085cfd04837abcb6c377c01f8c2f8b5096d98ab",
+        "filename": "pymilvus-3.0.6.tar.gz",
+        "size_bytes": 425995
+      },
+      "registry": {
+        "at": "2026-12-23T12:03:05Z",
+        "url": "",
+        "format": "fletch.registry",
+        "record": {
+          "name": "pymilvus",
+          "title": null,
+          "author": "PyMilvus Team",
+          "rating": null,
+          "license": null,
+          "version": "3.0.6",
+          "age_days": 0,
+          "homepage": null,
+          "ecosystem": "pypi",
+          "favorites": null,
+          "publisher": null,
+          "deprecated": null,
+          "file_count": null,
+          "repository": "https://github.com/milvus-io/pymilvus",
+          "description": "Python SDK for Milvus",
+          "maintainers": 2,
+          "published_at": 1797924264,
+          "rating_count": null,
+          "releases_24h": null,
+          "releases_48h": null,
+          "release_count": null,
+          "security_hold": null,
+          "unpacked_size": 895553,
+          "latest_version": "3.0.6",
+          "downloads_total": null,
+          "version_removed": false,
+          "downloads_recent": null,
+          "package_age_days": null,
+          "repository_commit": null,
+          "first_published_at": null,
+          "has_install_script": null,
+          "publisher_verified": null,
+          "vulnerability_count": null,
+          "previous_published_at": null,
+          "publisher_email_domain": "zilliz.com",
+          "publisher_in_maintainers": null
+        },
+        "status": "partial",
+        "ecosystem": "pypi",
+        "source_id": "pypi"
+      },
+      "schema_version": "1.0"
+    }
+  ]
+}

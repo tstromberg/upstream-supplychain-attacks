@@ -12,6 +12,13 @@
     Proofpoint tied Web Paint to the same campaign infrastructure used against several other extensions. The common behavior was remote JavaScript loading for ad injection, redirect monetization, and credential-theft-capable browser activity.
 
     This leaf record preserves the Web Paint version and store distribution boundary. The campaign record carries the shared phishing domains, redirect infrastructure, and cross-extension behavior.
+  pull_quote:
+    text: >-
+      Users received the malicious code from the official Chrome Web Store
+      listing, which made the compromise a publisher-account problem rather
+      than a user search or installation mistake.
+    caption: Users had made no mistake
+    after: 2
   start_date: 2017-07-28
   end_date: 2017-08-15
   target:

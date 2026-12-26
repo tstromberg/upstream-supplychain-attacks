@@ -1,0 +1,539 @@
+{
+  "schema_version": 2,
+  "sha256": "ca512d73d5b91f415342e8dfd98aaacb8125cbd448ef95e784af64ab45705ff6",
+  "size_bytes": 21967226,
+  "acquisitions": [
+    {
+      "feed": {
+        "at": "2026-12-03T04:07:10.903701803Z",
+        "raw": {
+          "search": {
+            "id": "261116-wtmwdafs3j",
+            "kind": "file",
+            "sha256": "ca512d73d5b91f415342e8dfd98aaacb8125cbd448ef95e784af64ab45705ff6",
+            "status": "reported",
+            "filename": "b2_py39_agent.7z",
+            "completed": "2026-11-16T18:18:45Z",
+            "submitted": "2026-11-16T18:12:54Z"
+          },
+          "summary": {
+            "meta": {
+              "channel": "public"
+            },
+            "owner": "fe-hpt-04168b48dafbce6b7.recfut.net",
+            "score": 6,
+            "tasks": {
+              "261116-wtmwdafs3j-static1": {
+                "kind": "static",
+                "sigs": 3,
+                "tags": [
+                  "pdf",
+                  "evasion"
+                ],
+                "score": 6,
+                "status": "reported"
+              },
+              "261116-wtmwdafs3j-behavioral1": {
+                "os": "windows10-2004-x64",
+                "kind": "behavioral",
+                "pick": "static1/unpack001/py39/Lib/Scripts/pywin32_postinstall.py",
+                "sigs": 4,
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "status": "reported",
+                "target": "py39/Lib/Scripts/pywin32_postinstall.py",
+                "backend": "sbx4m72",
+                "timeout": 150,
+                "resource": "win10v2004-20260911-en"
+              },
+              "261116-wtmwdafs3j-behavioral2": {
+                "os": "windows11-ltsc_2024-x64",
+                "kind": "behavioral",
+                "pick": "static1/unpack001/py39/Lib/Scripts/pywin32_postinstall.py",
+                "sigs": 4,
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "status": "reported",
+                "target": "py39/Lib/Scripts/pywin32_postinstall.py",
+                "backend": "sbx4m182",
+                "timeout": 150,
+                "resource": "win11ltsc2024-20260911-en"
+              },
+              "261116-wtmwdafs3j-behavioral3": {
+                "os": "windows10-2004-x64",
+                "kind": "behavioral",
+                "pick": "static1/unpack001/py39/Lib/Scripts/pywin32_testall.py",
+                "sigs": 4,
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "status": "reported",
+                "target": "py39/Lib/Scripts/pywin32_testall.py",
+                "backend": "sbx4m72",
+                "timeout": 150,
+                "resource": "win10v2004-20260911-en"
+              },
+              "261116-wtmwdafs3j-behavioral4": {
+                "os": "windows11-ltsc_2024-x64",
+                "kind": "behavioral",
+                "pick": "static1/unpack001/py39/Lib/Scripts/pywin32_testall.py",
+                "sigs": 4,
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "status": "reported",
+                "target": "py39/Lib/Scripts/pywin32_testall.py",
+                "backend": "sbx4m182",
+                "timeout": 150,
+                "resource": "win11ltsc2024-20260911-en"
+              },
+              "261116-wtmwdafs3j-behavioral5": {
+                "os": "windows10-2004-x64",
+                "kind": "behavioral",
+                "pick": "static1/unpack001/py39/Lib/site-packages/Crypto/Cipher/AES.py",
+                "sigs": 4,
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "status": "reported",
+                "target": "py39/Lib/site-packages/Crypto/Cipher/AES.py",
+                "backend": "sbx4m74",
+                "timeout": 150,
+                "resource": "win10v2004-20260911-en"
+              },
+              "261116-wtmwdafs3j-behavioral6": {
+                "os": "windows11-ltsc_2024-x64",
+                "kind": "behavioral",
+                "pick": "static1/unpack001/py39/Lib/site-packages/Crypto/Cipher/AES.py",
+                "sigs": 4,
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "status": "reported",
+                "target": "py39/Lib/site-packages/Crypto/Cipher/AES.py",
+                "backend": "sbx4m182",
+                "timeout": 150,
+                "resource": "win11ltsc2024-20260911-en"
+              },
+              "261116-wtmwdafs3j-behavioral7": {
+                "os": "windows10-2004-x64",
+                "kind": "behavioral",
+                "pick": "static1/unpack001/py39/Lib/site-packages/Crypto/Cipher/ARC2.py",
+                "sigs": 4,
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "status": "reported",
+                "target": "py39/Lib/site-packages/Crypto/Cipher/ARC2.py",
+                "backend": "sbx4m65",
+                "timeout": 150,
+                "resource": "win10v2004-20260911-en"
+              },
+              "261116-wtmwdafs3j-behavioral8": {
+                "os": "windows11-ltsc_2024-x64",
+                "kind": "behavioral",
+                "pick": "static1/unpack001/py39/Lib/site-packages/Crypto/Cipher/ARC2.py",
+                "sigs": 4,
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "status": "reported",
+                "target": "py39/Lib/site-packages/Crypto/Cipher/ARC2.py",
+                "backend": "sbx4m183",
+                "timeout": 150,
+                "resource": "win11ltsc2024-20260911-en"
+              },
+              "261116-wtmwdafs3j-behavioral9": {
+                "os": "windows10-2004-x64",
+                "kind": "behavioral",
+                "pick": "static1/unpack001/py39/Lib/site-packages/Crypto/Cipher/ARC4.py",
+                "sigs": 4,
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "status": "reported",
+                "target": "py39/Lib/site-packages/Crypto/Cipher/ARC4.py",
+                "backend": "sbx4m75",
+                "timeout": 150,
+                "resource": "win10v2004-20260911-en"
+              },
+              "261116-wtmwdafs3j-behavioral10": {
+                "os": "windows11-ltsc_2024-x64",
+                "kind": "behavioral",
+                "pick": "static1/unpack001/py39/Lib/site-packages/Crypto/Cipher/ARC4.py",
+                "sigs": 4,
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "status": "reported",
+                "target": "py39/Lib/site-packages/Crypto/Cipher/ARC4.py",
+                "backend": "sbx4m175",
+                "timeout": 150,
+                "resource": "win11ltsc2024-20260911-en"
+              },
+              "261116-wtmwdafs3j-behavioral11": {
+                "os": "windows10-2004-x64",
+                "kind": "behavioral",
+                "pick": "static1/unpack001/py39/Lib/site-packages/Crypto/Cipher/Blowfish.py",
+                "sigs": 4,
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "status": "reported",
+                "target": "py39/Lib/site-packages/Crypto/Cipher/Blowfish.py",
+                "backend": "sbx4m73",
+                "timeout": 150,
+                "resource": "win10v2004-20260911-en"
+              },
+              "261116-wtmwdafs3j-behavioral12": {
+                "os": "windows11-ltsc_2024-x64",
+                "kind": "behavioral",
+                "pick": "static1/unpack001/py39/Lib/site-packages/Crypto/Cipher/Blowfish.py",
+                "sigs": 4,
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "status": "reported",
+                "target": "py39/Lib/site-packages/Crypto/Cipher/Blowfish.py",
+                "backend": "sbx4m173",
+                "timeout": 150,
+                "resource": "win11ltsc2024-20260911-en"
+              },
+              "261116-wtmwdafs3j-behavioral13": {
+                "os": "windows10-2004-x64",
+                "kind": "behavioral",
+                "pick": "static1/unpack001/py39/Lib/site-packages/Crypto/Cipher/CAST.py",
+                "sigs": 4,
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "status": "reported",
+                "target": "py39/Lib/site-packages/Crypto/Cipher/CAST.py",
+                "backend": "sbx4m74",
+                "timeout": 150,
+                "resource": "win10v2004-20260911-en"
+              },
+              "261116-wtmwdafs3j-behavioral14": {
+                "os": "windows11-ltsc_2024-x64",
+                "kind": "behavioral",
+                "pick": "static1/unpack001/py39/Lib/site-packages/Crypto/Cipher/CAST.py",
+                "sigs": 4,
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "status": "reported",
+                "target": "py39/Lib/site-packages/Crypto/Cipher/CAST.py",
+                "backend": "sbx4m60",
+                "timeout": 150,
+                "resource": "win11ltsc2024-20260911-en"
+              },
+              "261116-wtmwdafs3j-behavioral15": {
+                "os": "windows10-2004-x64",
+                "kind": "behavioral",
+                "pick": "static1/unpack001/py39/Lib/site-packages/Crypto/Cipher/ChaCha20.py",
+                "sigs": 4,
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "status": "reported",
+                "target": "py39/Lib/site-packages/Crypto/Cipher/ChaCha20.py",
+                "backend": "sbx4m65",
+                "timeout": 150,
+                "resource": "win10v2004-20260911-en"
+              },
+              "261116-wtmwdafs3j-behavioral16": {
+                "os": "windows11-ltsc_2024-x64",
+                "kind": "behavioral",
+                "pick": "static1/unpack001/py39/Lib/site-packages/Crypto/Cipher/ChaCha20.py",
+                "sigs": 4,
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "status": "reported",
+                "target": "py39/Lib/site-packages/Crypto/Cipher/ChaCha20.py",
+                "backend": "sbx4m61",
+                "timeout": 150,
+                "resource": "win11ltsc2024-20260911-en"
+              },
+              "261116-wtmwdafs3j-behavioral17": {
+                "os": "windows10-2004-x64",
+                "kind": "behavioral",
+                "pick": "static1/unpack001/py39/Lib/site-packages/Crypto/Cipher/ChaCha20_Poly1305.py",
+                "sigs": 4,
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "status": "reported",
+                "target": "py39/Lib/site-packages/Crypto/Cipher/ChaCha20_Poly1305.py",
+                "backend": "sbx4m75",
+                "timeout": 150,
+                "resource": "win10v2004-20260911-en"
+              },
+              "261116-wtmwdafs3j-behavioral18": {
+                "os": "windows11-ltsc_2024-x64",
+                "kind": "behavioral",
+                "pick": "static1/unpack001/py39/Lib/site-packages/Crypto/Cipher/ChaCha20_Poly1305.py",
+                "sigs": 4,
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "status": "reported",
+                "target": "py39/Lib/site-packages/Crypto/Cipher/ChaCha20_Poly1305.py",
+                "backend": "sbx4m72",
+                "timeout": 150,
+                "resource": "win11ltsc2024-20260911-en"
+              },
+              "261116-wtmwdafs3j-behavioral19": {
+                "os": "windows10-2004-x64",
+                "kind": "behavioral",
+                "pick": "static1/unpack001/py39/Lib/site-packages/Crypto/Cipher/DES.py",
+                "sigs": 4,
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "status": "reported",
+                "target": "py39/Lib/site-packages/Crypto/Cipher/DES.py",
+                "backend": "sbx4m63",
+                "timeout": 150,
+                "resource": "win10v2004-20260911-en"
+              },
+              "261116-wtmwdafs3j-behavioral20": {
+                "os": "windows11-ltsc_2024-x64",
+                "kind": "behavioral",
+                "pick": "static1/unpack001/py39/Lib/site-packages/Crypto/Cipher/DES.py",
+                "sigs": 4,
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "status": "reported",
+                "target": "py39/Lib/site-packages/Crypto/Cipher/DES.py",
+                "backend": "sbx4m182",
+                "timeout": 150,
+                "resource": "win11ltsc2024-20260911-en"
+              },
+              "261116-wtmwdafs3j-behavioral21": {
+                "os": "windows10-2004-x64",
+                "kind": "behavioral",
+                "pick": "static1/unpack001/py39/Lib/site-packages/Crypto/Cipher/DES3.py",
+                "sigs": 4,
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "status": "reported",
+                "target": "py39/Lib/site-packages/Crypto/Cipher/DES3.py",
+                "backend": "sbx4m62",
+                "timeout": 150,
+                "resource": "win10v2004-20260911-en"
+              },
+              "261116-wtmwdafs3j-behavioral22": {
+                "os": "windows11-ltsc_2024-x64",
+                "kind": "behavioral",
+                "pick": "static1/unpack001/py39/Lib/site-packages/Crypto/Cipher/DES3.py",
+                "sigs": 4,
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "status": "reported",
+                "target": "py39/Lib/site-packages/Crypto/Cipher/DES3.py",
+                "backend": "sbx4m175",
+                "timeout": 150,
+                "resource": "win11ltsc2024-20260911-en"
+              },
+              "261116-wtmwdafs3j-behavioral23": {
+                "os": "windows10-2004-x64",
+                "kind": "behavioral",
+                "pick": "static1/unpack001/py39/Lib/site-packages/Crypto/Cipher/PKCS1_OAEP.py",
+                "sigs": 4,
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "status": "reported",
+                "target": "py39/Lib/site-packages/Crypto/Cipher/PKCS1_OAEP.py",
+                "backend": "sbx4m64",
+                "timeout": 150,
+                "resource": "win10v2004-20260911-en"
+              },
+              "261116-wtmwdafs3j-behavioral24": {
+                "os": "windows11-ltsc_2024-x64",
+                "kind": "behavioral",
+                "pick": "static1/unpack001/py39/Lib/site-packages/Crypto/Cipher/PKCS1_OAEP.py",
+                "sigs": 4,
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "status": "reported",
+                "target": "py39/Lib/site-packages/Crypto/Cipher/PKCS1_OAEP.py",
+                "backend": "sbx4m183",
+                "timeout": 150,
+                "resource": "win11ltsc2024-20260911-en"
+              },
+              "261116-wtmwdafs3j-behavioral25": {
+                "os": "windows10-2004-x64",
+                "kind": "behavioral",
+                "pick": "static1/unpack001/py39/Lib/site-packages/Crypto/Cipher/PKCS1_v1_5.py",
+                "sigs": 4,
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "status": "reported",
+                "target": "py39/Lib/site-packages/Crypto/Cipher/PKCS1_v1_5.py",
+                "backend": "sbx4m74",
+                "timeout": 150,
+                "resource": "win10v2004-20260911-en"
+              },
+              "261116-wtmwdafs3j-behavioral26": {
+                "os": "windows11-ltsc_2024-x64",
+                "kind": "behavioral",
+                "pick": "static1/unpack001/py39/Lib/site-packages/Crypto/Cipher/PKCS1_v1_5.py",
+                "sigs": 4,
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "status": "reported",
+                "target": "py39/Lib/site-packages/Crypto/Cipher/PKCS1_v1_5.py",
+                "backend": "sbx4m72",
+                "timeout": 150,
+                "resource": "win11ltsc2024-20260911-en"
+              },
+              "261116-wtmwdafs3j-behavioral27": {
+                "os": "windows10-2004-x64",
+                "kind": "behavioral",
+                "pick": "static1/unpack001/py39/Lib/site-packages/Crypto/Cipher/Salsa20.py",
+                "sigs": 4,
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "status": "reported",
+                "target": "py39/Lib/site-packages/Crypto/Cipher/Salsa20.py",
+                "backend": "sbx4m75",
+                "timeout": 150,
+                "resource": "win10v2004-20260911-en"
+              },
+              "261116-wtmwdafs3j-behavioral28": {
+                "os": "windows11-ltsc_2024-x64",
+                "kind": "behavioral",
+                "pick": "static1/unpack001/py39/Lib/site-packages/Crypto/Cipher/Salsa20.py",
+                "sigs": 4,
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "status": "reported",
+                "target": "py39/Lib/site-packages/Crypto/Cipher/Salsa20.py",
+                "backend": "sbx4m173",
+                "timeout": 150,
+                "resource": "win11ltsc2024-20260911-en"
+              },
+              "261116-wtmwdafs3j-behavioral29": {
+                "os": "windows10-2004-x64",
+                "kind": "behavioral",
+                "pick": "static1/unpack001/py39/Lib/site-packages/Crypto/Cipher/_ARC4.pyd",
+                "score": 1,
+                "status": "reported",
+                "target": "py39/Lib/site-packages/Crypto/Cipher/_ARC4.dll",
+                "backend": "sbx4m65",
+                "timeout": 150,
+                "resource": "win10v2004-20260911-en"
+              },
+              "261116-wtmwdafs3j-behavioral30": {
+                "os": "windows11-ltsc_2024-x64",
+                "kind": "behavioral",
+                "pick": "static1/unpack001/py39/Lib/site-packages/Crypto/Cipher/_ARC4.pyd",
+                "score": 1,
+                "status": "reported",
+                "target": "py39/Lib/site-packages/Crypto/Cipher/_ARC4.dll",
+                "backend": "sbx4m182",
+                "timeout": 150,
+                "resource": "win11ltsc2024-20260911-en"
+              },
+              "261116-wtmwdafs3j-behavioral31": {
+                "os": "windows10-2004-x64",
+                "kind": "behavioral",
+                "pick": "static1/unpack001/py39/Lib/site-packages/Crypto/Cipher/_EKSBlowfish.py",
+                "sigs": 4,
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "status": "reported",
+                "target": "py39/Lib/site-packages/Crypto/Cipher/_EKSBlowfish.py",
+                "backend": "sbx4m64",
+                "timeout": 150,
+                "resource": "win10v2004-20260911-en"
+              },
+              "261116-wtmwdafs3j-behavioral32": {
+                "os": "windows11-ltsc_2024-x64",
+                "kind": "behavioral",
+                "pick": "static1/unpack001/py39/Lib/site-packages/Crypto/Cipher/_EKSBlowfish.py",
+                "sigs": 4,
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "status": "reported",
+                "target": "py39/Lib/site-packages/Crypto/Cipher/_EKSBlowfish.py",
+                "backend": "sbx4m73",
+                "timeout": 150,
+                "resource": "win11ltsc2024-20260911-en"
+              }
+            },
+            "custom": "frontend:1391140e-e59b-4283-b39f-37892a6701e1",
+            "org_id": "79c000ee-1fe4-47db-bdfa-539df85fd004",
+            "sample": "261116-wtmwdafs3j",
+            "sha256": "ca512d73d5b91f415342e8dfd98aaacb8125cbd448ef95e784af64ab45705ff6",
+            "status": "reported",
+            "target": "b2_py39_agent.7z",
+            "created": "2026-11-16T18:12:54Z",
+            "completed": "2026-11-16T18:18:45Z"
+          }
+        },
+        "url": "https://tria.ge/api/v0/samples/261116-wtmwdafs3j/summary",
+        "format": "triage.v1",
+        "status": "complete",
+        "ecosystem": "7z",
+        "source_id": "triage"
+      },
+      "fetch": {
+        "at": "2026-12-03T04:07:27.099582056Z",
+        "url": "https://tria.ge/api/v0/samples/261116-wtmwdafs3j/sample",
+        "category": "bad",
+        "collector": "forager"
+      },
+      "artifact": {
+        "sha256": "ca512d73d5b91f415342e8dfd98aaacb8125cbd448ef95e784af64ab45705ff6",
+        "filename": "b2_py39_agent.7z",
+        "size_bytes": 21967226
+      },
+      "schema_version": "1.0"
+    }
+  ]
+}

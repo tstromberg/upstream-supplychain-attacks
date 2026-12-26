@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "49898f77d08af6032bd082d93d10bb7fe4483b2a6917d2c0179721b650c4fb7b",
+  "size_bytes": 1327613,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "ant-design-pro-components-58c108386ac19e5081a849f86a7273b1796c0ce2.tar.gz",
+        "sha256": "49898f77d08af6032bd082d93d10bb7fe4483b2a6917d2c0179721b650c4fb7b",
+        "size_bytes": 1327613
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "official_repository_archive",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://codeload.github.com/ant-design/pro-components/tar.gz/58c108386ac19e5081a849f86a7273b1796c0ce2"
+      }
+    }
+  ]
+}

@@ -11,6 +11,12 @@
     The payload was Xctdoor, a Go DLL backdoor named from strings such as `XctMain`. It injected into processes including `taskhost.exe`, `taskhostex.exe`, `taskhostw.exe`, and `explorer.exe`, copied itself to an Edge package settings path as `roaming.dat`, and installed startup persistence.
 
     This record stays scoped to the ERP update path. Public reporting did not prove a broad customer compromise or publish victim counts, but it did identify the affected mechanism, payload family, and Korean industrial target set.
+  pull_quote:
+    text: >-
+      The attacker appears to have abused a Korean ERP update server, then
+      used the ERP update program as the trusted local execution path.
+    caption: Business software opened the door
+    after: 1
   start_date: 2024-05-01
   end_date: 2024-05-31
   target:

@@ -33,6 +33,13 @@
     This record covers the `@opengov/form-builder` artifact. The broader
     Trivy credential theft, self-propagation behavior, and destructive
     Kubernetes payloads sit on the TeamPCP campaign page.
+  pull_quote:
+    text: >-
+      Anywhere a stolen token could reach, CanisterWorm enumerated the
+      account's packages, bumped a patch version, and pushed a backdoored
+      release.
+    caption: Each stolen token fed the worm
+    after: 2
   start_date: 2026-03-21
   end_date: 2026-03-21
   target:

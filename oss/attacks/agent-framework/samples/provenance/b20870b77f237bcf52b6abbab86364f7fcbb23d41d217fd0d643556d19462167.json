@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "b20870b77f237bcf52b6abbab86364f7fcbb23d41d217fd0d643556d19462167",
+  "size_bytes": 14301,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "agent_framework-1.26.0.tar.gz",
+        "sha256": "b20870b77f237bcf52b6abbab86364f7fcbb23d41d217fd0d643556d19462167",
+        "size_bytes": 14301
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "distribution",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://files.pythonhosted.org/packages/56/bf/b5bb8dc92f6b744433f67d1bb9c5d3b8b7968247e7dfe923edd0880e4459/agent_framework-1.26.0.tar.gz"
+      }
+    }
+  ]
+}

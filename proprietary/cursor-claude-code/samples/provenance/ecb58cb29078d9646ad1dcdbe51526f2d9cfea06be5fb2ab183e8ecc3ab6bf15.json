@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "sha256": "ecb58cb29078d9646ad1dcdbe51526f2d9cfea06be5fb2ab183e8ecc3ab6bf15",
+  "size_bytes": 3692922,
+  "acquisitions": [
+    {
+      "feed": {
+        "at": "2026-10-30T11:29:37.193795Z",
+        "raw": {
+          "note": "2.1.313 ClaudeCode CursorCompromise Extension js VSCode",
+          "basis": "hosted",
+          "claim": "malicious",
+          "source": "bazaar",
+          "subject": "ecb58cb29078d9646ad1dcdbe51526f2d9cfea06be5fb2ab183e8ecc3ab6bf15",
+          "operator": "abuse.ch"
+        },
+        "url": "https://bazaar.abuse.ch/sample/ecb58cb29078d9646ad1dcdbe51526f2d9cfea06be5fb2ab183e8ecc3ab6bf15/",
+        "format": "hopper.sighting.v1",
+        "status": "complete",
+        "source_id": "bazaar"
+      },
+      "fetch": {
+        "at": "2026-10-30T11:29:55.419725912Z",
+        "url": "https://mb-api.abuse.ch/api/v1/",
+        "category": "bad",
+        "collector": "forager"
+      },
+      "package": {
+        "feed": "bazaar",
+        "name": "ecb58cb29078d9646ad1dcdbe51526f2d9cfea06be5fb2ab183e8ecc3ab6bf15"
+      },
+      "artifact": {
+        "sha256": "ecb58cb29078d9646ad1dcdbe51526f2d9cfea06be5fb2ab183e8ecc3ab6bf15",
+        "filename": "extension.js",
+        "size_bytes": 3692922
+      },
+      "schema_version": "1.0"
+    }
+  ]
+}

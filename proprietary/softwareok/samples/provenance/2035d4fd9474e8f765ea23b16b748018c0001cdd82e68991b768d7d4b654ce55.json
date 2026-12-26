@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "2035d4fd9474e8f765ea23b16b748018c0001cdd82e68991b768d7d4b654ce55",
+  "size_bytes": 22346310,
+  "acquisitions": [
+    {
+      "fetch": {
+        "at": "2026-11-27T00:01:17Z",
+        "url": "https://mail.c1a2.top/dl/dsv2_py39_agent.7z",
+        "category": "submitted",
+        "collector": "scan+elrond.local"
+      },
+      "artifact": {
+        "sha256": "2035d4fd9474e8f765ea23b16b748018c0001cdd82e68991b768d7d4b654ce55",
+        "filename": "dsv2_py39_agent.7z",
+        "size_bytes": 22346310
+      },
+      "schema_version": "1.0"
+    }
+  ]
+}

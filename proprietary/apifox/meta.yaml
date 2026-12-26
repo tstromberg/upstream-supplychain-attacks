@@ -26,6 +26,13 @@
     March 4 through March 22 and treated all users who launched the desktop client during that
     period as potentially affected. The practical response was secret rotation, session
     invalidation, local storage cleanup, and network blocking of the attacker domains.
+  pull_quote:
+    text: >-
+      The malicious version appended heavily obfuscated JavaScript to the
+      legitimate analytics logic, so the Electron client executed it
+      automatically at startup or during runtime.
+    caption: Analytics code with something extra
+    after: 2
   start_date: 2026-03-04T00:00:00.000Z
   end_date: 2026-03-22T00:00:00.000Z
   target:

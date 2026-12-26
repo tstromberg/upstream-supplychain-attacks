@@ -1,0 +1,100 @@
+{
+  "schema_version": 2,
+  "sha256": "62a604666cc224bb776e2070e437518fc312379ecca1a34617d1cb81f71b6ac8",
+  "size_bytes": 110444544,
+  "acquisitions": [
+    {
+      "feed": {
+        "at": "2026-12-04T19:00:58.899345866Z",
+        "raw": {
+          "tags": [
+            "gskill",
+            "gskill compromise",
+            "msi",
+            "stealer"
+          ],
+          "tlsh": "T1DB3833AE9C73012EDE1F663BC07E9A5FE2042C514358CC77969FBF182C712D1A98989D",
+          "trid": [
+            "86.8% (.MSI) Microsoft Windows Installer (454500/1/170)",
+            "11.6% (.MST) Windows SDK Setup Transform script (61000/1/5)",
+            "1.5% (.) Generic OLE2 / Multistream Compound (8000/1)"
+          ],
+          "magika": "msi",
+          "ssdeep": "1572864:ya8qurKxYn25aW2X6z8NJt1/DwpBpTnjiSQyCcyHcC7sO7YjBXhKb0+nbH4MYLH:yqOKxYn25aBXGERajjnosOMjBgNLIL",
+          "comment": null,
+          "imphash": null,
+          "comments": null,
+          "gimphash": null,
+          "md5_hash": "a9e71c9fa5cf87a771f8332f562892f1",
+          "reporter": "rifteyy",
+          "telfhash": null,
+          "anonymous": 0,
+          "code_sign": null,
+          "file_arch": null,
+          "file_name": "G.SKILL-Trident-Z-Lighting-Control-v1.00.38.msi",
+          "file_size": 110444544,
+          "file_type": "msi",
+          "last_seen": null,
+          "sha1_hash": "a74c466f4366a4dd8567121ced9f336fbacdb24b",
+          "signature": null,
+          "archive_pw": null,
+          "dhash_icon": null,
+          "first_seen": "2026-12-04 18:58:31",
+          "yara_rules": null,
+          "file_format": null,
+          "sha256_hash": "62a604666cc224bb776e2070e437518fc312379ecca1a34617d1cb81f71b6ac8",
+          "intelligence": {
+            "mail": null,
+            "clamav": null,
+            "uploads": "1",
+            "downloads": "3"
+          },
+          "vendor_intel": {
+            "Triage": {
+              "link": "https://tria.ge/reports/261204-xm59taez7q/",
+              "tags": [],
+              "score": null,
+              "signatures": [],
+              "malware_config": [],
+              "malware_family": null
+            },
+            "Spamhaus_HBL": [
+              {
+                "link": "https://www.spamhaus.org/hbl/",
+                "detection": "suspicious"
+              }
+            ]
+          },
+          "sha3_384_hash": "7ab4fdefa09743ed1e3549dd9d600755686b052c64a0eafafa64ecb5e72ae79132f836a6c1d581792feeb0439a9881da",
+          "file_type_mime": "application/x-msi",
+          "origin_country": "CZ",
+          "delivery_method": null,
+          "ole_information": [],
+          "file_information": [
+            {
+              "value": "https://www.hybrid-analysis.com/sample/62a604666cc224bb776e2070e437518fc312379ecca1a34617d1cb81f71b6ac8",
+              "context": "links"
+            }
+          ]
+        },
+        "url": "https://mb-api.abuse.ch/api/v1/",
+        "format": "bazaar.v1",
+        "status": "complete",
+        "ecosystem": "msi",
+        "source_id": "bazaar"
+      },
+      "fetch": {
+        "at": "2026-12-04T19:01:38.039402502Z",
+        "url": "https://mb-api.abuse.ch/api/v1/",
+        "category": "bad",
+        "collector": "forager"
+      },
+      "artifact": {
+        "sha256": "62a604666cc224bb776e2070e437518fc312379ecca1a34617d1cb81f71b6ac8",
+        "filename": "G.SKILL-Trident-Z-Lighting-Control-v1.00.38.msi",
+        "size_bytes": 110444544
+      },
+      "schema_version": "1.0"
+    }
+  ]
+}

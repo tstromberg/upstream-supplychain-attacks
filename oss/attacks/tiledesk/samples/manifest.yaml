@@ -740,4 +740,7 @@ unresolved:
         sample were asked of MalwareBazaar, Triage and ReversingLabs. None is known to any of them.
         An earlier sweep covered only records holding no during sample at all, so these had never
         been probed; they have been now.
-    last_attempted_at: '2026-09-11T01:45:18Z'
+      - >-
+        GitHub, 2026-12-25: codeload answers 404 for commit
+        acac5a9854650c4ae2883c4740bf87d34120c038. Hopper holds no capture of the repository.
+    last_attempted_at: '2026-12-25T20:00:13.971Z'

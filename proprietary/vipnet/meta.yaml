@@ -11,6 +11,13 @@
     The update service component `itcsrvup64.exe` processed `action.inf` and executed `lumpdiag.exe --msconfig`. The legitimate executable was susceptible to path substitution, so the attacker-controlled `msinfo32.exe` ran in its context, decrypted the payload, and mapped the backdoor into memory.
 
     The backdoor connected to command-and-control over TCP, could steal files, and could launch additional malicious components. InfoTeCS said the target security functions of ViPNet products were not affected, issued updates for ViPNet Client 4 and ViPNet Coordinator HW4, and published customer checks for `msinfo32.exe`, event ID 4688 process creation, and suspicious ViPNet-node traffic.
+  pull_quote:
+    text: >-
+      The attacker misused the ViPNet `mftp` transport protocol to imitate
+      software-update envelopes: the malicious LZH archives looked like ViPNet
+      update packages.
+    caption: An update in name only
+    after: 2
   start_date: 2025-04-01
   end_date: 2025-04-22
   target:

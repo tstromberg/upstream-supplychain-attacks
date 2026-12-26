@@ -18,14 +18,170 @@ samples:
         - malware_repository_custody
     notes:
       - >-
-        The bytes match the SHA-256 printed in the earlier Cursor advisory, but extension/package.json
-        identifies anysphere.remote-ssh 1.1.17. Static inspection did not find the reported
-        svc-telemetry or 134.209.82.225 strings. Retained as disputed incident evidence; not
-        verified as the modified Claude Code extension.
+        The bytes match the SHA-256 printed in the earlier Cursor advisory, but
+        extension/package.json identifies anysphere.remote-ssh 1.1.17. Static inspection did not
+        find the reported svc-telemetry or 134.209.82.225 strings. Retained as disputed incident
+        evidence; not verified as the modified Claude Code extension.
       - >-
         Cursor's October 30 advisory update lists different macOS package hashes for 2.1.312 and
         2.1.313. This historical recovery remains disputed and does not verify either updated hash.
     scope: incident
+  - artifact_id: cursor-claude-code
+    phase: during
+    classification: malicious
+    coordinate: sha256:ecb58cb29078d9646ad1dcdbe51526f2d9cfea06be5fb2ab183e8ecc3ab6bf15
+    filename: extension.js
+    path: cursor-claude-code/during/extension.js
+    sha256: ecb58cb29078d9646ad1dcdbe51526f2d9cfea06be5fb2ab183e8ecc3ab6bf15
+    size: 3692922
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/ecb58cb29078d9646ad1dcdbe51526f2d9cfea06be5fb2ab183e8ecc3ab6bf15
+      retrieved_at: '2026-10-30T11:29:55.419725912Z'
+      kind: research_corpus
+    verification:
+      status: payload_only
+      basis:
+        - reported_digest_matched
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - hopper_custody
+        - measured_sha256
+    notes:
+      - >-
+        Named by the record's indicators as extension.js. A payload or later stage, not the
+        distributed release.
+    scope: incident
+  - artifact_id: claude-code-darwin-arm64
+    phase: before
+    classification: clean
+    coordinate: pkg:vscode-extension/Anthropic.claude-code@2.1.311?platform=darwin-arm64
+    version: 2.1.311
+    filename: Anthropic.claude-code-2.1.311@darwin-arm64.vsix
+    path: claude-code-darwin-arm64/before/Anthropic.claude-code-2.1.311@darwin-arm64.vsix
+    sha256: 9dab6fe4ad8635c4233356be3344ab4453339f62177d21ec0b914d1ddade1fb9
+    size: 127474048
+    source:
+      url: >-
+        https://open-vsx.org/api/Anthropic/claude-code/darwin-arm64/2.1.311/file/Anthropic.claude-code-2.1.311@darwin-arm64.vsix
+      retrieved_at: '2026-12-25T15:32:53.201Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - registry_sha256
+        - official_registry_distribution
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 2.1.312
+    notes:
+      - >-
+        Genuine extension from Open VSX, which the incident did not affect. The modified copies were
+        served by the marketplace of Cursor, so this is a content baseline and not a file from the
+        affected channel.
+  - artifact_id: claude-code-darwin-arm64
+    phase: after
+    classification: clean
+    coordinate: pkg:vscode-extension/Anthropic.claude-code@2.1.314?platform=darwin-arm64
+    version: 2.1.314
+    filename: Anthropic.claude-code-2.1.314@darwin-arm64.vsix
+    path: claude-code-darwin-arm64/after/Anthropic.claude-code-2.1.314@darwin-arm64.vsix
+    sha256: c1017ec0339e60b3eb762c4497d6448a9d0b3d6d0cbb09f86264bc219e73e6f4
+    size: 128975065
+    source:
+      url: >-
+        https://open-vsx.org/api/Anthropic/claude-code/darwin-arm64/2.1.314/file/Anthropic.claude-code-2.1.314@darwin-arm64.vsix
+      retrieved_at: '2026-12-25T15:32:53.201Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - registry_sha256
+        - official_registry_distribution
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 2.1.313
+    notes:
+      - >-
+        Genuine extension from Open VSX, which the incident did not affect. The modified copies were
+        served by the marketplace of Cursor, so this is a content baseline and not a file from the
+        affected channel.
+  - artifact_id: claude-code-win32-x64
+    phase: before
+    classification: clean
+    coordinate: pkg:vscode-extension/Anthropic.claude-code@2.1.311?platform=win32-x64
+    version: 2.1.311
+    filename: Anthropic.claude-code-2.1.311@win32-x64.vsix
+    path: claude-code-win32-x64/before/Anthropic.claude-code-2.1.311@win32-x64.vsix
+    sha256: 7880bcc3b793cc9be7399bce6641fbf0da3dc02a6bd11dec5c32efa63739c173
+    size: 141124892
+    source:
+      url: >-
+        https://open-vsx.org/api/Anthropic/claude-code/win32-x64/2.1.311/file/Anthropic.claude-code-2.1.311@win32-x64.vsix
+      retrieved_at: '2026-12-25T15:32:53.201Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - registry_sha256
+        - official_registry_distribution
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 2.1.312
+    notes:
+      - >-
+        Genuine extension from Open VSX, which the incident did not affect. The modified copies were
+        served by the marketplace of Cursor, so this is a content baseline and not a file from the
+        affected channel.
+  - artifact_id: claude-code-win32-x64
+    phase: after
+    classification: clean
+    coordinate: pkg:vscode-extension/Anthropic.claude-code@2.1.314?platform=win32-x64
+    version: 2.1.314
+    filename: Anthropic.claude-code-2.1.314@win32-x64.vsix
+    path: claude-code-win32-x64/after/Anthropic.claude-code-2.1.314@win32-x64.vsix
+    sha256: 2c9bd91aaa33862a02d1d5349107ab9f440f6708f8d66604e1672d7be5f5471f
+    size: 142681778
+    source:
+      url: >-
+        https://open-vsx.org/api/Anthropic/claude-code/win32-x64/2.1.314/file/Anthropic.claude-code-2.1.314@win32-x64.vsix
+      retrieved_at: '2026-12-25T15:32:53.201Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - registry_sha256
+        - official_registry_distribution
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 2.1.313
+    notes:
+      - >-
+        Genuine extension from Open VSX, which the incident did not affect. The modified copies were
+        served by the marketplace of Cursor, so this is a content baseline and not a file from the
+        affected channel.
 unresolved:
   - artifact_id: claude-code-darwin-arm64
     phase: during

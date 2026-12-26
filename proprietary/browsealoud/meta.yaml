@@ -12,6 +12,12 @@
     Texthelp took Browsealoud offline after the compromise was reported. The NCSC used the incident to point administrators toward a simple lesson: third-party JavaScript executes with the authority of the page that includes it.
 
     The defenses were old and still neglected. Subresource Integrity can pin a static script to a known hash. Content Security Policy can constrain where code may load from. Without those checks, one supplier file became code running across thousands of unrelated sites.
+  pull_quote:
+    text: >-
+      Without Subresource Integrity or a Content Security Policy, one supplier
+      file became code running across thousands of unrelated sites.
+    caption: One supplier file, thousands of sites
+    after: 4
   start_date: 2018-02-11
   end_date: 2018-02-11
   target:

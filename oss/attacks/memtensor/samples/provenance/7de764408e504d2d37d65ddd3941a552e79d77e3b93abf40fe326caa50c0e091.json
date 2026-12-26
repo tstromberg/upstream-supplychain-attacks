@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "7de764408e504d2d37d65ddd3941a552e79d77e3b93abf40fe326caa50c0e091",
+  "size_bytes": 19619211,
+  "acquisitions": [
+    {
+      "fetch": {
+        "at": "2026-09-23T13:49:14Z",
+        "category": "submitted",
+        "collector": "scan+nazgul",
+        "url": "http://10.9.8.10:8081/v1/files/7de764408e504d2d37d65ddd3941a552e79d77e3b93abf40fe326caa50c0e091"
+      },
+      "artifact": {
+        "sha256": "7de764408e504d2d37d65ddd3941a552e79d77e3b93abf40fe326caa50c0e091",
+        "filename": "memoryos-2.0.34-py3-none-any.whl",
+        "size_bytes": 19619211
+      },
+      "schema_version": "1.0"
+    }
+  ]
+}

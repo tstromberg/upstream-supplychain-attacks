@@ -1,0 +1,30 @@
+schema_version: 1
+samples:
+  - artifact_id: popup-maker
+    phase: after
+    classification: clean
+    coordinate: pkg:wordpress/popup-maker@1.25.0
+    version: 1.25.0
+    filename: popup-maker.1.25.0.zip
+    path: popup-maker/after/popup-maker.1.25.0.zip
+    sha256: 07e15421b302471e0c3d9d756fc06ec9851676eab71617347e5fc0d10986fee6
+    size: 4748519
+    source:
+      url: https://downloads.wordpress.org/plugin/popup-maker.1.25.0.zip
+      retrieved_at: '2026-12-25T15:19:22.328Z'
+      kind: distribution
+    verification:
+      status: probable_exact
+      basis:
+        - official_distribution_endpoint
+        - archive_declares_version
+        - measured_sha256
+      evidence:
+        - official_distribution_endpoint
+        - archive_declares_version
+        - measured_sha256
+    notes:
+      - >-
+        The remediated release this record names as the fix, served by wordpress.org, whose
+        popup-maker.php declares version 1.25.0.
+unresolved: []

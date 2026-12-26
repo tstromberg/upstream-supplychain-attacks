@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "2e699e61bf8f51194e9d73248f973c8a0644a80080890185a46e2f22a18784e2",
+  "size_bytes": 716487,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "bee-js-14.0.0.tgz",
+        "sha256": "2e699e61bf8f51194e9d73248f973c8a0644a80080890185a46e2f22a18784e2",
+        "size_bytes": 716487
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "distribution",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://registry.npmjs.org/@ethersphere/bee-js/-/bee-js-14.0.0.tgz"
+      }
+    }
+  ]
+}

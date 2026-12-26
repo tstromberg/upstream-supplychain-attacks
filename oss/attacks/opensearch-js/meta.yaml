@@ -5,11 +5,11 @@
   synopsis: >-
     Four @opensearch-project/opensearch prereleases were published with Mini Shai-Hulud malware.
     OpenSearch removed them and blocked repository writes during credential rotation.
-  story: |
+  story: |-
     The OpenSearch project disclosed on the evening of May 11, 2026 that four
     prerelease versions of its official `@opensearch-project/opensearch` npm
-    client had been published with malicious code as part of the wider Mini
-    Shai-Hulud npm worm. The packages were pulled from npm by 11 p.m. EDT.
+    client had been published with malicious code as part of the wider
+    [[shai-hulud-here-we-go-again|Mini Shai-Hulud]] npm worm. The packages were pulled from npm by 11 p.m. EDT.
 
     In an advisory posted to the seclists oss-sec mailing list, OpenSearch
     said the affected versions were 3.5.3, 3.6.2, 3.7.0, and 3.8.0. Any machine
@@ -25,10 +25,14 @@
     compromised packages.
 
     OpenSearch said it removed the packages, blocked write permissions on
-    project repositories, and began rotating credentials. This record carries
-    the OpenSearch-specific package versions; the campaign record at
-    [[shai-hulud-here-we-go-again]] carries the cross-package TeamPCP
-    machinery.
+    project repositories, and began rotating credentials.
+  pull_quote:
+    text: >-
+      Any machine that installed or executed those packages between 0000 and
+      0300 UTC on May 12 should be treated as potentially fully compromised,
+      the project said.
+    caption: Three hours of exposure
+    after: 2
   start_date: 2026-05-11
   end_date: 2026-05-12
   target:

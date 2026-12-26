@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "cb6857b732a3fd64715cfdce30213c0e05ba1e351746e798e567434c0bf4171b",
+  "size_bytes": 1568678,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "pyxcp-0.31.0-cp312-cp312-manylinux_2_28_x86_64.whl",
+        "sha256": "cb6857b732a3fd64715cfdce30213c0e05ba1e351746e798e567434c0bf4171b",
+        "size_bytes": 1568678
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "distribution",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://files.pythonhosted.org/packages/bd/c3/6da00d54717da51ca58b223bd9dd6265669e2601c7ab7676b7a2ef13e4c0/pyxcp-0.31.0-cp312-cp312-manylinux_2_28_x86_64.whl"
+      }
+    }
+  ]
+}

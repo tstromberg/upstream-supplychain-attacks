@@ -13,6 +13,13 @@
     The payload matched the Scavenger family seen in the sibling packages, a Windows-only loader that ran `node-gyp.dll` through `rundll32` once the package was unpacked on a developer workstation or CI runner. Install-time execution made the package's lack of a user-facing application largely beside the point: the credentials and network access available to the build environment were the target.
 
     JounQin revoked the leaked token, deprecated and removed 0.2.8, and published clean version 0.2.9. Operators who installed during the window were advised to rotate any credential reachable from the affected machine.
+  pull_quote:
+    text: >-
+      The package is a small utility library that other JounQin-maintained
+      tools depend on, which extended the blast radius well beyond projects
+      that name it directly.
+    caption: Small library, long reach
+    after: 1
   start_date: 2025-07-18
   end_date: 2025-07-19
   target:

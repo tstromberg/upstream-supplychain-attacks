@@ -109,3 +109,22 @@ references:
     sha256: 34897c2be1151fe96e9f160848e8bb79be4c53d095e39803669a7cd5bc6fafd7
     content_type: application/json
     via: anubis-fetch
+  - record: shai-hulud-wot-api-npm
+    url: https://github.com/neilcochran/squawk/discussions/251
+    title: Squawk maintainer's incident report on the Mini Shai-Hulud compromise
+    attempted_at: '2026-12-25T19:02:16Z'
+    status: 200
+    path: 12-github-com.html
+    bytes: 223991
+    sha256: f83e1415e1ed8d43d0716a9aa777e430117dba57172c72e1efdfba3de5d9d786
+    content_type: text/html; charset=utf-8
+    visible_text: 11529
+  - record: shai-hulud-wot-api-npm
+    url: https://registry.npmjs.org/wot-api
+    title: npm registry record for wot-api, with publish times
+    attempted_at: '2026-12-25T19:02:16Z'
+    status: 200
+    path: 13-registry-npmjs-org.json
+    bytes: 19210
+    sha256: d05fdc2e5935557d6f29a1af0938c3aff59e8e8bc2bf71cda62f4bfc3d99774f
+    content_type: application/json

@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "c7c221ae9920b9b2e8f248b1aba4d801d91e5da934d5af77afa63f9bfc22fe54",
+  "size_bytes": 65500,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "python-stealer-unpacked.py",
+        "sha256": "c7c221ae9920b9b2e8f248b1aba4d801d91e5da934d5af77afa63f9bfc22fe54",
+        "size_bytes": 65500
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "research_corpus",
+        "at": "2026-12-25T19:55:51.866Z",
+        "url": "http://10.9.8.10:8081/v1/files/c7c221ae9920b9b2e8f248b1aba4d801d91e5da934d5af77afa63f9bfc22fe54"
+      }
+    }
+  ]
+}

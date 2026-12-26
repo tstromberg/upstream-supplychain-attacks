@@ -304,4 +304,279 @@ samples:
       - >-
         The commit's own diff against its parent, as GitHub renders it for
         0ab277ba7f3fe44874da468776b7b3e0a2605fd6.
-unresolved: []
+  - artifact_id: christoph2-release-executables
+    phase: during
+    classification: affected
+    coordinate: sha256:acebd909a7cdc6d7de86522ba34866af2c2d45c2b99d87bec9bee9205192b002
+    version: ''
+    filename: geometry-dash-anemone.exe
+    path: christoph2-release-executables/during/geometry-dash-anemone.exe
+    sha256: acebd909a7cdc6d7de86522ba34866af2c2d45c2b99d87bec9bee9205192b002
+    size: 61598
+    source:
+      url: https://tria.ge/api/v0/samples/261203-dsdxzaav9v/sample
+      retrieved_at: '2026-12-03T03:29:21.768001815Z'
+      kind: malware_sandbox
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+  - artifact_id: pyxcp
+    phase: before
+    classification: clean
+    coordinate: pkg:pypi/pyxcp@0.31.0
+    version: 0.31.0
+    filename: pyxcp-0.31.0-cp312-cp312-manylinux_2_28_x86_64.whl
+    path: pyxcp/before/pyxcp-0.31.0-cp312-cp312-manylinux_2_28_x86_64.whl
+    sha256: cb6857b732a3fd64715cfdce30213c0e05ba1e351746e798e567434c0bf4171b
+    size: 1568678
+    source:
+      url: >-
+        https://files.pythonhosted.org/packages/bd/c3/6da00d54717da51ca58b223bd9dd6265669e2601c7ab7676b7a2ef13e4c0/pyxcp-0.31.0-cp312-cp312-manylinux_2_28_x86_64.whl
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - registry_sha256
+        - official_registry_distribution
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 0.31.1
+      - phase: during
+        version: 0.31.2
+    notes:
+      - Published 2026-12-07T05:48:44.538253Z. Newest release published before the affected one.
+  - artifact_id: pyxcp
+    phase: before
+    classification: clean
+    coordinate: pkg:pypi/pyxcp@0.31.0
+    version: 0.31.0
+    filename: pyxcp-0.31.0.tar.gz
+    path: pyxcp/before/pyxcp-0.31.0.tar.gz
+    sha256: 6cf5199fb3460e989e0ed20de000eb92612d9c0c3b0d776bcea4a19de729b190
+    size: 693717
+    source:
+      url: >-
+        https://files.pythonhosted.org/packages/66/c3/b5439923a1b2d7de125663a013f81be9ead7136888e77b4ac540c3f5ed31/pyxcp-0.31.0.tar.gz
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - registry_sha256
+        - official_registry_distribution
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 0.31.1
+      - phase: during
+        version: 0.31.2
+    notes:
+      - Published 2026-12-07T05:49:09.978335Z. Newest release published before the affected one.
+unresolved:
+  - artifact_id: pyxcp
+    phase: during
+    coordinate: sha256:3f5a57080f59562b49fd4fd90a0b7bdfafe1d84fc1f8bf5a66acc5edf9a38db7
+    status: unavailable
+    attempts:
+      - >-
+        Forager PURL/SHA-256: time=2026-12-25T10:06:01.480-05:00 level=ERROR msg="command failed"
+        error="hash 3f5a57080f59562b49fd4fd90a0b7bdfafe1d84fc1f8bf5a66acc5edf9a38db7 unavailable
+        from configured sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/3f5a57080f59562b49fd4fd90a0b7bdfafe1d84fc1f8bf5a66acc5edf9a38db7;
+        malwarebazaar: MalwareBazaar has no sample for
+        3f5a57080f59562b49fd4fd90a0b7bdfafe1d84fc1f8bf5a66acc5edf9a38db7: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        3f5a57080f59562b49fd4fd90a0b7bdfafe1d84fc1f8bf5a66acc5edf9a38db7; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+    last_attempted_at: '2026-12-25T15:06:01.498Z'
+  - artifact_id: pyxcp
+    phase: during
+    coordinate: sha256:078325d952f8d5dede1e1bc8d62c80b4a4c97e76391b12f3a84e4abe8977e31d
+    status: unavailable
+    attempts:
+      - >-
+        Forager PURL/SHA-256: time=2026-12-25T10:06:02.423-05:00 level=ERROR msg="command failed"
+        error="hash 078325d952f8d5dede1e1bc8d62c80b4a4c97e76391b12f3a84e4abe8977e31d unavailable
+        from configured sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/078325d952f8d5dede1e1bc8d62c80b4a4c97e76391b12f3a84e4abe8977e31d;
+        malwarebazaar: MalwareBazaar has no sample for
+        078325d952f8d5dede1e1bc8d62c80b4a4c97e76391b12f3a84e4abe8977e31d: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        078325d952f8d5dede1e1bc8d62c80b4a4c97e76391b12f3a84e4abe8977e31d; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+    last_attempted_at: '2026-12-25T15:06:02.438Z'
+  - artifact_id: pyxcp
+    phase: during
+    coordinate: sha256:80835e26bbf81783ec7e66f1ede8c7a0b969b14fdd9a219f1abec54ddcf5da64
+    status: unavailable
+    attempts:
+      - >-
+        Forager PURL/SHA-256: time=2026-12-25T10:06:03.255-05:00 level=ERROR msg="command failed"
+        error="hash 80835e26bbf81783ec7e66f1ede8c7a0b969b14fdd9a219f1abec54ddcf5da64 unavailable
+        from configured sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/80835e26bbf81783ec7e66f1ede8c7a0b969b14fdd9a219f1abec54ddcf5da64;
+        malwarebazaar: MalwareBazaar has no sample for
+        80835e26bbf81783ec7e66f1ede8c7a0b969b14fdd9a219f1abec54ddcf5da64: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        80835e26bbf81783ec7e66f1ede8c7a0b969b14fdd9a219f1abec54ddcf5da64; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+    last_attempted_at: '2026-12-25T15:06:03.273Z'
+  - artifact_id: pyxcp
+    phase: during
+    coordinate: sha256:aa6dc678f3c35a466c9d3d569a3f81459f7b7498bd8ab468316e904f55d16fc7
+    status: unavailable
+    attempts:
+      - >-
+        Forager PURL/SHA-256: time=2026-12-25T10:06:03.975-05:00 level=ERROR msg="command failed"
+        error="hash aa6dc678f3c35a466c9d3d569a3f81459f7b7498bd8ab468316e904f55d16fc7 unavailable
+        from configured sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/aa6dc678f3c35a466c9d3d569a3f81459f7b7498bd8ab468316e904f55d16fc7;
+        malwarebazaar: MalwareBazaar has no sample for
+        aa6dc678f3c35a466c9d3d569a3f81459f7b7498bd8ab468316e904f55d16fc7: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        aa6dc678f3c35a466c9d3d569a3f81459f7b7498bd8ab468316e904f55d16fc7; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+    last_attempted_at: '2026-12-25T15:06:03.993Z'
+  - artifact_id: pyxcp
+    phase: during
+    coordinate: sha256:be1e6b9139d4219eb02d61c6faf7c7e3e0220c9fdf9ca545b0efc666fe5e3c4c
+    status: unavailable
+    attempts:
+      - >-
+        Forager PURL/SHA-256: time=2026-12-25T10:06:04.654-05:00 level=ERROR msg="command failed"
+        error="hash be1e6b9139d4219eb02d61c6faf7c7e3e0220c9fdf9ca545b0efc666fe5e3c4c unavailable
+        from configured sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/be1e6b9139d4219eb02d61c6faf7c7e3e0220c9fdf9ca545b0efc666fe5e3c4c;
+        malwarebazaar: MalwareBazaar has no sample for
+        be1e6b9139d4219eb02d61c6faf7c7e3e0220c9fdf9ca545b0efc666fe5e3c4c: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        be1e6b9139d4219eb02d61c6faf7c7e3e0220c9fdf9ca545b0efc666fe5e3c4c; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+    last_attempted_at: '2026-12-25T15:06:04.670Z'
+  - artifact_id: pyxcp
+    phase: during
+    coordinate: sha256:11df2bfc74b56f80d4ac7cd252d9e33b2804a4343c97406e51383ca618851117
+    status: unavailable
+    attempts:
+      - >-
+        Forager PURL/SHA-256: time=2026-12-25T10:06:05.740-05:00 level=ERROR msg="command failed"
+        error="hash 11df2bfc74b56f80d4ac7cd252d9e33b2804a4343c97406e51383ca618851117 unavailable
+        from configured sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/11df2bfc74b56f80d4ac7cd252d9e33b2804a4343c97406e51383ca618851117;
+        malwarebazaar: MalwareBazaar has no sample for
+        11df2bfc74b56f80d4ac7cd252d9e33b2804a4343c97406e51383ca618851117: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        11df2bfc74b56f80d4ac7cd252d9e33b2804a4343c97406e51383ca618851117; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+    last_attempted_at: '2026-12-25T15:06:05.750Z'
+  - artifact_id: pyxcp
+    phase: during
+    coordinate: sha256:e7382f6729336ffca218c901d651d0299fd59103a431c3936b98a9e9d7a50263
+    status: unavailable
+    attempts:
+      - >-
+        Forager PURL/SHA-256: time=2026-12-25T10:06:06.612-05:00 level=ERROR msg="command failed"
+        error="hash e7382f6729336ffca218c901d651d0299fd59103a431c3936b98a9e9d7a50263 unavailable
+        from configured sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/e7382f6729336ffca218c901d651d0299fd59103a431c3936b98a9e9d7a50263;
+        malwarebazaar: MalwareBazaar has no sample for
+        e7382f6729336ffca218c901d651d0299fd59103a431c3936b98a9e9d7a50263: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        e7382f6729336ffca218c901d651d0299fd59103a431c3936b98a9e9d7a50263; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+    last_attempted_at: '2026-12-25T15:06:06.628Z'
+  - artifact_id: pyxcp
+    phase: during
+    coordinate: sha256:2d5e5c0ccefa0ac1eb098e8a3810edb480eb15ec5b613a33aadf21778b524ee3
+    status: unavailable
+    attempts:
+      - >-
+        Forager PURL/SHA-256: time=2026-12-25T10:06:06.649-05:00 level=ERROR msg="command failed"
+        error="hash 2d5e5c0ccefa0ac1eb098e8a3810edb480eb15ec5b613a33aadf21778b524ee3 unavailable
+        from configured sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/2d5e5c0ccefa0ac1eb098e8a3810edb480eb15ec5b613a33aadf21778b524ee3;
+        malwarebazaar: MalwareBazaar has no sample for
+        2d5e5c0ccefa0ac1eb098e8a3810edb480eb15ec5b613a33aadf21778b524ee3: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        2d5e5c0ccefa0ac1eb098e8a3810edb480eb15ec5b613a33aadf21778b524ee3; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+    last_attempted_at: '2026-12-25T15:06:06.667Z'
+  - artifact_id: pyxcp
+    phase: during
+    coordinate: sha256:9b2febb0ebe543312658a448f86b06764201e0863ed7c6ea1378ed7b34231cb3
+    status: unavailable
+    attempts:
+      - >-
+        Forager PURL/SHA-256: time=2026-12-25T10:06:07.459-05:00 level=ERROR msg="command failed"
+        error="hash 9b2febb0ebe543312658a448f86b06764201e0863ed7c6ea1378ed7b34231cb3 unavailable
+        from configured sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/9b2febb0ebe543312658a448f86b06764201e0863ed7c6ea1378ed7b34231cb3;
+        malwarebazaar: MalwareBazaar has no sample for
+        9b2febb0ebe543312658a448f86b06764201e0863ed7c6ea1378ed7b34231cb3: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        9b2febb0ebe543312658a448f86b06764201e0863ed7c6ea1378ed7b34231cb3; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+    last_attempted_at: '2026-12-25T15:06:07.485Z'
+  - artifact_id: pyxcp
+    phase: during
+    coordinate: sha256:88836c5df155d47f8522783157c200a5020bdf5224337d0b8acc27e8667db970
+    status: unavailable
+    attempts:
+      - >-
+        Forager PURL/SHA-256: time=2026-12-25T10:06:07.514-05:00 level=ERROR msg="command failed"
+        error="hash 88836c5df155d47f8522783157c200a5020bdf5224337d0b8acc27e8667db970 unavailable
+        from configured sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/88836c5df155d47f8522783157c200a5020bdf5224337d0b8acc27e8667db970;
+        malwarebazaar: MalwareBazaar has no sample for
+        88836c5df155d47f8522783157c200a5020bdf5224337d0b8acc27e8667db970: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        88836c5df155d47f8522783157c200a5020bdf5224337d0b8acc27e8667db970; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+    last_attempted_at: '2026-12-25T15:06:07.531Z'
+  - artifact_id: pyxcp
+    phase: during
+    coordinate: sha256:4e0d263a77ff3271d78ada8256e8ce2e9065d24cd160b00cb9d3362deafc9460
+    status: unavailable
+    attempts:
+      - >-
+        Forager PURL/SHA-256: time=2026-12-25T10:06:08.188-05:00 level=ERROR msg="command failed"
+        error="hash 4e0d263a77ff3271d78ada8256e8ce2e9065d24cd160b00cb9d3362deafc9460 unavailable
+        from configured sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/4e0d263a77ff3271d78ada8256e8ce2e9065d24cd160b00cb9d3362deafc9460;
+        malwarebazaar: MalwareBazaar has no sample for
+        4e0d263a77ff3271d78ada8256e8ce2e9065d24cd160b00cb9d3362deafc9460: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        4e0d263a77ff3271d78ada8256e8ce2e9065d24cd160b00cb9d3362deafc9460; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+    last_attempted_at: '2026-12-25T15:06:08.206Z'
+  - artifact_id: pyxcp
+    phase: during
+    coordinate: sha256:986d21a1ab9d889dc923834d45d5644cc6b3a77e173628df053aa863dc670aa5
+    status: unavailable
+    attempts:
+      - >-
+        Forager PURL/SHA-256: time=2026-12-25T10:06:08.286-05:00 level=ERROR msg="command failed"
+        error="hash 986d21a1ab9d889dc923834d45d5644cc6b3a77e173628df053aa863dc670aa5 unavailable
+        from configured sources: hopper: unexpected status code 404 from
+        http://10.9.8.10:8081/v1/files/986d21a1ab9d889dc923834d45d5644cc6b3a77e173628df053aa863dc670aa5;
+        malwarebazaar: MalwareBazaar has no sample for
+        986d21a1ab9d889dc923834d45d5644cc6b3a77e173628df053aa863dc670aa5: hash_not_found; triage:
+        triage has no file analysis for SHA256
+        986d21a1ab9d889dc923834d45d5644cc6b3a77e173628df053aa863dc670aa5; malshare: download
+        returned status 404; filescan: FileScan denied access to this file (HTTP 403)"
+    last_attempted_at: '2026-12-25T15:06:08.303Z'

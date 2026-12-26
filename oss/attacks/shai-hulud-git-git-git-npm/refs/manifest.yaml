@@ -77,3 +77,12 @@ references:
     bytes: 4241
     content_type: application/json; charset=utf-8
     sha256: f5706681fb369da2ea3917be6f6420d30392dd1aa13768275fc3e779b369578c
+  - record: shai-hulud-git-git-git-npm
+    url: https://registry.npmjs.org/git-git-git
+    title: npm registry record for git-git-git, with publish times
+    attempted_at: '2026-12-25T19:02:14Z'
+    status: 200
+    path: 09-registry-npmjs-org.json
+    bytes: 19206
+    sha256: 8a7595ffec615a62981917080d2ef217a56c3efe4369e621e3671be4b060e2e4
+    content_type: application/json

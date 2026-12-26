@@ -1,0 +1,214 @@
+schema_version: 1
+samples:
+  - artifact_id: gskill
+    phase: during
+    classification: malicious
+    coordinate: sha256:9ee40187db95128483518fb102b432e15ee9383c404342733c666a8d11d3d281
+    filename: gui-main.js
+    path: gskill/during/gui-main.js
+    sha256: 9ee40187db95128483518fb102b432e15ee9383c404342733c666a8d11d3d281
+    size: 12503
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/9ee40187db95128483518fb102b432e15ee9383c404342733c666a8d11d3d281
+      retrieved_at: '2026-12-25T15:03:51.066082Z'
+      kind: research_corpus
+    verification:
+      status: payload_only
+      basis:
+        - reported_digest_matched
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - hopper_custody
+        - measured_sha256
+    notes:
+      - >-
+        Named by the record's indicators as gui/main.js. A payload or later stage, not the
+        distributed release.
+    scope: incident
+  - artifact_id: trident-z-lighting-control
+    phase: during
+    classification: malicious
+    version: 1.00.38
+    filename: G.SKILL-Trident-Z-Lighting-Control-v1.00.38.zip
+    path: trident-z-lighting-control/during/G.SKILL-Trident-Z-Lighting-Control-v1.00.38.zip
+    sha256: 208c1116e5231665b93f6fde9c6134d0992958950abb25ab1aa2416236b7f5be
+    size: 110444736
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/208c1116e5231665b93f6fde9c6134d0992958950abb25ab1aa2416236b7f5be
+      retrieved_at: '2026-12-04T22:41:13Z'
+      kind: research_corpus
+    verification:
+      status: probable_exact
+      basis:
+        - reported_digest_matched
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - contains_reported_sha256_of_app_asar
+        - hopper_custody
+        - measured_sha256
+    notes:
+      - >-
+        ZIP submitted on December 4, 2026. It contains the app.asar whose digest was published
+        (bf878c05…). No digest of the installer itself was published.
+  - artifact_id: trident-z-lighting-control
+    phase: during
+    classification: malicious
+    version: 1.00.38
+    filename: G.SKILL-Trident-Z-Lighting-Control-v1.00.38.msi
+    path: trident-z-lighting-control/during/G.SKILL-Trident-Z-Lighting-Control-v1.00.38.msi
+    sha256: 39f6c5737ccb3339a2964a38694c80492c095da069294eca2b9ee38e84a3b830
+    size: 110444544
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/39f6c5737ccb3339a2964a38694c80492c095da069294eca2b9ee38e84a3b830
+      retrieved_at: '2026-12-04T18:40:04.259915124Z'
+      kind: research_corpus
+    verification:
+      status: probable_exact
+      basis:
+        - reported_digest_matched
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - contains_reported_sha256_of_app_asar
+        - hopper_custody
+        - measured_sha256
+    notes:
+      - >-
+        MSI from inside the ZIP above, also uploaded to Triage (261204-w39rhaew5m). It contains the
+        app.asar whose digest was published (bf878c05…). No digest of the installer itself was
+        published.
+  - artifact_id: trident-z-lighting-control
+    phase: during
+    classification: malicious
+    version: 1.00.38
+    filename: G.SKILL-Trident-Z-Lighting-Control-v1.00.38-62a60466.msi
+    path: trident-z-lighting-control/during/G.SKILL-Trident-Z-Lighting-Control-v1.00.38-62a60466.msi
+    sha256: 62a604666cc224bb776e2070e437518fc312379ecca1a34617d1cb81f71b6ac8
+    size: 110444544
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/62a604666cc224bb776e2070e437518fc312379ecca1a34617d1cb81f71b6ac8
+      retrieved_at: '2026-12-04T19:01:38.039402502Z'
+      kind: research_corpus
+    verification:
+      status: probable_exact
+      basis:
+        - reported_digest_matched
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - contains_reported_sha256_of_app_asar
+        - hopper_custody
+        - measured_sha256
+    notes:
+      - >-
+        Second MSI build of the same version, from MalwareBazaar, where it has the same filename as
+        the first. It contains the app.asar whose digest was published (bf878c05…). No digest of the
+        installer itself was published.
+  - artifact_id: ripjaws-km570-km780-keyboard-software
+    phase: during
+    classification: malicious
+    version: '2.01'
+    filename: G.SKILL_RIPJAWSKeyboard_KM570_RGB_Setup_V2.01.msi
+    path: ripjaws-km570-km780-keyboard-software/during/G.SKILL_RIPJAWSKeyboard_KM570_RGB_Setup_V2.01.msi
+    sha256: e228fcbcb99f75df3cf2e0711e0def4dbbcbc008f9f8001f78272c5c7d035906
+    size: 110444544
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/e228fcbcb99f75df3cf2e0711e0def4dbbcbc008f9f8001f78272c5c7d035906
+      retrieved_at: '2026-12-04T19:21:59.085140799Z'
+      kind: research_corpus
+    verification:
+      status: probable_exact
+      basis:
+        - reported_digest_matched
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - contains_reported_sha256_of_app_asar
+        - hopper_custody
+        - measured_sha256
+    notes:
+      - >-
+        MSI from MalwareBazaar, whose reporter says it was hosted on gskill.cfd. It contains the
+        app.asar whose digest was published (bf878c05…). No digest of the installer itself was
+        published.
+  - artifact_id: gskill
+    phase: during
+    classification: malicious
+    coordinate: sha256:80a998d88757ffebd715b8ea1ff87140b241ef960440487e09a53df6f4cce5f6
+    filename: nvimage.dll
+    path: gskill/during/nvimage.dll
+    sha256: 80a998d88757ffebd715b8ea1ff87140b241ef960440487e09a53df6f4cce5f6
+    size: 1004544
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/80a998d88757ffebd715b8ea1ff87140b241ef960440487e09a53df6f4cce5f6
+      retrieved_at: '2026-12-04T19:34:04.368033416Z'
+      kind: research_corpus
+    verification:
+      status: payload_only
+      basis:
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - malwarebazaar_custody
+        - measured_sha256
+    notes:
+      - Later-stage file from MalwareBazaar, not part of the installer.
+    scope: incident
+  - artifact_id: gskill
+    phase: during
+    classification: malicious
+    coordinate: sha256:aad44a5bb4e134d12330448135683a3e98441e7ae35c9cc4efe37ee06bdaa456
+    filename: stage3_snappyclient_unpacked.exe
+    path: gskill/during/stage3_snappyclient_unpacked.exe
+    sha256: aad44a5bb4e134d12330448135683a3e98441e7ae35c9cc4efe37ee06bdaa456
+    size: 3361420
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/aad44a5bb4e134d12330448135683a3e98441e7ae35c9cc4efe37ee06bdaa456
+      retrieved_at: '2026-12-05T01:12:53.338598442Z'
+      kind: research_corpus
+    verification:
+      status: payload_only
+      basis:
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - malwarebazaar_custody
+        - measured_sha256
+    notes:
+      - Later-stage file from MalwareBazaar, not part of the installer.
+    scope: incident
+  - artifact_id: gskill
+    phase: during
+    classification: malicious
+    coordinate: sha256:2b8a289b8b184a67abb04a126903d89146d05e16689d95b319992c7b30d841cb
+    filename: stage3_snappyclient_unpacked-2b8a289b.exe
+    path: gskill/during/stage3_snappyclient_unpacked-2b8a289b.exe
+    sha256: 2b8a289b8b184a67abb04a126903d89146d05e16689d95b319992c7b30d841cb
+    size: 3360768
+    source:
+      url: >-
+        https://bazaar.abuse.ch/sample/2b8a289b8b184a67abb04a126903d89146d05e16689d95b319992c7b30d841cb/
+      retrieved_at: '2026-12-25T19:55:51.866Z'
+      kind: malware_repository
+    verification:
+      status: payload_only
+      basis:
+        - malware_repository_custody
+        - measured_sha256
+      evidence:
+        - malwarebazaar_custody
+        - measured_sha256
+    notes:
+      - Later-stage file from MalwareBazaar, not part of the installer.
+    scope: incident
+unresolved: []

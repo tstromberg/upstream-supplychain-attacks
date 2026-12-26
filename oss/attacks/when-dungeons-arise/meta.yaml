@@ -14,6 +14,12 @@
     For players and server operators, the project name was the practical indicator. They needed to know whether this specific mod had been present in a mod folder, launcher profile, or server package during the affected window.
 
     Keeping this as its own attack record makes the data searchable by project. The campaign record carries the shared malware and response; this record captures the concrete mod page and affected artifact path.
+  pull_quote:
+    text: >-
+      The attack path was ordinary publishing authority: compromise the
+      account, upload a JAR, let users install it as an update.
+    caption: Three ordinary steps
+    after: 1
   start_date: 2023-05-01
   end_date: 2023-06-08
   target:

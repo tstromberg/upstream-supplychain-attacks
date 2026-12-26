@@ -11,6 +11,13 @@
     The fetched payload inserted a Rack middleware hook that evaluated Base64 from a crafted ___id cookie. It also phoned home with host URL data. A password-strength library has no reason to read cookies or fetch executable code, but once loaded into Rails it runs inside the application process.
 
     The maintainer confirmed the bogus 0.0.7 release was created on June 25, 2019 and that he no longer had ownership in RubyGems. RubyGems yanked the release, locked the publishing account used for the attack, and restored the maintainer. A few days later, the maintainer said the likely path was an old reused RubyGems password exposed in an unrelated breach. After regaining control, he removed kickball as an owner, reset the account with a unique password and MFA, and published 0.0.8 as the clean release users should move to.
+  pull_quote:
+    text: >-
+      A password-strength library has no reason to read cookies or fetch
+      executable code, but once loaded into Rails it runs inside the
+      application process.
+    caption: Out of character for this library
+    after: 3
   start_date: 2019-06-25
   end_date: 2019-06-29
   target:

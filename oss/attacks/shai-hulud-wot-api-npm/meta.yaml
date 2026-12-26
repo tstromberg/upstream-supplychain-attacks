@@ -3,16 +3,11 @@
   title: wot-api npm package carried Shai-Hulud
   campaigns:
   - shai-hulud-here-we-go-again
-  synopsis: JFrog listed 1 wot-api npm package in the May 2026 Shai-Hulud wave. This
-    record scopes those artifacts to their own official distribution surface.
+  synopsis: >-
+    The Shai-Hulud worm poisoned wot-api on May 11, 2026, with a token stolen from another
+    project by the same maintainer. The cleanup of that project overlooked it.
   story: |-
-    wot-api was a single-package entry in TeamPCP's May 2026 Shai-Hulud wave. JFrog listed four affected npm releases under the `wot-api` package name during the May 11-12 exposure window.
-
-    The compromise followed the campaign's registry-first model. A normal package install was enough to create risk if it ran in a developer shell, CI runner, or build container with tokens and configuration nearby. The malware's value came from harvesting those credentials and using them to publish additional infected packages.
-
-    This record keeps `wot-api` separate from the larger campaign rollup because package-level evidence is what defenders can search. The campaign page explains the shared TeamPCP loader, infrastructure, and propagation behavior; this page preserves the affected versions and npm distribution paths.
-
-    Cleanup should follow every place the affected `wot-api` releases resolved: lockfiles, caches, package mirrors, build images, and CI logs. Any matching environment should be reviewed for credential theft and downstream publishing activity before it is trusted again.
+    The cleanup missed `wot-api`. The [[shai-hulud-here-we-go-again|Shai-Hulud worm]] poisoned the package, which serves card data from the Wheel of Time collectible card game, on May 11, 2026, with an npm token stolen from the same maintainer's [[shai-hulud-squawk-npm|Squawk]] project. GitHub's Trust and Safety team removed the malicious Squawk releases within hours but overlooked this 2022 package. The maintainer found it in an audit and removed the bad versions personally.
   start_date: '2026-05-11'
   end_date: '2026-05-12'
   target:
@@ -34,17 +29,18 @@
     users: 0
   notes:
   - >-
-    The network and payload indicators are the campaign-level set JFrog published for this wave,
-    not observations of this package's own bytes. Indicators read from an acquired sample are
-    marked as such where they appear.
+    The network and payload indicators are the campaign-level set JFrog published for this
+    wave, not observations of this package's own bytes. Indicators read from an acquired
+    sample are marked as such where they appear.
   - >-
-    Minimal campaign-linked record created to keep Shai-Hulud package evidence scoped by vendor,
-    organization, maintainer account, or package distribution surface.
+    The 0.8.1 sample is a complete synthetic tree documented in the sample manifest and
+    marked RECONSTRUCTED because no authoritative original archive digest exists, so it is
+    not listed under artifact hashes.
   - >-
-    The 0.8.1 sample is a complete synthetic tree documented in the sample manifest and marked
-    RECONSTRUCTED because no authoritative original archive digest exists, so it is not listed
-    under artifact hashes.
-  - Versions 0.8.2 through 0.8.4 remain partial reconstructions.
+    Versions 0.8.2 through 0.8.4 remain partial reconstructions.
+  - >-
+    JFrog and the npm registry list four malicious versions, 0.8.1 to 0.8.4. The
+    maintainer's incident report says five.
   indicators:
   - kind: file_sha256
     value: npm payload 29c729852fce5a53e30a1541d9fec79c915b2e13f1eda94a5978cf0aae0d88d9
@@ -128,3 +124,7 @@
   - url: >-
       https://socket.dev/api/ecosystems/artifact/file-list?type=npm&namespace=%40beproduct&name=nestjs-auth&version=0.1.16
     title: Socket API listing establishing the shared router content ID
+  - url: "https://github.com/neilcochran/squawk/discussions/251"
+    title: "Squawk maintainer's incident report on the Mini Shai-Hulud compromise"
+  - url: "https://registry.npmjs.org/wot-api"
+    title: "npm registry record for wot-api, with publish times"

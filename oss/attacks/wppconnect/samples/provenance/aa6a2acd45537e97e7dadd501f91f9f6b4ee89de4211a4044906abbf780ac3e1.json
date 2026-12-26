@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "aa6a2acd45537e97e7dadd501f91f9f6b4ee89de4211a4044906abbf780ac3e1",
+  "size_bytes": 732623,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "server-2.10.81.tgz",
+        "sha256": "aa6a2acd45537e97e7dadd501f91f9f6b4ee89de4211a4044906abbf780ac3e1",
+        "size_bytes": 732623
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "distribution",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://registry.npmjs.org/@wppconnect/server/-/server-2.10.81.tgz"
+      }
+    }
+  ]
+}

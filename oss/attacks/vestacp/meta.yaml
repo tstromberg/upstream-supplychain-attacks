@@ -13,6 +13,13 @@
     The impact surfaced months later. Forum users reported VestaCP servers being used for abnormal bandwidth and outbound attacks. One September report showed an attacker using the admin password over SSH to run `creator-x86_64-1` from `/var/tmp` and erase auth logs. Vesta told users to change admin passwords and check for `/usr/bin/dhcprenew`.
 
     ESET analyzed the malware as Linux/ChachaDDoS. It persisted as `dhcprenew`, hid as `[kworker/1:1]`, downloaded architecture-specific second stages, decrypted them with ChaCha, and ran Lua tasks. Observed tasks performed SYN DDoS attacks. The supply-chain failure was the credential leak; the botnet was the consequence.
+  pull_quote:
+    text: >-
+      A VestaCP team member later said the company's infrastructure server had
+      been hacked and that attackers changed installation scripts to log admin
+      passwords and IP addresses.
+    caption: The vendor's own server collected passwords
+    after: 2
   start_date: 2018-05-31
   end_date: 2018-06-13
   target:

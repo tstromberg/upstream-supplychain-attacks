@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "0333b4cd92d2157c485435c99427a76e606d6d0098ef769229f2dd34120e81df",
+  "size_bytes": 220723375,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "typecho-fans-plugins-82d64909040094bc7fa50816793144cf476489fe.tar.gz",
+        "sha256": "0333b4cd92d2157c485435c99427a76e606d6d0098ef769229f2dd34120e81df",
+        "size_bytes": 220723375
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "official_repository_archive",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://codeload.github.com/typecho-fans/plugins/tar.gz/82d64909040094bc7fa50816793144cf476489fe"
+      }
+    }
+  ]
+}

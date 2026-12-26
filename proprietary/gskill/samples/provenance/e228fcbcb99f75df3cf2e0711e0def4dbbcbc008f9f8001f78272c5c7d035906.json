@@ -1,0 +1,215 @@
+{
+  "schema_version": 2,
+  "sha256": "e228fcbcb99f75df3cf2e0711e0def4dbbcbc008f9f8001f78272c5c7d035906",
+  "size_bytes": 110444544,
+  "acquisitions": [
+    {
+      "feed": {
+        "at": "2026-12-04T19:21:13.972178196Z",
+        "raw": {
+          "tags": [
+            "gskill",
+            "gskill compromise",
+            "hijackloader",
+            "msi"
+          ],
+          "tlsh": "T1193833AE9C73012EDE1F663BC07E9A5FE2042C514358CC77969FBF182C712D1A98989D",
+          "trid": [
+            "86.8% (.MSI) Microsoft Windows Installer (454500/1/170)",
+            "11.6% (.MST) Windows SDK Setup Transform script (61000/1/5)",
+            "1.5% (.) Generic OLE2 / Multistream Compound (8000/1)"
+          ],
+          "magika": "msi",
+          "ssdeep": "1572864:pa8qurKxYn25aW2X6z8NJt1/DwpBpTnjiSQyCcyHcC7sO7PjRXhKb0+nbH4MYLH:pqOKxYn25aBXGERajjnosOzjRgNLIL",
+          "comment": "Live hosted inside an archive on hxxps://gskill[.]cfd/G.SKILL_RIPJAWSKeyboard_KM570_RGB_Setup_V2.01.zip",
+          "imphash": null,
+          "comments": null,
+          "gimphash": null,
+          "md5_hash": "c17dbd85580f2983ff02036068262cd8",
+          "reporter": "rifteyy",
+          "telfhash": null,
+          "anonymous": 0,
+          "code_sign": null,
+          "file_arch": null,
+          "file_name": "G.SKILL_RIPJAWSKeyboard_KM570_RGB_Setup_V2.01.msi",
+          "file_size": 110444544,
+          "file_type": "msi",
+          "last_seen": null,
+          "sha1_hash": "76f28adfbae95ce3d297bed4fe24aa7fca97b13c",
+          "signature": null,
+          "archive_pw": null,
+          "dhash_icon": null,
+          "first_seen": "2026-12-04 19:15:46",
+          "yara_rules": null,
+          "file_format": null,
+          "sha256_hash": "e228fcbcb99f75df3cf2e0711e0def4dbbcbc008f9f8001f78272c5c7d035906",
+          "intelligence": {
+            "mail": null,
+            "clamav": null,
+            "uploads": "1",
+            "downloads": "4"
+          },
+          "vendor_intel": {
+            "Triage": {
+              "link": "https://tria.ge/reports/261204-xy1hpse19p/",
+              "tags": [
+                "family:hijackloader",
+                "defense_evasion",
+                "discovery",
+                "execution",
+                "installer",
+                "loader",
+                "persistence",
+                "privilege_escalation",
+                "ransomware"
+              ],
+              "score": "10",
+              "signatures": [
+                {
+                  "score": "10",
+                  "signature": "Detects HijackLoader (aka IDAT Loader)"
+                },
+                {
+                  "score": "10",
+                  "signature": "Family: HijackLoader, IDAT loader, Ghostulse,"
+                },
+                {
+                  "score": "7",
+                  "signature": "Executes dropped EXE"
+                },
+                {
+                  "score": "7",
+                  "signature": "Loads dropped DLL"
+                },
+                {
+                  "score": "6",
+                  "signature": "Adds Run key to start application"
+                },
+                {
+                  "score": "6",
+                  "signature": "Enumerates connected drives"
+                },
+                {
+                  "score": "5",
+                  "signature": "Suspicious use of SetThreadContext"
+                },
+                {
+                  "score": "4",
+                  "signature": "Drops file in Windows directory"
+                },
+                {
+                  "score": "3",
+                  "signature": "Enumerates physical storage devices"
+                },
+                {
+                  "score": "3",
+                  "signature": "Event Triggered Execution: Installer Packages"
+                },
+                {
+                  "score": "3",
+                  "signature": "Executes a command shell one-liner"
+                },
+                {
+                  "score": "3",
+                  "signature": "Reads the TCP/IP host and domain name from the registry"
+                },
+                {
+                  "score": "3",
+                  "signature": "System Location Discovery: System Language Discovery"
+                },
+                {
+                  "score": "1",
+                  "signature": "Inno Setup is an open-source installation builder for Windows applications."
+                },
+                {
+                  "score": null,
+                  "signature": "Checks SCSI registry key(s)"
+                },
+                {
+                  "score": null,
+                  "signature": "Suspicious behavior: AddClipboardFormatListener"
+                },
+                {
+                  "score": null,
+                  "signature": "Suspicious behavior: EnumeratesProcesses"
+                },
+                {
+                  "score": null,
+                  "signature": "Suspicious behavior: MapViewOfSection"
+                },
+                {
+                  "score": null,
+                  "signature": "Suspicious use of AdjustPrivilegeToken"
+                },
+                {
+                  "score": null,
+                  "signature": "Suspicious use of FindShellTrayWindow"
+                },
+                {
+                  "score": null,
+                  "signature": "Suspicious use of SetWindowsHookEx"
+                },
+                {
+                  "score": null,
+                  "signature": "Suspicious use of WriteProcessMemory"
+                },
+                {
+                  "score": null,
+                  "signature": "Uses Volume Shadow Copy service COM API"
+                }
+              ],
+              "malware_config": [],
+              "malware_family": "hijackloader"
+            },
+            "Spamhaus_HBL": [
+              {
+                "link": "https://www.spamhaus.org/hbl/",
+                "detection": "suspicious"
+              }
+            ],
+            "ReversingLabs": {
+              "status": "UNKNOWN",
+              "first_seen": null,
+              "threat_name": null,
+              "scanner_count": null,
+              "scanner_match": null,
+              "scanner_percent": null
+            }
+          },
+          "sha3_384_hash": "2a26db9736e70019e46f2323933283c34ef86b05664e9cee213a61469b47493c547c7239f709051192871a3e6354948f",
+          "file_type_mime": "application/x-msi",
+          "origin_country": "CZ",
+          "delivery_method": "web_download",
+          "ole_information": [],
+          "file_information": [
+            {
+              "value": "https://tria.ge/261204-xtzevafs3s",
+              "context": "links"
+            },
+            {
+              "value": "https://www.hybrid-analysis.com/sample/e228fcbcb99f75df3cf2e0711e0def4dbbcbc008f9f8001f78272c5c7d035906",
+              "context": "links"
+            }
+          ]
+        },
+        "url": "https://mb-api.abuse.ch/api/v1/",
+        "format": "bazaar.v1",
+        "status": "complete",
+        "ecosystem": "msi",
+        "source_id": "bazaar"
+      },
+      "fetch": {
+        "at": "2026-12-04T19:21:59.085140799Z",
+        "url": "https://mb-api.abuse.ch/api/v1/",
+        "category": "bad",
+        "collector": "forager"
+      },
+      "artifact": {
+        "sha256": "e228fcbcb99f75df3cf2e0711e0def4dbbcbc008f9f8001f78272c5c7d035906",
+        "filename": "G.SKILL_RIPJAWSKeyboard_KM570_RGB_Setup_V2.01.msi",
+        "size_bytes": 110444544
+      },
+      "schema_version": "1.0"
+    }
+  ]
+}

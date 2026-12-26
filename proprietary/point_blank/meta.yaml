@@ -11,6 +11,13 @@
     The payload was small but useful. It reported host identity, operating system, language, and a MAC-derived bot identifier, then accepted commands to download files, run downloaded binaries, execute a binary in memory, or disable callbacks through a registry flag.
 
     ESET's telemetry placed victims mostly in Asia, with Thailand prominent. The record remains cautious about exact Point Blank versions because public reports did not publish a clean package list for that title.
+  pull_quote:
+    text: >-
+      Added code hooked the C runtime initialization path, decrypted an
+      embedded DLL with RC4, executed it in memory, and then resumed the host
+      application.
+    caption: The backdoor started before the game
+    after: 2
   start_date: 2018-01-01
   end_date: 2019-03-11
   target:

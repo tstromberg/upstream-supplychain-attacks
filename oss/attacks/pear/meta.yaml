@@ -13,6 +13,13 @@
     cPanel described the malicious installer as an extractor that enabled a Perl backdoor and opened a shell to a remote infected server. That gave the attacker a path to install applications, run code, and capture sensitive data. DCSO published a MISP event for defenders under UUID `5c46dd16-2ed0-4604-ab12-181cac12042b`.
 
     The project took most of `pear.php.net` offline while it investigated. Users were told to fetch the same release from `pear/pearweb_phars`, compare hashes, and treat mismatches as compromise evidence. This was not dependency confusion or a lookalike package; it was the official installer file, served from the official site, replaced in place.
+  pull_quote:
+    text: >-
+      The PEAR compromise was not dependency confusion or a lookalike package;
+      it was the official installer file, served from the official site,
+      replaced in place.
+    caption: Same file, same site, different contents
+    after: 4
   start_date: 2018-12-20
   end_date: 2019-01-19
   target:

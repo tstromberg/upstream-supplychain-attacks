@@ -98,3 +98,12 @@ references:
     via: anubis-fetch
     visible_text: 1408
     sha256: ca4ace1aeae4f439cea14cd489c296f2d469c69626289bf6c8b62fc49c5e9e8e
+  - record: shai-hulud-ml-toolkit-ts-npm
+    url: https://registry.npmjs.org/ml-toolkit-ts
+    title: npm registry record for ml-toolkit-ts, with publish times
+    attempted_at: '2026-12-25T19:02:15Z'
+    status: 200
+    path: 10-registry-npmjs-org.json
+    bytes: 495
+    sha256: 37db1ced9ffa7d61c0342fe4619944cbbcbb49a65334d359993afadb48c88d00
+    content_type: application/json

@@ -1,0 +1,83 @@
+schema_version: 1
+samples:
+  - artifact_id: mailbird-next-windows-x64-installer
+    phase: during
+    classification: affected
+    coordinate: sha256:67d9798210bc4cd697856a794d58589d9a2209254bf036e773c282ab328ce91a
+    filename: Mailbird-x64-4.38.2.exe
+    path: mailbird-next-windows-x64-installer/during/Mailbird-x64-4.38.2.exe
+    sha256: 67d9798210bc4cd697856a794d58589d9a2209254bf036e773c282ab328ce91a
+    size: 313198000
+    source:
+      url: >-
+        http://10.9.8.10:8081/v1/files/67d9798210bc4cd697856a794d58589d9a2209254bf036e773c282ab328ce91a
+      retrieved_at: '2026-12-14T11:50:00Z'
+      kind: research_corpus
+    verification:
+      status: exact
+      basis:
+        - reported_digest_matched
+        - measured_sha256
+      evidence:
+        - reported_sha256
+        - measured_sha256
+  - artifact_id: mailbird-next-windows-x64-installer
+    phase: before
+    classification: clean
+    version: 4.38.1
+    filename: Mailbird-x64-4.38.1.exe
+    path: mailbird-next-windows-x64-installer/before/Mailbird-x64-4.38.1.exe
+    sha256: 442d8bfaf192897071dc4a86f9b3ff84abcb33e1c9d620de087b4d80c38927f9
+    size: 313174768
+    source:
+      url: >-
+        https://download.getmailbird.com/installers/mailbird_next/windows/x64/Mailbird-x64-4.38.1.exe
+      retrieved_at: '2026-12-25T15:32:53.201Z'
+      kind: distribution
+    verification:
+      status: probable_exact
+      basis:
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - official_vendor_download
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 4.38.2
+    notes:
+      - >-
+        The release before 4.38.2, still served by the vendor on December 25, 2026 with
+        Last-Modified November 13. Its Authenticode digest matches and its signature was timestamped
+        November 13 at 20:04:10 UTC, before the incident. The tampered 4.38.2 carries the same
+        signing certificate, timestamped December 8 at 07:51:34 UTC, so the signature alone does not
+        show an installer is clean.
+  - artifact_id: mailbird-next-windows-x64-installer
+    phase: after
+    classification: remediated
+    version: 4.39.2
+    filename: Mailbird-x64-4.39.2.exe
+    path: mailbird-next-windows-x64-installer/after/Mailbird-x64-4.39.2.exe
+    sha256: 8cf0256a2e5d99c1a65ec42f554ac38a72d42aab813cf96e88a159670c657e0b
+    size: 324563936
+    source:
+      url: >-
+        https://download.getmailbird.com/installers/mailbird_next/windows/x64/Mailbird-x64-4.39.2.exe
+      retrieved_at: '2026-12-25T15:32:53.201Z'
+      kind: distribution
+    verification:
+      status: probable_exact
+      basis:
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - official_vendor_download
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 4.38.2
+    notes:
+      - >-
+        The newest fixed release named by the incident record, signed under a different certificate
+        and timestamped December 15, 2026 at 09:20:04 UTC. Its Authenticode digest matches.
+unresolved: []

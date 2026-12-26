@@ -1,0 +1,74 @@
+{
+  "schema_version": 2,
+  "sha256": "52579605c381d1b9495d09883ff49f566dcc24a7fd07c5d9bd04c6ea54f5fc3f",
+  "size_bytes": 1161158,
+  "acquisitions": [
+    {
+      "fetch": {
+        "at": "2026-12-10T17:09:36.337588605Z",
+        "url": "https://files.pythonhosted.org/packages/05/0b/b0de3e57a1d71c8f5daba1083b301cc732e14477ea50ae01fc01105e0ecd/zotero_mcp_server-0.18.1-py3-none-any.whl",
+        "category": "new",
+        "collector": "forager"
+      },
+      "package": {
+        "feed": "pypi.org",
+        "name": "zotero-mcp-server",
+        "purl": "pkg:pypi/zotero-mcp-server@0.18.1",
+        "version": "0.18.1",
+        "ecosystem": "python"
+      },
+      "artifact": {
+        "sha256": "52579605c381d1b9495d09883ff49f566dcc24a7fd07c5d9bd04c6ea54f5fc3f",
+        "filename": "zotero_mcp_server-0.18.1-py3-none-any.whl",
+        "size_bytes": 1161158
+      },
+      "registry": {
+        "at": "2026-12-14T14:51:55Z",
+        "url": "",
+        "format": "fletch.registry",
+        "record": {
+          "name": "zotero-mcp-server",
+          "title": null,
+          "author": "54yyyu",
+          "rating": null,
+          "license": "MIT AND AGPL-3.0-or-later",
+          "version": "0.18.1",
+          "age_days": 0,
+          "homepage": null,
+          "ecosystem": "pypi",
+          "favorites": null,
+          "publisher": null,
+          "deprecated": null,
+          "file_count": null,
+          "repository": "https://github.com/54yyyu/zotero-mcp",
+          "description": "Zotero MCP server and CLI: chat with your Zotero research library in Claude, ChatGPT, Cursor, Codex and other AI agents",
+          "maintainers": 1,
+          "published_at": 1796922412,
+          "rating_count": null,
+          "releases_24h": null,
+          "releases_48h": null,
+          "release_count": null,
+          "security_hold": null,
+          "unpacked_size": 4577438,
+          "latest_version": "0.18.1",
+          "downloads_total": null,
+          "version_removed": false,
+          "downloads_recent": null,
+          "package_age_days": null,
+          "repository_commit": null,
+          "first_published_at": null,
+          "has_install_script": null,
+          "publisher_verified": null,
+          "vulnerability_count": null,
+          "previous_published_at": null,
+          "publisher_email_domain": "github.com",
+          "publisher_in_maintainers": null
+        },
+        "status": "partial",
+        "ecosystem": "pypi",
+        "source_id": "pypi"
+      },
+      "schema_version": "1.0"
+    }
+  ]
+}

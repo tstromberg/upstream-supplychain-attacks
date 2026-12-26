@@ -12,6 +12,13 @@
     The PowerShell chain first attacked the security product itself. It deleted or backed up selected eScan files, added broad antivirus exclusions, tried to map eScan update hosts to `2.3.4.0` in the hosts file, and changed database registry values. It wrote a debug log to `C:\ProgramData\euapp.log` and replaced `CONSCTLX.exe` with a persistent payload.
 
     Persistence had two paths. One payload stored encoded PowerShell in `HKLM\Software\E9F9EEC3-86CA-4EBE-9AA4-1B55EE8D114E` and launched it through the scheduled task `Microsoft\Windows\Defrag\CorelDefrag`. Another ran through the replaced `CONSCTLX.exe`, kept the eScan GUI update date looking fresh, and could fetch RC4-encrypted shellcode from fallback C2 infrastructure. eScan isolated and rebuilt the affected infrastructure, rotated credentials globally, and told affected customers to run remediation tooling.
+  pull_quote:
+    text: >-
+      The PowerShell chain first attacked the security product itself. It
+      deleted or backed up selected eScan files and added broad antivirus
+      exclusions.
+    caption: It disabled the antivirus first
+    after: 3
   start_date: 2026-01-20
   end_date: 2026-01-21
   target:

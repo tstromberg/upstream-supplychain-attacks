@@ -44,4 +44,132 @@ samples:
       evidence:
         - reported_sha256
         - measured_sha256
+  - artifact_id: agent-framework
+    phase: before
+    classification: clean
+    coordinate: pkg:pypi/agent-framework@1.26.0
+    version: 1.26.0
+    filename: agent_framework-1.26.0-py3-none-any.whl
+    path: agent-framework/before/agent_framework-1.26.0-py3-none-any.whl
+    sha256: 14267ec8e6929c139015f8ec918adc638a71c7656901413426bb30ab199b6d71
+    size: 6681
+    source:
+      url: >-
+        https://files.pythonhosted.org/packages/16/37/cfcd19bfb8db9c5e6bc7836284e61a55d77895a7aa7ddd9047b9b3db94b3/agent_framework-1.26.0-py3-none-any.whl
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - registry_sha256
+        - official_registry_distribution
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 1.26.1
+      - phase: during
+        version: 1.26.2
+    notes:
+      - Published 2026-11-12T18:25:37.182888Z. Newest release published before the affected one.
+  - artifact_id: agent-framework
+    phase: before
+    classification: clean
+    coordinate: pkg:pypi/agent-framework@1.26.0
+    version: 1.26.0
+    filename: agent_framework-1.26.0.tar.gz
+    path: agent-framework/before/agent_framework-1.26.0.tar.gz
+    sha256: b20870b77f237bcf52b6abbab86364f7fcbb23d41d217fd0d643556d19462167
+    size: 14301
+    source:
+      url: >-
+        https://files.pythonhosted.org/packages/56/bf/b5bb8dc92f6b744433f67d1bb9c5d3b8b7968247e7dfe923edd0880e4459/agent_framework-1.26.0.tar.gz
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - registry_sha256
+        - official_registry_distribution
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 1.26.1
+      - phase: during
+        version: 1.26.2
+    notes:
+      - Published 2026-11-12T18:24:57.279380Z. Newest release published before the affected one.
+  - artifact_id: agent-framework
+    phase: after
+    classification: clean
+    coordinate: pkg:pypi/agent-framework@1.27.0
+    version: 1.27.0
+    filename: agent_framework-1.27.0-py3-none-any.whl
+    path: agent-framework/after/agent_framework-1.27.0-py3-none-any.whl
+    sha256: 5e306c294f53906dbb78a3ae1a62b1d171c907c99a28305da1a0d1f4c4ddda14
+    size: 6681
+    source:
+      url: >-
+        https://files.pythonhosted.org/packages/c9/45/d3aba786fa29a286650413022353eca61f5d6f5250e313f521fcec9e3311/agent_framework-1.27.0-py3-none-any.whl
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - registry_sha256
+        - official_registry_distribution
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 1.26.1
+      - phase: during
+        version: 1.26.2
+    notes:
+      - >-
+        Published 2026-12-08T14:46:22.412627Z. First release still served after the incident window;
+        the record names no fixed version.
+  - artifact_id: agent-framework
+    phase: after
+    classification: clean
+    coordinate: pkg:pypi/agent-framework@1.27.0
+    version: 1.27.0
+    filename: agent_framework-1.27.0.tar.gz
+    path: agent-framework/after/agent_framework-1.27.0.tar.gz
+    sha256: 44c107b27c8ee2048b954483c9e85fbd5fa8a96f6710e64e7a83b327ed46d4bb
+    size: 14362
+    source:
+      url: >-
+        https://files.pythonhosted.org/packages/d8/48/7f676ca725e5b98847ec1048bf40594ea0fe825508def6c073c3f0299f58/agent_framework-1.27.0.tar.gz
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: distribution
+    verification:
+      status: exact
+      basis:
+        - publisher_digest_reproduced
+        - official_distribution_endpoint
+        - measured_sha256
+      evidence:
+        - registry_sha256
+        - official_registry_distribution
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 1.26.1
+      - phase: during
+        version: 1.26.2
+    notes:
+      - >-
+        Published 2026-12-08T14:45:52.930241Z. First release still served after the incident window;
+        the record names no fixed version.
 unresolved: []

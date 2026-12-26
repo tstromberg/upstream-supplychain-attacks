@@ -44,6 +44,13 @@
     entire C2 infrastructure with a single Ethereum transaction, without touching
     the deployed malware. Wiz assessed the payload as a descendant of the Mini
     Shai-Hulud family used in the TeamPCP and AntV campaigns earlier in the year.
+  pull_quote:
+    text: >-
+      Researchers watched the operator reconfigure the entire C2
+      infrastructure with a single Ethereum transaction, without touching the
+      deployed malware.
+    caption: One transaction moved every implant
+    after: 4
   start_date: 2026-08-04
   end_date: 2026-08-05
   target:

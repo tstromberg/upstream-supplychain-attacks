@@ -135,3 +135,12 @@ references:
     sha256: e389a8bafb32019020bc3fbbd72e5014a23982535043a340eab9ee26c7ae449e
     content_type: application/json
     via: anubis-fetch
+  - record: shai-hulud-beproduct-npm
+    url: https://registry.npmjs.org/@beproduct/nestjs-auth
+    title: npm registry record for @beproduct/nestjs-auth, with publish times
+    attempted_at: '2026-12-25T19:02:13Z'
+    status: 200
+    path: 14-registry-npmjs-org.json
+    bytes: 5717
+    sha256: 3b0bc30dcb4891bfea6f6e618b93a3029bb4dd85abd9acc8c25cc8751564fe81
+    content_type: application/json

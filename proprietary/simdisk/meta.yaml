@@ -11,6 +11,12 @@
     Public reporting tied the malware to DDoS activity against South Korean government and media targets around the anniversary of the Korean War. The same threat cluster is commonly associated with destructive and disruptive operations against South Korean banks, broadcasters, and government sites.
 
     The record is kept narrow. It tracks the SimDisk update channel and the DDoS/backdoor payload path, not every DarkSeoul operation or every wiper used in 2013.
+  pull_quote:
+    text: >-
+      Users did not need to visit a phishing site or install a new product;
+      the trusted client update channel supplied the malicious component.
+    caption: The updater did the delivering
+    after: 2
   start_date: 2013-06-01
   end_date: 2013-06-25
   target:

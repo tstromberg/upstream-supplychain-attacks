@@ -40,6 +40,13 @@
     new typosquat. Trust was inherited rather than built, and once the
     attacker had the account, the marketplace listing kept its old name while
     its contents became a loader.
+  pull_quote:
+    text: >-
+      Three Visual Studio Code extensions for Solidity development were
+      updated for the first time in nearly eight years. The new releases
+      replaced legitimate tooling with a backdoor.
+    caption: Eight quiet years, then a backdoor
+    after: 1
   start_date: 2026-03-25
   end_date: 2026-03-27
   target:

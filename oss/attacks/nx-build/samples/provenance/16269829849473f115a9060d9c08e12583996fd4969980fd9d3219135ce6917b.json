@@ -1,0 +1,34 @@
+{
+  "schema_version": 2,
+  "sha256": "16269829849473f115a9060d9c08e12583996fd4969980fd9d3219135ce6917b",
+  "size_bytes": 558653,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "nx-key-3.2.0-RECONSTRUCTED.tgz",
+        "sha256": "16269829849473f115a9060d9c08e12583996fd4969980fd9d3219135ce6917b",
+        "size_bytes": 558653
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "reconstructed_distribution",
+        "at": "2026-12-25T19:55:51.866Z",
+        "url": "https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@nx%40key/3.2.0/2025-08-26-@nx_key-v3.2.0.zip"
+      },
+      "reconstruction": {
+        "method": "retained_tree_repack",
+        "retained_tree": {
+          "url": "https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@nx%40key/3.2.0/2025-08-26-@nx_key-v3.2.0.zip",
+          "kind": "datadog_dataset_archive",
+          "verification": "18 files totalling 1699980 bytes, equal to npm's unpackedSize"
+        },
+        "packaging": {
+          "format": "ustar+gzip",
+          "path_order": "npm-packlist order",
+          "original_archive_bytes_recovered": false
+        }
+      }
+    }
+  ]
+}

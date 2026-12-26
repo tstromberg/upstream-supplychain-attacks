@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "sha256": "179aee51d519212cb4c8490704413d86fffe927807233a1246daf1d2f385be88",
+  "size_bytes": 234652,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "mastra-duckdb-1.4.3.tgz",
+        "sha256": "179aee51d519212cb4c8490704413d86fffe927807233a1246daf1d2f385be88",
+        "size_bytes": 234652
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "research_corpus",
+        "at": "2026-12-25T19:55:51.866Z",
+        "url": "https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40duckdb/1.4.3/2026-06-17-@mastra_duckdb-v1.4.3.zip"
+      },
+      "derivation": {
+        "method": "npm_pack_repack_of_retained_tree",
+        "archive_password": "infected",
+        "steps": [
+          "Extracted the package/ tree from the dataset ZIP.",
+          "Packed it with the tar module bundled with npm, in npm-packlist order, with the npm fixed modification time and file modes.",
+          "Compressed it with the zlib of an official Node.js build.",
+          "Compared the result with dist.shasum and dist.integrity in the npm metadata kept in the same ZIP; both match."
+        ],
+        "npm_dist": {
+          "shasum": "836775417f86a0e719d68bdc69f1cbbbbbc712cf",
+          "integrity": "sha512-XBOB/t50AF9v84fkPNx9Xmqncy8kePmfZCUG2vrlTX9XAPZJvSQ0z+spKWHTMSJhvQMmqWC2cDrbN3i7bd75pQ=="
+        }
+      }
+    }
+  ]
+}

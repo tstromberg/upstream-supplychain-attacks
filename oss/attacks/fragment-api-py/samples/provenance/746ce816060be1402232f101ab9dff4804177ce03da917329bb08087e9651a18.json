@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "746ce816060be1402232f101ab9dff4804177ce03da917329bb08087e9651a18",
+  "size_bytes": 79890,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "fragment_api_py-14.5.0.tar.gz",
+        "sha256": "746ce816060be1402232f101ab9dff4804177ce03da917329bb08087e9651a18",
+        "size_bytes": 79890
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "distribution",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://files.pythonhosted.org/packages/2a/d5/6940bcfabe399ebdc184c251aa33fd71e1d84a789f97814e8558d55dd0a5/fragment_api_py-14.5.0.tar.gz"
+      }
+    }
+  ]
+}

@@ -3,16 +3,11 @@
   title: SuperSurkhet npm packages carried Shai-Hulud
   campaigns:
   - shai-hulud-here-we-go-again
-  synopsis: JFrog listed 2 SuperSurkhet npm packages in the May 2026 Shai-Hulud wave.
-    This record scopes those artifacts to their own official distribution surface.
+  synopsis: >-
+    The Shai-Hulud worm published six malicious versions each of the Supersurkhet SDK and
+    command-line tool on May 11, 2026.
   story: |-
-    SuperSurkhet entered the May 2026 Shai-Hulud wave through both sides of a small toolchain: `@supersurkhet/cli` and `@supersurkhet/sdk`. JFrog listed twelve affected releases across those two npm packages.
-
-    CLI and SDK packages are useful to a self-spreading package worm because they often execute in developer contexts. The install may happen on a laptop, build runner, or automation host with npm tokens, GitHub access, cloud credentials, SSH keys, and other secrets available in the environment.
-
-    This record scopes the SuperSurkhet artifacts separately from the campaign aggregate. The broader Shai-Hulud page carries TeamPCP's shared tooling and propagation behavior; this page keeps the package names, versions, dates, and registry paths precise enough for exposure checks.
-
-    The right response starts with dependency evidence. If either SuperSurkhet package resolved to one of the listed versions during May 11-12, the system that installed it should be treated as a potential credential source and reviewed before it publishes or deploys anything else.
+    Supersurkhet's SDK and command-line tool had one release apiece when the [[shai-hulud-here-we-go-again|Shai-Hulud worm]] reached them on May 11, 2026. It added six more of each, all malicious. The same npm account maintained [[shai-hulud-taskflow-corp-npm|Taskflow]] and [[shai-hulud-cmux-agent-mcp-npm|`cmux-agent-mcp`]], which were hit in the same rounds.
   start_date: '2026-05-11'
   end_date: '2026-05-12'
   target:
@@ -34,12 +29,9 @@
     users: 0
   notes:
   - >-
-    The network and payload indicators are the campaign-level set JFrog published for this wave,
-    not observations of this package's own bytes. Indicators read from an acquired sample are
-    marked as such where they appear.
-  - >-
-    Minimal campaign-linked record created to keep Shai-Hulud package evidence scoped by vendor,
-    organization, maintainer account, or package distribution surface.
+    The network and payload indicators are the campaign-level set JFrog published for this
+    wave, not observations of this package's own bytes. Indicators read from an acquired
+    sample are marked as such where they appear.
   indicators:
   - kind: file_sha256
     value: npm payload 29c729852fce5a53e30a1541d9fec79c915b2e13f1eda94a5978cf0aae0d88d9
@@ -163,3 +155,7 @@
     title: Socket file listing for @supersurkhet/sdk 0.0.6
   - url: https://socket.dev/npm/package/@supersurkhet/sdk/files/0.0.7
     title: Socket file listing for @supersurkhet/sdk 0.0.7
+  - url: "https://registry.npmjs.org/@supersurkhet/sdk"
+    title: "npm registry record for @supersurkhet/sdk, with publish times"
+  - url: "https://registry.npmjs.org/@supersurkhet/cli"
+    title: "npm registry record for @supersurkhet/cli, with publish times"

@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "sha256": "8e4e24565cb36a6f20416f72fe7fcbff9ccd82034b06ca62126022d5f3aa54c8",
+  "size_bytes": 243305,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "mastra-voice-inworld-0.3.1.tgz",
+        "sha256": "8e4e24565cb36a6f20416f72fe7fcbff9ccd82034b06ca62126022d5f3aa54c8",
+        "size_bytes": 243305
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "research_corpus",
+        "at": "2026-12-25T19:55:51.866Z",
+        "url": "https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40voice-inworld/0.3.1/2026-06-17-@mastra_voice-inworld-v0.3.1.zip"
+      },
+      "derivation": {
+        "method": "npm_pack_repack_of_retained_tree",
+        "archive_password": "infected",
+        "steps": [
+          "Extracted the package/ tree from the dataset ZIP.",
+          "Packed it with the tar module bundled with npm, in npm-packlist order, with the npm fixed modification time and file modes.",
+          "Compressed it with the zlib of an official Node.js build.",
+          "Compared the result with dist.shasum and dist.integrity in the npm metadata kept in the same ZIP; both match."
+        ],
+        "npm_dist": {
+          "shasum": "9bd8de136bf0578290ca28c55b3efb82592eae0e",
+          "integrity": "sha512-Z3Kq0oBmFCfpROCxmcBfNMtvn4HomderXwuD6sXrsnszCOG83d6sbOMbt+o+wqpv8vBOo5w4krmeThawEUIErw=="
+        }
+      }
+    }
+  ]
+}

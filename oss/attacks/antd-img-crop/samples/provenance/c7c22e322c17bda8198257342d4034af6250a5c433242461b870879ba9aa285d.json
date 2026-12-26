@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "sha256": "c7c22e322c17bda8198257342d4034af6250a5c433242461b870879ba9aa285d",
+  "size_bytes": 49916,
+  "acquisitions": [
+    {
+      "feed": {
+        "at": "2026-10-31T02:01:53.120204Z",
+        "raw": {
+          "note": "script sh",
+          "basis": "hosted",
+          "claim": "malicious",
+          "source": "bazaar",
+          "subject": "c7c22e322c17bda8198257342d4034af6250a5c433242461b870879ba9aa285d",
+          "operator": "abuse.ch"
+        },
+        "url": "https://bazaar.abuse.ch/sample/c7c22e322c17bda8198257342d4034af6250a5c433242461b870879ba9aa285d/",
+        "format": "hopper.sighting.v1",
+        "status": "complete",
+        "source_id": "bazaar"
+      },
+      "fetch": {
+        "at": "2026-10-31T02:02:16.357033404Z",
+        "url": "https://mb-api.abuse.ch/api/v1/",
+        "category": "bad",
+        "collector": "forager"
+      },
+      "package": {
+        "feed": "bazaar",
+        "name": "c7c22e322c17bda8198257342d4034af6250a5c433242461b870879ba9aa285d"
+      },
+      "artifact": {
+        "sha256": "c7c22e322c17bda8198257342d4034af6250a5c433242461b870879ba9aa285d",
+        "filename": "c7c22e322c17bda8198257342d4034af6250a5c433242461b870879ba9aa285d.bin",
+        "size_bytes": 49916
+      },
+      "schema_version": "1.0"
+    }
+  ]
+}

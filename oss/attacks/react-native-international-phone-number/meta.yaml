@@ -37,6 +37,13 @@
     `@agnoliaarisian7180/string-argv` and `@usebioerhold8733/s-format` to keep
     the loader out of the top-level package after the first round of
     deprecations.
+  pull_quote:
+    text: >-
+      The attacker republished through 0.12.1, 0.12.2, and 0.12.3, moving
+      delivery into a transitive dependency chain to keep the loader out of
+      the top-level package.
+    caption: Caught once, hidden one layer deeper
+    after: 4
   start_date: 2026-03-16
   end_date: 2026-03-18
   target:

@@ -25,6 +25,13 @@
     and advised users to move to verified releases. The incident is recorded as its own attack
     because it compromised Checkmarx-controlled distribution channels on March 23, even though the
     technique and infrastructure tie it to the wider TeamPCP campaign.
+  pull_quote:
+    text: >-
+      The GitHub Actions payload searched runners for environment variables,
+      SSH keys, cloud metadata, Kubernetes tokens, and GitHub Actions process
+      memory.
+    caption: The scanner searched for secrets
+    after: 2
   start_date: 2026-03-23T00:00:00Z
   end_date: 2026-03-23T00:00:00Z
   target:
@@ -252,6 +259,13 @@
     compromise, reported March 30 repository data exfiltration, and said leaked material appeared on
     April 25. This record tracks the April artifact distribution wave, not the later disclosure
     event.
+  pull_quote:
+    text: >-
+      Older known-safe versions were not overwritten, Checkmarx said, so the
+      risk sat in new tags, mutable image tags, and auto-update paths that
+      resolved during the exposure windows.
+    caption: New tags carried the risk
+    after: 2
   start_date: '2026-04-22T12:31:35.883Z'
   end_date: '2026-04-22T21:20:00Z'
   target:
@@ -483,6 +497,13 @@
     ensure they were on 2.0.13-829.vc72453fa_1c16 from December 17, 2025 or an earlier safe version
     while clean releases were restored. Jenkins update metadata later showed clean May 9 releases
     2.0.13-847.v08c0072b_2fd5 and 2.0.13-848.v76e89de8a_053.
+  pull_quote:
+    text: >-
+      A Jenkins scanner plugin runs inside CI/CD infrastructure. That makes a
+      backdoored security tool a direct path into the systems it was meant to
+      inspect.
+    caption: The inspector became the way in
+    after: 2
   start_date: '2026-05-09T01:25:00Z'
   end_date: '2026-05-10T08:47:00Z'
   target:

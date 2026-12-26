@@ -736,6 +736,31 @@ therefore verifiable rather than merely plausible. Go modules barely need this: 
 never deletes what it cached, so a miss means no proxy ever saw the module, and the
 origin repository is the fallback that matters.
 
+### Datadog keeps the tree, and npm's digest can be reproduced from it
+
+Datadog's `malicious-software-packages-dataset` on GitHub holds compromised releases under
+`samples/{npm,pypi,ide_extensions}/compromised_lib/<name>/<version>/`, with `@scope/name`
+written `@scope@name`. Each ZIP (password `infected`) holds the unpacked package and a
+`package_info-*.json` with the registry metadata of that day, including `dist.shasum` and
+`dist.integrity`. Extract it into an empty directory and treat it as data.
+
+An npm tarball published by `npm publish` can be rebuilt from that tree byte for byte. On
+2026-12-25 this reproduced the published SHA-1 and SHA-512 of all 119 `mastra` packages and
+two from `gluestack-ui`:
+
+- use the `tar` module inside npm with `prefix: "package/"`, `portable: true` and
+  modification time 1985-10-26T08:15:00Z;
+- order files as npm-packlist does: extension, then basename, then full path, compared
+  without regard to case in the `en` locale;
+- set mode 0644, with 0755 for `bin` files; if that misses, try 0644 for everything;
+- gzip at level 9 **with an official Node.js build**. Homebrew's Node links a different zlib,
+  so its output never matches.
+
+File a match as `exact` under the ordinary filename. Without a match it is `tree_equivalent`
+and `RECONSTRUCTED`. If npm's `fileCount` is higher but `unpackedSize` is equal, compare the
+gap with the number of directories: worms that repack with plain `tar` add directory entries,
+and no file is missing.
+
 ### Two npm takedowns, opposite outcomes
 
 npm removes a package in two ways and only one of them leaves the bytes recoverable.
@@ -1608,18 +1633,21 @@ refused`, and every retry against a dead address costs the full per-target timeo
 stale `--hopper` is worse than passing none. It authenticates with a bearer token that
 Forager resolves from `$HOPPER_TOKEN` or `~/.tok/hopper`.
 
-Its two API routes fail differently, which matters when reading a miss:
-`/api/provenance/<sha256>` returning 404 or 204 says only that Hopper holds no provenance
-record for the digest, while `/api/file/<sha256>` is the route that says whether it holds
-the bytes. Probing the file route directly is also the fastest way to plan a run — every
-reported digest in both corpora can be checked in a couple of minutes, which is far
-cheaper than discovering the same answers through the full pipeline:
+Hopper serves bytes at `/v1/files/<sha256>` and the capture record at
+`/v1/files/<sha256>/provenance`. `/v1/lookup?sha256=` or `?purl=` says whether it knows an
+artifact. The older `/api/file/` and `/api/provenance/` routes are retired. Requests need the
+bearer token and a named User-Agent:
 
 ```sh
-curl -s -o /dev/null -w '%{http_code}\n' \
+curl -s -o out -A supplychain-samples/1.0 \
   -H "Authorization: Bearer $(cat ~/.tok/hopper)" \
-  http://10.9.8.10:8081/api/file/<sha256>
+  http://10.9.8.10:8081/v1/files/<sha256>
 ```
+
+A 415 means the digest is a member of an archive that Hopper could not open, not that the
+bytes are lost. Find the parent archive in Hopper, download it, extract the member locally
+and check its digest. Ask by purl as well as by digest: tags of a deleted GitHub Action were
+held as `pkg:github/<owner>/<repo>@<tag>` when no digest had ever been published.
 
 VirusTotal's download endpoint answers 403 without a Premium/Intelligence key, so
 `FORAGER_VIRUSTOTAL_DOWNLOAD=1` adds an attempt and no coverage on the current

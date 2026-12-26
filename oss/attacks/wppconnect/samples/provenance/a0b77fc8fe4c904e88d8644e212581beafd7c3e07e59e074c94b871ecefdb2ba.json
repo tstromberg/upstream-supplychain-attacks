@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "a0b77fc8fe4c904e88d8644e212581beafd7c3e07e59e074c94b871ecefdb2ba",
+  "size_bytes": 1531617,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "wppconnect-2.4.0.tgz",
+        "sha256": "a0b77fc8fe4c904e88d8644e212581beafd7c3e07e59e074c94b871ecefdb2ba",
+        "size_bytes": 1531617
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "distribution",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://registry.npmjs.org/@wppconnect-team/wppconnect/-/wppconnect-2.4.0.tgz"
+      }
+    }
+  ]
+}

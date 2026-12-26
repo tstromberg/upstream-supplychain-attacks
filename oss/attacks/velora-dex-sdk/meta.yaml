@@ -32,6 +32,12 @@
     StepSecurity told downstream operators to pin to 9.4.0 or earlier,
     remove the launchctl service and the dropped binary, and rotate any
     secret reachable from an affected machine.
+  pull_quote:
+    text: >-
+      The compromised version was a registry-only attack: developers reviewing
+      the project's default branch would have seen nothing wrong.
+    caption: GitHub showed nothing wrong
+    after: 1
   start_date: 2026-04-07
   end_date: 2026-04-07
   target:

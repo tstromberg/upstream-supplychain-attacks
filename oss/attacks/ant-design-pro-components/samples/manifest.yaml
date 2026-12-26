@@ -21,4 +21,68 @@ samples:
     commit: 1bc4049d295a4af4da3cef8074e4b5d7312a6858
     version: 1bc4049d295a4af4da3cef8074e4b5d7312a6858
     coordinate: pkg:github/ant-design/pro-components@1bc4049d295a4af4da3cef8074e4b5d7312a6858
+  - artifact_id: ant-design-pro-components
+    phase: before
+    classification: clean
+    coordinate: pkg:github/ant-design/pro-components@fabe5aeb1c671b2b03531029bbadc276f6f3d21d
+    version: fabe5aeb1c671b2b03531029bbadc276f6f3d21d
+    filename: ant-design-pro-components-fabe5aeb1c671b2b03531029bbadc276f6f3d21d.tar.gz
+    path: >-
+      ant-design-pro-components/before/ant-design-pro-components-fabe5aeb1c671b2b03531029bbadc276f6f3d21d.tar.gz
+    sha256: f0379c6546f98a3565128af12f27ff1c93d261513cb733d28aa930acc9cbcd71
+    size: 1327063
+    source:
+      url: >-
+        https://codeload.github.com/ant-design/pro-components/tar.gz/fabe5aeb1c671b2b03531029bbadc276f6f3d21d
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: official_repository_archive
+    verification:
+      status: tree_equivalent
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - immutable_git_revision_fabe5aeb1c671b2b03531029bbadc276f6f3d21d
+        - no_injected_file_in_tree
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 1bc4049d295a4af4da3cef8074e4b5d7312a6858
+    notes:
+      - Parent of the malicious commit.
+      - >-
+        GitHub generates source archives on request, so the container digest is not a publisher
+        digest; the archive names its commit id.
+  - artifact_id: ant-design-pro-components
+    phase: after
+    classification: remediated
+    coordinate: pkg:github/ant-design/pro-components@58c108386ac19e5081a849f86a7273b1796c0ce2
+    version: 58c108386ac19e5081a849f86a7273b1796c0ce2
+    filename: ant-design-pro-components-58c108386ac19e5081a849f86a7273b1796c0ce2.tar.gz
+    path: >-
+      ant-design-pro-components/after/ant-design-pro-components-58c108386ac19e5081a849f86a7273b1796c0ce2.tar.gz
+    sha256: 49898f77d08af6032bd082d93d10bb7fe4483b2a6917d2c0179721b650c4fb7b
+    size: 1327613
+    source:
+      url: >-
+        https://codeload.github.com/ant-design/pro-components/tar.gz/58c108386ac19e5081a849f86a7273b1796c0ce2
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: official_repository_archive
+    verification:
+      status: tree_equivalent
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - immutable_git_revision_58c108386ac19e5081a849f86a7273b1796c0ce2
+        - no_injected_file_in_tree
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 1bc4049d295a4af4da3cef8074e4b5d7312a6858
+    notes:
+      - Upstream commit that removed the injected files.
+      - >-
+        GitHub generates source archives on request, so the container digest is not a publisher
+        digest; the archive names its commit id.
 unresolved: []

@@ -37,6 +37,12 @@
     than on install, `npm install --ignore-scripts` offered no protection.
     Investigators were told to treat any machine that imported the packages as
     compromised and to watch for detached Node processes and IPFS gateway traffic.
+  pull_quote:
+    text: >-
+      Because execution happened on import rather than on install, `npm
+      install --ignore-scripts` offered no protection.
+    caption: Blocking install scripts did not help
+    after: 4
   start_date: 2026-07-14
   end_date: 2026-07-14
   target:

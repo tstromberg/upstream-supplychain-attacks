@@ -1,0 +1,34 @@
+{
+  "schema_version": 2,
+  "sha256": "bbad77b0bc35d53f9860326a3f107d7a8e7beb2d50fad315a796ab598ac04915",
+  "size_bytes": 163088,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "rspack-cli-1.1.7-RECONSTRUCTED.tgz",
+        "sha256": "bbad77b0bc35d53f9860326a3f107d7a8e7beb2d50fad315a796ab598ac04915",
+        "size_bytes": 163088
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "reconstructed_distribution",
+        "at": "2026-12-25T19:55:51.866Z",
+        "url": "https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@rspack%40cli/1.1.7/2024-12-20-@rspack_cli-v1.1.7.zip"
+      },
+      "reconstruction": {
+        "method": "retained_tree_repack",
+        "retained_tree": {
+          "url": "https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@rspack%40cli/1.1.7/2024-12-20-@rspack_cli-v1.1.7.zip",
+          "kind": "datadog_dataset_archive",
+          "verification": "24 files totalling 720582 bytes, equal to npm's unpackedSize"
+        },
+        "packaging": {
+          "format": "ustar+gzip",
+          "path_order": "npm-packlist order",
+          "original_archive_bytes_recovered": false
+        }
+      }
+    }
+  ]
+}

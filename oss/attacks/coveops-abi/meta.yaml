@@ -14,6 +14,13 @@
     The payload family was aimed at browser-side cryptocurrency theft. Public advisories describe code that watched web3 transaction activity and attempted to redirect payments to attacker-controlled addresses. That made the package dangerous when bundled into front-end code or applications that touched wallet flows.
 
     This record preserves the CoveOps package coordinate, hash, and one-day exposure window. The parent [[qix-npm-phishing-2025]] record carries the phishing path, shared wallet-drainer behavior, and larger npm campaign context.
+  pull_quote:
+    text: >-
+      JFrog identified version 2.0.1 as malicious after the first public
+      attention had centered on the better-known Qix-maintained utility
+      packages.
+    caption: Found after the spotlight moved
+    after: 1
   start_date: '2025-09-09'
   end_date: '2025-09-09'
   target:

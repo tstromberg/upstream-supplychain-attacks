@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "sha256": "acebd909a7cdc6d7de86522ba34866af2c2d45c2b99d87bec9bee9205192b002",
+  "size_bytes": 61598,
+  "acquisitions": [
+    {
+      "feed": {
+        "at": "2026-12-03T03:28:29.624804Z",
+        "raw": {
+          "note": "sandbox score 8 or higher, of 10",
+          "basis": "predicted",
+          "claim": "malicious",
+          "source": "triage",
+          "subject": "acebd909a7cdc6d7de86522ba34866af2c2d45c2b99d87bec9bee9205192b002",
+          "operator": "hatching-triage"
+        },
+        "url": "https://tria.ge/261203-dsdxzaav9v",
+        "format": "hopper.sighting.v1",
+        "status": "complete",
+        "source_id": "triage"
+      },
+      "fetch": {
+        "at": "2026-12-03T03:29:21.768001815Z",
+        "url": "https://tria.ge/api/v0/samples/261203-dsdxzaav9v/sample",
+        "category": "bad",
+        "collector": "forager"
+      },
+      "artifact": {
+        "sha256": "acebd909a7cdc6d7de86522ba34866af2c2d45c2b99d87bec9bee9205192b002",
+        "filename": "geometry-dash-anemone.exe",
+        "size_bytes": 61598
+      },
+      "schema_version": "1.0"
+    }
+  ]
+}

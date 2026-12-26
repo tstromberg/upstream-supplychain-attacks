@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "sha256": "4d719ecc011d7a267421a637a7a9cb95ddf6ace217f698a69fb8101cae17153b",
+  "size_bytes": 74693,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "mastra-elasticsearch-1.2.1.tgz",
+        "sha256": "4d719ecc011d7a267421a637a7a9cb95ddf6ace217f698a69fb8101cae17153b",
+        "size_bytes": 74693
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "research_corpus",
+        "at": "2026-12-25T19:55:51.866Z",
+        "url": "https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40elasticsearch/1.2.1/2026-06-17-@mastra_elasticsearch-v1.2.1.zip"
+      },
+      "derivation": {
+        "method": "npm_pack_repack_of_retained_tree",
+        "archive_password": "infected",
+        "steps": [
+          "Extracted the package/ tree from the dataset ZIP.",
+          "Packed it with the tar module bundled with npm, in npm-packlist order, with the npm fixed modification time and file modes.",
+          "Compressed it with the zlib of an official Node.js build.",
+          "Compared the result with dist.shasum and dist.integrity in the npm metadata kept in the same ZIP; both match."
+        ],
+        "npm_dist": {
+          "shasum": "d059b8cebe83c675764fa031f691658f99daedf6",
+          "integrity": "sha512-9eDy6IsYhQc10BvQQIhyIxI+P3pRRfnwd8sGdup8xl24xlePzRFYNgHFVgKDQwQn+bHNm2QXMUeNKuEwTg1DpA=="
+        }
+      }
+    }
+  ]
+}

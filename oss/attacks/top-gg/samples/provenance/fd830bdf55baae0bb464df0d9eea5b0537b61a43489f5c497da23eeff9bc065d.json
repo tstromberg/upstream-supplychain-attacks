@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "fd830bdf55baae0bb464df0d9eea5b0537b61a43489f5c497da23eeff9bc065d",
+  "size_bytes": 33781,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "python-sdk-ecb87731286d72c8b8172db9671f74bd42c6c534.tar.gz",
+        "sha256": "fd830bdf55baae0bb464df0d9eea5b0537b61a43489f5c497da23eeff9bc065d",
+        "size_bytes": 33781
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "immutable_source_revision",
+        "at": "2026-12-25T20:00:13.971Z",
+        "url": "https://codeload.github.com/Top-gg-Community/python-sdk/tar.gz/ecb87731286d72c8b8172db9671f74bd42c6c534"
+      }
+    }
+  ]
+}

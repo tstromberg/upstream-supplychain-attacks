@@ -11,6 +11,12 @@
     The malware family, which Rapid7 calls dllFake, was built for theft and follow-on execution. It collected Chrome and Firefox credentials, targeted cryptocurrency wallets, logged keystrokes, dumped clipboard contents, archived selected local files, and used `curl.exe` and `7z.exe` to move stolen data to attacker servers.
 
     Rapid7 notified Conceptworld on June 24, 2024. Within 12 hours, Conceptworld removed the malicious installers and replaced them with legitimate signed copies. The record keeps all six installers as separate artifacts because each file has its own hash and could appear independently in endpoint evidence.
+  pull_quote:
+    text: >-
+      Users received larger, unsigned installers that still launched the real
+      product setup. The visible install looked ordinary.
+    caption: The real product still installed
+    after: 1
   start_date: 2024-06-07
   end_date: 2024-06-24
   target:

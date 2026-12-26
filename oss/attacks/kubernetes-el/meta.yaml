@@ -11,6 +11,13 @@
     With that token in hand, the attacker pushed commits authored as `github-actions[bot]`. The README was defaced and `kubernetes.el` itself was rewritten so that loading the package would invoke `rm -rf /`. For Emacs users who installed or updated the package directly from the repository, source code had become the delivery channel.
 
     MELPA pulled the package and Emacsmirror blocked further updates, holding the damage to a narrow window. StepSecurity, which wrote up the incident, used it as a reminder that `pull_request_target` plus a fork-head checkout remains one of the most reliable ways to hand a repository to a stranger.
+  pull_quote:
+    text: >-
+      The payload evolved live in the workflow logs. The attacker experimented
+      with runner memory dumping, swapped tools, fixed build errors, and
+      finally exfiltrated GitHub Actions secrets.
+    caption: Debugged in public view
+    after: 2
   start_date: 2026-03-05T00:00:00Z
   end_date: 2026-03-07T00:00:00Z
   target:

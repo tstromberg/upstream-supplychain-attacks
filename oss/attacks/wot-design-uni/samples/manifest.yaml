@@ -20,4 +20,35 @@ samples:
     commit: 0320fd8a3825502362d91c1e46c061290c156197
     version: 0320fd8a3825502362d91c1e46c061290c156197
     coordinate: pkg:github/Moonofweisheng/wot-design-uni@0320fd8a3825502362d91c1e46c061290c156197
+  - artifact_id: wot-design-uni
+    phase: before
+    classification: clean
+    coordinate: pkg:github/Moonofweisheng/wot-design-uni@4d48471b205a61b700a9a42c0a8bfc3fd4070228
+    version: 4d48471b205a61b700a9a42c0a8bfc3fd4070228
+    filename: wot-design-uni-4d48471b205a61b700a9a42c0a8bfc3fd4070228.tar.gz
+    path: wot-design-uni/before/wot-design-uni-4d48471b205a61b700a9a42c0a8bfc3fd4070228.tar.gz
+    sha256: 83cabf24822d80c8f3c0d162899d5dbf7c9adb460fc2a61d56efd5168aa19d45
+    size: 14909513
+    source:
+      url: >-
+        https://codeload.github.com/Moonofweisheng/wot-design-uni/tar.gz/4d48471b205a61b700a9a42c0a8bfc3fd4070228
+      retrieved_at: '2026-12-25T15:19:07.063Z'
+      kind: official_repository_archive
+    verification:
+      status: tree_equivalent
+      basis:
+        - git_object_id_verified
+        - measured_sha256
+      evidence:
+        - immutable_git_revision_4d48471b205a61b700a9a42c0a8bfc3fd4070228
+        - no_injected_file_in_tree
+        - measured_sha256
+    relates_to:
+      - phase: during
+        version: 0320fd8a3825502362d91c1e46c061290c156197
+    notes:
+      - Parent of the malicious commit.
+      - >-
+        GitHub generates source archives on request, so the container digest is not a publisher
+        digest; the archive names its commit id.
 unresolved: []

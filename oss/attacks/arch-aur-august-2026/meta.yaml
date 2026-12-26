@@ -38,6 +38,13 @@
     adoptions removes the mechanism the attackers were using, and pausing pushes
     stopped the follow-up commits, but both are blunt instruments against a
     repository whose model assumes that users read the build scripts they run.
+  pull_quote:
+    text: >-
+      The operators took ownership and waited, then landed the malicious
+      change in a later commit, where it read as ordinary maintenance rather
+      than the act of a new owner.
+    caption: Adopt first, poison later
+    after: 2
   start_date: 2026-07-30T00:00:00.000Z
   end_date: 2026-08-01T00:00:00.000Z
   target:

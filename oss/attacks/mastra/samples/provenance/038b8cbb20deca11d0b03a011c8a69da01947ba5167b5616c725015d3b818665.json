@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "sha256": "038b8cbb20deca11d0b03a011c8a69da01947ba5167b5616c725015d3b818665",
+  "size_bytes": 102806,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "mastra-agent-browser-0.3.2.tgz",
+        "sha256": "038b8cbb20deca11d0b03a011c8a69da01947ba5167b5616c725015d3b818665",
+        "size_bytes": 102806
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "research_corpus",
+        "at": "2026-12-25T19:55:51.866Z",
+        "url": "https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/@mastra%40agent-browser/0.3.2/2026-06-17-@mastra_agent-browser-v0.3.2.zip"
+      },
+      "derivation": {
+        "method": "npm_pack_repack_of_retained_tree",
+        "archive_password": "infected",
+        "steps": [
+          "Extracted the package/ tree from the dataset ZIP.",
+          "Packed it with the tar module bundled with npm, in npm-packlist order, with the npm fixed modification time and file modes.",
+          "Compressed it with the zlib of an official Node.js build.",
+          "Compared the result with dist.shasum and dist.integrity in the npm metadata kept in the same ZIP; both match."
+        ],
+        "npm_dist": {
+          "shasum": "b49e9926e19dd7d7f67e00919a360f5ed1327f82",
+          "integrity": "sha512-V4xGh9QwJ7PEK0fDtvEXycsQTLAQwiTf+fzkg59rw3UZjn1ht3hHtxKOrjVwMKLuMX0HOaWk8Munqr+EfsvNrA=="
+        }
+      }
+    }
+  ]
+}

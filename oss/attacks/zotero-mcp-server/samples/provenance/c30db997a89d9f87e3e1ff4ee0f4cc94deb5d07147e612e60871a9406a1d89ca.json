@@ -1,0 +1,533 @@
+{
+  "schema_version": 2,
+  "sha256": "c30db997a89d9f87e3e1ff4ee0f4cc94deb5d07147e612e60871a9406a1d89ca",
+  "size_bytes": 3416280,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "zotero_mcp_server-0.18.1.tar.gz",
+        "sha256": "c30db997a89d9f87e3e1ff4ee0f4cc94deb5d07147e612e60871a9406a1d89ca",
+        "size_bytes": 3416280
+      },
+      "fetch": {
+        "collector": "forager",
+        "category": "bad",
+        "at": "2026-12-25T15:06:10.86072Z",
+        "url": "https://tria.ge/api/v0/samples/261215-w5pjcahe97/sample"
+      },
+      "feed": {
+        "source_id": "triage",
+        "ecosystem": "gz",
+        "format": "triage.v1",
+        "url": "https://tria.ge/api/v0/samples/261215-w5pjcahe97/summary",
+        "at": "2026-12-25T15:06:07.641322Z",
+        "status": "complete",
+        "raw": {
+          "search": {
+            "id": "261215-w5pjcahe97",
+            "status": "reported",
+            "kind": "file",
+            "filename": "zotero_mcp_server-0.18.1.tar.gz",
+            "submitted": "2026-12-15T18:30:28Z",
+            "completed": "2026-12-15T18:43:49Z",
+            "sha256": "c30db997a89d9f87e3e1ff4ee0f4cc94deb5d07147e612e60871a9406a1d89ca"
+          },
+          "summary": {
+            "sample": "261215-w5pjcahe97",
+            "status": "reported",
+            "custom": "frontend:cea6074b-1d61-48cf-a16c-636468b7c6e2",
+            "owner": "fe-hpt-04168b48dafbce6b7.recfut.net",
+            "org_id": "79c000ee-1fe4-47db-bdfa-539df85fd004",
+            "meta": {
+              "channel": "public"
+            },
+            "target": "zotero_mcp_server-0.18.1.tar.gz",
+            "created": "2026-12-15T18:30:28Z",
+            "completed": "2026-12-15T18:43:49Z",
+            "score": 6,
+            "sha256": "c30db997a89d9f87e3e1ff4ee0f4cc94deb5d07147e612e60871a9406a1d89ca",
+            "tasks": {
+              "261215-w5pjcahe97-behavioral1": {
+                "kind": "behavioral",
+                "status": "reported",
+                "score": 1,
+                "target": "zotero_mcp_server-0.18.1/docker/entrypoint.sh",
+                "backend": "sbx4m73",
+                "resource": "ubuntu1804-amd64-20261019-en",
+                "pick": "static1/unpack002/zotero_mcp_server-0.18.1/docker/entrypoint.sh",
+                "os": "ubuntu-18.04-amd64",
+                "timeout": 150
+              },
+              "261215-w5pjcahe97-behavioral10": {
+                "kind": "behavioral",
+                "status": "reported",
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "target": "zotero_mcp_server-0.18.1/plugin/prefpane.js",
+                "backend": "sbx4m63",
+                "resource": "win11ltsc2024-20260911-en",
+                "pick": "static1/unpack002/zotero_mcp_server-0.18.1/plugin/prefpane.js",
+                "os": "windows11-ltsc_2024-x64",
+                "timeout": 150,
+                "sigs": 1
+              },
+              "261215-w5pjcahe97-behavioral11": {
+                "kind": "behavioral",
+                "status": "reported",
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "target": "zotero_mcp_server-0.18.1/plugin/preview/entry.js",
+                "backend": "sbx4m65",
+                "resource": "win10v2004-20260911-en",
+                "pick": "static1/unpack002/zotero_mcp_server-0.18.1/plugin/preview/entry.ts",
+                "os": "windows10-2004-x64",
+                "timeout": 150,
+                "sigs": 1
+              },
+              "261215-w5pjcahe97-behavioral12": {
+                "kind": "behavioral",
+                "status": "reported",
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "target": "zotero_mcp_server-0.18.1/plugin/preview/entry.js",
+                "backend": "sbx4m175",
+                "resource": "win11ltsc2024-20260911-en",
+                "pick": "static1/unpack002/zotero_mcp_server-0.18.1/plugin/preview/entry.ts",
+                "os": "windows11-ltsc_2024-x64",
+                "timeout": 150,
+                "sigs": 1
+              },
+              "261215-w5pjcahe97-behavioral13": {
+                "kind": "behavioral",
+                "status": "reported",
+                "tags": [
+                  "discovery"
+                ],
+                "score": 3,
+                "target": "zotero_mcp_server-0.18.1/plugin/preview/index.html",
+                "backend": "sbx4m62",
+                "resource": "win10v2004-20260911-en",
+                "pick": "static1/unpack002/zotero_mcp_server-0.18.1/plugin/preview/index.html",
+                "os": "windows10-2004-x64",
+                "timeout": 150,
+                "sigs": 10
+              },
+              "261215-w5pjcahe97-behavioral14": {
+                "kind": "behavioral",
+                "status": "reported",
+                "tags": [
+                  "discovery"
+                ],
+                "score": 3,
+                "target": "zotero_mcp_server-0.18.1/plugin/preview/index.html",
+                "backend": "sbx4m175",
+                "resource": "win11ltsc2024-20260911-en",
+                "pick": "static1/unpack002/zotero_mcp_server-0.18.1/plugin/preview/index.html",
+                "os": "windows11-ltsc_2024-x64",
+                "timeout": 150,
+                "sigs": 9
+              },
+              "261215-w5pjcahe97-behavioral15": {
+                "kind": "behavioral",
+                "status": "reported",
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "target": "zotero_mcp_server-0.18.1/plugin/scripts/release-updates.js",
+                "backend": "sbx4m64",
+                "resource": "win10v2004-20260911-en",
+                "pick": "static1/unpack002/zotero_mcp_server-0.18.1/plugin/scripts/release-updates.mjs",
+                "os": "windows10-2004-x64",
+                "timeout": 150,
+                "sigs": 1
+              },
+              "261215-w5pjcahe97-behavioral16": {
+                "kind": "behavioral",
+                "status": "reported",
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "target": "zotero_mcp_server-0.18.1/plugin/scripts/release-updates.js",
+                "backend": "sbx4m75",
+                "resource": "win11ltsc2024-20260911-en",
+                "pick": "static1/unpack002/zotero_mcp_server-0.18.1/plugin/scripts/release-updates.mjs",
+                "os": "windows11-ltsc_2024-x64",
+                "timeout": 150,
+                "sigs": 1
+              },
+              "261215-w5pjcahe97-behavioral17": {
+                "kind": "behavioral",
+                "status": "reported",
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "target": "zotero_mcp_server-0.18.1/plugin/scripts/test-zotero.js",
+                "backend": "sbx4m73",
+                "resource": "win10v2004-20260911-en",
+                "pick": "static1/unpack002/zotero_mcp_server-0.18.1/plugin/scripts/test-zotero.mjs",
+                "os": "windows10-2004-x64",
+                "timeout": 150,
+                "sigs": 1
+              },
+              "261215-w5pjcahe97-behavioral18": {
+                "kind": "behavioral",
+                "status": "reported",
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "target": "zotero_mcp_server-0.18.1/plugin/scripts/test-zotero.js",
+                "backend": "sbx4m65",
+                "resource": "win11ltsc2024-20260911-en",
+                "pick": "static1/unpack002/zotero_mcp_server-0.18.1/plugin/scripts/test-zotero.mjs",
+                "os": "windows11-ltsc_2024-x64",
+                "timeout": 150,
+                "sigs": 1
+              },
+              "261215-w5pjcahe97-behavioral19": {
+                "kind": "behavioral",
+                "status": "reported",
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "target": "zotero_mcp_server-0.18.1/plugin/src/agent/acp.js",
+                "backend": "sbx4m63",
+                "resource": "win10v2004-20260911-en",
+                "pick": "static1/unpack002/zotero_mcp_server-0.18.1/plugin/src/agent/acp.ts",
+                "os": "windows10-2004-x64",
+                "timeout": 150,
+                "sigs": 1
+              },
+              "261215-w5pjcahe97-behavioral2": {
+                "kind": "behavioral",
+                "status": "reported",
+                "score": 1,
+                "target": "zotero_mcp_server-0.18.1/docker/entrypoint.sh",
+                "backend": "sbx4m60",
+                "resource": "debian9-armhf-20260513-en",
+                "pick": "static1/unpack002/zotero_mcp_server-0.18.1/docker/entrypoint.sh",
+                "os": "debian-9-armhf",
+                "timeout": 150
+              },
+              "261215-w5pjcahe97-behavioral20": {
+                "kind": "behavioral",
+                "status": "reported",
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "target": "zotero_mcp_server-0.18.1/plugin/src/agent/acp.js",
+                "backend": "sbx4m63",
+                "resource": "win11ltsc2024-20260911-en",
+                "pick": "static1/unpack002/zotero_mcp_server-0.18.1/plugin/src/agent/acp.ts",
+                "os": "windows11-ltsc_2024-x64",
+                "timeout": 150,
+                "sigs": 1
+              },
+              "261215-w5pjcahe97-behavioral21": {
+                "kind": "behavioral",
+                "status": "reported",
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "target": "zotero_mcp_server-0.18.1/plugin/src/agent/bridges.js",
+                "backend": "sbx4m61",
+                "resource": "win10v2004-20260911-en",
+                "pick": "static1/unpack002/zotero_mcp_server-0.18.1/plugin/src/agent/bridges.ts",
+                "os": "windows10-2004-x64",
+                "timeout": 150,
+                "sigs": 1
+              },
+              "261215-w5pjcahe97-behavioral22": {
+                "kind": "behavioral",
+                "status": "reported",
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "target": "zotero_mcp_server-0.18.1/plugin/src/agent/bridges.js",
+                "backend": "sbx4m173",
+                "resource": "win11ltsc2024-20260911-en",
+                "pick": "static1/unpack002/zotero_mcp_server-0.18.1/plugin/src/agent/bridges.ts",
+                "os": "windows11-ltsc_2024-x64",
+                "timeout": 150,
+                "sigs": 1
+              },
+              "261215-w5pjcahe97-behavioral23": {
+                "kind": "behavioral",
+                "status": "reported",
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "target": "zotero_mcp_server-0.18.1/plugin/src/agent/codex-executable.js",
+                "backend": "sbx4m75",
+                "resource": "win10v2004-20260911-en",
+                "pick": "static1/unpack002/zotero_mcp_server-0.18.1/plugin/src/agent/codex-executable.ts",
+                "os": "windows10-2004-x64",
+                "timeout": 150,
+                "sigs": 1
+              },
+              "261215-w5pjcahe97-behavioral24": {
+                "kind": "behavioral",
+                "status": "reported",
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "target": "zotero_mcp_server-0.18.1/plugin/src/agent/codex-executable.js",
+                "backend": "sbx4m183",
+                "resource": "win11ltsc2024-20260911-en",
+                "pick": "static1/unpack002/zotero_mcp_server-0.18.1/plugin/src/agent/codex-executable.ts",
+                "os": "windows11-ltsc_2024-x64",
+                "timeout": 150,
+                "sigs": 1
+              },
+              "261215-w5pjcahe97-behavioral25": {
+                "kind": "behavioral",
+                "status": "reported",
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "target": "zotero_mcp_server-0.18.1/plugin/src/agent/env.js",
+                "backend": "sbx4m75",
+                "resource": "win10v2004-20260911-en",
+                "pick": "static1/unpack002/zotero_mcp_server-0.18.1/plugin/src/agent/env.ts",
+                "os": "windows10-2004-x64",
+                "timeout": 150,
+                "sigs": 1
+              },
+              "261215-w5pjcahe97-behavioral26": {
+                "kind": "behavioral",
+                "status": "reported",
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "target": "zotero_mcp_server-0.18.1/plugin/src/agent/env.js",
+                "backend": "sbx4m173",
+                "resource": "win11ltsc2024-20260911-en",
+                "pick": "static1/unpack002/zotero_mcp_server-0.18.1/plugin/src/agent/env.ts",
+                "os": "windows11-ltsc_2024-x64",
+                "timeout": 150,
+                "sigs": 1
+              },
+              "261215-w5pjcahe97-behavioral27": {
+                "kind": "behavioral",
+                "status": "reported",
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "target": "zotero_mcp_server-0.18.1/plugin/src/agent/jsonrpc.js",
+                "backend": "sbx4m64",
+                "resource": "win10v2004-20260911-en",
+                "pick": "static1/unpack002/zotero_mcp_server-0.18.1/plugin/src/agent/jsonrpc.ts",
+                "os": "windows10-2004-x64",
+                "timeout": 150,
+                "sigs": 1
+              },
+              "261215-w5pjcahe97-behavioral28": {
+                "kind": "behavioral",
+                "status": "reported",
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "target": "zotero_mcp_server-0.18.1/plugin/src/agent/jsonrpc.js",
+                "backend": "sbx4m61",
+                "resource": "win11ltsc2024-20260911-en",
+                "pick": "static1/unpack002/zotero_mcp_server-0.18.1/plugin/src/agent/jsonrpc.ts",
+                "os": "windows11-ltsc_2024-x64",
+                "timeout": 150,
+                "sigs": 1
+              },
+              "261215-w5pjcahe97-behavioral29": {
+                "kind": "behavioral",
+                "status": "reported",
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "target": "zotero_mcp_server-0.18.1/plugin/src/agent/runtime.js",
+                "backend": "sbx4m61",
+                "resource": "win10v2004-20260911-en",
+                "pick": "static1/unpack002/zotero_mcp_server-0.18.1/plugin/src/agent/runtime.ts",
+                "os": "windows10-2004-x64",
+                "timeout": 150,
+                "sigs": 1
+              },
+              "261215-w5pjcahe97-behavioral3": {
+                "kind": "behavioral",
+                "status": "reported",
+                "score": 1,
+                "target": "zotero_mcp_server-0.18.1/docker/entrypoint.sh",
+                "backend": "sbx4m72",
+                "resource": "debian9-mipsbe-20260513-en",
+                "pick": "static1/unpack002/zotero_mcp_server-0.18.1/docker/entrypoint.sh",
+                "os": "debian-9-mips",
+                "timeout": 150
+              },
+              "261215-w5pjcahe97-behavioral30": {
+                "kind": "behavioral",
+                "status": "reported",
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "target": "zotero_mcp_server-0.18.1/plugin/src/agent/runtime.js",
+                "backend": "sbx4m74",
+                "resource": "win11ltsc2024-20260911-en",
+                "pick": "static1/unpack002/zotero_mcp_server-0.18.1/plugin/src/agent/runtime.ts",
+                "os": "windows11-ltsc_2024-x64",
+                "timeout": 150,
+                "sigs": 1
+              },
+              "261215-w5pjcahe97-behavioral31": {
+                "kind": "behavioral",
+                "status": "reported",
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "target": "zotero_mcp_server-0.18.1/plugin/src/agent/session.js",
+                "backend": "sbx4m60",
+                "resource": "win10v2004-20260911-en",
+                "pick": "static1/unpack002/zotero_mcp_server-0.18.1/plugin/src/agent/session.ts",
+                "os": "windows10-2004-x64",
+                "timeout": 150,
+                "sigs": 1
+              },
+              "261215-w5pjcahe97-behavioral32": {
+                "kind": "behavioral",
+                "status": "reported",
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "target": "zotero_mcp_server-0.18.1/plugin/src/agent/session.js",
+                "backend": "sbx4m72",
+                "resource": "win11ltsc2024-20260911-en",
+                "pick": "static1/unpack002/zotero_mcp_server-0.18.1/plugin/src/agent/session.ts",
+                "os": "windows11-ltsc_2024-x64",
+                "timeout": 150,
+                "sigs": 1
+              },
+              "261215-w5pjcahe97-behavioral4": {
+                "kind": "behavioral",
+                "status": "reported",
+                "score": 1,
+                "target": "zotero_mcp_server-0.18.1/docker/entrypoint.sh",
+                "backend": "sbx4m72",
+                "resource": "debian9-mipsel-20260513-en",
+                "pick": "static1/unpack002/zotero_mcp_server-0.18.1/docker/entrypoint.sh",
+                "os": "debian-9-mipsel",
+                "timeout": 150
+              },
+              "261215-w5pjcahe97-behavioral5": {
+                "kind": "behavioral",
+                "status": "reported",
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "target": "zotero_mcp_server-0.18.1/docker/requirements.py",
+                "backend": "sbx4m62",
+                "resource": "win10v2004-20260911-en",
+                "pick": "static1/unpack002/zotero_mcp_server-0.18.1/docker/requirements.py",
+                "os": "windows10-2004-x64",
+                "timeout": 150,
+                "sigs": 4
+              },
+              "261215-w5pjcahe97-behavioral6": {
+                "kind": "behavioral",
+                "status": "reported",
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "target": "zotero_mcp_server-0.18.1/docker/requirements.py",
+                "backend": "sbx4m175",
+                "resource": "win11ltsc2024-20260911-en",
+                "pick": "static1/unpack002/zotero_mcp_server-0.18.1/docker/requirements.py",
+                "os": "windows11-ltsc_2024-x64",
+                "timeout": 150,
+                "sigs": 4
+              },
+              "261215-w5pjcahe97-behavioral7": {
+                "kind": "behavioral",
+                "status": "reported",
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "target": "zotero_mcp_server-0.18.1/plugin/bootstrap.js",
+                "backend": "sbx4m74",
+                "resource": "win10v2004-20260911-en",
+                "pick": "static1/unpack002/zotero_mcp_server-0.18.1/plugin/bootstrap.js",
+                "os": "windows10-2004-x64",
+                "timeout": 150,
+                "sigs": 1
+              },
+              "261215-w5pjcahe97-behavioral8": {
+                "kind": "behavioral",
+                "status": "reported",
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "target": "zotero_mcp_server-0.18.1/plugin/bootstrap.js",
+                "backend": "sbx4m173",
+                "resource": "win11ltsc2024-20260911-en",
+                "pick": "static1/unpack002/zotero_mcp_server-0.18.1/plugin/bootstrap.js",
+                "os": "windows11-ltsc_2024-x64",
+                "timeout": 150,
+                "sigs": 1
+              },
+              "261215-w5pjcahe97-behavioral9": {
+                "kind": "behavioral",
+                "status": "reported",
+                "tags": [
+                  "execution"
+                ],
+                "score": 3,
+                "target": "zotero_mcp_server-0.18.1/plugin/prefpane.js",
+                "backend": "sbx4m74",
+                "resource": "win10v2004-20260911-en",
+                "pick": "static1/unpack002/zotero_mcp_server-0.18.1/plugin/prefpane.js",
+                "os": "windows10-2004-x64",
+                "timeout": 150,
+                "sigs": 1
+              },
+              "261215-w5pjcahe97-static1": {
+                "kind": "static",
+                "status": "reported",
+                "tags": [
+                  "svg",
+                  "javascript",
+                  "pdf",
+                  "evasion"
+                ],
+                "score": 6,
+                "sigs": 4
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

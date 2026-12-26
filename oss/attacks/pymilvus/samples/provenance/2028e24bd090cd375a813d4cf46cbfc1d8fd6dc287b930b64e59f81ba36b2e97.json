@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "sha256": "2028e24bd090cd375a813d4cf46cbfc1d8fd6dc287b930b64e59f81ba36b2e97",
+  "size_bytes": 2728979,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "pymilvus-source-2889bd83095e36e88fc457a0d373d53b21662650.tar.gz",
+        "sha256": "2028e24bd090cd375a813d4cf46cbfc1d8fd6dc287b930b64e59f81ba36b2e97",
+        "size_bytes": 2728979
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "official_repository_archive",
+        "at": "2026-12-25T15:19:07.063Z",
+        "url": "https://codeload.github.com/milvus-io/pymilvus/tar.gz/2889bd83095e36e88fc457a0d373d53b21662650"
+      }
+    }
+  ]
+}

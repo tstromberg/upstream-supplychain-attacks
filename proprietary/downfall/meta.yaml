@@ -11,6 +11,12 @@
     Table 9 Studio said the exposure window was brief, roughly 12:30 to 1:30 p.m. Eastern on December 25, and affected the standalone Downfall branch rather than the Workshop path. The developer knew of three affected users at disclosure time, but any player who launched during the window was told to scan the system and rotate important credentials.
 
     The incident is included because it shows the same supply-chain shape as larger software compromises at a smaller scale: compromise the publisher account, replace the trusted artifact, and let a normal update or install path put credential-stealing code on user machines.
+  pull_quote:
+    text: >-
+      Players who launched the affected build saw a Unity library installer
+      prompt, and that prompt was the visible edge of Epsilon Stealer.
+    caption: A prompt that did not belong
+    after: 2
   start_date: 2023-12-25
   end_date: 2023-12-25
   target:

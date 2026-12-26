@@ -12,6 +12,13 @@
     The payload was blunt: an MBR-overwriting trojan. Victims who ran the substituted installer could reboot into a damaged boot path and a message from the attacker instead of Windows. Softpedia's contemporaneous reporting attributed the operation to PeggleCrew and said the attacker claimed access to FossHub production machines, backup and mirror locations, FTP credentials for the caching service, and Google Apps-hosted email; the official FossHub update separately said attempts against DNSMadeEasy, CloudFlare, personal email, and CDN accounts had failed.
 
     The affected projects mattered because they were popular, but they were not the root of the compromise. FossHub was the authority that accepted uploads and delivered binaries. Once that layer fell, the attacker could make legitimate project download pages serve hostile installers without changing either project's source tree. FossHub removed the Classic Shell malware after roughly 300 downloads, reacted faster on Audacity, and kept services offline while rotating passwords, rebuilding access controls, and reinstalling infrastructure. Audacity's follow-up also noted that OldFoss.com had been compromised and taken offline.
+  pull_quote:
+    text: >-
+      Once FossHub fell, the attacker could make legitimate project download
+      pages serve hostile installers without changing either project's source
+      tree.
+    caption: The download host was the weak point
+    after: 4
   start_date: 2016-08-02
   end_date: 2016-08-03
   target:

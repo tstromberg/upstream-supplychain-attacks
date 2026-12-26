@@ -13,6 +13,13 @@
     Socket described the payload as a Windows-only loader. On install, the package checked the platform and, on Windows, spawned `rundll32` against a bundled `node-gyp.dll`, a name chosen to blend in with the legitimate `node-gyp` build tool. The DLL was later cataloged as part of the Scavenger infostealer family and tracked as CVE-2025-54313.
 
     JounQin revoked the leaked token, deprecated the malicious versions, and worked with npm support to remove them. Downstream consumers who installed during the window were advised to treat any credentials reachable from the affected machine, including npm tokens, browser secrets, and SSH keys, as compromised.
+  pull_quote:
+    text: >-
+      JounQin said the phishing email pointed at `npnjs.com`, a typosquat of
+      the legitimate npm domain that harvested credentials and let an attacker
+      add a fresh publishing token to the account.
+    caption: One letter away from npm
+    after: 2
   start_date: 2025-07-18
   end_date: 2025-07-19
   target:

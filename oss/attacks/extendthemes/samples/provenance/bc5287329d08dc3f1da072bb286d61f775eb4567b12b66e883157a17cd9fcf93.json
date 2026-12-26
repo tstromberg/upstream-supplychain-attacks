@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "sha256": "bc5287329d08dc3f1da072bb286d61f775eb4567b12b66e883157a17cd9fcf93",
+  "size_bytes": 9105375,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "siteleads.1.3.1.zip",
+        "sha256": "bc5287329d08dc3f1da072bb286d61f775eb4567b12b66e883157a17cd9fcf93",
+        "size_bytes": 9105375
+      },
+      "package": {
+        "ecosystem": "wordpress",
+        "name": "siteleads",
+        "purl": "pkg:wordpress/siteleads@1.3.1"
+      },
+      "fetch": {
+        "collector": "wordpress-release-recovery",
+        "category": "distribution",
+        "at": "2026-12-25T15:19:51.143Z",
+        "url": "https://downloads.wordpress.org/plugin/siteleads.1.3.1.zip"
+      }
+    }
+  ]
+}

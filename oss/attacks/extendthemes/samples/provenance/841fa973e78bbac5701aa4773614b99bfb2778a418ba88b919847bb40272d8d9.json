@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "sha256": "841fa973e78bbac5701aa4773614b99bfb2778a418ba88b919847bb40272d8d9",
+  "size_bytes": 1416750,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "one-page-express-companion.1.6.58.zip",
+        "sha256": "841fa973e78bbac5701aa4773614b99bfb2778a418ba88b919847bb40272d8d9",
+        "size_bytes": 1416750
+      },
+      "package": {
+        "ecosystem": "wordpress",
+        "name": "one-page-express-companion",
+        "purl": "pkg:wordpress/one-page-express-companion@1.6.58"
+      },
+      "fetch": {
+        "collector": "wordpress-release-recovery",
+        "category": "distribution",
+        "at": "2026-12-25T15:19:50.617Z",
+        "url": "https://downloads.wordpress.org/plugin/one-page-express-companion.1.6.58.zip"
+      }
+    }
+  ]
+}

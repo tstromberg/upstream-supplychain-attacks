@@ -12,6 +12,12 @@
     Proofpoint tied Social Fixer to the same extension-hijacking campaign as Copyfish, Web Developer, Chrometana, Infinity New Tab, and Web Paint. The shared pattern was stolen Chrome Web Store publisher access followed by ad injection, redirects, and credential-theft-capable script loading.
 
     This leaf record preserves the Social Fixer version and store distribution boundary. The campaign record carries the shared phishing domains, redirect infrastructure, and cross-extension behavior.
+  pull_quote:
+    text: >-
+      A malicious update could exploit permissions and user trust that had
+      been granted long before the account takeover.
+    caption: Permissions granted long before
+    after: 2
   start_date: 2017-07-28
   end_date: 2017-08-15
   target:

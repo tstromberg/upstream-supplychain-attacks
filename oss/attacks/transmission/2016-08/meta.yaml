@@ -12,6 +12,12 @@
     Keydnap installed persistence under `com.apple.iCloud.sync.daemon`, used a local Tor client to reach an onion command server, and targeted the macOS keychain. Its purpose was quiet control and credential theft, not visible encryption.
 
     ESET notified the Transmission team, which removed the file within minutes and moved users toward clean downloads. The second incident showed that the March response fixed the immediate artifact, not necessarily the release channel risk.
+  pull_quote:
+    text: >-
+      The malicious disk image was named `Transmission2.92.dmg`, while the
+      legitimate package used `Transmission-2.92.dmg`.
+    caption: A missing hyphen gave it away
+    after: 2
   start_date: 2016-08-28
   end_date: 2016-08-30
   target:

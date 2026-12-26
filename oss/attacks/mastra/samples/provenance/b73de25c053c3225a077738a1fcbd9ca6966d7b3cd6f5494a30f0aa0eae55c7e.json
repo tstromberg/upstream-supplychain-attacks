@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "sha256": "b73de25c053c3225a077738a1fcbd9ca6966d7b3cd6f5494a30f0aa0eae55c7e",
+  "size_bytes": 3156770,
+  "acquisitions": [
+    {
+      "schema_version": "1.0",
+      "artifact": {
+        "filename": "mastra-1.13.1.tgz",
+        "sha256": "b73de25c053c3225a077738a1fcbd9ca6966d7b3cd6f5494a30f0aa0eae55c7e",
+        "size_bytes": 3156770
+      },
+      "fetch": {
+        "collector": "manual-acquisition",
+        "category": "research_corpus",
+        "at": "2026-12-25T19:55:51.866Z",
+        "url": "https://github.com/DataDog/malicious-software-packages-dataset/raw/f6b56eb636a01e4d19a008e81c1a0d7b549aece5/samples/npm/compromised_lib/mastra/1.13.1/2026-06-17-mastra-v1.13.1.zip"
+      },
+      "derivation": {
+        "method": "npm_pack_repack_of_retained_tree",
+        "archive_password": "infected",
+        "steps": [
+          "Extracted the package/ tree from the dataset ZIP.",
+          "Packed it with the tar module bundled with npm, in npm-packlist order, with the npm fixed modification time and file modes.",
+          "Compressed it with the zlib of an official Node.js build.",
+          "Compared the result with dist.shasum and dist.integrity in the npm metadata kept in the same ZIP; both match."
+        ],
+        "npm_dist": {
+          "shasum": "8c078a21d244935a75808733ea557d1d2cf698d9",
+          "integrity": "sha512-jycJu3Y9wqRTtr3q57Dn6F6agttyOnrTV0zJZCliRNQXMlJ9fEAZ3TCPPFIz8F+c8G6J7f9rA03JarmNSqKmHg=="
+        }
+      }
+    }
+  ]
+}

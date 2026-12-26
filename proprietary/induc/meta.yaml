@@ -28,6 +28,12 @@
     wild, at a smaller scale than XcodeGhost six years later and with a mechanism a reader
     can hold in their head: infect the compiler's standard unit, and the compiler does the
     rest.
+  pull_quote:
+    text: >-
+      Every application compiled on that machine embedded the virus, and the
+      developer's own source code contained nothing unusual at all.
+    caption: The source code was clean
+    after: 2
   start_date: 2009-08-18
   end_date: 2009-08-23
   target:

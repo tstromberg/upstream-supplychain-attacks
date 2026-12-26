@@ -30,6 +30,13 @@
     Teams had to search package contents and source trees for invisible code
     points, then map any hits back to the install path that could have executed
     the decoder on a developer machine or CI runner.
+  pull_quote:
+    text: >-
+      The payload was hidden inside Unicode variation selectors, code points
+      that render as nothing in every editor and code-review interface in
+      common use.
+    caption: Nothing in the diff to see
+    after: 1
   start_date: 2026-03-07
   end_date: 2026-03-13
   target:

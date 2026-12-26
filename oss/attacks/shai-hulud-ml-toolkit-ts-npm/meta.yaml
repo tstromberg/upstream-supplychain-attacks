@@ -3,16 +3,12 @@
   title: ML Toolkit TS npm packages carried Shai-Hulud
   campaigns:
   - shai-hulud-here-we-go-again
-  synopsis: JFrog listed 3 ML Toolkit TS npm packages in the May 2026 Shai-Hulud wave.
-    This record scopes those artifacts to their own official distribution surface.
+  synopsis: >-
+    The Shai-Hulud worm published two malicious versions each of ml-toolkit-ts and its
+    preprocessing and XGBoost modules on May 11, 2026. The main package left npm 35 minutes
+    later.
   story: |-
-    ML Toolkit TS was a three-package Shai-Hulud cluster. JFrog listed affected releases for `@ml-toolkit-ts/preprocessing`, `@ml-toolkit-ts/xgboost`, and `ml-toolkit-ts`, giving TeamPCP a foothold in machine-learning utility packages rather than only web application dependencies.
-
-    The technical risk still came from install-time execution. Development and training environments often carry cloud credentials, data-platform tokens, GitHub access, and package-registry credentials. In the Shai-Hulud wave, a compromised package install could harvest those secrets and use any available publish authority to continue the spread.
-
-    This record scopes the ML Toolkit TS artifacts as one trust boundary because the package names and versions are what defenders can search. The campaign page carries the common TeamPCP tooling, infrastructure, and self-propagation mechanics.
-
-    The cleanup question is whether the affected ML Toolkit TS versions reached a workstation, CI runner, notebook environment, or container build during May 11-12. A positive match should trigger credential rotation from a clean system and review of any package releases made from that environment.
+    The [[shai-hulud-here-we-go-again|Shai-Hulud worm]] published two malicious versions each of `ml-toolkit-ts`, a machine-learning toolkit for TypeScript, and its preprocessing and XGBoost modules on May 11, 2026. The main package was withdrawn from npm 35 minutes later, 15 seconds after [[shai-hulud-agentwork-cli-npm|`agentwork-cli`]], which had been poisoned within the same second.
   start_date: '2026-05-11'
   end_date: '2026-05-12'
   target:
@@ -34,12 +30,9 @@
     users: 0
   notes:
   - >-
-    The network and payload indicators are the campaign-level set JFrog published for this wave,
-    not observations of this package's own bytes. Indicators read from an acquired sample are
-    marked as such where they appear.
-  - >-
-    Minimal campaign-linked record created to keep Shai-Hulud package evidence scoped by vendor,
-    organization, maintainer account, or package distribution surface.
+    The network and payload indicators are the campaign-level set JFrog published for this
+    wave, not observations of this package's own bytes. Indicators read from an acquired
+    sample are marked as such where they appear.
   indicators:
   - kind: file_sha256
     value: npm payload 29c729852fce5a53e30a1541d9fec79c915b2e13f1eda94a5978cf0aae0d88d9
@@ -142,3 +135,5 @@
     title: Socket retained file listing for @ml-toolkit-ts/xgboost 1.0.3
   - url: https://socket.dev/npm/package/@ml-toolkit-ts/xgboost/files/1.0.4
     title: Socket retained file listing for @ml-toolkit-ts/xgboost 1.0.4
+  - url: "https://registry.npmjs.org/ml-toolkit-ts"
+    title: "npm registry record for ml-toolkit-ts, with publish times"
